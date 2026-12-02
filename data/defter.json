@@ -27,14 +27,14 @@
      "karar": "AL ✓✓",
      "getiri": 0.26,
      "fazla": 6.4,
-     "kutu_bugun": "BEKLE teknik"
+     "kutu_bugun": "AL ✓"
     },
     "ASGYO": {
      "t": "ASGYO",
      "giris": "2026-11-17",
      "karar": "AL ✓",
-     "getiri": -6.22,
-     "fazla": -0.08,
+     "getiri": -4.82,
+     "fazla": 1.32,
      "kutu_bugun": "ORTA"
     },
     "AYEN": {
@@ -97,9 +97,9 @@
      "t": "FORTE",
      "giris": "2026-11-17",
      "karar": "AL ✓",
-     "getiri": -5.54,
-     "fazla": 0.6,
-     "kutu_bugun": "BEKLE kacti"
+     "getiri": -7.89,
+     "fazla": -1.75,
+     "kutu_bugun": "BEKLE teknik"
     },
     "GOLTS": {
      "t": "GOLTS",
@@ -129,8 +129,8 @@
      "t": "KBORU",
      "giris": "2026-11-17",
      "karar": "AL ✓✓",
-     "getiri": -3.47,
-     "fazla": 2.67,
+     "getiri": -5.01,
+     "fazla": 1.13,
      "kutu_bugun": "BEKLE kacti"
     },
     "KCHOL": {
@@ -145,16 +145,16 @@
      "t": "MARBL",
      "giris": "2026-11-17",
      "karar": "AL ✓✓",
-     "getiri": -8.1,
-     "fazla": -1.96,
-     "kutu_bugun": "BEKLE kacti"
+     "getiri": -10.71,
+     "fazla": -4.57,
+     "kutu_bugun": "AL ✓"
     },
     "MHRGY": {
      "t": "MHRGY",
      "giris": "2026-11-17",
      "karar": "AL ✓",
-     "getiri": -5.99,
-     "fazla": 0.15,
+     "getiri": -1.42,
+     "fazla": 4.73,
      "kutu_bugun": "ORTA"
     },
     "TOASO": {
@@ -193,9 +193,9 @@
      "t": "MOPAS",
      "giris": "2026-11-18",
      "karar": "AL ✓",
-     "getiri": -10.09,
-     "fazla": -5.45,
-     "kutu_bugun": "BEKLE teknik"
+     "getiri": -1.11,
+     "fazla": 3.53,
+     "kutu_bugun": "BEKLE kacti"
     },
     "MRGYO": {
      "t": "MRGYO",
@@ -251,7 +251,7 @@
      "karar": "AL ✓✓",
      "getiri": -4.73,
      "fazla": -0.74,
-     "kutu_bugun": "BEKLE kacti"
+     "kutu_bugun": "ORTA"
     },
     "AFYON": {
      "t": "AFYON",
@@ -318,7 +318,7 @@
      "karar": "AL ✓✓",
      "getiri": 0.26,
      "fazla": 6.4,
-     "kutu_bugun": "BEKLE teknik",
+     "kutu_bugun": "AL ✓",
      "stop_aktif": false,
      "stop": 2.61,
      "stop_aktiflesme": 3.65
@@ -327,8 +327,8 @@
      "t": "ASGYO",
      "giris": "2026-11-17",
      "karar": "AL ✓",
-     "getiri": -6.22,
-     "fazla": -0.08,
+     "getiri": -4.82,
+     "fazla": 1.32,
      "kutu_bugun": "ORTA",
      "stop_aktif": false,
      "stop": 7.85,
@@ -415,9 +415,9 @@
      "t": "FORTE",
      "giris": "2026-11-17",
      "karar": "AL ✓",
-     "getiri": -5.54,
-     "fazla": 0.6,
-     "kutu_bugun": "BEKLE kacti",
+     "getiri": -7.89,
+     "fazla": -1.75,
+     "kutu_bugun": "BEKLE teknik",
      "stop_aktif": false,
      "stop": 75.95,
      "stop_aktiflesme": 106.92
@@ -459,8 +459,8 @@
      "t": "KBORU",
      "giris": "2026-11-17",
      "karar": "AL ✓✓",
-     "getiri": -3.47,
-     "fazla": 2.67,
+     "getiri": -5.01,
+     "fazla": 1.13,
      "kutu_bugun": "BEKLE kacti",
      "stop_aktif": false,
      "stop": 9.37,
@@ -481,9 +481,9 @@
      "t": "MARBL",
      "giris": "2026-11-17",
      "karar": "AL ✓✓",
-     "getiri": -8.1,
-     "fazla": -1.96,
-     "kutu_bugun": "BEKLE kacti",
+     "getiri": -10.71,
+     "fazla": -4.57,
+     "kutu_bugun": "AL ✓",
      "stop_aktif": false,
      "stop": 7.47,
      "stop_aktiflesme": 10.55
@@ -492,8 +492,8 @@
      "t": "MHRGY",
      "giris": "2026-11-17",
      "karar": "AL ✓",
-     "getiri": -5.99,
-     "fazla": 0.15,
+     "getiri": -1.42,
+     "fazla": 4.73,
      "kutu_bugun": "ORTA",
      "stop_aktif": false,
      "stop": 1.67,
@@ -547,9 +547,9 @@
      "t": "MOPAS",
      "giris": "2026-11-18",
      "karar": "AL ✓",
-     "getiri": -10.09,
-     "fazla": -5.45,
-     "kutu_bugun": "BEKLE teknik",
+     "getiri": -1.11,
+     "fazla": 3.53,
+     "kutu_bugun": "BEKLE kacti",
      "stop_aktif": false,
      "stop": 13.26,
      "stop_aktiflesme": 18.62
@@ -626,7 +626,7 @@
      "karar": "AL ✓✓",
      "getiri": -4.73,
      "fazla": -0.74,
-     "kutu_bugun": "BEKLE kacti",
+     "kutu_bugun": "ORTA",
      "stop_aktif": false,
      "stop": 97.75,
      "stop_aktiflesme": 138.0
@@ -705,7 +705,7 @@
      "karar": "AL ✓✓",
      "getiri": 0.26,
      "fazla": 6.4,
-     "kutu_bugun": "BEKLE teknik",
+     "kutu_bugun": "AL ✓",
      "stop_aktif": false,
      "stop": 2.61,
      "stop_aktiflesme": 3.65
@@ -714,8 +714,8 @@
      "t": "ASGYO",
      "giris": "2026-11-17",
      "karar": "AL ✓",
-     "getiri": -6.22,
-     "fazla": -0.08,
+     "getiri": -4.82,
+     "fazla": 1.32,
      "kutu_bugun": "ORTA",
      "stop_aktif": false,
      "stop": 7.85,
@@ -802,9 +802,9 @@
      "t": "FORTE",
      "giris": "2026-11-17",
      "karar": "AL ✓",
-     "getiri": -5.54,
-     "fazla": 0.6,
-     "kutu_bugun": "BEKLE kacti",
+     "getiri": -7.89,
+     "fazla": -1.75,
+     "kutu_bugun": "BEKLE teknik",
      "stop_aktif": false,
      "stop": 75.95,
      "stop_aktiflesme": 106.92
@@ -846,8 +846,8 @@
      "t": "KBORU",
      "giris": "2026-11-17",
      "karar": "AL ✓✓",
-     "getiri": -3.47,
-     "fazla": 2.67,
+     "getiri": -5.01,
+     "fazla": 1.13,
      "kutu_bugun": "BEKLE kacti",
      "stop_aktif": false,
      "stop": 9.37,
@@ -868,9 +868,9 @@
      "t": "MARBL",
      "giris": "2026-11-17",
      "karar": "AL ✓✓",
-     "getiri": -8.1,
-     "fazla": -1.96,
-     "kutu_bugun": "BEKLE kacti",
+     "getiri": -10.71,
+     "fazla": -4.57,
+     "kutu_bugun": "AL ✓",
      "stop_aktif": false,
      "stop": 7.47,
      "stop_aktiflesme": 10.55
@@ -879,8 +879,8 @@
      "t": "MHRGY",
      "giris": "2026-11-17",
      "karar": "AL ✓",
-     "getiri": -5.99,
-     "fazla": 0.15,
+     "getiri": -1.42,
+     "fazla": 4.73,
      "kutu_bugun": "ORTA",
      "stop_aktif": false,
      "stop": 1.67,
@@ -934,9 +934,9 @@
      "t": "MOPAS",
      "giris": "2026-11-18",
      "karar": "AL ✓",
-     "getiri": -10.09,
-     "fazla": -5.45,
-     "kutu_bugun": "BEKLE teknik",
+     "getiri": -1.11,
+     "fazla": 3.53,
+     "kutu_bugun": "BEKLE kacti",
      "stop_aktif": false,
      "stop": 13.26,
      "stop_aktiflesme": 18.62
@@ -1013,7 +1013,7 @@
      "karar": "AL ✓✓",
      "getiri": -4.73,
      "fazla": -0.74,
-     "kutu_bugun": "BEKLE kacti",
+     "kutu_bugun": "ORTA",
      "stop_aktif": false,
      "stop": 97.75,
      "stop_aktiflesme": 138.0
