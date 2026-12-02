@@ -195,7 +195,7 @@
      "karar": "AL ✓",
      "getiri": -1.11,
      "fazla": 3.53,
-     "kutu_bugun": "BEKLE kacti"
+     "kutu_bugun": "BEKLE teknik"
     },
     "MRGYO": {
      "t": "MRGYO",
@@ -251,7 +251,7 @@
      "karar": "AL ✓✓",
      "getiri": -4.73,
      "fazla": -0.74,
-     "kutu_bugun": "ORTA"
+     "kutu_bugun": "BEKLE kacti"
     },
     "AFYON": {
      "t": "AFYON",
@@ -549,7 +549,7 @@
      "karar": "AL ✓",
      "getiri": -1.11,
      "fazla": 3.53,
-     "kutu_bugun": "BEKLE kacti",
+     "kutu_bugun": "BEKLE teknik",
      "stop_aktif": false,
      "stop": 13.26,
      "stop_aktiflesme": 18.62
@@ -626,7 +626,7 @@
      "karar": "AL ✓✓",
      "getiri": -4.73,
      "fazla": -0.74,
-     "kutu_bugun": "ORTA",
+     "kutu_bugun": "BEKLE kacti",
      "stop_aktif": false,
      "stop": 97.75,
      "stop_aktiflesme": 138.0
@@ -936,7 +936,7 @@
      "karar": "AL ✓",
      "getiri": -1.11,
      "fazla": 3.53,
-     "kutu_bugun": "BEKLE kacti",
+     "kutu_bugun": "BEKLE teknik",
      "stop_aktif": false,
      "stop": 13.26,
      "stop_aktiflesme": 18.62
@@ -1013,7 +1013,7 @@
      "karar": "AL ✓✓",
      "getiri": -4.73,
      "fazla": -0.74,
-     "kutu_bugun": "ORTA",
+     "kutu_bugun": "BEKLE kacti",
      "stop_aktif": false,
      "stop": 97.75,
      "stop_aktiflesme": 138.0
