@@ -251,7 +251,7 @@
      "karar": "AL ✓✓",
      "getiri": -4.73,
      "fazla": -0.74,
-     "kutu_bugun": "BEKLE kacti"
+     "kutu_bugun": "ORTA"
     },
     "AFYON": {
      "t": "AFYON",
@@ -626,7 +626,7 @@
      "karar": "AL ✓✓",
      "getiri": -4.73,
      "fazla": -0.74,
-     "kutu_bugun": "BEKLE kacti",
+     "kutu_bugun": "ORTA",
      "stop_aktif": false,
      "stop": 97.75,
      "stop_aktiflesme": 138.0
@@ -1013,7 +1013,7 @@
      "karar": "AL ✓✓",
      "getiri": -4.73,
      "fazla": -0.74,
-     "kutu_bugun": "BEKLE kacti",
+     "kutu_bugun": "ORTA",
      "stop_aktif": false,
      "stop": 97.75,
      "stop_aktiflesme": 138.0
