@@ -27,6 +27,7 @@ from .karar_bt import durumlar
 
 R = D.ROOT / "temel"
 MAL = 0.002
+KILIT = {"n": 0, "satis": 0}
 BAS = 100_000.0
 
 # TCMB politika faizi (yillik %), degisim tarihleri. Mevduat icin yaklasik olcu.
@@ -131,7 +132,7 @@ def panel(ham: dict | None = None):
 
 def sim(idx, C, S, PC, VR, TK, N=10, faizli=True, sadece_cift=False, iz=None, karal=80, iz_vol=None, agirlik=None, sert=False, sira=None, al_set=None,
         ek_stop=None, alim_kontrol=False, p5_oncelik=False, haric=None, geri_gir=None, slot_tut=False, bekle_max=120,
-        iz_geri=False, boyut=None, grup=None, grup_max=None):
+        iz_geri=False, boyut=None, grup=None, grup_max=None, taban_kilit=False):
     """geri_gir(i, j, p, cikis_fiyat, cikis_gun, gun) -> True: ek_stop ile satilan hisse 'duzeltince' yeniden alinir (oncelikli).
     slot_tut=True: stoplanan hissenin yeri en fazla bekle_max gun nakitte bekler (yerine baska hisse alinmaz)."""
     """iz=(aktif, geri): fiyat girisin aktif kadar ustune ciktiktan sonra, girişten beri gorulen en yuksek
@@ -154,15 +155,19 @@ def sim(idx, C, S, PC, VR, TK, N=10, faizli=True, sadece_cift=False, iz=None, ka
         if i > 0 and faizli:
             cash *= 1 + r[i] * (gun - idx[i - 1]).days / 365.0
         # dunku kararlari bugun kapanistan uygula
+        kalan_sat = []
         for t, neden in bek_sat:
             p = Cv[i, col[t]]
+            if taban_kilit and t in poz and i > 0 and not np.isnan(p) and Cv[i - 1, col[t]] > 0 and p / Cv[i - 1, col[t]] - 1 <= -0.095:
+                kalan_sat.append((t, neden)); KILIT["n"] += 1; continue   # 5 Ara: tabana kilitli, satilamaz -> ertesi gun
             if t in poz and not np.isnan(p):
                 a, gf, gt = poz.pop(t); tepe.pop(t, None)
                 cash += a * p * (1 - MAL)
                 isl.append((t, gt, gun, gf, p, 100 * (p * (1 - MAL) / (gf * (1 + MAL)) - 1), neden))
                 if geri_gir is not None and (neden.startswith("STOP") or (iz_geri and neden == "takip eden stop")):
                     bekleyen[t] = (p, gun)
-        bek_sat = []
+                KILIT["satis"] += 1
+        bek_sat = kalan_sat
         eq0 = cash + sum(a * son_fiyat.get(t, gf) for t, (a, gf, _) in poz.items())
         for t in bek_al:
             if len(poz) >= N or t in poz:
@@ -3040,4 +3045,68 @@ def sektor_favok_test():
     L.append("\nKABUL: standarda gecis onerilen sektorler: " + (", ".join(oneri) if oneri else "YOK"))
     txt = "\n".join(L)
     (R / "sektor_favok_sonuc.txt").write_text(txt, encoding="utf-8")
+    print(txt)
+
+
+def gercekcilik_test():
+    """5 Ara (Teoman onayi). Canli kural, 5 hisse, 15 kosu, uzun veri. Testteki kazancin gercege ne kadar yansidigi:
+      maliyet %0.1 / %0.2 (taban) / %0.3 her islemde; taban kilidi (satis gunu tabandaysa ertesi gun); en cok kazandiran 5 hisse
+      hic alinamasaydi; hepsi birlikte (kotumser). Sonuclar nominal, TUFE'den arindirilmis (reel) ve stopajli (%15) mevduatla."""
+    global UZUN, MAL
+    UZUN = True
+    EKSTRA.clear()
+    idx, C, S, PC, VR, TK, xu, m3 = panel()
+    UZUN = False
+    rr = faiz_serisi(idx)
+    tufe = D.tufe(update=False)
+    def tf(g):
+        s_ = tufe[tufe.index <= g]
+        return float(s_.iloc[-1]) if len(s_) else np.nan
+    def stop_x(x):
+        return lambda i, j, p, gf, gt, gun: f"STOP zarar {int(100 * x)}" if p <= gf * (1 - x) else None
+    CANLI = {"ek_stop": stop_x(0.20), "geri_gir": lambda i, j, p, cp, cg, gun: p >= cp * 1.10, "slot_tut": True}
+    donemler = [("2015-17", "2015-01-01", "2017-12-31"), ("2018-20", "2018-01-01", "2020-12-31"), ("2021-24", "2021-01-01", "2024-12-31"),
+                ("2025-26", "2025-01-01", "2026-12-31"), ("2015-2026 TEK PARCA", "2015-01-01", "2026-12-31")]
+    L = ["GERCEKCILIK TESTI (5 Ara 2026). Canli kural, 5 hisse, 15 kosu ortancasi. Reel = TUFE'den arindirilmis.", ""]
+    for ad_d, b0, b1 in donemler:
+        m = (idx >= b0) & (idx <= b1)
+        ii_ = np.flatnonzero(m)
+        dt = np.diff(idx.values[ii_]).astype("timedelta64[D]").astype(float) / 365.0
+        mev = float(np.prod(1 + rr[ii_[1:]] * dt)); mevn = float(np.prod(1 + rr[ii_[1:]] * 0.85 * dt))
+        enf = tf(idx[ii_[-1]]) / tf(idx[ii_[0]])
+        xm = xu.values[m]
+        L.append(f"== {ad_d}: TUFE x{enf:.2f} | mevduat brut x{mev:.2f} (reel x{mev / enf:.2f}), stopajli x{mevn:.2f} (reel x{mevn / enf:.2f}) | BIST100 x{xm[-1] / xm[0]:.2f} (reel x{xm[-1] / xm[0] / enf:.2f})")
+        rng = np.random.default_rng(111)
+        U = [rng.random(C[m].shape) for _ in range(15)]
+        def kos(u, haric=None, kilit=False, mal=0.002):
+            global MAL
+            MAL = mal
+            e, T, _ = sim(idx[m], C[m], S[m], PC[m], VR[m], TK[m], N=5, iz=(0.20, 0.15), karal=90, sira=u, haric=haric, taban_kilit=kilit, **CANLI)
+            MAL = 0.002
+            return e["deger"].iloc[-1] / BAS, T
+        sonuc = {}
+        KILIT["n"] = 0; KILIT["satis"] = 0
+        taban_v, top5 = [], []
+        for u in U:
+            v, T = kos(u)
+            taban_v.append(v)
+            en = set(T.sort_values("getiri", ascending=False).t.head(5)) if len(T) else set()
+            top5.append(en)
+        sonuc["TABAN (maliyet %0.2)"] = taban_v
+        sonuc["maliyet %0.1"] = [kos(u, mal=0.001)[0] for u in U]
+        sonuc["maliyet %0.3"] = [kos(u, mal=0.003)[0] for u in U]
+        KILIT["n"] = 0; KILIT["satis"] = 0
+        sonuc["taban kilidi"] = [kos(u, kilit=True)[0] for u in U]
+        kil = dict(KILIT)
+        sonuc["en cok kazandiran 5 hisse yok"] = [kos(u, haric=(lambda i, t, s5=s5: t in s5))[0] for u, s5 in zip(U, top5)]
+        sonuc["HEPSI (%0.3 + kilit + 5 hisse yok)"] = [kos(u, haric=(lambda i, t, s5=s5: t in s5), kilit=True, mal=0.003)[0] for u, s5 in zip(U, top5)]
+        for ad, v in sonuc.items():
+            v = np.array(v)
+            L.append(f"  {ad:36s} nominal x{np.median(v):8.2f} (en kotu x{v.min():7.2f}) | reel x{np.median(v) / enf:6.2f} (en kotu x{v.min() / enf:5.2f})"
+                     f" | stopajli mevduata gore x{np.median(v) / mevn:5.2f}")
+            print(L[-1])
+        L.append(f"  taban kilidi: {kil['satis']} satistan {kil['n']} kez satis ertesi gune kaldi (15 kosu toplam)")
+        L.append("")
+    txt = "\n".join(L)
+    (R / "gercekcilik_sonuc.txt").write_text(txt, encoding="utf-8")
     print(txt)

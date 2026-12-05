@@ -872,6 +872,9 @@ if __name__ == "__main__":
     elif sys.argv[1] == "gyo_grup":
         from . import portfoy_bt
         portfoy_bt.gyo_grup_test()
+    elif sys.argv[1] == "gercekcilik":
+        from . import portfoy_bt as P
+        P.gercekcilik_test()
     elif sys.argv[1] == "sektor_favok":
         from . import portfoy_bt as P
         P.sektor_favok_test()
