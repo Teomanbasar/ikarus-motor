@@ -1,0 +1,41 @@
+DAGILIM / KISA TUTMA / RISK ETIKETI (5 Ara 2026). Canli kural, 5 hisse.
+
+1-2) KOSU DAGILIMI (30 kosu) ve AZAMI TUTMA SURESI. Aylik = toplam getirinin aya bolunmus bilesik hali.
+== 2018-20 (36 ay)
+  CANLI (sure siniri yok)    en kotu x   1.74 | ortanca x   1.84 | EN IYI x   2.03 || aylik ortanca %1.7 (en kotu %1.6, en iyi %2.0) | islem suresi ortanca 66 gun
+  en fazla 90 gun tut        en kotu x   1.53 | ortanca x   1.63 | EN IYI x   1.72 || aylik ortanca %1.4 (en kotu %1.2, en iyi %1.5) | islem suresi ortanca 66 gun
+  en fazla 60 gun tut        en kotu x   1.55 | ortanca x   1.65 | EN IYI x   1.70 || aylik ortanca %1.4 (en kotu %1.2, en iyi %1.5) | islem suresi ortanca 61 gun
+
+== 2021-24 (48 ay)
+  CANLI (sure siniri yok)    en kotu x  11.90 | ortanca x  18.38 | EN IYI x  23.40 || aylik ortanca %6.3 (en kotu %5.3, en iyi %6.8) | islem suresi ortanca 84 gun
+  en fazla 90 gun tut        en kotu x   9.69 | ortanca x  11.53 | EN IYI x  15.46 || aylik ortanca %5.2 (en kotu %4.9, en iyi %5.9) | islem suresi ortanca 83 gun
+  en fazla 60 gun tut        en kotu x  10.97 | ortanca x  15.49 | EN IYI x  20.34 || aylik ortanca %5.9 (en kotu %5.1, en iyi %6.5) | islem suresi ortanca 61 gun
+
+== 2025-26 (23 ay)
+  CANLI (sure siniri yok)    en kotu x   1.12 | ortanca x   1.57 | EN IYI x   2.36 || aylik ortanca %2.0 (en kotu %0.5, en iyi %3.8) | islem suresi ortanca 77 gun
+  en fazla 90 gun tut        en kotu x   0.73 | ortanca x   1.36 | EN IYI x   2.14 || aylik ortanca %1.3 (en kotu %-1.4, en iyi %3.4) | islem suresi ortanca 71 gun
+  en fazla 60 gun tut        en kotu x   0.76 | ortanca x   1.12 | EN IYI x   1.39 || aylik ortanca %0.5 (en kotu %-1.2, en iyi %1.4) | islem suresi ortanca 62 gun
+
+== 2015-2026 TEK PARCA (143 ay)
+  CANLI (sure siniri yok)    en kotu x  45.29 | ortanca x  63.16 | EN IYI x 137.80 || aylik ortanca %2.9 (en kotu %2.7, en iyi %3.5) | islem suresi ortanca 74 gun
+  en fazla 90 gun tut        en kotu x  21.30 | ortanca x  35.01 | EN IYI x  47.72 || aylik ortanca %2.5 (en kotu %2.2, en iyi %2.7) | islem suresi ortanca 74 gun
+  en fazla 60 gun tut        en kotu x  28.98 | ortanca x  41.26 | EN IYI x  59.72 || aylik ortanca %2.6 (en kotu %2.4, en iyi %2.9) | islem suresi ortanca 61 gun
+
+ISLEMLER (canli, tekil 375): ortalama %13.1, ortanca %9.0, kazanan %63, ortanca sure 68 gun
+  en buyuk 10 islem: AKFGY 2022-07 %+130 (144g), NTHOL 2023-04 %+108 (149g), MAVI 2022-03 %+107 (143g), DZGYO 2022-07 %+97 (137g), LKMNH 2023-07 %+92 (108g), ALVES 2025-12 %+89 (44g), INDES 2020-04 %+87 (154g), LRSHO 2025-01 %+83 (117g), AKENR 2024-01 %+80 (63g), AVGYO 2023-04 %+80 (63g)
+  getiri dagilimi: < -20: %16, -20..0: %21, 0..20: %26, 20..50: %27, 50..100: %10, > 100: %1
+
+3) RISK ETIKETI: AL'a giris olayi 920 (126 gun sonucu belli). Etiket dagilimi: ORTA %61, RISKLI %22, GUVENLI %18
+  -- 2014-20
+    GUVENLI  n 11
+    ORTA     n   75 | 6 ay getiri ortanca % +7.3 ort %+12.4 | en buyuk dusus ortanca %-22 | -%30 alti %3 | +%50 ustu %9
+    RISKLI   n   22 | 6 ay getiri ortanca % +1.2 ort % +9.5 | en buyuk dusus ortanca %-27 | -%30 alti %9 | +%50 ustu %14
+  -- 2021-24
+    GUVENLI  n   75 | 6 ay getiri ortanca % +4.9 ort %+19.4 | en buyuk dusus ortanca %-25 | -%30 alti %7 | +%50 ustu %20
+    ORTA     n  223 | 6 ay getiri ortanca %+18.0 ort %+34.7 | en buyuk dusus ortanca %-26 | -%30 alti %2 | +%50 ustu %28
+    RISKLI   n   80 | 6 ay getiri ortanca %+16.0 ort %+34.7 | en buyuk dusus ortanca %-23 | -%30 alti %2 | +%50 ustu %24
+  -- 2025+
+    GUVENLI  n   75 | 6 ay getiri ortanca %+16.1 ort %+22.6 | en buyuk dusus ortanca %-19 | -%30 alti %0 | +%50 ustu %12
+    ORTA     n  260 | 6 ay getiri ortanca % +8.6 ort %+18.9 | en buyuk dusus ortanca %-24 | -%30 alti %6 | +%50 ustu %15
+    RISKLI   n   99 | 6 ay getiri ortanca %+15.7 ort %+31.1 | en buyuk dusus ortanca %-24 | -%30 alti %5 | +%50 ustu %23
+  -> KABUL (etiket risk bilgisi olarak gecerli): SAGLANMADI (1/3 donem)
