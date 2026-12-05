@@ -1,125 +1,125 @@
 STOP + YENIDEN GIRIS TESTI (24 Kas 2026). Bugunku kurallarin uzerine. 5 hisse, 15 rastgele secim (her varyantta ayni diziler). Donem toplam getirisi %, ortanca kosu.
 
 == 2014-17: mevduat +39% | BIST100 +47%
-  YOK (bugunku)                                              ortanca    +50% | en kotu    +50% | stop/kosu  0.0 | nakit %95
-  -%15 | geri girmez                                         ortanca    +50% | en kotu    +50% | stop/kosu  0.0 | nakit %95
-  -%15 | fiyat cikisin %10 ustu | yer tut                    ortanca    +50% | en kotu    +50% | stop/kosu  0.0 | nakit %95
-  -%15 | fiyat cikisin %10 ustu | serbest                    ortanca    +50% | en kotu    +50% | stop/kosu  0.0 | nakit %95
-  -%15 | IKARUS AL geri geldi | yer tut                      ortanca    +50% | en kotu    +50% | stop/kosu  0.0 | nakit %95
-  -%15 | IKARUS AL geri geldi | serbest                      ortanca    +50% | en kotu    +50% | stop/kosu  0.0 | nakit %95
-  -%15 | stop cizgisi ustu + cikis ustu | yer tut            ortanca    +50% | en kotu    +50% | stop/kosu  0.0 | nakit %95
-  -%15 | stop cizgisi ustu + cikis ustu | serbest            ortanca    +50% | en kotu    +50% | stop/kosu  0.0 | nakit %95
-  -%20 | geri girmez                                         ortanca    +50% | en kotu    +50% | stop/kosu  0.0 | nakit %95
-  -%20 | fiyat cikisin %10 ustu | yer tut                    ortanca    +50% | en kotu    +50% | stop/kosu  0.0 | nakit %95
-  -%20 | fiyat cikisin %10 ustu | serbest                    ortanca    +50% | en kotu    +50% | stop/kosu  0.0 | nakit %95
-  -%20 | IKARUS AL geri geldi | yer tut                      ortanca    +50% | en kotu    +50% | stop/kosu  0.0 | nakit %95
-  -%20 | IKARUS AL geri geldi | serbest                      ortanca    +50% | en kotu    +50% | stop/kosu  0.0 | nakit %95
-  -%20 | stop cizgisi ustu + cikis ustu | yer tut            ortanca    +50% | en kotu    +50% | stop/kosu  0.0 | nakit %95
-  -%20 | stop cizgisi ustu + cikis ustu | serbest            ortanca    +50% | en kotu    +50% | stop/kosu  0.0 | nakit %95
-  IKARUS stop (zararda) | geri girmez                        ortanca    +50% | en kotu    +50% | stop/kosu  0.0 | nakit %95
-  IKARUS stop (zararda) | fiyat cikisin %10 ustu | yer tut   ortanca    +50% | en kotu    +50% | stop/kosu  0.0 | nakit %95
-  IKARUS stop (zararda) | fiyat cikisin %10 ustu | serbest   ortanca    +50% | en kotu    +50% | stop/kosu  0.0 | nakit %95
-  IKARUS stop (zararda) | IKARUS AL geri geldi | yer tut     ortanca    +50% | en kotu    +50% | stop/kosu  0.0 | nakit %95
-  IKARUS stop (zararda) | IKARUS AL geri geldi | serbest     ortanca    +50% | en kotu    +50% | stop/kosu  0.0 | nakit %95
-  IKARUS stop (zararda) | stop cizgisi ustu + cikis ustu | yer tut ortanca    +50% | en kotu    +50% | stop/kosu  0.0 | nakit %95
-  IKARUS stop (zararda) | stop cizgisi ustu + cikis ustu | serbest ortanca    +50% | en kotu    +50% | stop/kosu  0.0 | nakit %95
-  endekse gore -%20 | geri girmez                            ortanca    +50% | en kotu    +50% | stop/kosu  0.0 | nakit %95
-  endekse gore -%20 | fiyat cikisin %10 ustu | yer tut       ortanca    +50% | en kotu    +50% | stop/kosu  0.0 | nakit %95
-  endekse gore -%20 | fiyat cikisin %10 ustu | serbest       ortanca    +50% | en kotu    +50% | stop/kosu  0.0 | nakit %95
-  endekse gore -%20 | IKARUS AL geri geldi | yer tut         ortanca    +50% | en kotu    +50% | stop/kosu  0.0 | nakit %95
-  endekse gore -%20 | IKARUS AL geri geldi | serbest         ortanca    +50% | en kotu    +50% | stop/kosu  0.0 | nakit %95
-  endekse gore -%20 | stop cizgisi ustu + cikis ustu | yer tut ortanca    +50% | en kotu    +50% | stop/kosu  0.0 | nakit %95
-  endekse gore -%20 | stop cizgisi ustu + cikis ustu | serbest ortanca    +50% | en kotu    +50% | stop/kosu  0.0 | nakit %95
+  YOK (bugunku)                                              ortanca    +44% | en kotu    +44% | stop/kosu  0.0 | nakit %57
+  -%15 | geri girmez                                         ortanca    +48% | en kotu    +48% | stop/kosu  8.0 | nakit %60
+  -%15 | fiyat cikisin %10 ustu | yer tut                    ortanca    +42% | en kotu    +42% | stop/kosu  9.0 | nakit %58
+  -%15 | fiyat cikisin %10 ustu | serbest                    ortanca    +42% | en kotu    +42% | stop/kosu  9.0 | nakit %58
+  -%15 | IKARUS AL geri geldi | yer tut                      ortanca    +48% | en kotu    +47% | stop/kosu  8.0 | nakit %61
+  -%15 | IKARUS AL geri geldi | serbest                      ortanca    +48% | en kotu    +48% | stop/kosu  8.0 | nakit %60
+  -%15 | stop cizgisi ustu + cikis ustu | yer tut            ortanca    +42% | en kotu    +42% | stop/kosu  9.0 | nakit %57
+  -%15 | stop cizgisi ustu + cikis ustu | serbest            ortanca    +42% | en kotu    +42% | stop/kosu  9.0 | nakit %57
+  -%20 | geri girmez                                         ortanca    +49% | en kotu    +49% | stop/kosu  5.0 | nakit %59
+  -%20 | fiyat cikisin %10 ustu | yer tut                    ortanca    +42% | en kotu    +41% | stop/kosu  6.0 | nakit %58
+  -%20 | fiyat cikisin %10 ustu | serbest                    ortanca    +41% | en kotu    +41% | stop/kosu  6.0 | nakit %57
+  -%20 | IKARUS AL geri geldi | yer tut                      ortanca    +48% | en kotu    +48% | stop/kosu  5.0 | nakit %59
+  -%20 | IKARUS AL geri geldi | serbest                      ortanca    +49% | en kotu    +49% | stop/kosu  5.0 | nakit %59
+  -%20 | stop cizgisi ustu + cikis ustu | yer tut            ortanca    +42% | en kotu    +41% | stop/kosu  5.0 | nakit %57
+  -%20 | stop cizgisi ustu + cikis ustu | serbest            ortanca    +42% | en kotu    +41% | stop/kosu  5.0 | nakit %57
+  IKARUS stop (zararda) | geri girmez                        ortanca    +54% | en kotu    +54% | stop/kosu  9.0 | nakit %62
+  IKARUS stop (zararda) | fiyat cikisin %10 ustu | yer tut   ortanca    +43% | en kotu    +43% | stop/kosu  9.0 | nakit %59
+  IKARUS stop (zararda) | fiyat cikisin %10 ustu | serbest   ortanca    +43% | en kotu    +43% | stop/kosu  9.0 | nakit %59
+  IKARUS stop (zararda) | IKARUS AL geri geldi | yer tut     ortanca    +54% | en kotu    +53% | stop/kosu  9.0 | nakit %62
+  IKARUS stop (zararda) | IKARUS AL geri geldi | serbest     ortanca    +54% | en kotu    +54% | stop/kosu  9.0 | nakit %62
+  IKARUS stop (zararda) | stop cizgisi ustu + cikis ustu | yer tut ortanca    +45% | en kotu    +45% | stop/kosu  9.0 | nakit %57
+  IKARUS stop (zararda) | stop cizgisi ustu + cikis ustu | serbest ortanca    +45% | en kotu    +45% | stop/kosu  9.0 | nakit %57
+  endekse gore -%20 | geri girmez                            ortanca    +49% | en kotu    +49% | stop/kosu  2.0 | nakit %58
+  endekse gore -%20 | fiyat cikisin %10 ustu | yer tut       ortanca    +49% | en kotu    +49% | stop/kosu  2.0 | nakit %58
+  endekse gore -%20 | fiyat cikisin %10 ustu | serbest       ortanca    +49% | en kotu    +49% | stop/kosu  2.0 | nakit %58
+  endekse gore -%20 | IKARUS AL geri geldi | yer tut         ortanca    +49% | en kotu    +49% | stop/kosu  2.0 | nakit %58
+  endekse gore -%20 | IKARUS AL geri geldi | serbest         ortanca    +49% | en kotu    +49% | stop/kosu  2.0 | nakit %58
+  endekse gore -%20 | stop cizgisi ustu + cikis ustu | yer tut ortanca    +42% | en kotu    +42% | stop/kosu  2.0 | nakit %57
+  endekse gore -%20 | stop cizgisi ustu + cikis ustu | serbest ortanca    +42% | en kotu    +42% | stop/kosu  2.0 | nakit %57
 
 == 2018-20: mevduat +62% | BIST100 +26%
   YOK (bugunku)                                              ortanca    +62% | en kotu    +57% | stop/kosu  0.0 | nakit %41
-  -%15 | geri girmez                                         ortanca    +50% | en kotu    +47% | stop/kosu 15.0 | nakit %45
-  -%15 | fiyat cikisin %10 ustu | yer tut                    ortanca   +108% | en kotu    +85% | stop/kosu 10.3 | nakit %54
-  -%15 | fiyat cikisin %10 ustu | serbest                    ortanca    +74% | en kotu    +70% | stop/kosu 15.0 | nakit %44
-  -%15 | IKARUS AL geri geldi | yer tut                      ortanca    +80% | en kotu    +67% | stop/kosu 10.0 | nakit %57
-  -%15 | IKARUS AL geri geldi | serbest                      ortanca    +50% | en kotu    +47% | stop/kosu 15.0 | nakit %45
-  -%15 | stop cizgisi ustu + cikis ustu | yer tut            ortanca    +87% | en kotu    +77% | stop/kosu 13.5 | nakit %44
-  -%15 | stop cizgisi ustu + cikis ustu | serbest            ortanca    +93% | en kotu    +89% | stop/kosu 14.0 | nakit %40
-  -%20 | geri girmez                                         ortanca    +60% | en kotu    +47% | stop/kosu 11.5 | nakit %44
-  -%20 | fiyat cikisin %10 ustu | yer tut                    ortanca    +84% | en kotu    +75% | stop/kosu  8.5 | nakit %46
-  -%20 | fiyat cikisin %10 ustu | serbest                    ortanca    +63% | en kotu    +57% | stop/kosu 10.0 | nakit %44
-  -%20 | IKARUS AL geri geldi | yer tut                      ortanca    +74% | en kotu    +64% | stop/kosu  9.0 | nakit %49
-  -%20 | IKARUS AL geri geldi | serbest                      ortanca    +60% | en kotu    +47% | stop/kosu 11.5 | nakit %44
+  -%15 | geri girmez                                         ortanca    +51% | en kotu    +48% | stop/kosu 14.0 | nakit %45
+  -%15 | fiyat cikisin %10 ustu | yer tut                    ortanca   +101% | en kotu    +96% | stop/kosu 11.0 | nakit %52
+  -%15 | fiyat cikisin %10 ustu | serbest                    ortanca    +75% | en kotu    +71% | stop/kosu 13.4 | nakit %44
+  -%15 | IKARUS AL geri geldi | yer tut                      ortanca    +66% | en kotu    +62% | stop/kosu 10.0 | nakit %54
+  -%15 | IKARUS AL geri geldi | serbest                      ortanca    +51% | en kotu    +48% | stop/kosu 14.0 | nakit %45
+  -%15 | stop cizgisi ustu + cikis ustu | yer tut            ortanca    +84% | en kotu    +79% | stop/kosu 14.7 | nakit %41
+  -%15 | stop cizgisi ustu + cikis ustu | serbest            ortanca    +92% | en kotu    +87% | stop/kosu 13.7 | nakit %40
+  -%20 | geri girmez                                         ortanca    +60% | en kotu    +54% | stop/kosu 11.0 | nakit %43
+  -%20 | fiyat cikisin %10 ustu | yer tut                    ortanca    +81% | en kotu    +72% | stop/kosu  8.5 | nakit %46
+  -%20 | fiyat cikisin %10 ustu | serbest                    ortanca    +62% | en kotu    +57% | stop/kosu 10.0 | nakit %43
+  -%20 | IKARUS AL geri geldi | yer tut                      ortanca    +76% | en kotu    +68% | stop/kosu  8.5 | nakit %48
+  -%20 | IKARUS AL geri geldi | serbest                      ortanca    +59% | en kotu    +54% | stop/kosu 11.0 | nakit %43
   -%20 | stop cizgisi ustu + cikis ustu | yer tut            ortanca    +76% | en kotu    +69% | stop/kosu  9.5 | nakit %41
   -%20 | stop cizgisi ustu + cikis ustu | serbest            ortanca    +67% | en kotu    +62% | stop/kosu 10.5 | nakit %40
-  IKARUS stop (zararda) | geri girmez                        ortanca    +67% | en kotu    +63% | stop/kosu 16.0 | nakit %48
-  IKARUS stop (zararda) | fiyat cikisin %10 ustu | yer tut   ortanca   +106% | en kotu    +92% | stop/kosu 11.5 | nakit %56
-  IKARUS stop (zararda) | fiyat cikisin %10 ustu | serbest   ortanca    +76% | en kotu    +66% | stop/kosu 18.0 | nakit %45
-  IKARUS stop (zararda) | IKARUS AL geri geldi | yer tut     ortanca    +75% | en kotu    +61% | stop/kosu 13.1 | nakit %59
-  IKARUS stop (zararda) | IKARUS AL geri geldi | serbest     ortanca    +67% | en kotu    +63% | stop/kosu 16.0 | nakit %48
+  IKARUS stop (zararda) | geri girmez                        ortanca    +54% | en kotu    +50% | stop/kosu 16.0 | nakit %48
+  IKARUS stop (zararda) | fiyat cikisin %10 ustu | yer tut   ortanca   +103% | en kotu    +88% | stop/kosu 11.5 | nakit %55
+  IKARUS stop (zararda) | fiyat cikisin %10 ustu | serbest   ortanca    +65% | en kotu    +56% | stop/kosu 18.0 | nakit %45
+  IKARUS stop (zararda) | IKARUS AL geri geldi | yer tut     ortanca    +87% | en kotu    +74% | stop/kosu 12.5 | nakit %58
+  IKARUS stop (zararda) | IKARUS AL geri geldi | serbest     ortanca    +54% | en kotu    +50% | stop/kosu 16.0 | nakit %48
   IKARUS stop (zararda) | stop cizgisi ustu + cikis ustu | yer tut ortanca    +72% | en kotu    +59% | stop/kosu 23.4 | nakit %44
-  IKARUS stop (zararda) | stop cizgisi ustu + cikis ustu | serbest ortanca    +68% | en kotu    +65% | stop/kosu 24.0 | nakit %41
+  IKARUS stop (zararda) | stop cizgisi ustu + cikis ustu | serbest ortanca    +59% | en kotu    +56% | stop/kosu 23.4 | nakit %41
   endekse gore -%20 | geri girmez                            ortanca    +49% | en kotu    +44% | stop/kosu  7.0 | nakit %41
   endekse gore -%20 | fiyat cikisin %10 ustu | yer tut       ortanca    +50% | en kotu    +41% | stop/kosu  7.0 | nakit %41
-  endekse gore -%20 | fiyat cikisin %10 ustu | serbest       ortanca    +47% | en kotu    +42% | stop/kosu  7.0 | nakit %41
+  endekse gore -%20 | fiyat cikisin %10 ustu | serbest       ortanca    +47% | en kotu    +42% | stop/kosu  7.0 | nakit %40
   endekse gore -%20 | IKARUS AL geri geldi | yer tut         ortanca    +55% | en kotu    +51% | stop/kosu  6.0 | nakit %42
   endekse gore -%20 | IKARUS AL geri geldi | serbest         ortanca    +49% | en kotu    +44% | stop/kosu  7.0 | nakit %41
   endekse gore -%20 | stop cizgisi ustu + cikis ustu | yer tut ortanca    +49% | en kotu    +31% | stop/kosu  7.4 | nakit %39
   endekse gore -%20 | stop cizgisi ustu + cikis ustu | serbest ortanca    +53% | en kotu    +36% | stop/kosu  7.4 | nakit %40
 
 == 2021-24: mevduat +166% | BIST100 +557%
-  YOK (bugunku)                                              ortanca  +1838% | en kotu  +1651% | stop/kosu  0.0 | nakit %33
-  -%15 | geri girmez                                         ortanca  +1899% | en kotu  +1462% | stop/kosu 11.2 | nakit %34
-  -%15 | fiyat cikisin %10 ustu | yer tut                    ortanca  +1528% | en kotu  +1290% | stop/kosu  9.8 | nakit %36
-  -%15 | fiyat cikisin %10 ustu | serbest                    ortanca  +1833% | en kotu  +1322% | stop/kosu 11.3 | nakit %33
-  -%15 | IKARUS AL geri geldi | yer tut                      ortanca  +1278% | en kotu  +1107% | stop/kosu 10.3 | nakit %39
-  -%15 | IKARUS AL geri geldi | serbest                      ortanca  +1899% | en kotu  +1462% | stop/kosu 11.2 | nakit %34
-  -%15 | stop cizgisi ustu + cikis ustu | yer tut            ortanca  +1697% | en kotu  +1363% | stop/kosu 10.3 | nakit %32
-  -%15 | stop cizgisi ustu + cikis ustu | serbest            ortanca  +1667% | en kotu  +1362% | stop/kosu 10.3 | nakit %31
-  -%20 | geri girmez                                         ortanca  +1885% | en kotu  +1292% | stop/kosu  4.2 | nakit %33
-  -%20 | fiyat cikisin %10 ustu | yer tut                    ortanca  +1827% | en kotu  +1506% | stop/kosu  4.2 | nakit %33
-  -%20 | fiyat cikisin %10 ustu | serbest                    ortanca  +1871% | en kotu  +1292% | stop/kosu  4.2 | nakit %33
-  -%20 | IKARUS AL geri geldi | yer tut                      ortanca  +1716% | en kotu  +1413% | stop/kosu  4.2 | nakit %34
-  -%20 | IKARUS AL geri geldi | serbest                      ortanca  +1885% | en kotu  +1292% | stop/kosu  4.2 | nakit %33
-  -%20 | stop cizgisi ustu + cikis ustu | yer tut            ortanca  +1872% | en kotu  +1540% | stop/kosu  4.2 | nakit %33
-  -%20 | stop cizgisi ustu + cikis ustu | serbest            ortanca  +1872% | en kotu  +1540% | stop/kosu  4.2 | nakit %33
-  IKARUS stop (zararda) | geri girmez                        ortanca  +1232% | en kotu  +1071% | stop/kosu 20.2 | nakit %36
-  IKARUS stop (zararda) | fiyat cikisin %10 ustu | yer tut   ortanca  +1544% | en kotu  +1068% | stop/kosu 19.7 | nakit %42
-  IKARUS stop (zararda) | fiyat cikisin %10 ustu | serbest   ortanca  +1453% | en kotu  +1262% | stop/kosu 20.7 | nakit %35
-  IKARUS stop (zararda) | IKARUS AL geri geldi | yer tut     ortanca  +1169% | en kotu   +939% | stop/kosu 16.1 | nakit %47
-  IKARUS stop (zararda) | IKARUS AL geri geldi | serbest     ortanca  +1232% | en kotu  +1071% | stop/kosu 20.2 | nakit %36
-  IKARUS stop (zararda) | stop cizgisi ustu + cikis ustu | yer tut ortanca  +1436% | en kotu  +1193% | stop/kosu 20.5 | nakit %35
-  IKARUS stop (zararda) | stop cizgisi ustu + cikis ustu | serbest ortanca  +1208% | en kotu  +1014% | stop/kosu 22.1 | nakit %34
-  endekse gore -%20 | geri girmez                            ortanca  +1689% | en kotu  +1449% | stop/kosu  9.1 | nakit %34
-  endekse gore -%20 | fiyat cikisin %10 ustu | yer tut       ortanca  +1647% | en kotu  +1328% | stop/kosu  9.5 | nakit %34
-  endekse gore -%20 | fiyat cikisin %10 ustu | serbest       ortanca  +1765% | en kotu  +1495% | stop/kosu 11.1 | nakit %33
-  endekse gore -%20 | IKARUS AL geri geldi | yer tut         ortanca  +1721% | en kotu  +1406% | stop/kosu  7.5 | nakit %36
-  endekse gore -%20 | IKARUS AL geri geldi | serbest         ortanca  +1689% | en kotu  +1449% | stop/kosu  9.1 | nakit %34
-  endekse gore -%20 | stop cizgisi ustu + cikis ustu | yer tut ortanca  +1806% | en kotu  +1199% | stop/kosu  9.8 | nakit %32
-  endekse gore -%20 | stop cizgisi ustu + cikis ustu | serbest ortanca  +1806% | en kotu  +1199% | stop/kosu  9.9 | nakit %32
+  YOK (bugunku)                                              ortanca  +1504% | en kotu  +1319% | stop/kosu  0.0 | nakit %33
+  -%15 | geri girmez                                         ortanca  +1747% | en kotu  +1489% | stop/kosu 10.6 | nakit %33
+  -%15 | fiyat cikisin %10 ustu | yer tut                    ortanca  +1434% | en kotu  +1264% | stop/kosu  9.3 | nakit %37
+  -%15 | fiyat cikisin %10 ustu | serbest                    ortanca  +1620% | en kotu  +1456% | stop/kosu 10.7 | nakit %33
+  -%15 | IKARUS AL geri geldi | yer tut                      ortanca  +1085% | en kotu   +930% | stop/kosu  9.8 | nakit %39
+  -%15 | IKARUS AL geri geldi | serbest                      ortanca  +1747% | en kotu  +1489% | stop/kosu 10.6 | nakit %33
+  -%15 | stop cizgisi ustu + cikis ustu | yer tut            ortanca  +1597% | en kotu  +1277% | stop/kosu  9.8 | nakit %32
+  -%15 | stop cizgisi ustu + cikis ustu | serbest            ortanca  +1594% | en kotu  +1305% | stop/kosu  9.7 | nakit %32
+  -%20 | geri girmez                                         ortanca  +1542% | en kotu  +1286% | stop/kosu  5.5 | nakit %33
+  -%20 | fiyat cikisin %10 ustu | yer tut                    ortanca  +1498% | en kotu  +1317% | stop/kosu  5.5 | nakit %34
+  -%20 | fiyat cikisin %10 ustu | serbest                    ortanca  +1542% | en kotu  +1286% | stop/kosu  5.5 | nakit %33
+  -%20 | IKARUS AL geri geldi | yer tut                      ortanca  +1394% | en kotu  +1249% | stop/kosu  5.5 | nakit %34
+  -%20 | IKARUS AL geri geldi | serbest                      ortanca  +1542% | en kotu  +1286% | stop/kosu  5.5 | nakit %33
+  -%20 | stop cizgisi ustu + cikis ustu | yer tut            ortanca  +1524% | en kotu  +1345% | stop/kosu  5.5 | nakit %33
+  -%20 | stop cizgisi ustu + cikis ustu | serbest            ortanca  +1552% | en kotu  +1345% | stop/kosu  5.5 | nakit %32
+  IKARUS stop (zararda) | geri girmez                        ortanca  +1217% | en kotu  +1025% | stop/kosu 24.3 | nakit %36
+  IKARUS stop (zararda) | fiyat cikisin %10 ustu | yer tut   ortanca  +1378% | en kotu  +1017% | stop/kosu 22.9 | nakit %43
+  IKARUS stop (zararda) | fiyat cikisin %10 ustu | serbest   ortanca  +1418% | en kotu  +1197% | stop/kosu 23.5 | nakit %35
+  IKARUS stop (zararda) | IKARUS AL geri geldi | yer tut     ortanca   +937% | en kotu   +876% | stop/kosu 18.1 | nakit %50
+  IKARUS stop (zararda) | IKARUS AL geri geldi | serbest     ortanca  +1217% | en kotu  +1025% | stop/kosu 24.3 | nakit %36
+  IKARUS stop (zararda) | stop cizgisi ustu + cikis ustu | yer tut ortanca  +1288% | en kotu  +1013% | stop/kosu 25.4 | nakit %34
+  IKARUS stop (zararda) | stop cizgisi ustu + cikis ustu | serbest ortanca  +1194% | en kotu  +1097% | stop/kosu 25.5 | nakit %33
+  endekse gore -%20 | geri girmez                            ortanca  +1598% | en kotu  +1354% | stop/kosu  6.5 | nakit %33
+  endekse gore -%20 | fiyat cikisin %10 ustu | yer tut       ortanca  +1753% | en kotu  +1486% | stop/kosu  5.7 | nakit %34
+  endekse gore -%20 | fiyat cikisin %10 ustu | serbest       ortanca  +1658% | en kotu  +1371% | stop/kosu  8.3 | nakit %34
+  endekse gore -%20 | IKARUS AL geri geldi | yer tut         ortanca  +1661% | en kotu  +1424% | stop/kosu  4.7 | nakit %35
+  endekse gore -%20 | IKARUS AL geri geldi | serbest         ortanca  +1596% | en kotu  +1354% | stop/kosu  6.5 | nakit %33
+  endekse gore -%20 | stop cizgisi ustu + cikis ustu | yer tut ortanca  +1611% | en kotu  +1288% | stop/kosu  6.9 | nakit %33
+  endekse gore -%20 | stop cizgisi ustu + cikis ustu | serbest ortanca  +1714% | en kotu  +1398% | stop/kosu  7.0 | nakit %33
 
-== 2025-26: mevduat +115% | BIST100 +11%
-  YOK (bugunku)                                              ortanca    +32% | en kotu    -13% | stop/kosu  0.0 | nakit %9
-  -%15 | geri girmez                                         ortanca    +47% | en kotu    +25% | stop/kosu 19.0 | nakit %7
-  -%15 | fiyat cikisin %10 ustu | yer tut                    ortanca    +98% | en kotu    +54% | stop/kosu 12.1 | nakit %22
-  -%15 | fiyat cikisin %10 ustu | serbest                    ortanca    +49% | en kotu    +25% | stop/kosu 18.7 | nakit %7
-  -%15 | IKARUS AL geri geldi | yer tut                      ortanca    +76% | en kotu    +41% | stop/kosu 13.3 | nakit %18
-  -%15 | IKARUS AL geri geldi | serbest                      ortanca    +47% | en kotu    +25% | stop/kosu 18.6 | nakit %7
-  -%15 | stop cizgisi ustu + cikis ustu | yer tut            ortanca    +56% | en kotu    +26% | stop/kosu 16.9 | nakit %11
-  -%15 | stop cizgisi ustu + cikis ustu | serbest            ortanca    +45% | en kotu    +29% | stop/kosu 19.0 | nakit %7
-  -%20 | geri girmez                                         ortanca    +43% | en kotu     +2% | stop/kosu 10.6 | nakit %7
-  -%20 | fiyat cikisin %10 ustu | yer tut                    ortanca    +62% | en kotu    +38% | stop/kosu  8.1 | nakit %17
-  -%20 | fiyat cikisin %10 ustu | serbest                    ortanca    +34% | en kotu     -2% | stop/kosu 10.9 | nakit %7
-  -%20 | IKARUS AL geri geldi | yer tut                      ortanca    +65% | en kotu    +27% | stop/kosu  8.7 | nakit %16
-  -%20 | IKARUS AL geri geldi | serbest                      ortanca    +43% | en kotu     +2% | stop/kosu 10.6 | nakit %7
-  -%20 | stop cizgisi ustu + cikis ustu | yer tut            ortanca    +38% | en kotu     -1% | stop/kosu 10.4 | nakit %9
-  -%20 | stop cizgisi ustu + cikis ustu | serbest            ortanca    +34% | en kotu     +3% | stop/kosu 11.0 | nakit %7
-  IKARUS stop (zararda) | geri girmez                        ortanca    +26% | en kotu     -2% | stop/kosu 25.4 | nakit %6
-  IKARUS stop (zararda) | fiyat cikisin %10 ustu | yer tut   ortanca    +67% | en kotu    +38% | stop/kosu 17.1 | nakit %23
-  IKARUS stop (zararda) | fiyat cikisin %10 ustu | serbest   ortanca    +19% | en kotu     -0% | stop/kosu 25.8 | nakit %6
-  IKARUS stop (zararda) | IKARUS AL geri geldi | yer tut     ortanca    +71% | en kotu    +25% | stop/kosu 20.0 | nakit %20
-  IKARUS stop (zararda) | IKARUS AL geri geldi | serbest     ortanca    +24% | en kotu     -3% | stop/kosu 24.9 | nakit %6
-  IKARUS stop (zararda) | stop cizgisi ustu + cikis ustu | yer tut ortanca    +33% | en kotu    +15% | stop/kosu 23.3 | nakit %11
-  IKARUS stop (zararda) | stop cizgisi ustu + cikis ustu | serbest ortanca    +23% | en kotu     -7% | stop/kosu 26.8 | nakit %6
-  endekse gore -%20 | geri girmez                            ortanca    +28% | en kotu    -17% | stop/kosu  8.7 | nakit %6
-  endekse gore -%20 | fiyat cikisin %10 ustu | yer tut       ortanca    +48% | en kotu     +8% | stop/kosu  7.5 | nakit %15
-  endekse gore -%20 | fiyat cikisin %10 ustu | serbest       ortanca    +35% | en kotu    -17% | stop/kosu  8.7 | nakit %6
-  endekse gore -%20 | IKARUS AL geri geldi | yer tut         ortanca    +34% | en kotu     -4% | stop/kosu  8.2 | nakit %13
-  endekse gore -%20 | IKARUS AL geri geldi | serbest         ortanca    +28% | en kotu    -17% | stop/kosu  8.6 | nakit %6
-  endekse gore -%20 | stop cizgisi ustu + cikis ustu | yer tut ortanca    +35% | en kotu     -8% | stop/kosu  8.3 | nakit %10
-  endekse gore -%20 | stop cizgisi ustu + cikis ustu | serbest ortanca    +31% | en kotu    -18% | stop/kosu  8.7 | nakit %6
+== 2025-26: mevduat +117% | BIST100 +10%
+  YOK (bugunku)                                              ortanca    -10% | en kotu    -33% | stop/kosu  0.0 | nakit %7
+  -%15 | geri girmez                                         ortanca    +16% | en kotu    -14% | stop/kosu 22.1 | nakit %6
+  -%15 | fiyat cikisin %10 ustu | yer tut                    ortanca    +51% | en kotu     +8% | stop/kosu 14.1 | nakit %23
+  -%15 | fiyat cikisin %10 ustu | serbest                    ortanca    +13% | en kotu    -16% | stop/kosu 22.0 | nakit %6
+  -%15 | IKARUS AL geri geldi | yer tut                      ortanca    +32% | en kotu     -1% | stop/kosu 15.0 | nakit %21
+  -%15 | IKARUS AL geri geldi | serbest                      ortanca    +16% | en kotu    -14% | stop/kosu 21.9 | nakit %6
+  -%15 | stop cizgisi ustu + cikis ustu | yer tut            ortanca    +15% | en kotu    -20% | stop/kosu 19.7 | nakit %11
+  -%15 | stop cizgisi ustu + cikis ustu | serbest            ortanca    +14% | en kotu    -18% | stop/kosu 21.2 | nakit %5
+  -%20 | geri girmez                                         ortanca     -1% | en kotu    -26% | stop/kosu 13.1 | nakit %6
+  -%20 | fiyat cikisin %10 ustu | yer tut                    ortanca    +23% | en kotu     -1% | stop/kosu 10.2 | nakit %17
+  -%20 | fiyat cikisin %10 ustu | serbest                    ortanca     +0% | en kotu    -24% | stop/kosu 13.0 | nakit %6
+  -%20 | IKARUS AL geri geldi | yer tut                      ortanca    +16% | en kotu     -8% | stop/kosu 10.9 | nakit %17
+  -%20 | IKARUS AL geri geldi | serbest                      ortanca     -1% | en kotu    -26% | stop/kosu 13.3 | nakit %6
+  -%20 | stop cizgisi ustu + cikis ustu | yer tut            ortanca     +4% | en kotu    -17% | stop/kosu 12.9 | nakit %7
+  -%20 | stop cizgisi ustu + cikis ustu | serbest            ortanca     -1% | en kotu    -24% | stop/kosu 13.5 | nakit %6
+  IKARUS stop (zararda) | geri girmez                        ortanca     +2% | en kotu    -34% | stop/kosu 28.8 | nakit %5
+  IKARUS stop (zararda) | fiyat cikisin %10 ustu | yer tut   ortanca    +48% | en kotu     +9% | stop/kosu 19.5 | nakit %24
+  IKARUS stop (zararda) | fiyat cikisin %10 ustu | serbest   ortanca     +3% | en kotu    -34% | stop/kosu 28.0 | nakit %6
+  IKARUS stop (zararda) | IKARUS AL geri geldi | yer tut     ortanca    +41% | en kotu    +11% | stop/kosu 22.3 | nakit %21
+  IKARUS stop (zararda) | IKARUS AL geri geldi | serbest     ortanca     +2% | en kotu    -34% | stop/kosu 28.9 | nakit %5
+  IKARUS stop (zararda) | stop cizgisi ustu + cikis ustu | yer tut ortanca    +15% | en kotu    -13% | stop/kosu 26.4 | nakit %10
+  IKARUS stop (zararda) | stop cizgisi ustu + cikis ustu | serbest ortanca    +10% | en kotu    -27% | stop/kosu 30.1 | nakit %5
+  endekse gore -%20 | geri girmez                            ortanca     -9% | en kotu    -23% | stop/kosu 10.3 | nakit %5
+  endekse gore -%20 | fiyat cikisin %10 ustu | yer tut       ortanca    +18% | en kotu    -12% | stop/kosu  8.8 | nakit %13
+  endekse gore -%20 | fiyat cikisin %10 ustu | serbest       ortanca     -8% | en kotu    -23% | stop/kosu 10.4 | nakit %5
+  endekse gore -%20 | IKARUS AL geri geldi | yer tut         ortanca     +5% | en kotu    -22% | stop/kosu  9.9 | nakit %11
+  endekse gore -%20 | IKARUS AL geri geldi | serbest         ortanca     -9% | en kotu    -21% | stop/kosu 10.1 | nakit %5
+  endekse gore -%20 | stop cizgisi ustu + cikis ustu | yer tut ortanca     +8% | en kotu    -17% | stop/kosu 10.0 | nakit %8
+  endekse gore -%20 | stop cizgisi ustu + cikis ustu | serbest ortanca     -9% | en kotu    -23% | stop/kosu 10.4 | nakit %5

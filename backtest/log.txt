@@ -1,60 +1,60 @@
-  HEPSI (%0.3 + kilit + 5 hisse yok)   nominal x   15.55 (en kotu x  13.27) | reel x  2.97 (en kotu x 2.54) | stopajli mevduata gore x 6.76
-  TABAN (maliyet %0.2)                 nominal x    1.27 (en kotu x   1.05) | reel x  0.79 (en kotu x 0.65) | stopajli mevduata gore x 0.66
-  maliyet %0.1                         nominal x    1.29 (en kotu x   1.06) | reel x  0.80 (en kotu x 0.66) | stopajli mevduata gore x 0.67
-  maliyet %0.3                         nominal x    1.26 (en kotu x   1.03) | reel x  0.78 (en kotu x 0.64) | stopajli mevduata gore x 0.65
-  taban kilidi                         nominal x    1.28 (en kotu x   1.05) | reel x  0.80 (en kotu x 0.65) | stopajli mevduata gore x 0.66
-  en cok kazandiran 5 hisse yok        nominal x    1.02 (en kotu x   0.80) | reel x  0.63 (en kotu x 0.50) | stopajli mevduata gore x 0.53
-  HEPSI (%0.3 + kilit + 5 hisse yok)   nominal x    1.00 (en kotu x   0.79) | reel x  0.63 (en kotu x 0.49) | stopajli mevduata gore x 0.52
-  TABAN (maliyet %0.2)                 nominal x   49.05 (en kotu x  35.73) | reel x   nan (en kotu x  nan) | stopajli mevduata gore x 5.75
-  maliyet %0.1                         nominal x   52.01 (en kotu x  37.92) | reel x   nan (en kotu x  nan) | stopajli mevduata gore x 6.10
-  maliyet %0.3                         nominal x   46.16 (en kotu x  33.66) | reel x   nan (en kotu x  nan) | stopajli mevduata gore x 5.42
-  taban kilidi                         nominal x   47.51 (en kotu x  39.56) | reel x   nan (en kotu x  nan) | stopajli mevduata gore x 5.57
-  en cok kazandiran 5 hisse yok        nominal x   45.22 (en kotu x  31.69) | reel x   nan (en kotu x  nan) | stopajli mevduata gore x 5.31
-  HEPSI (%0.3 + kilit + 5 hisse yok)   nominal x   41.92 (en kotu x  30.06) | reel x   nan (en kotu x  nan) | stopajli mevduata gore x 4.92
-GERCEKCILIK TESTI (5 Ara 2026). Canli kural, 5 hisse, 15 kosu ortancasi. Reel = TUFE'den arindirilmis.
+  -%15 | geri girmez                                         ortanca  +1747% | en kotu  +1489% | stop/kosu 10.6 | nakit %33
+  -%15 | fiyat cikisin %10 ustu | yer tut                    ortanca  +1434% | en kotu  +1264% | stop/kosu  9.3 | nakit %37
+  -%15 | fiyat cikisin %10 ustu | serbest                    ortanca  +1620% | en kotu  +1456% | stop/kosu 10.7 | nakit %33
+  -%15 | IKARUS AL geri geldi | yer tut                      ortanca  +1085% | en kotu   +930% | stop/kosu  9.8 | nakit %39
+  -%15 | IKARUS AL geri geldi | serbest                      ortanca  +1747% | en kotu  +1489% | stop/kosu 10.6 | nakit %33
+  -%15 | stop cizgisi ustu + cikis ustu | yer tut            ortanca  +1597% | en kotu  +1277% | stop/kosu  9.8 | nakit %32
+  -%15 | stop cizgisi ustu + cikis ustu | serbest            ortanca  +1594% | en kotu  +1305% | stop/kosu  9.7 | nakit %32
+  -%20 | geri girmez                                         ortanca  +1542% | en kotu  +1286% | stop/kosu  5.5 | nakit %33
+  -%20 | fiyat cikisin %10 ustu | yer tut                    ortanca  +1498% | en kotu  +1317% | stop/kosu  5.5 | nakit %34
+  -%20 | fiyat cikisin %10 ustu | serbest                    ortanca  +1542% | en kotu  +1286% | stop/kosu  5.5 | nakit %33
+  -%20 | IKARUS AL geri geldi | yer tut                      ortanca  +1394% | en kotu  +1249% | stop/kosu  5.5 | nakit %34
+  -%20 | IKARUS AL geri geldi | serbest                      ortanca  +1542% | en kotu  +1286% | stop/kosu  5.5 | nakit %33
+  -%20 | stop cizgisi ustu + cikis ustu | yer tut            ortanca  +1524% | en kotu  +1345% | stop/kosu  5.5 | nakit %33
+  -%20 | stop cizgisi ustu + cikis ustu | serbest            ortanca  +1552% | en kotu  +1345% | stop/kosu  5.5 | nakit %32
+  IKARUS stop (zararda) | geri girmez                        ortanca  +1217% | en kotu  +1025% | stop/kosu 24.3 | nakit %36
+  IKARUS stop (zararda) | fiyat cikisin %10 ustu | yer tut   ortanca  +1378% | en kotu  +1017% | stop/kosu 22.9 | nakit %43
+  IKARUS stop (zararda) | fiyat cikisin %10 ustu | serbest   ortanca  +1418% | en kotu  +1197% | stop/kosu 23.5 | nakit %35
+  IKARUS stop (zararda) | IKARUS AL geri geldi | yer tut     ortanca   +937% | en kotu   +876% | stop/kosu 18.1 | nakit %50
+  IKARUS stop (zararda) | IKARUS AL geri geldi | serbest     ortanca  +1217% | en kotu  +1025% | stop/kosu 24.3 | nakit %36
+  IKARUS stop (zararda) | stop cizgisi ustu + cikis ustu | yer tut ortanca  +1288% | en kotu  +1013% | stop/kosu 25.4 | nakit %34
+  IKARUS stop (zararda) | stop cizgisi ustu + cikis ustu | serbest ortanca  +1194% | en kotu  +1097% | stop/kosu 25.5 | nakit %33
+  endekse gore -%20 | geri girmez                            ortanca  +1598% | en kotu  +1354% | stop/kosu  6.5 | nakit %33
+  endekse gore -%20 | fiyat cikisin %10 ustu | yer tut       ortanca  +1753% | en kotu  +1486% | stop/kosu  5.7 | nakit %34
+  endekse gore -%20 | fiyat cikisin %10 ustu | serbest       ortanca  +1658% | en kotu  +1371% | stop/kosu  8.3 | nakit %34
+  endekse gore -%20 | IKARUS AL geri geldi | yer tut         ortanca  +1661% | en kotu  +1424% | stop/kosu  4.7 | nakit %35
+  endekse gore -%20 | IKARUS AL geri geldi | serbest         ortanca  +1596% | en kotu  +1354% | stop/kosu  6.5 | nakit %33
+  endekse gore -%20 | stop cizgisi ustu + cikis ustu | yer tut ortanca  +1611% | en kotu  +1288% | stop/kosu  6.9 | nakit %33
+  endekse gore -%20 | stop cizgisi ustu + cikis ustu | serbest ortanca  +1714% | en kotu  +1398% | stop/kosu  7.0 | nakit %33
 
-== 2015-17: TUFE xnan | mevduat brut x1.32 (reel xnan), stopajli x1.27 (reel xnan) | BIST100 x1.35 (reel xnan)
-  TABAN (maliyet %0.2)                 nominal x    1.43 (en kotu x   1.41) | reel x   nan (en kotu x  nan) | stopajli mevduata gore x 1.13
-  maliyet %0.1                         nominal x    1.45 (en kotu x   1.43) | reel x   nan (en kotu x  nan) | stopajli mevduata gore x 1.14
-  maliyet %0.3                         nominal x    1.41 (en kotu x   1.39) | reel x   nan (en kotu x  nan) | stopajli mevduata gore x 1.11
-  taban kilidi                         nominal x    1.43 (en kotu x   1.41) | reel x   nan (en kotu x  nan) | stopajli mevduata gore x 1.13
-  en cok kazandiran 5 hisse yok        nominal x    1.24 (en kotu x   1.24) | reel x   nan (en kotu x  nan) | stopajli mevduata gore x 0.98
-  HEPSI (%0.3 + kilit + 5 hisse yok)   nominal x    1.23 (en kotu x   1.23) | reel x   nan (en kotu x  nan) | stopajli mevduata gore x 0.97
-  taban kilidi: 495 satistan 0 kez satis ertesi gune kaldi (15 kosu toplam)
-
-== 2018-20: TUFE x1.53 | mevduat brut x1.62 (reel x1.06), stopajli x1.51 (reel x0.99) | BIST100 x1.26 (reel x0.82)
-  TABAN (maliyet %0.2)                 nominal x    1.88 (en kotu x   1.72) | reel x  1.23 (en kotu x 1.12) | stopajli mevduata gore x 1.25
-  maliyet %0.1                         nominal x    1.91 (en kotu x   1.74) | reel x  1.25 (en kotu x 1.14) | stopajli mevduata gore x 1.26
-  maliyet %0.3                         nominal x    1.86 (en kotu x   1.69) | reel x  1.22 (en kotu x 1.11) | stopajli mevduata gore x 1.23
-  taban kilidi                         nominal x    1.88 (en kotu x   1.72) | reel x  1.23 (en kotu x 1.12) | stopajli mevduata gore x 1.25
-  en cok kazandiran 5 hisse yok        nominal x    1.28 (en kotu x   1.23) | reel x  0.84 (en kotu x 0.81) | stopajli mevduata gore x 0.85
-  HEPSI (%0.3 + kilit + 5 hisse yok)   nominal x    1.26 (en kotu x   1.22) | reel x  0.83 (en kotu x 0.80) | stopajli mevduata gore x 0.84
-  taban kilidi: 503 satistan 0 kez satis ertesi gune kaldi (15 kosu toplam)
-
-== 2021-24: TUFE x5.23 | mevduat brut x2.66 (reel x0.51), stopajli x2.30 (reel x0.44) | BIST100 x6.57 (reel x1.26)
-  TABAN (maliyet %0.2)                 nominal x   17.39 (en kotu x  15.79) | reel x  3.33 (en kotu x 3.02) | stopajli mevduata gore x 7.57
-  maliyet %0.1                         nominal x   17.78 (en kotu x  16.12) | reel x  3.40 (en kotu x 3.08) | stopajli mevduata gore x 7.73
-  maliyet %0.3                         nominal x   17.01 (en kotu x  15.46) | reel x  3.25 (en kotu x 2.96) | stopajli mevduata gore x 7.40
-  taban kilidi                         nominal x   17.25 (en kotu x  14.16) | reel x  3.30 (en kotu x 2.71) | stopajli mevduata gore x 7.50
-  en cok kazandiran 5 hisse yok        nominal x   16.45 (en kotu x  14.54) | reel x  3.15 (en kotu x 2.78) | stopajli mevduata gore x 7.16
-  HEPSI (%0.3 + kilit + 5 hisse yok)   nominal x   15.55 (en kotu x  13.27) | reel x  2.97 (en kotu x 2.54) | stopajli mevduata gore x 6.76
-  taban kilidi: 779 satistan 15 kez satis ertesi gune kaldi (15 kosu toplam)
-
-== 2025-26: TUFE x1.61 | mevduat brut x2.17 (reel x1.35), stopajli x1.93 (reel x1.20) | BIST100 x1.10 (reel x0.68)
-  TABAN (maliyet %0.2)                 nominal x    1.27 (en kotu x   1.05) | reel x  0.79 (en kotu x 0.65) | stopajli mevduata gore x 0.66
-  maliyet %0.1                         nominal x    1.29 (en kotu x   1.06) | reel x  0.80 (en kotu x 0.66) | stopajli mevduata gore x 0.67
-  maliyet %0.3                         nominal x    1.26 (en kotu x   1.03) | reel x  0.78 (en kotu x 0.64) | stopajli mevduata gore x 0.65
-  taban kilidi                         nominal x    1.28 (en kotu x   1.05) | reel x  0.80 (en kotu x 0.65) | stopajli mevduata gore x 0.66
-  en cok kazandiran 5 hisse yok        nominal x    1.02 (en kotu x   0.80) | reel x  0.63 (en kotu x 0.50) | stopajli mevduata gore x 0.53
-  HEPSI (%0.3 + kilit + 5 hisse yok)   nominal x    1.00 (en kotu x   0.79) | reel x  0.63 (en kotu x 0.49) | stopajli mevduata gore x 0.52
-  taban kilidi: 484 satistan 2 kez satis ertesi gune kaldi (15 kosu toplam)
-
-== 2015-2026 TEK PARCA: TUFE xnan | mevduat brut x12.44 (reel xnan), stopajli x8.52 (reel xnan) | BIST100 x12.78 (reel xnan)
-  TABAN (maliyet %0.2)                 nominal x   49.05 (en kotu x  35.73) | reel x   nan (en kotu x  nan) | stopajli mevduata gore x 5.75
-  maliyet %0.1                         nominal x   52.01 (en kotu x  37.92) | reel x   nan (en kotu x  nan) | stopajli mevduata gore x 6.10
-  maliyet %0.3                         nominal x   46.16 (en kotu x  33.66) | reel x   nan (en kotu x  nan) | stopajli mevduata gore x 5.42
-  taban kilidi                         nominal x   47.51 (en kotu x  39.56) | reel x   nan (en kotu x  nan) | stopajli mevduata gore x 5.57
-  en cok kazandiran 5 hisse yok        nominal x   45.22 (en kotu x  31.69) | reel x   nan (en kotu x  nan) | stopajli mevduata gore x 5.31
-  HEPSI (%0.3 + kilit + 5 hisse yok)   nominal x   41.92 (en kotu x  30.06) | reel x   nan (en kotu x  nan) | stopajli mevduata gore x 4.92
-  taban kilidi: 2277 satistan 17 kez satis ertesi gune kaldi (15 kosu toplam)
+== 2025-26: mevduat +117% | BIST100 +10%
+  YOK (bugunku)                                              ortanca    -10% | en kotu    -33% | stop/kosu  0.0 | nakit %7
+  -%15 | geri girmez                                         ortanca    +16% | en kotu    -14% | stop/kosu 22.1 | nakit %6
+  -%15 | fiyat cikisin %10 ustu | yer tut                    ortanca    +51% | en kotu     +8% | stop/kosu 14.1 | nakit %23
+  -%15 | fiyat cikisin %10 ustu | serbest                    ortanca    +13% | en kotu    -16% | stop/kosu 22.0 | nakit %6
+  -%15 | IKARUS AL geri geldi | yer tut                      ortanca    +32% | en kotu     -1% | stop/kosu 15.0 | nakit %21
+  -%15 | IKARUS AL geri geldi | serbest                      ortanca    +16% | en kotu    -14% | stop/kosu 21.9 | nakit %6
+  -%15 | stop cizgisi ustu + cikis ustu | yer tut            ortanca    +15% | en kotu    -20% | stop/kosu 19.7 | nakit %11
+  -%15 | stop cizgisi ustu + cikis ustu | serbest            ortanca    +14% | en kotu    -18% | stop/kosu 21.2 | nakit %5
+  -%20 | geri girmez                                         ortanca     -1% | en kotu    -26% | stop/kosu 13.1 | nakit %6
+  -%20 | fiyat cikisin %10 ustu | yer tut                    ortanca    +23% | en kotu     -1% | stop/kosu 10.2 | nakit %17
+  -%20 | fiyat cikisin %10 ustu | serbest                    ortanca     +0% | en kotu    -24% | stop/kosu 13.0 | nakit %6
+  -%20 | IKARUS AL geri geldi | yer tut                      ortanca    +16% | en kotu     -8% | stop/kosu 10.9 | nakit %17
+  -%20 | IKARUS AL geri geldi | serbest                      ortanca     -1% | en kotu    -26% | stop/kosu 13.3 | nakit %6
+  -%20 | stop cizgisi ustu + cikis ustu | yer tut            ortanca     +4% | en kotu    -17% | stop/kosu 12.9 | nakit %7
+  -%20 | stop cizgisi ustu + cikis ustu | serbest            ortanca     -1% | en kotu    -24% | stop/kosu 13.5 | nakit %6
+  IKARUS stop (zararda) | geri girmez                        ortanca     +2% | en kotu    -34% | stop/kosu 28.8 | nakit %5
+  IKARUS stop (zararda) | fiyat cikisin %10 ustu | yer tut   ortanca    +48% | en kotu     +9% | stop/kosu 19.5 | nakit %24
+  IKARUS stop (zararda) | fiyat cikisin %10 ustu | serbest   ortanca     +3% | en kotu    -34% | stop/kosu 28.0 | nakit %6
+  IKARUS stop (zararda) | IKARUS AL geri geldi | yer tut     ortanca    +41% | en kotu    +11% | stop/kosu 22.3 | nakit %21
+  IKARUS stop (zararda) | IKARUS AL geri geldi | serbest     ortanca     +2% | en kotu    -34% | stop/kosu 28.9 | nakit %5
+  IKARUS stop (zararda) | stop cizgisi ustu + cikis ustu | yer tut ortanca    +15% | en kotu    -13% | stop/kosu 26.4 | nakit %10
+  IKARUS stop (zararda) | stop cizgisi ustu + cikis ustu | serbest ortanca    +10% | en kotu    -27% | stop/kosu 30.1 | nakit %5
+  endekse gore -%20 | geri girmez                            ortanca     -9% | en kotu    -23% | stop/kosu 10.3 | nakit %5
+  endekse gore -%20 | fiyat cikisin %10 ustu | yer tut       ortanca    +18% | en kotu    -12% | stop/kosu  8.8 | nakit %13
+  endekse gore -%20 | fiyat cikisin %10 ustu | serbest       ortanca     -8% | en kotu    -23% | stop/kosu 10.4 | nakit %5
+  endekse gore -%20 | IKARUS AL geri geldi | yer tut         ortanca     +5% | en kotu    -22% | stop/kosu  9.9 | nakit %11
+  endekse gore -%20 | IKARUS AL geri geldi | serbest         ortanca     -9% | en kotu    -21% | stop/kosu 10.1 | nakit %5
+  endekse gore -%20 | stop cizgisi ustu + cikis ustu | yer tut ortanca     +8% | en kotu    -17% | stop/kosu 10.0 | nakit %8
+  endekse gore -%20 | stop cizgisi ustu + cikis ustu | serbest ortanca     -9% | en kotu    -23% | stop/kosu 10.4 | nakit %5
 
