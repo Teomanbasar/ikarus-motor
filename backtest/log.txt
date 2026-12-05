@@ -1,60 +1,60 @@
-['BALSU.IS']: OperationalError('database is locked')
-dig 100/588 278 sn
-dig 200/588 546 sn
-dig 300/588 816 sn
-dig 400/588 1098 sn
-dig 500/588 1372 sn
-gecmis_dig: 588 yeni, dosyada 588, kalan 0
-M3 (EVDS): 2026-11 eklendi
-panel 0 A1CAP
-panel 100 BJKAS
-panel 200 ENERY
-panel 300 ISKPL
-panel 400 MPARK
-panel 500 SILVR
-panel 600 ZEDUR
-M3 (EVDS): 2026-11 eklendi
-panel 0 A1CAP
-panel 100 BIZIM
-panel 200 ENDAE
-panel 300 ISGYO
-panel 400 MOPAS
-panel 500 SEYKM
-panel 600 YYLGD
-M3 (EVDS): 2026-11 eklendi
-  ESKI (canli)   ortanca     +43% (en kotu    +43%) | en buyuk dusus ortanca %-4
-  STANDART       ortanca     +43% (en kotu    +43%) | en buyuk dusus ortanca %-4
-  ESKI (canli)   ortanca     +90% (en kotu    +84%) | en buyuk dusus ortanca %-26
-  STANDART       ortanca     +67% (en kotu    +53%) | en buyuk dusus ortanca %-33
-  ESKI (canli)   ortanca   +1734% (en kotu  +1558%) | en buyuk dusus ortanca %-20
-  STANDART       ortanca   +1495% (en kotu   +909%) | en buyuk dusus ortanca %-20
-  ESKI (canli)   ortanca     +62% (en kotu    +29%) | en buyuk dusus ortanca %-27
-  STANDART       ortanca     +41% (en kotu    +14%) | en buyuk dusus ortanca %-30
-  ESKI (canli)   ortanca   +6356% (en kotu  +4552%) | en buyuk dusus ortanca %-30
-  STANDART       ortanca   +3715% (en kotu  +2253%) | en buyuk dusus ortanca %-33
-FAVOK TANIMI TESTI (5 Ara 2026) — onceden sabitlenen tanim (docstring).
+  HEPSI (%0.3 + kilit + 5 hisse yok)   nominal x   17.39 (en kotu x  14.37) | reel x  3.32 (en kotu x 2.75) | stopajli mevduata gore x 7.56
+  TABAN (maliyet %0.2)                 nominal x    1.27 (en kotu x   1.05) | reel x  0.79 (en kotu x 0.65) | stopajli mevduata gore x 0.66
+  maliyet %0.1                         nominal x    1.29 (en kotu x   1.06) | reel x  0.80 (en kotu x 0.66) | stopajli mevduata gore x 0.67
+  maliyet %0.3                         nominal x    1.26 (en kotu x   1.03) | reel x  0.78 (en kotu x 0.64) | stopajli mevduata gore x 0.65
+  taban kilidi                         nominal x    1.28 (en kotu x   1.05) | reel x  0.80 (en kotu x 0.65) | stopajli mevduata gore x 0.66
+  en cok kazandiran 5 hisse yok        nominal x    0.97 (en kotu x   0.68) | reel x  0.61 (en kotu x 0.42) | stopajli mevduata gore x 0.51
+  HEPSI (%0.3 + kilit + 5 hisse yok)   nominal x    1.00 (en kotu x   0.69) | reel x  0.62 (en kotu x 0.43) | stopajli mevduata gore x 0.52
+  TABAN (maliyet %0.2)                 nominal x   58.63 (en kotu x  40.14) | reel x   nan (en kotu x  nan) | stopajli mevduata gore x 6.88
+  maliyet %0.1                         nominal x   61.68 (en kotu x  42.19) | reel x   nan (en kotu x  nan) | stopajli mevduata gore x 7.24
+  maliyet %0.3                         nominal x   55.73 (en kotu x  38.18) | reel x   nan (en kotu x  nan) | stopajli mevduata gore x 6.54
+  taban kilidi                         nominal x   57.85 (en kotu x  39.60) | reel x   nan (en kotu x  nan) | stopajli mevduata gore x 6.79
+  en cok kazandiran 5 hisse yok        nominal x   50.44 (en kotu x  35.78) | reel x   nan (en kotu x  nan) | stopajli mevduata gore x 5.92
+  HEPSI (%0.3 + kilit + 5 hisse yok)   nominal x   47.54 (en kotu x  33.62) | reel x   nan (en kotu x  nan) | stopajli mevduata gore x 5.58
+GERCEKCILIK TESTI (5 Ara 2026). Canli kural, 5 hisse, 15 kosu ortancasi. Reel = TUFE'den arindirilmis.
 
-Kapsam: sanayi bilanco olaylarinin %87'inde diger faaliyet verisi var.
-Eski/standart FAVOK orani: ortanca 1.01; %10'dan fazla farkli olay %59; isaret farkli (biri +, biri -) %6.9
+== 2015-17: TUFE xnan | mevduat brut x1.32 (reel xnan), stopajli x1.27 (reel xnan) | BIST100 x1.35 (reel xnan)
+  TABAN (maliyet %0.2)                 nominal x    1.43 (en kotu x   1.43) | reel x   nan (en kotu x  nan) | stopajli mevduata gore x 1.13
+  maliyet %0.1                         nominal x    1.43 (en kotu x   1.43) | reel x   nan (en kotu x  nan) | stopajli mevduata gore x 1.13
+  maliyet %0.3                         nominal x    1.42 (en kotu x   1.42) | reel x   nan (en kotu x  nan) | stopajli mevduata gore x 1.12
+  taban kilidi                         nominal x    1.43 (en kotu x   1.43) | reel x   nan (en kotu x  nan) | stopajli mevduata gore x 1.13
+  en cok kazandiran 5 hisse yok        nominal x    1.32 (en kotu x   1.32) | reel x   nan (en kotu x  nan) | stopajli mevduata gore x 1.04
+  HEPSI (%0.3 + kilit + 5 hisse yok)   nominal x    1.32 (en kotu x   1.32) | reel x   nan (en kotu x  nan) | stopajli mevduata gore x 1.04
+  taban kilidi: 60 satistan 0 kez satis ertesi gune kaldi (15 kosu toplam)
 
-== 2015-17
-  ESKI (canli)   ortanca     +43% (en kotu    +43%) | en buyuk dusus ortanca %-4
-  STANDART       ortanca     +43% (en kotu    +43%) | en buyuk dusus ortanca %-4
+== 2018-20: TUFE x1.53 | mevduat brut x1.62 (reel x1.06), stopajli x1.51 (reel x0.99) | BIST100 x1.26 (reel x0.82)
+  TABAN (maliyet %0.2)                 nominal x    1.91 (en kotu x   1.74) | reel x  1.25 (en kotu x 1.14) | stopajli mevduata gore x 1.26
+  maliyet %0.1                         nominal x    1.93 (en kotu x   1.76) | reel x  1.27 (en kotu x 1.16) | stopajli mevduata gore x 1.28
+  maliyet %0.3                         nominal x    1.88 (en kotu x   1.72) | reel x  1.23 (en kotu x 1.12) | stopajli mevduata gore x 1.25
+  taban kilidi                         nominal x    1.91 (en kotu x   1.74) | reel x  1.25 (en kotu x 1.14) | stopajli mevduata gore x 1.26
+  en cok kazandiran 5 hisse yok        nominal x    1.31 (en kotu x   1.26) | reel x  0.86 (en kotu x 0.82) | stopajli mevduata gore x 0.87
+  HEPSI (%0.3 + kilit + 5 hisse yok)   nominal x    1.29 (en kotu x   1.24) | reel x  0.84 (en kotu x 0.81) | stopajli mevduata gore x 0.85
+  taban kilidi: 518 satistan 0 kez satis ertesi gune kaldi (15 kosu toplam)
 
-== 2018-20
-  ESKI (canli)   ortanca     +90% (en kotu    +84%) | en buyuk dusus ortanca %-26
-  STANDART       ortanca     +67% (en kotu    +53%) | en buyuk dusus ortanca %-33
+== 2021-24: TUFE x5.23 | mevduat brut x2.66 (reel x0.51), stopajli x2.30 (reel x0.44) | BIST100 x6.57 (reel x1.26)
+  TABAN (maliyet %0.2)                 nominal x   20.32 (en kotu x  17.68) | reel x  3.89 (en kotu x 3.38) | stopajli mevduata gore x 8.84
+  maliyet %0.1                         nominal x   20.74 (en kotu x  18.05) | reel x  3.97 (en kotu x 3.45) | stopajli mevduata gore x 9.02
+  maliyet %0.3                         nominal x   19.87 (en kotu x  17.32) | reel x  3.80 (en kotu x 3.31) | stopajli mevduata gore x 8.64
+  taban kilidi                         nominal x   20.04 (en kotu x  15.55) | reel x  3.83 (en kotu x 2.97) | stopajli mevduata gore x 8.72
+  en cok kazandiran 5 hisse yok        nominal x   18.33 (en kotu x  15.66) | reel x  3.50 (en kotu x 2.99) | stopajli mevduata gore x 7.97
+  HEPSI (%0.3 + kilit + 5 hisse yok)   nominal x   17.39 (en kotu x  14.37) | reel x  3.32 (en kotu x 2.75) | stopajli mevduata gore x 7.56
+  taban kilidi: 773 satistan 15 kez satis ertesi gune kaldi (15 kosu toplam)
 
-== 2021-24
-  ESKI (canli)   ortanca   +1734% (en kotu  +1558%) | en buyuk dusus ortanca %-20
-  STANDART       ortanca   +1495% (en kotu   +909%) | en buyuk dusus ortanca %-20
+== 2025-26: TUFE x1.61 | mevduat brut x2.17 (reel x1.35), stopajli x1.93 (reel x1.20) | BIST100 x1.10 (reel x0.68)
+  TABAN (maliyet %0.2)                 nominal x    1.27 (en kotu x   1.05) | reel x  0.79 (en kotu x 0.65) | stopajli mevduata gore x 0.66
+  maliyet %0.1                         nominal x    1.29 (en kotu x   1.06) | reel x  0.80 (en kotu x 0.66) | stopajli mevduata gore x 0.67
+  maliyet %0.3                         nominal x    1.26 (en kotu x   1.03) | reel x  0.78 (en kotu x 0.64) | stopajli mevduata gore x 0.65
+  taban kilidi                         nominal x    1.28 (en kotu x   1.05) | reel x  0.80 (en kotu x 0.65) | stopajli mevduata gore x 0.66
+  en cok kazandiran 5 hisse yok        nominal x    0.97 (en kotu x   0.68) | reel x  0.61 (en kotu x 0.42) | stopajli mevduata gore x 0.51
+  HEPSI (%0.3 + kilit + 5 hisse yok)   nominal x    1.00 (en kotu x   0.69) | reel x  0.62 (en kotu x 0.43) | stopajli mevduata gore x 0.52
+  taban kilidi: 484 satistan 2 kez satis ertesi gune kaldi (15 kosu toplam)
 
-== 2025-26
-  ESKI (canli)   ortanca     +62% (en kotu    +29%) | en buyuk dusus ortanca %-27
-  STANDART       ortanca     +41% (en kotu    +14%) | en buyuk dusus ortanca %-30
+== 2015-2026 TEK PARCA: TUFE xnan | mevduat brut x12.44 (reel xnan), stopajli x8.52 (reel xnan) | BIST100 x12.78 (reel xnan)
+  TABAN (maliyet %0.2)                 nominal x   58.63 (en kotu x  40.14) | reel x   nan (en kotu x  nan) | stopajli mevduata gore x 6.88
+  maliyet %0.1                         nominal x   61.68 (en kotu x  42.19) | reel x   nan (en kotu x  nan) | stopajli mevduata gore x 7.24
+  maliyet %0.3                         nominal x   55.73 (en kotu x  38.18) | reel x   nan (en kotu x  nan) | stopajli mevduata gore x 6.54
+  taban kilidi                         nominal x   57.85 (en kotu x  39.60) | reel x   nan (en kotu x  nan) | stopajli mevduata gore x 6.79
+  en cok kazandiran 5 hisse yok        nominal x   50.44 (en kotu x  35.78) | reel x   nan (en kotu x  nan) | stopajli mevduata gore x 5.92
+  HEPSI (%0.3 + kilit + 5 hisse yok)   nominal x   47.54 (en kotu x  33.62) | reel x   nan (en kotu x  nan) | stopajli mevduata gore x 5.58
+  taban kilidi: 1860 satistan 18 kez satis ertesi gune kaldi (15 kosu toplam)
 
-== 2015-2026 TEK PARCA
-  ESKI (canli)   ortanca   +6356% (en kotu  +4552%) | en buyuk dusus ortanca %-30
-  STANDART       ortanca   +3715% (en kotu  +2253%) | en buyuk dusus ortanca %-33
-
-KABUL: tek parca standart/eski = 0.59 (>= 0.95), donemler 1.00, 0.88, 0.87, 0.87 (hepsi >= 0.90) -> RET
