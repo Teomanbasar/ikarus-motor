@@ -2832,3 +2832,70 @@ def endeks2_test():
     txt = "\n".join(L)
     (R / "endeks2_sonuc.txt").write_text(txt, encoding="utf-8")
     print(txt)
+
+
+def favok_test():
+    """5 Ara (Teoman: 'dogru FAVOK kullanmiyor muyuz'). ONCEDEN SABITLENEN TEST.
+    Eski (canli): FAVOK = faaliyet kari (3DF, diger faaliyet gelir/gideri DAHIL) + amortisman.
+    Standart: FAVOK = 3DF - diger faaliyet gelirleri (3DD) - diger faaliyet giderleri (3DE) + amortisman
+              (sirketlerin, araci kurumlarin, veri sitelerinin ve literaturun (Compustat EBITDA) tanimi). Veri yoksa eski tanim.
+    Deger bileseni: (FAVOK/FD + PD/DD) iki tanimla; geri kalan her sey ayni. Canli kural, 5 hisse, 15 kosu, uzun veri.
+    KABUL (standarda gecis): 2015-2026 tek parca ortanca >= eskinin %95'i VE hicbir donemde eskinin %90'inin altinda degil.
+    (Standart tanim literatur ve piyasa uyumu icin tercih; testin isi 'sistemi bozmadigini' gostermek.)"""
+    global UZUN
+    from . import firsat_bt as FB
+    L = ["FAVOK TANIMI TESTI (5 Ara 2026) — onceden sabitlenen tanim (docstring).", ""]
+    sonuc = {}
+    rr = None
+    for ad, deger in (("ESKI (canli)", "favok"), ("STANDART", "favok_std")):
+        FB.DEGER = deger
+        UZUN = True
+        EKSTRA.clear()
+        idx, C, S, PC, VR, TK, xu, m3 = panel()
+        UZUN = False
+        sonuc[ad] = (idx, C, S, PC, VR, TK, xu)
+    FB.DEGER = "favok"
+    # kapsam: olaylarda diger faaliyet verisi
+    from . import temel as _T
+    G = _T.gecmis_birlesik()
+    O = B.olaylar(G, D.m3())
+    if "dig_var" in O:
+        s_ = O[O.tip == "sanayi"] if "tip" in O else O
+        L.append(f"Kapsam: sanayi bilanco olaylarinin %{100 * s_.dig_var.mean():.0f}'inde diger faaliyet verisi var.")
+        f0 = pd.to_numeric(s_.favok_ttm, errors="coerce"); f1 = pd.to_numeric(s_.favok_std_ttm, errors="coerce")
+        ok = f0.notna() & f1.notna() & (f1.abs() > 0)
+        oran = (f0[ok] / f1[ok])
+        L.append(f"Eski/standart FAVOK orani: ortanca {oran.median():.2f}; %10'dan fazla farkli olay %{100 * ((oran - 1).abs() > 0.10).mean():.0f};"
+                 f" isaret farkli (biri +, biri -) %{100 * ((f0[ok] > 0) != (f1[ok] > 0)).mean():.1f}")
+        L.append("")
+    def stop_x(x):
+        return lambda i, j, p, gf, gt, gun: f"STOP zarar {int(100 * x)}" if p <= gf * (1 - x) else None
+    CANLI = {"ek_stop": stop_x(0.20), "geri_gir": lambda i, j, p, cp, cg, gun: p >= cp * 1.10, "slot_tut": True}
+    donemler = [("2015-17", "2015-01-01", "2017-12-31"), ("2018-20", "2018-01-01", "2020-12-31"), ("2021-24", "2021-01-01", "2024-12-31"),
+                ("2025-26", "2025-01-01", "2026-12-31"), ("2015-2026 TEK PARCA", "2015-01-01", "2026-12-31")]
+    tablo = {}
+    for ad_d, b0, b1 in donemler:
+        L.append(f"== {ad_d}")
+        rng = np.random.default_rng(101)
+        U = None
+        for ad, (idx, C, S, PC, VR, TK, xu) in sonuc.items():
+            m = (idx >= b0) & (idx <= b1)
+            if U is None:
+                U = [rng.random(C[m].shape) for _ in range(15)]
+            v, dd = [], []
+            for u in U:
+                e, _, _ = sim(idx[m], C[m], S[m], PC[m], VR[m], TK[m], N=5, iz=(0.20, 0.15), karal=90, sira=u, **CANLI)
+                d_ = e["deger"]; v.append(d_.iloc[-1] / BAS); dd.append(float((d_ / d_.cummax() - 1).min()))
+            v = np.array(v)
+            tablo[(ad, ad_d)] = np.median(v)
+            L.append(f"  {ad:14s} ortanca {100 * (np.median(v) - 1):+7.0f}% (en kotu {100 * (v.min() - 1):+6.0f}%) | en buyuk dusus ortanca %{100 * np.median(dd):.0f}")
+            print(L[-1])
+        L.append("")
+    e_, s_ = "ESKI (canli)", "STANDART"
+    top = tablo[(s_, donemler[-1][0])] / tablo[(e_, donemler[-1][0])]
+    don = [tablo[(s_, d)] / tablo[(e_, d)] for d, *_ in donemler[:-1]]
+    kabul = top >= 0.95 and min(don) >= 0.90
+    L.append(f"KABUL: tek parca standart/eski = {top:.2f} (>= 0.95), donemler {', '.join(f'{x:.2f}' for x in don)} (hepsi >= 0.90) -> {'KABUL' if kabul else 'RET'}")
+    txt = "\n".join(L)
+    (R / "favok_sonuc.txt").write_text(txt, encoding="utf-8")
+    print(txt)

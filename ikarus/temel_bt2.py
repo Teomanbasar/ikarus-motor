@@ -110,6 +110,10 @@ def olaylar(G, m3):
             fk = T._ttm(tab, d, "3DF"); am = T._ttm(tab, d, "4B")
             row["fk_ttm"] = fk
             row["favok_ttm"] = fk + am if fk is not None and am is not None else None
+            # 5 Ara: standart FAVOK = faaliyet kari - diger faaliyet gelir/gideri + amortisman (veri yoksa eski tanim)
+            dd_, de_ = T._ttm(tab, d, "3DD"), T._ttm(tab, d, "3DE")
+            row["favok_std_ttm"] = (row["favok_ttm"] - dd_ - de_) if row["favok_ttm"] is not None and dd_ is not None and de_ is not None else row["favok_ttm"]
+            row["dig_var"] = dd_ is not None and de_ is not None
             # 22 Kas: nakit olcutleri
             row["sna_ttm"] = T._ttm(tab, d, "4CB")
             row["fnakit_ttm"] = T._ttm(tab, d, "4C")

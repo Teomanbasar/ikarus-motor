@@ -1,1 +1,1 @@
-temel favok_kontrol
+temel favok_std

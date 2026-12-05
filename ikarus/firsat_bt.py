@@ -29,6 +29,7 @@ DEGERLER = {"kar": ["kaz_get", "pddd"], "faal": ["fv_get", "pddd"], "kar+faal": 
             "favok": ["fav_get", "pddd"], "faal_tek": ["fv_get"]}
 DEGER = "favok"   # 22 Kas: canli da bu
 DEGERLER["favok+sna"] = ["fav_get", "sna_get", "pddd"]
+DEGERLER["favok_std"] = ["fav_std_get", "pddd"]   # 5 Ara: standart FAVOK (diger faaliyet gelir/gideri haric)
 KALITELER = {"canli": ["F", "roe"], "roic": ["F", "roic"], "nakit": ["F", "roe", "nakit_kal"], "roic+nakit": ["F", "roic", "nakit_kal"]}
 KALITE = "canli"
 HAM_DONDUR = False
@@ -64,6 +65,7 @@ def puanlar(O, px):
         nb = e.get("netborc")
         ev = mcap + nb if nb is not None and not pd.isna(nb) else np.nan
         r["fv_get"] = e["fk_ttm"] / ev if e.get("fk_ttm") is not None and not pd.isna(e.get("fk_ttm")) and ev > 0 else np.nan
+        r["fav_std_get"] = e["favok_std_ttm"] / ev if e.get("favok_std_ttm") is not None and not pd.isna(e.get("favok_std_ttm")) and ev > 0 else np.nan
         r["fav_get"] = e["favok_ttm"] / ev if e.get("favok_ttm") is not None and not pd.isna(e.get("favok_ttm")) and ev > 0 else np.nan
         r["sna_get"] = e["sna_ttm"] / ev if _ok(e.get("sna_ttm")) and ev > 0 else np.nan
         nk_, fn_, va_ = e.get("nk_ttm"), e.get("fnakit_ttm"), e.get("varlik")
@@ -88,7 +90,7 @@ def puanlar(O, px):
         gs = A.groupby(["donem", "sektor"])
         n = gs["t"].transform("count")
     q = {}
-    for f in ["sue_nk", "sue_faal", "satis_reel", "roe_ivme", "kaz_get", "roe", "F", "fv_get", "fav_get", "sna_get", "nakit_kal", "roic", "kaz_pk", "kaz_pk2"]:
+    for f in ["sue_nk", "sue_faal", "satis_reel", "roe_ivme", "kaz_get", "roe", "F", "fv_get", "fav_get", "fav_std_get", "sna_get", "nakit_kal", "roic", "kaz_pk", "kaz_pk2"]:
         q[f] = g[f].rank(pct=True)
     for f in ["buyume3", "marj_deg", "capex_amort"]:
         q[f] = g[f].rank(pct=True)

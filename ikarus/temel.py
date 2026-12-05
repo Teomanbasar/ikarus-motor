@@ -148,6 +148,54 @@ def gecmis_eski(butce_dk: float = 110, isci: int = 4):
     return kalan
 
 
+DIG_KOD = {"3DD", "3DE"}
+
+
+def gecmis_dig(butce_dk: float = 150, isci: int = 4):
+    """5 Ara: standart FAVOK icin 'diger faaliyet gelir/giderleri' (3DD, 3DE), 2013/3-2026/9 -> temel/gecmis_dig.json.gz (artimli)."""
+    import gzip
+    from concurrent.futures import ThreadPoolExecutor, as_completed
+    fd = R / "gecmis_dig.json.gz"
+    G = json.loads(gzip.decompress((R / "gecmis.json.gz").read_bytes()))
+    U = json.loads(gzip.decompress(fd.read_bytes())) if fd.exists() else {}
+    donemler = [(y, m) for y in range(2013, 2027) for m in (3, 6, 9, 12) if (y, m) <= (2026, 9)]
+    yap = [h for h in G if G[h].get("grup") == "XI_29" and not U.get(h, {}).get("tamam")]
+    t0 = time.time()
+    def is_(h):
+        if time.time() - t0 > butce_dk * 60:
+            return h, None
+        tab = {}
+        for i in range(0, len(donemler), 4):
+            dl = donemler[i:i + 4]
+            for it in _cek4(h, "XI_29", dl):
+                kod = it.get("itemCode")
+                if kod not in DIG_KOD:
+                    continue
+                for j, (y, m) in enumerate(dl, 1):
+                    v = it.get(f"value{j}")
+                    if v not in (None, ""):
+                        try:
+                            tab.setdefault(f"{y}/{m}", {})[kod] = float(v)
+                        except (TypeError, ValueError):
+                            pass
+        return h, tab
+    n = 0
+    with ThreadPoolExecutor(isci) as ex:
+        for fut in as_completed([ex.submit(is_, h) for h in yap]):
+            h, tab = fut.result()
+            if tab is None:
+                continue
+            U[h] = {"tab": tab, "tamam": True}
+            n += 1
+            if n % 100 == 0:
+                print(f"dig {n}/{len(yap)} {time.time() - t0:.0f} sn")
+                fd.write_bytes(gzip.compress(json.dumps(U, separators=(",", ":")).encode()))
+    fd.write_bytes(gzip.compress(json.dumps(U, separators=(",", ":")).encode()))
+    kalan = sum(1 for h in G if G[h].get("grup") == "XI_29" and not U.get(h, {}).get("tamam"))
+    print(f"gecmis_dig: {n} yeni, dosyada {len(U)}, kalan {kalan}")
+    return kalan
+
+
 def gecmis_birlesik():
     """gecmis.json.gz + eski ceyrekler (uzun test icin)."""
     import gzip
@@ -159,6 +207,14 @@ def gecmis_birlesik():
             if h in G:
                 for k, v in (u.get("eski") or {}).items():
                     G[h]["tab"].setdefault(k, v)
+    fd = R / "gecmis_dig.json.gz"
+    if fd.exists():   # 5 Ara: diger faaliyet gelir/giderleri (standart FAVOK icin)
+        Dg = json.loads(gzip.decompress(fd.read_bytes()))
+        for h, u in Dg.items():
+            if h in G:
+                for k, v in (u.get("tab") or {}).items():
+                    if k in G[h]["tab"]:
+                        G[h]["tab"][k].update(v)
     return G
 
 
@@ -816,6 +872,12 @@ if __name__ == "__main__":
     elif sys.argv[1] == "gyo_grup":
         from . import portfoy_bt
         portfoy_bt.gyo_grup_test()
+    elif sys.argv[1] == "favok_std":
+        if gecmis_dig() > 0:
+            print("KALAN diger faaliyet verisi: devam edecek")
+        else:
+            from . import portfoy_bt
+            portfoy_bt.favok_test()
     elif sys.argv[1] == "uzun_veri":
         if gecmis_eski() > 0:
             print("KALAN eski ceyrek verisi: devam edecek")
