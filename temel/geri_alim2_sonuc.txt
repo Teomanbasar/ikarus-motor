@@ -1,0 +1,33 @@
+GERI ALIM 2: SIRKETIN KENDI ALIMLARINDA KAR/ZARAR DURUMU (5 Ara 2026) — onceden sabitlenen tanim (docstring).
+Gozlem (sirket-ay basina ilk bildirim, 126g sonucu belli): 1550, 224 sirket, 2021-01..2026-06
+
+1) SIRKETIN ALIMLARINDAKI DURUM
+  TUMU                               n  1550 | 126g fazla getiri ortanca % +5.3 ort %+14.0 (t +13.4) | kazanan %56
+  KZ >= 0 (alimlari karda)           n  1128 | 126g fazla getiri ortanca % +5.8 ort %+14.4 (t +11.8) | kazanan %56
+  -%20 <= KZ < 0                     n   386 | 126g fazla getiri ortanca % +3.0 ort %+11.5 (t +5.7) | kazanan %54
+  KZ < -%20 (zararda almaya devam)   n    36 | 126g fazla getiri ortanca %+11.2 ort %+24.9 (t +2.8) | kazanan %58
+
+2) DALGADAKI BILDIRIM SAYISI
+  n 1-2                              n   615 | 126g fazla getiri ortanca % +4.3 ort % +9.7 (t +6.6) | kazanan %55
+  n 3-9                              n   322 | 126g fazla getiri ortanca % +6.6 ort %+15.1 (t +6.1) | kazanan %57
+  n 10+                              n   613 | 126g fazla getiri ortanca % +7.0 ort %+18.3 (t +10.2) | kazanan %55
+
+3) IKISI BIRLIKTE (tweet'teki ornek: cok sik alim + derin zarar)
+  n 1-2 & KZ >= 0                    n   575 | 126g fazla getiri ortanca % +4.4 ort %+10.2 (t +6.6) | kazanan %55
+  n 1-2 & -%20 <= KZ < 0             n    39 | 126g fazla getiri ortanca % +0.5 ort % +3.7 (t +0.7) | kazanan %54
+  n 1-2 & KZ < -%20                  n 1
+  n 3-9 & KZ >= 0                    n   171 | 126g fazla getiri ortanca % +3.4 ort %+11.2 (t +3.9) | kazanan %54
+  n 3-9 & -%20 <= KZ < 0             n   141 | 126g fazla getiri ortanca % +9.0 ort %+17.2 (t +4.5) | kazanan %61
+  n 3-9 & KZ < -%20                  n    10 | 126g fazla getiri ortanca %-12.3 ort %+17.4 (t +0.9) | kazanan %40
+  n 10+ & KZ >= 0                    n   382 | 126g fazla getiri ortanca %+10.9 ort %+22.2 (t +9.3) | kazanan %59
+  n 10+ & -%20 <= KZ < 0             n   206 | 126g fazla getiri ortanca % -0.9 ort % +9.8 (t +3.7) | kazanan %49
+  n 10+ & KZ < -%20                  n    25 | 126g fazla getiri ortanca %+25.1 ort %+28.3 (t +2.9) | kazanan %64
+
+4) YIL YIL: KZ < -%20 ortanca vs KZ >= 0 ortanca
+  2021: yetersiz gozlem (zararda 1, karda 62)
+  2022: yetersiz gozlem (zararda 0, karda 150)
+  2023: yetersiz gozlem (zararda 9, karda 299)
+  2024: yetersiz gozlem (zararda 9, karda 209)
+  2025: zararda %+64.8 (n 11) | karda %+4.3 (n 310) -> zararda iyi
+  2026: yetersiz gozlem (zararda 6, karda 98)
+  -> KABUL: SAGLANDI (1/1 yil zararda devam eden alim daha iyi)
