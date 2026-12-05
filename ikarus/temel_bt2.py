@@ -69,6 +69,7 @@ def _tufe_oran(d1, d0):
     return a / b if a and b else None
 
 
+VERI_BOSLUGU = True  # 5 Ara: nakit akis verisi bos donemlerde ROE ve olceklenmis F (olaylar icinde aciklama)
 ILK_BIRIM = True  # 5 Ara: gecmis veriyi ilk aciklanan TL birimine cevir (TMS 29, temel.ilk_birim). False = eski davranis.
 
 
@@ -97,6 +98,16 @@ def olaylar(G, m3):
                 o = s.get("oranlar", {})
                 row.update({"F": s["puan"], "roe": o.get("roe"), "oz_reel1": o.get("ozkaynak_reel_buyume"),
                             "nk_reel": o.get("net_kar_reel_buyume")})
+            elif s and "maddeler" in s and VERI_BOSLUGU:
+                # 5 Ara: Is Yatirim'da 2013/3-2016/3 nakit akis tablosu cogu sirkette bos (temel/kalemler_eski.txt:
+                # ayni sirkette bazi ceyrekler dolu, bazilari None). F-skoru olculemiyor, ROE de yaninda dusuyordu ->
+                # 2014-17'de v3 yok, AL yok. Canli sistem (scan) ROE'yi ve olculen maddelerden F'yi her zaman kullanir.
+                # Burada: ROE her zaman; F yalniz eksik olan iki nakit maddesiyse, olculen 7 madde 9'a olceklenerek.
+                o = s.get("oranlar", {})
+                row["roe"] = o.get("roe")
+                bos = [m_["ad"] for m_ in s["maddeler"] if m_.get("gecti") is None]
+                if len(bos) == 2 and all("akit" in b_ for b_ in bos) and s["olculen"] > 0:
+                    row["F"] = s["puan"] * s["en_fazla"] / s["olculen"]
             d1 = (d[0] - 1, d[1])
             row.update(T.isaretler(tab, m3, d))
             # ozkaynak 3 yillik reel buyume (yillik ortalama)
