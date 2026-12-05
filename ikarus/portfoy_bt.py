@@ -2981,3 +2981,63 @@ def geri_alim2_test():
     txt = "\n".join(L)
     (R / "geri_alim2_sonuc.txt").write_text(txt, encoding="utf-8")
     print(txt)
+
+
+def sektor_favok_test():
+    """5 Ara (Teoman: 'sektor bazinda incelersek'). ONCEDEN SABITLENEN TEST.
+    Sanayi bilanco olaylari 2014-2026 (diger faaliyet verisi olanlar). Iki olcu: FAVOK/FD eski (diger faaliyet dahil, canli)
+    ve standart (haric). Donem kesitinde tum piyasada siralanir. Sonuc: girisden 126 islem gunu, piyasa ortancasina gore fazla getiri.
+    Sektor basina, donem basina (2014-17, 2018-20, 2021-24, 2025+) sira korelasyonu (olcu ile sonuc).
+    KABUL (o sektor icin standarda gecis onerisi): standart korelasyon eskiden yuksek, olay sayisi >= 30 olan HER donemde
+    (en az 3 donem) VE tum donem farki >= +0.05."""
+    global UZUN
+    from . import firsat_bt as FB
+    from . import temel as _T
+    UZUN = True
+    G = _T.gecmis_birlesik()
+    m3 = D.m3()
+    O = B.olaylar(G, m3)
+    px = D.prices(sorted(O["t"].unique()), start="2013-01-01")
+    FB.HAM_DONDUR = True
+    A = FB.puanlar(O, px)
+    FB.HAM_DONDUR = False
+    UZUN = False
+    Cx = pd.DataFrame({t: df["close"] for t, df in px.items()}).sort_index()
+    r = Cx.shift(-126) / Cx - 1
+    F = r.sub(r.median(axis=1), axis=0)
+    A = A.copy(); A["giris"] = pd.to_datetime(A["giris"])
+    A = A[(A.get("tip", "sanayi") == "sanayi") & A.giris.isin(F.index) & A.t.isin(F.columns)]
+    if "dig_var" in A:
+        A = A[A.dig_var.astype(bool)]
+    A["f"] = [F.at[g, t] for t, g in zip(A.t, A.giris)]
+    A = A.dropna(subset=["f", "fav_get", "fav_std_get"])
+    A["r_eski"] = A.groupby("donem")["fav_get"].rank(pct=True)
+    A["r_std"] = A.groupby("donem")["fav_std_get"].rank(pct=True)
+    sek = _sektor_haritasi()
+    A["sektor"] = A.t.map(lambda t: sek.get(t, "?"))
+    A["per"] = pd.cut(A.giris.dt.year, [2013, 2017, 2020, 2024, 2030], labels=["2014-17", "2018-20", "2021-24", "2025+"])
+    def ic(x, c):
+        return float(x[c].rank().corr(x["f"].rank())) if len(x) >= 30 else np.nan
+    L = ["SEKTOR BAZINDA FAVOK TANIMI (5 Ara 2026) — onceden sabitlenen tanim (docstring).",
+         f"Olay: {len(A)}, {A.t.nunique()} sirket. Sira korelasyonu (olcu yuksek = ucuz) ile 126g fazla getiri; eski | standart.", ""]
+    def satir(ad, x):
+        s = f"  {ad:28s} n {len(x):5d} | TUM {ic(x, 'r_eski'):+.3f} | {ic(x, 'r_std'):+.3f} ||"
+        for p, y in x.groupby("per", observed=False):
+            a, b = ic(y, "r_eski"), ic(y, "r_std")
+            s += f" {p}: " + ("  n<30        " if np.isnan(a) else f"{a:+.2f}|{b:+.2f}")
+        return s
+    L.append(satir("TUM PIYASA", A))
+    L.append("")
+    oneri = []
+    for s_, x in sorted(A.groupby("sektor"), key=lambda z: -len(z[1])):
+        if len(x) < 120:
+            continue
+        L.append(satir(s_, x))
+        per = [(ic(y, "r_eski"), ic(y, "r_std")) for _, y in x.groupby("per", observed=False)]
+        per = [(a, b) for a, b in per if not np.isnan(a)]
+        if len(per) >= 3 and all(b > a for a, b in per) and ic(x, "r_std") - ic(x, "r_eski") >= 0.05:
+            oneri.append(s_)
+    L.append("\nKABUL: standarda gecis onerilen sektorler: " + (", ".join(oneri) if oneri else "YOK"))
+    txt = "\n".join(L)
+    (R / "sektor_favok_sonuc.txt").write_text(txt, encoding="utf-8")
+    print(txt)
