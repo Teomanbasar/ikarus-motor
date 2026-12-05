@@ -2899,3 +2899,85 @@ def favok_test():
     txt = "\n".join(L)
     (R / "favok_sonuc.txt").write_text(txt, encoding="utf-8")
     print(txt)
+
+
+def geri_alim2_test():
+    """5 Ara (Teoman: tweet'teki geri alim takibi - 'sirket alimlarinda ortalama %49 zararda', 'ayrilan fon / piyasa degeri').
+    ONCEDEN SABITLENEN TEST. Adet/fiyat KAP formundan okunmuyor; sirketin alim fiyati = bildirim gunu kapanisi (yaklasik).
+    Dalga: ayni sirketin bildirimleri arasinda 90 gunden uzun ara yoksa ayni dalga.
+    Her bildirimde: dalgadaki bildirim sayisi (n) ve sirketin dalgadaki ortalama alim maliyetine gore durumu
+      KZ = kapanis / ortalama alim fiyati - 1.
+    Gozlem: sirket-ay basina ilk bildirim (cakismayi azaltmak icin). Getiri: ertesi gun kapanistan, piyasa ortancasina gore 126g.
+    GRUPLAR: KZ >= 0 (alimlari karda) | -%20 <= KZ < 0 | KZ < -%20 (tweet'teki durum); n: 1-2, 3-9, 10+.
+    KABUL ('zararda almaya devam' ayri bir sinyal mi): KZ < -%20 grubunun ortancasi KZ >= 0 grubundan yuksek,
+      her iki grupta n >= 10 olan yillarin en az %75'inde. Ters yonde (dusuk) cikarsa 'uyari' adayi olarak raporlanir."""
+    g = pd.read_csv(R.parent / "data" / "geri_alim.csv")
+    g = g[g["konu"].str.contains("Geri Alınmasına", na=False)].copy()
+    g["t"] = pd.to_datetime(g["tarih"].str[:10], format="%d.%m.%Y", errors="coerce")
+    g["hisse"] = g["hisse"].fillna("").str.split(",").str[0].str.strip()
+    g = g.dropna(subset=["t"]); g = g[g.hisse != ""].sort_values(["hisse", "t"])
+    G = json.loads(gzip.decompress((R / "gecmis.json.gz").read_bytes()))
+    hep = D.prices(sorted(set(G.keys()) | set(g.hisse.unique())))
+    Cx = pd.DataFrame({t: df["close"] for t, df in hep.items()}).sort_index()
+    gun = Cx.index
+    r126 = Cx.shift(-127) / Cx.shift(-1) - 1
+    F = r126.sub(r126.median(axis=1), axis=0)
+    satir = []
+    for h, x in g.groupby("hisse"):
+        if h not in Cx.columns:
+            continue
+        c = Cx[h]
+        dalga, onceki, fiyatlar = 0, None, []
+        for t in x.t:
+            j = gun.searchsorted(t, side="right") - 1   # bildirim gunu (veya oncesi son islem gunu)
+            if j < 0:
+                continue
+            p = c.iloc[j]
+            if p != p:
+                continue
+            if onceki is None or (t - onceki).days > 90:
+                dalga += 1; fiyatlar = []
+            fiyatlar.append(p); onceki = t
+            ort = float(np.mean(fiyatlar))
+            satir.append({"hisse": h, "t": t, "g": gun[j], "dalga": dalga, "n": len(fiyatlar), "kz": p / ort - 1,
+                          "f126": F.at[gun[j], h] if gun[j] in F.index else np.nan})
+    E = pd.DataFrame(satir)
+    E["ay"] = E.t.dt.to_period("M")
+    E = E.sort_values("t").groupby(["hisse", "ay"]).head(1)
+    E = E.dropna(subset=["f126"])
+    L = ["GERI ALIM 2: SIRKETIN KENDI ALIMLARINDA KAR/ZARAR DURUMU (5 Ara 2026) — onceden sabitlenen tanim (docstring).",
+         f"Gozlem (sirket-ay basina ilk bildirim, 126g sonucu belli): {len(E)}, {E.hisse.nunique()} sirket, {E.t.min():%Y-%m}..{E.t.max():%Y-%m}", ""]
+    def oz(x, ad):
+        v = x.f126
+        if len(v) < 10:
+            return f"  {ad:34s} n {len(v)}"
+        k = v.clip(v.quantile(.05), v.quantile(.95))
+        return (f"  {ad:34s} n {len(v):5d} | 126g fazla getiri ortanca %{100 * v.median():+5.1f} ort %{100 * k.mean():+5.1f}"
+                f" (t {k.mean() / (k.std() / np.sqrt(len(k))):+.1f}) | kazanan %{100 * (v > 0).mean():.0f}")
+    kz_g = {"KZ >= 0 (alimlari karda)": E.kz >= 0, "-%20 <= KZ < 0": (E.kz < 0) & (E.kz >= -0.2), "KZ < -%20 (zararda almaya devam)": E.kz < -0.2}
+    n_g = {"n 1-2": E.n <= 2, "n 3-9": (E.n >= 3) & (E.n <= 9), "n 10+": E.n >= 10}
+    L.append("1) SIRKETIN ALIMLARINDAKI DURUM")
+    L.append(oz(E, "TUMU"))
+    for a, m in kz_g.items():
+        L.append(oz(E[m], a))
+    L.append("\n2) DALGADAKI BILDIRIM SAYISI")
+    for a, m in n_g.items():
+        L.append(oz(E[m], a))
+    L.append("\n3) IKISI BIRLIKTE (tweet'teki ornek: cok sik alim + derin zarar)")
+    for a, m in n_g.items():
+        for b, k in kz_g.items():
+            L.append(oz(E[m & k], f"{a} & {b.split(' (')[0]}"))
+    L.append("\n4) YIL YIL: KZ < -%20 ortanca vs KZ >= 0 ortanca")
+    kaz = 0; say = 0
+    for y, x in E.groupby(E.t.dt.year):
+        a = x[x.kz < -0.2].f126; b = x[x.kz >= 0].f126
+        if len(a) >= 10 and len(b) >= 10:
+            say += 1; kaz += a.median() > b.median()
+            L.append(f"  {y}: zararda %{100 * a.median():+.1f} (n {len(a)}) | karda %{100 * b.median():+.1f} (n {len(b)}) -> {'zararda iyi' if a.median() > b.median() else 'karda iyi'}")
+        else:
+            L.append(f"  {y}: yetersiz gozlem (zararda {len(a)}, karda {len(b)})")
+    kabul = say > 0 and kaz / say >= 0.75
+    L.append(f"  -> KABUL: {'SAGLANDI' if kabul else 'SAGLANMADI'} ({kaz}/{say} yil zararda devam eden alim daha iyi)")
+    txt = "\n".join(L)
+    (R / "geri_alim2_sonuc.txt").write_text(txt, encoding="utf-8")
+    print(txt)
