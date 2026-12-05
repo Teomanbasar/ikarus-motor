@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-02",
+ "guncelleme": "2026-12-05",
  "liste": [
   {
    "t": "KCHOL",
@@ -14,12 +14,12 @@
   {
    "t": "ARSAN",
    "fiyat": 3.21,
-   "tarih": null
+   "tarih": "2026-12-01"
   },
   {
    "t": "HLGYO",
    "fiyat": 3.31,
-   "tarih": null
+   "tarih": "2026-12-01"
   }
  ],
  "stop": []
