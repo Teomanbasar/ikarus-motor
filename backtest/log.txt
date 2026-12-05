@@ -1,1 +1,60 @@
-{"SOKM": {"3C": 359315591374.0, "3C_9a": 270130495716.0, "3D": 74519863637.0, "3D_9a": 54938958312.0, "3DA": -74996820485.0, "3DA_9a": -57493345772.0, "3DB": -3235752235.0, "3DB_9a": -2478971803.0, "3DC": 0.0, "3DC_9a": 0.0, "3DD": 302405369.0, "3DD_9a": 214172869.0, "3DE": -5212227918.0, "3DE_9a": -3999485410.0, "3DF": -8622531632.0, "3DF_9a": -8818671804.0, "4B": 14694093909.0, "4B_9a": 11345177157.0, "2AA": 7273415415.0, "2AA_9a": 7273415415.0, "2BA": 11727756975.0, "2BA_9a": 11727756975.0, "1AA": 19127548693.0, "1AA_9a": 19127548693.0, "1AB": 0.0, "1AB_9a": 0.0, "1BFAA": 30466386008.0, "1BFAA_9a": 30466386008.0, "4CBD": -19960817064.0, "4CBD_9a": -11152287472.0, "4CBA": 1.0, "4CBA_9a": 0.0, "2AAGAA": 56285268715.0, "2AAGAA_9a": 56285268715.0}, "BIMAS": {"3C": 951662077118.0, "3C_9a": 720477782000.0, "3D": 183841661650.0, "3D_9a": 139373515000.0, "3DA": -137767450208.0, "3DA_9a": -106064365000.0, "3DB": -17657510784.0, "3DB_9a": -13589376000.0, "3DC": 0.0, "3DC_9a": 0.0, "3DD": 3383031813.0, "3DD_9a": 2460986000.0, "3DE": -5030332317.0, "3DE_9a": -3878882000.0, "3DF": 26769400154.0, "3DF_9a": 18301878000.0, "4B": 30990591132.0, "4B_9a": 23750347000.0, "2AA": 17317746000.0, "2AA_9a": 17317746000.0, "2BA": 51634960000.0, "2BA_9a": 51634960000.0, "1AA": 6583598000.0, "1AA_9a": 6583598000.0, "1AB": 36148279000.0, "1AB_9a": 36148279000.0, "1BFAA": 115162299000.0, "1BFAA_9a": 115162299000.0, "4CBD": -17185660663.0, "4CBD_9a": -13580729000.0, "4CBA": 778109519.0, "4CBA_9a": -70281000.0, "2AAGAA": 121954016000.0, "2AAGAA_9a": 121954016000.0}, "MGROS": {"3C": 528629602278.0, "3C_9a": 398013958000.0, "3D": 125049384746.0, "3D_9a": 93769027000.0, "3DA": -106028366131.0, "3DA_9a": -81331329000.0, "3DB": -10120953731.0, "3DB_9a": -7589265000.0, "3DC": 0.0, "3DC_9a": 0.0, "3DD": 4803837884.0, "3DD_9a": 3835543000.0, "3DE": -27784031366.0, "3DE_9a": -20482650000.0, "3DF": -14080128598.0, "3DF_9a": -11798674000.0, "4B": 23920644934.0, "4B_9a": 18637315000.0, "2AA": 5458772000.0, "2AA_9a": 5458772000.0, "2BA": 34480284000.0, "2BA_9a": 34480284000.0, "1AA": 36006956000.0, "1AA_9a": 36006956000.0, "1AB": 27126000.0, "1AB_9a": 27126000.0, "1BFAA": 63238529000.0, "1BFAA_9a": 63238529000.0, "4CBD": -11130668656.0, "4CBD_9a": -9218410000.0, "4CBA": -716604925.0, "4CBA_9a": 0.0, "2AAGAA": 91989033000.0, "2AAGAA_9a": 91989033000.0}, "CRFSA": {"3C": 94795069498.0, "3C_9a": 69198501000.0, "3D": 20993606463.0, "3D_9a": 15073996000.0, "3DA": -21461865291.0, "3DA_9a": -16103314000.0, "3DB": -2826530350.0, "3DB_9a": -2154952000.0, "3DC": 0.0, "3DC_9a": 0.0, "3DD": 1541737923.0, "3DD_9a": 1356989000.0, "3DE": -7175704176.0, "3DE_9a": -5501644000.0, "3DF": -8928755432.0, "3DF_9a": -7328925000.0, "4B": 5252265242.0, "4B_9a": 3896145000.0, "2AA": 13378198000.0, "2AA_9a": 13378198000.0, "2BA": 8246118000.0, "2BA_9a": 8246118000.0, "1AA": 10592912000.0, "1AA_9a": 10592912000.0, "1AB": 0.0, "1AB_9a": 0.0, "1BFAA": 8314308000.0, "1BFAA_9a": 8314308000.0, "4CBD": 3328080115.0, "4CBD
+['BALSU.IS']: OperationalError('database is locked')
+dig 100/588 278 sn
+dig 200/588 546 sn
+dig 300/588 816 sn
+dig 400/588 1098 sn
+dig 500/588 1372 sn
+gecmis_dig: 588 yeni, dosyada 588, kalan 0
+M3 (EVDS): 2026-11 eklendi
+panel 0 A1CAP
+panel 100 BJKAS
+panel 200 ENERY
+panel 300 ISKPL
+panel 400 MPARK
+panel 500 SILVR
+panel 600 ZEDUR
+M3 (EVDS): 2026-11 eklendi
+panel 0 A1CAP
+panel 100 BIZIM
+panel 200 ENDAE
+panel 300 ISGYO
+panel 400 MOPAS
+panel 500 SEYKM
+panel 600 YYLGD
+M3 (EVDS): 2026-11 eklendi
+  ESKI (canli)   ortanca     +43% (en kotu    +43%) | en buyuk dusus ortanca %-4
+  STANDART       ortanca     +43% (en kotu    +43%) | en buyuk dusus ortanca %-4
+  ESKI (canli)   ortanca     +90% (en kotu    +84%) | en buyuk dusus ortanca %-26
+  STANDART       ortanca     +67% (en kotu    +53%) | en buyuk dusus ortanca %-33
+  ESKI (canli)   ortanca   +1734% (en kotu  +1558%) | en buyuk dusus ortanca %-20
+  STANDART       ortanca   +1495% (en kotu   +909%) | en buyuk dusus ortanca %-20
+  ESKI (canli)   ortanca     +62% (en kotu    +29%) | en buyuk dusus ortanca %-27
+  STANDART       ortanca     +41% (en kotu    +14%) | en buyuk dusus ortanca %-30
+  ESKI (canli)   ortanca   +6356% (en kotu  +4552%) | en buyuk dusus ortanca %-30
+  STANDART       ortanca   +3715% (en kotu  +2253%) | en buyuk dusus ortanca %-33
+FAVOK TANIMI TESTI (5 Ara 2026) — onceden sabitlenen tanim (docstring).
+
+Kapsam: sanayi bilanco olaylarinin %87'inde diger faaliyet verisi var.
+Eski/standart FAVOK orani: ortanca 1.01; %10'dan fazla farkli olay %59; isaret farkli (biri +, biri -) %6.9
+
+== 2015-17
+  ESKI (canli)   ortanca     +43% (en kotu    +43%) | en buyuk dusus ortanca %-4
+  STANDART       ortanca     +43% (en kotu    +43%) | en buyuk dusus ortanca %-4
+
+== 2018-20
+  ESKI (canli)   ortanca     +90% (en kotu    +84%) | en buyuk dusus ortanca %-26
+  STANDART       ortanca     +67% (en kotu    +53%) | en buyuk dusus ortanca %-33
+
+== 2021-24
+  ESKI (canli)   ortanca   +1734% (en kotu  +1558%) | en buyuk dusus ortanca %-20
+  STANDART       ortanca   +1495% (en kotu   +909%) | en buyuk dusus ortanca %-20
+
+== 2025-26
+  ESKI (canli)   ortanca     +62% (en kotu    +29%) | en buyuk dusus ortanca %-27
+  STANDART       ortanca     +41% (en kotu    +14%) | en buyuk dusus ortanca %-30
+
+== 2015-2026 TEK PARCA
+  ESKI (canli)   ortanca   +6356% (en kotu  +4552%) | en buyuk dusus ortanca %-30
+  STANDART       ortanca   +3715% (en kotu  +2253%) | en buyuk dusus ortanca %-33
+
+KABUL: tek parca standart/eski = 0.59 (>= 0.95), donemler 1.00, 0.88, 0.87, 0.87 (hepsi >= 0.90) -> RET

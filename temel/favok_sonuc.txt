@@ -1,0 +1,26 @@
+FAVOK TANIMI TESTI (5 Ara 2026) — onceden sabitlenen tanim (docstring).
+
+Kapsam: sanayi bilanco olaylarinin %87'inde diger faaliyet verisi var.
+Eski/standart FAVOK orani: ortanca 1.01; %10'dan fazla farkli olay %59; isaret farkli (biri +, biri -) %6.9
+
+== 2015-17
+  ESKI (canli)   ortanca     +43% (en kotu    +43%) | en buyuk dusus ortanca %-4
+  STANDART       ortanca     +43% (en kotu    +43%) | en buyuk dusus ortanca %-4
+
+== 2018-20
+  ESKI (canli)   ortanca     +90% (en kotu    +84%) | en buyuk dusus ortanca %-26
+  STANDART       ortanca     +67% (en kotu    +53%) | en buyuk dusus ortanca %-33
+
+== 2021-24
+  ESKI (canli)   ortanca   +1734% (en kotu  +1558%) | en buyuk dusus ortanca %-20
+  STANDART       ortanca   +1495% (en kotu   +909%) | en buyuk dusus ortanca %-20
+
+== 2025-26
+  ESKI (canli)   ortanca     +62% (en kotu    +29%) | en buyuk dusus ortanca %-27
+  STANDART       ortanca     +41% (en kotu    +14%) | en buyuk dusus ortanca %-30
+
+== 2015-2026 TEK PARCA
+  ESKI (canli)   ortanca   +6356% (en kotu  +4552%) | en buyuk dusus ortanca %-30
+  STANDART       ortanca   +3715% (en kotu  +2253%) | en buyuk dusus ortanca %-33
+
+KABUL: tek parca standart/eski = 0.59 (>= 0.95), donemler 1.00, 0.88, 0.87, 0.87 (hepsi >= 0.90) -> RET
