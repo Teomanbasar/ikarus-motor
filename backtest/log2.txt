@@ -1,60 +1,60 @@
-4CAF	  İşletme Sermayesindeki Değişiklikler	-218201636	-376833562	-313106187	-688461081
-4CAG	 Esas Faaliyet ile İlgili Oluşan Nakit (+)	1147936351	399034823	1198033419	265900982
-4CAH	  Diğer İşletme Faaliyetlerinden Nakit	-380015691	-238163055	-484362755	-196951388
-4CAI	  Sabit Sermaye Yatırımları	-1072257925	-410152769	-968155515	-547912798
-4CAJ	  Diğer Yatırım Faaliyetlerinden Nakit	102118295	13523049	90172706	74600669
-4CAK	 Yatırım Faaliyetlerinden Kaynaklanan Nakit	-970139630	-396629720	-877982809	-473312129
-4CB	Serbest Nakit Akım	-202218970	-235757952	-164312145	-404362535
-4CBA	Finansal Borçlardaki Değişim	-947435490	35660000	157580561	-152973253
-4CBB	Temettü Ödemeleri	-91469494	-110617298	-110617298	-340784497
-4CBC	Sermaye Artırımı	0	8409804	8960832	0
-4CBD	Diğer Finansman Faaliyetlerinden Nakit	2009704744	79186255	-39566994	657342401
-4CBE	Finansman Faaliyetlerden Kaynaklanan Nakit	970799760	12638761	16357101	163584651
-4CBF	Yab. Para Çev. Fark. Etk. Önc.Nak.Ve Nak. Benz. Net Artış/Azalış	768580790	-223119191	-147955044	-240777884
-4CBG	 Yab.ı Para Çevrim Fark. Nakit Ve Nakit Benz. Üzerindeki Etkisi	53862255	344517364	515130443	56518906
-4CBH	 Diğer Nakit Girişi/Çıkışı	0	0	0	0
-4CBI	Nakit ve Benzerlerindeki Değişim	822443045	121398173	367175399	-184258978
-4CBJ	Diğer Nakit ve Nakit Benzerlerindeki Artış	0	0	0	0
-4CBK	Dönem Başı Nakit Değerler	1950947616	2773390661	2773390661	3140566060
-4CBL	Dönem Sonu Nakit	2773390661	2894788834	3140566060	2956307082
-===== SISE XI_29 [(2013, 6), (2014, 3), (2014, 9), (2015, 9)]
-3C	Satış Gelirleri	2759383599	1637564359	5087051896	5389058257
-3Z	Ana Ortaklık Payları	159052927	132836874	390888014	565894650
-4B	Amortisman Giderleri	276053432	167697004	513601436	539355787
-4BA	Kıdem Tazminatı	29698683	10556362	27557402	40317226
-4BB	Finansman Giderleri	-516125942	-529702744	-1121135320	-1496675020
-4BC	Yurtiçi Satışlar	2106640216	1156444426	3752064648	4005474935
-4BD	Yurtdışı Satışlar	652743383	481119933	1614248941	1642701824
-4BE	Net Yabancı Para Pozisyonu	72611939	279239843	278380555	365323754
-4BEA	Parasal net yabancı para varlık/(yükümlülük) pozisyonu	0	34087693	196685021	232594293
-4BEB	Net YPP (Hedge Dahil)	-65973661	279239843	437903555	471835834
-4C	 İşletme Faaliyetlerinden Kaynaklanan Net Nakit	107134242	92843648	540256680	399727197
-4CA	 Düzeltme Öncesi Kar	160817849	131941290	424702880	638558278
-4CAA	 Düzeltmeler:	342399571	286952076	684239394	534927106
-4CAB	  Amortisman & İtfa Payları	276053432	167697004	513601436	539355787
-4CAC	  Karşılıklardaki Değişim	60854439	61746076	146792259	104336789
-4CAD	  Diğer Gelir/ Gider	5491700	57508996	23845699	-108765470
-4CAE	 İşletme Sermayesinde Değişikler Öncesi Faaliyet Karı (+)	503217420	418893366	1108942274	1173485384
-4CAF	  İşletme Sermayesindeki Değişiklikler	-276225263	-221024959	-304739913	-429393224
-4CAG	 Esas Faaliyet ile İlgili Oluşan Nakit (+)	226992157	197868407	804202361	744092160
-4CAH	  Diğer İşletme Faaliyetlerinden Nakit	-119857915	-105024759	-263945681	-344364963
-4CAI	  Sabit Sermaye Yatırımları	-607711311	-329927701	-831090763	-674670153
-4CAJ	  Diğer Yatırım Faaliyetlerinden Nakit	-27765447	-14666217	59630933	111383395
-4CAK	 Yatırım Faaliyetlerinden Kaynaklanan Nakit	-635476758	-344593918	-771459830	-563286758
-4CB	Serbest Nakit Akım	-528342516	-251750270	-231203150	-163559561
-4CBA	Finansal Borçlardaki Değişim	805350634	97544771	535416443	149780786
-4CBB	Temettü Ödemeleri	-84052442	-136772	-91469494	-110617298
-4CBC	Sermaye Artırımı	0	0	0	9647784
-4CBD	Diğer Finansman Faaliyetlerinden Nakit	174959605	-633245	5890084	84190821
-4CBE	Finansman Faaliyetlerden Kaynaklanan Nakit	896257797	96774754	449837033	133002093
-4CBF	Yab. Para Çev. Fark. Etk. Önc.Nak.Ve Nak. Benz. Net Artış/Azalış	367915281	-154975516	218633883	-30557468
-4CBG	 Yab.ı Para Çevrim Fark. Nakit Ve Nakit Benz. Üzerindeki Etkisi	163005409	67151686	71645091	737293608
-4CBH	 Diğer Nakit Girişi/Çıkışı	0	0	0	0
-4CBI	Nakit ve Benzerlerindeki Değişim	530920690	-87823830	290278974	706736140
-4CBJ	Diğer Nakit ve Nakit Benzerlerindeki Artış	0	0	0	0
-4CBK	Dönem Başı Nakit Değerler	1158326783	1950947616	1950947616	2773390661
-4CBL	Dönem Sonu Nakit	1689247473	1863123786	2241226590	3480126801
-===== TTKOM XI_29 [(2014, 12), (2015, 6), (2015, 12), (2016, 6)]
-3C	Satış Gelirleri	13601623000	6959881000	14522855000	7740916000
-3Z	Ana Ortaklık Payları	2007439000	361932000	907444000	655306000
-4B	Amortisman Giderleri	1952452000	1050853000	2235298000	1348515000
+  fav_get    2025+   n= 2707 | D1  +5.8 D2  +8.3 D3 +11.7 D4  +6.2 D5 +10.5 | D5-D1  +4.7 (t=+2.2) ortanca D5 +4.3 D1 -5.0
+  kaz_get    2014-17 n= 5024 | D1  +5.6 D2  +2.9 D3  +3.6 D4  +5.7 D5  +8.3 | D5-D1  +2.8 (t=+2.3) ortanca D5 +3.0 D1 -1.7
+  kaz_get    2018-20 n= 4031 | D1 +19.7 D2 +11.0 D3 +11.9 D4 +15.4 D5  +8.1 | D5-D1 -11.6 (t=-4.6) ortanca D5 +1.8 D1 +1.4
+  kaz_get    2021-24 n= 7111 | D1  +6.7 D2 +10.8 D3  +9.6 D4 +11.1 D5 +13.3 | D5-D1  +6.6 (t=+4.4) ortanca D5 +5.1 D1 -3.6
+  kaz_get    2025+   n= 2728 | D1  +5.4 D2 +13.3 D3  +2.4 D4 +12.2 D5 +10.1 | D5-D1  +4.7 (t=+2.5) ortanca D5 +3.9 D1 -3.1
+  pddd       2014-17 n= 4880 | D1  +1.3 D2  +3.4 D3  +5.0 D4  +5.3 D5 +10.4 | D5-D1  +9.2 (t=+7.7) ortanca D5 +2.8 D1 -3.8
+  pddd       2018-20 n= 3925 | D1 +11.4 D2 +15.6 D3 +15.0 D4 +18.4 D5  +9.3 | D5-D1  -2.1 (t=-0.8) ortanca D5 +2.3 D1 -3.1
+  pddd       2021-24 n= 6997 | D1 +10.1 D2  +8.4 D3 +10.6 D4  +8.0 D5 +14.1 | D5-D1  +4.1 (t=+2.2) ortanca D5 +5.1 D1 -6.1
+  pddd       2025+   n= 2712 | D1  +8.9 D2 +11.3 D3  +7.5 D4  +7.8 D5 +10.0 | D5-D1  +1.1 (t=+0.4) ortanca D5 +5.7 D1 -6.0
+  sue_nk     2014-17 n= 3328 | D1  +4.1 D2  +2.4 D3  +5.1 D4  +5.5 D5  +9.0 | D5-D1  +4.8 (t=+3.6) ortanca D5 +3.1 D1 -1.8
+  sue_nk     2018-20 n= 3838 | D1  +6.1 D2  +9.6 D3 +12.7 D4 +14.7 D5 +14.3 | D5-D1  +8.2 (t=+3.3) ortanca D5 +2.1 D1 -1.5
+  sue_nk     2021-24 n= 6412 | D1  +6.0 D2  +8.0 D3  +9.0 D4 +13.8 D5 +12.6 | D5-D1  +6.6 (t=+4.0) ortanca D5 +1.7 D1 -2.7
+  sue_nk     2025+   n= 2594 | D1  +9.1 D2  +4.9 D3  +6.7 D4 +12.4 D5 +10.9 | D5-D1  +1.7 (t=+0.7) ortanca D5 +0.1 D1 -2.1
+  satis_reel 2014-17 n= 4343 | D1  +4.1 D2  +4.3 D3  +3.8 D4  +7.2 D5  +4.9 | D5-D1  +0.8 (t=+0.6) ortanca D5 -0.1 D1 -0.9
+  satis_reel 2018-20 n= 3722 | D1 +15.3 D2  +9.9 D3 +12.9 D4  +5.5 D5 +11.2 | D5-D1  -4.0 (t=-1.5) ortanca D5 +0.2 D1 +0.9
+  satis_reel 2021-24 n= 6700 | D1  +5.0 D2  +4.5 D3 +11.2 D4 +13.8 D5 +17.7 | D5-D1 +12.7 (t=+7.3) ortanca D5 +3.4 D1 -3.5
+  satis_reel 2025+   n= 2609 | D1  +6.6 D2  +4.5 D3  +9.3 D4 +10.3 D5 +13.7 | D5-D1  +7.1 (t=+2.6) ortanca D5 -0.2 D1 -1.8
+  roe        2014-17 n= 4720 | D1  +4.8 D2  +4.8 D3  +4.7 D4  +6.0 D5  +5.7 | D5-D1  +0.9 (t=+0.7) ortanca D5 +1.1 D1 -2.8
+  roe        2018-20 n= 4029 | D1 +20.6 D2 +14.9 D3  +9.4 D4  +9.1 D5 +11.6 | D5-D1  -9.0 (t=-3.1) ortanca D5 +0.6 D1 +1.3
+  roe        2021-24 n= 7110 | D1  +9.7 D2  +9.6 D3  +9.8 D4  +9.5 D5 +12.4 | D5-D1  +2.8 (t=+1.7) ortanca D5 +1.9 D1 -2.0
+  roe        2025+   n= 2728 | D1  +9.1 D2  +7.4 D3  +7.2 D4 +10.5 D5  +9.0 | D5-D1  -0.2 (t=-0.1) ortanca D5 -0.3 D1 -3.5
+  F          2014-17 n= 3554 | D1  +3.0 D2  +4.9 D3  +7.2 D4  +3.1 D5  +7.4 | D5-D1  +4.3 (t=+3.3) ortanca D5 +1.1 D1 -1.7
+  F          2018-20 n= 3958 | D1 +17.0 D2  +9.3 D3 +11.7 D4 +14.4 D5 +10.6 | D5-D1  -6.4 (t=-2.4) ortanca D5 +0.2 D1 +1.7
+  F          2021-24 n= 6666 | D1  +8.1 D2 +10.0 D3  +7.4 D4 +13.1 D5 +12.0 | D5-D1  +3.9 (t=+2.3) ortanca D5 +1.8 D1 -3.7
+  F          2025+   n= 2679 | D1  +9.3 D2  +8.2 D3  +6.3 D4  +8.9 D5 +10.4 | D5-D1  +1.0 (t=+0.4) ortanca D5 +1.6 D1 -3.9
+
+1b) GRUP ICINDE v3 (ayni donemde grup icinde 3 dilim; 126g piyasa ortancasina gore). D3 = en iyi.
+  GYO      2014-17 n=  431 | D1  +4.9/ +1.6 D2  -0.6/ -0.5 D3  +7.0/ +3.2 | D3-D1  +2.1 (t=+0.8)
+  GYO      2018-20 n=  393 | D1  -2.5/ -7.1 D2  +6.3/ -0.6 D3  +3.8/ -0.5 | D3-D1  +6.3 (t=+1.5)
+  GYO      2021-24 n=  614 | D1  -1.3/ -3.6 D2 +12.3/ +7.4 D3 +13.0/+11.2 | D3-D1 +14.3 (t=+4.3)
+  GYO      2025+   n=  251 | D1 +13.3/ +6.9 D2  +4.6/ +1.1 D3 +15.7/+14.1 | D3-D1  +2.4 (t=+0.4)
+  GYO      hepsi   n= 1689 | D1  +1.8/ -0.3 D2  +6.5/ +1.3 D3  +9.4/ +6.1 | D3-D1  +7.6 (t=+4.2)
+  HOLDING  2014-17 n=  539 | D1  +5.4/ -1.3 D2  +2.3/ -3.1 D3  +9.5/ +3.5 | D3-D1  +4.1 (t=+1.3)
+  HOLDING  2018-20 n=  464 | D1 +11.3/ -0.6 D2  +3.2/ -2.0 D3 +17.3/ +0.5 | D3-D1  +6.0 (t=+0.9)
+  HOLDING  2021-24 n=  716 | D1 +11.4/ -2.3 D2 +16.3/ -0.2 D3 +16.1/ +5.5 | D3-D1  +4.7 (t=+1.0)
+  HOLDING  2025+   n=  258 | D1 +38.5/ +1.2 D2 +18.9/ +3.7 D3  +6.8/ +1.2 | D3-D1 -31.6 (t=-2.6)
+  HOLDING  hepsi   n= 1977 | D1 +10.5/ -1.3 D2  +9.6/ -1.8 D3 +13.3/ +3.1 | D3-D1  +2.8 (t=+1.1)
+  DIGER    2014-17 n= 3511 | D1  +0.9/ -3.9 D2  +3.8/ -0.6 D3 +10.2/ +4.4 | D3-D1  +9.3 (t=+9.0)
+  DIGER    2018-20 n= 3063 | D1 +15.3/ -1.2 D2 +13.7/ +1.7 D3 +11.6/ +2.1 | D3-D1  -3.7 (t=-1.6)
+  DIGER    2021-24 n= 5667 | D1  +6.7/ -5.7 D2  +8.7/ -1.0 D3 +14.9/ +3.7 | D3-D1  +8.2 (t=+5.7)
+  DIGER    2025+   n= 2194 | D1  +4.6/ -6.4 D2  +7.5/ -1.3 D3 +11.1/ +3.3 | D3-D1  +6.4 (t=+3.2)
+  DIGER    hepsi   n=14435 | D1  +6.2/ -4.2 D2  +7.9/ -0.3 D3 +12.6/ +3.5 | D3-D1  +6.4 (t=+7.9)
+
+2) PORTFOY (canli kurallar; AL listesinden rastgele secim 25 kosu ortancasi; her yil 100.000 TL ile sifirdan). Yillik getiri %:
+  yil    BIST100  mevduat  5 hisse  10 hisse  gunluk AL ort
+   2014       +9       +5       +5        +5            0.0
+   2015      -16       +8      -10        +2            0.8
+   2016      +11       +9      +22       +15            0.3
+   2017      +48      +12      +33       +26            0.2
+   2018      -22      +19      -26       -19            0.5
+   2019      +29      +23      +41       +32            0.4
+   2020      +27      +11      +57       +42            0.7
+   2021      +24      +19      +52       +53            0.6
+   2022     +186      +14     +135      +136            1.1
+   2023      +32      +20     +135      +137            0.5
+   2024      +29      +62      +88       +74            4.7
+   2025      +13      +54      +20       +30            7.6
+   2026       -5      +40      -19       -22            5.2
+  2014-2020: BIST100 x1.88 | mevduat x2.25 | sistem 5 hisse x2.33, 10 hisse x2.54
+  2021-2026: BIST100 x7.30 | mevduat x5.79 | sistem 5 hisse x18.29, 10 hisse x16.72
