@@ -1,55 +1,29 @@
-HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: OMD.IS"}}}
-$OMD.IS: possibly delisted; no timezone found
+M3 (EVDS): 2026-11 eklendi
+SEKTOR BAZINDA FAVOK TANIMI (5 Ara 2026) — onceden sabitlenen tanim (docstring).
+Olay: 18469, 567 sirket. Sira korelasyonu (olcu yuksek = ucuz) ile 126g fazla getiri; eski | standart.
 
-1 Failed download:
-['OMD.IS']: possibly delisted; no timezone found
-HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: SEK.IS"}}}
-$SEK.IS: possibly delisted; no timezone found
+  TUM PIYASA                   n 18469 | TUM +0.099 | +0.088 || 2014-17: +0.15|+0.13 2018-20: +0.03|+0.02 2021-24: +0.11|+0.11 2025+: +0.09|+0.08
 
-1 Failed download:
-['SEK.IS']: possibly delisted; no timezone found
-$TVB.IS: possibly delisted; no timezone found
-$YKB.IS: possibly delisted; no timezone found
+  Process Industries           n  2509 | TUM +0.093 | +0.104 || 2014-17: +0.17|+0.19 2018-20: +0.13|+0.13 2021-24: -0.00|+0.02 2025+: +0.08|+0.06
+  HOLDING                      n  2117 | TUM +0.048 | +0.022 || 2014-17: +0.14|+0.04 2018-20: -0.01|-0.07 2021-24: +0.08|+0.09 2025+: -0.09|-0.05
+  Producer Manufacturing       n  1841 | TUM +0.129 | +0.147 || 2014-17: +0.11|+0.08 2018-20: +0.11|+0.16 2021-24: +0.13|+0.15 2025+: +0.04|+0.10
+  GYO                          n  1742 | TUM +0.107 | +0.099 || 2014-17: +0.04|+0.05 2018-20: -0.05|-0.04 2021-24: +0.21|+0.20 2025+: +0.13|+0.08
+  Non-Energy Minerals          n  1708 | TUM +0.040 | +0.070 || 2014-17: +0.10|+0.10 2018-20: -0.05|-0.04 2021-24: +0.04|+0.09 2025+: +0.08|+0.13
+  Consumer Non-Durables        n  1671 | TUM +0.143 | +0.126 || 2014-17: +0.18|+0.18 2018-20: -0.02|-0.03 2021-24: +0.25|+0.23 2025+: +0.03|+0.01
+  Consumer Services            n   972 | TUM +0.142 | +0.092 || 2014-17: +0.03|+0.02 2018-20: +0.15|+0.11 2021-24: +0.19|+0.12 2025+: +0.27|+0.21
+  Consumer Durables            n   829 | TUM +0.104 | +0.093 || 2014-17: +0.23|+0.23 2018-20: -0.07|-0.02 2021-24: +0.13|+0.07 2025+: +0.14|+0.07
+  Utilities                    n   752 | TUM +0.083 | +0.074 || 2014-17: +0.14|+0.14 2018-20: -0.03|-0.01 2021-24: +0.03|-0.00 2025+: +0.35|+0.34
+  Finance                      n   654 | TUM +0.083 | +0.110 || 2014-17: +0.13|+0.11 2018-20: +0.19|+0.18 2021-24: +0.01|+0.05 2025+: +0.12|+0.14
+  Distribution Services        n   579 | TUM +0.172 | +0.167 || 2014-17: +0.27|+0.26 2018-20: +0.11|+0.15 2021-24: +0.13|+0.12 2025+: +0.14|+0.10
+  Retail Trade                 n   482 | TUM +0.146 | +0.142 || 2014-17: +0.13|+0.02 2018-20: -0.04|+0.01 2021-24: +0.20|+0.22 2025+: +0.14|-0.19
+  Technology Services          n   423 | TUM +0.189 | +0.184 || 2014-17: +0.29|+0.24 2018-20: +0.07|+0.02 2021-24: +0.15|+0.17 2025+: +0.34|+0.32
+  Transportation               n   364 | TUM -0.056 | -0.038 || 2014-17: +0.09|+0.04 2018-20: +0.05|+0.05 2021-24: -0.19|-0.16 2025+: +0.09|+0.06
+  Industrial Services          n   321 | TUM +0.142 | +0.069 || 2014-17: +0.21|+0.15 2018-20: -0.10|-0.17 2021-24: +0.26|+0.22 2025+: +0.16|-0.03
+  Electronic Technology        n   311 | TUM +0.082 | +0.031 || 2014-17: +0.01|+0.07 2018-20: +0.06|+0.12 2021-24: +0.17|-0.03 2025+: +0.14|+0.17
+  Commercial Services          n   270 | TUM +0.097 | +0.102 || 2014-17: +0.28|+0.26 2018-20: -0.00|-0.02 2021-24: +0.05|+0.07 2025+: +0.18|+0.20
+  ARACI KURUM                  n   228 | TUM +0.152 | +0.160 || 2014-17: +0.41|+0.25 2018-20: -0.11|-0.14 2021-24: +0.21|+0.28 2025+: +0.17|+0.15
+  Health Technology            n   227 | TUM +0.073 | -0.049 || 2014-17: +0.30|-0.15 2018-20: -0.16|-0.09 2021-24: +0.18|+0.07 2025+: -0.34|-0.33
+  Communications               n   147 | TUM +0.001 | -0.039 || 2014-17: +0.02|+0.09 2018-20: -0.38|-0.39 2021-24: +0.31|+0.31 2025+:   n<30        
+  Miscellaneous                n   138 | TUM -0.043 | -0.057 || 2014-17: +0.01|-0.06 2018-20: -0.61|-0.67 2021-24: +0.04|+0.08 2025+:   n<30        
 
-2 Failed downloads:
-['TVB.IS', 'YKB.IS']: possibly delisted; no timezone found
-$SEK.IS: possibly delisted; no timezone found
-$TVB.IS: possibly delisted; no timezone found
-$YKB.IS: possibly delisted; no timezone found
-$OMD.IS: possibly delisted; no timezone found
-
-4 Failed downloads:
-['SEK.IS', 'TVB.IS', 'YKB.IS', 'OMD.IS']: possibly delisted; no timezone found
-GERI ALIM 2: SIRKETIN KENDI ALIMLARINDA KAR/ZARAR DURUMU (5 Ara 2026) — onceden sabitlenen tanim (docstring).
-Gozlem (sirket-ay basina ilk bildirim, 126g sonucu belli): 1550, 224 sirket, 2021-01..2026-06
-
-1) SIRKETIN ALIMLARINDAKI DURUM
-  TUMU                               n  1550 | 126g fazla getiri ortanca % +5.3 ort %+14.0 (t +13.4) | kazanan %56
-  KZ >= 0 (alimlari karda)           n  1128 | 126g fazla getiri ortanca % +5.8 ort %+14.4 (t +11.8) | kazanan %56
-  -%20 <= KZ < 0                     n   386 | 126g fazla getiri ortanca % +3.0 ort %+11.5 (t +5.7) | kazanan %54
-  KZ < -%20 (zararda almaya devam)   n    36 | 126g fazla getiri ortanca %+11.2 ort %+24.9 (t +2.8) | kazanan %58
-
-2) DALGADAKI BILDIRIM SAYISI
-  n 1-2                              n   615 | 126g fazla getiri ortanca % +4.3 ort % +9.7 (t +6.6) | kazanan %55
-  n 3-9                              n   322 | 126g fazla getiri ortanca % +6.6 ort %+15.1 (t +6.1) | kazanan %57
-  n 10+                              n   613 | 126g fazla getiri ortanca % +7.0 ort %+18.3 (t +10.2) | kazanan %55
-
-3) IKISI BIRLIKTE (tweet'teki ornek: cok sik alim + derin zarar)
-  n 1-2 & KZ >= 0                    n   575 | 126g fazla getiri ortanca % +4.4 ort %+10.2 (t +6.6) | kazanan %55
-  n 1-2 & -%20 <= KZ < 0             n    39 | 126g fazla getiri ortanca % +0.5 ort % +3.7 (t +0.7) | kazanan %54
-  n 1-2 & KZ < -%20                  n 1
-  n 3-9 & KZ >= 0                    n   171 | 126g fazla getiri ortanca % +3.4 ort %+11.2 (t +3.9) | kazanan %54
-  n 3-9 & -%20 <= KZ < 0             n   141 | 126g fazla getiri ortanca % +9.0 ort %+17.2 (t +4.5) | kazanan %61
-  n 3-9 & KZ < -%20                  n    10 | 126g fazla getiri ortanca %-12.3 ort %+17.4 (t +0.9) | kazanan %40
-  n 10+ & KZ >= 0                    n   382 | 126g fazla getiri ortanca %+10.9 ort %+22.2 (t +9.3) | kazanan %59
-  n 10+ & -%20 <= KZ < 0             n   206 | 126g fazla getiri ortanca % -0.9 ort % +9.8 (t +3.7) | kazanan %49
-  n 10+ & KZ < -%20                  n    25 | 126g fazla getiri ortanca %+25.1 ort %+28.3 (t +2.9) | kazanan %64
-
-4) YIL YIL: KZ < -%20 ortanca vs KZ >= 0 ortanca
-  2021: yetersiz gozlem (zararda 1, karda 62)
-  2022: yetersiz gozlem (zararda 0, karda 150)
-  2023: yetersiz gozlem (zararda 9, karda 299)
-  2024: yetersiz gozlem (zararda 9, karda 209)
-  2025: zararda %+64.8 (n 11) | karda %+4.3 (n 310) -> zararda iyi
-  2026: yetersiz gozlem (zararda 6, karda 98)
-  -> KABUL: SAGLANDI (1/1 yil zararda devam eden alim daha iyi)
+KABUL: standarda gecis onerilen sektorler: YOK
