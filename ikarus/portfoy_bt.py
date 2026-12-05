@@ -132,7 +132,7 @@ def panel(ham: dict | None = None):
 
 def sim(idx, C, S, PC, VR, TK, N=10, faizli=True, sadece_cift=False, iz=None, karal=80, iz_vol=None, agirlik=None, sert=False, sira=None, al_set=None,
         ek_stop=None, alim_kontrol=False, p5_oncelik=False, haric=None, geri_gir=None, slot_tut=False, bekle_max=120,
-        iz_geri=False, boyut=None, grup=None, grup_max=None, taban_kilit=False):
+        iz_geri=False, boyut=None, grup=None, grup_max=None, taban_kilit=False, max_gun=None):
     """geri_gir(i, j, p, cikis_fiyat, cikis_gun, gun) -> True: ek_stop ile satilan hisse 'duzeltince' yeniden alinir (oncelikli).
     slot_tut=True: stoplanan hissenin yeri en fazla bekle_max gun nakitte bekler (yerine baska hisse alinmaz)."""
     """iz=(aktif, geri): fiyat girisin aktif kadar ustune ciktiktan sonra, girişten beri gorulen en yuksek
@@ -204,6 +204,8 @@ def sim(idx, C, S, PC, VR, TK, N=10, faizli=True, sadece_cift=False, iz=None, ka
             gf = poz[t][1]
             if PCv[i, j] >= kv[i]:
                 bek_sat.append((t, "pahali (kar al)"))
+            elif max_gun is not None and (gun - poz[t][2]).days >= max_gun:
+                bek_sat.append((t, "zaman doldu"))   # 5 Ara: azami tutma suresi (takvim gunu)
             elif VRv[i, j] < 0:
                 bek_sat.append((t, "bilanco bozuldu"))
             elif iz and not np.isnan(p) and tepe[t] >= gf * (1 + iz[0]) and p <= tepe[t] * (1 - iz[1]):
@@ -3109,4 +3111,132 @@ def gercekcilik_test():
         L.append("")
     txt = "\n".join(L)
     (R / "gercekcilik_sonuc.txt").write_text(txt, encoding="utf-8")
+    print(txt)
+
+
+def dagilim_test():
+    """5 Ara (Teoman: 1) en iyi kosulda ne kadar, 2) islem suresi kisalirsa 1-2 ayda ne kadar, 3) guvenli/potansiyel ayrimi).
+    Canli kural, 5 hisse, uzun veri.
+    1) 30 rastgele kosunun en kotu / ortanca / en iyisi; en buyuk tek islemler. Ust sinir (bilgi): her alimda AL listesinden
+       sonradan en cok kazandiran secilse (gecmisi bilerek) - gercekte mumkun degil.
+    2) Azami tutma 60 ve 90 takvim gunu (sonra satilir, yerine yeni AL) - aylik ortalama getiri.
+    3) RISK ETIKETI (ONCEDEN SABITLENEN): AL'a giris olayinda
+         GUVENLI = son 60g oynaklik alt 1/3 VE piyasa degeri ust 1/2 VE (net nakit ya da net borc/FAVOK < 2)
+         RISKLI (potansiyel) = son 60g oynaklik ust 1/3 VE piyasa degeri alt 1/2
+         ORTA = digerleri.
+       Sonuc 126 islem gunu: getiri dagilimi, en buyuk dusus, +%50 ustu ve -%30 alti olma orani.
+       KABUL (etiket risk bilgisi olarak gecerli): her donemde (2014-20, 2021-24, 2025+) GUVENLI'nin en buyuk dusus ortancasi
+       ve -%30 alti orani RISKLI'dan dusuk VE RISKLI'nin +%50 ustu orani GUVENLI'den yuksek."""
+    global UZUN
+    from . import firsat_bt as FB
+    from . import temel as _T
+    UZUN = True
+    EKSTRA.clear()
+    ham = {}
+    idx, C, S, PC, VR, TK, xu, m3 = panel(ham)
+    G = _T.gecmis_birlesik()
+    O = B.olaylar(G, m3)
+    px = D.prices(sorted(O["t"].unique()), start="2013-01-01")
+    FB.HAM_DONDUR = True
+    A = FB.puanlar(O, px)
+    FB.HAM_DONDUR = False
+    UZUN = False
+    def stop_x(x):
+        return lambda i, j, p, gf, gt, gun: f"STOP zarar {int(100 * x)}" if p <= gf * (1 - x) else None
+    CANLI = {"ek_stop": stop_x(0.20), "geri_gir": lambda i, j, p, cp, cg, gun: p >= cp * 1.10, "slot_tut": True}
+    donemler = [("2018-20", "2018-01-01", "2020-12-31"), ("2021-24", "2021-01-01", "2024-12-31"), ("2025-26", "2025-01-01", "2026-12-31"),
+                ("2015-2026 TEK PARCA", "2015-01-01", "2026-12-31")]
+    L = ["DAGILIM / KISA TUTMA / RISK ETIKETI (5 Ara 2026). Canli kural, 5 hisse.", ""]
+    rng = np.random.default_rng(121)
+    L.append("1-2) KOSU DAGILIMI (30 kosu) ve AZAMI TUTMA SURESI. Aylik = toplam getirinin aya bolunmus bilesik hali.")
+    tum_T = []
+    for ad_d, b0, b1 in donemler:
+        m = (idx >= b0) & (idx <= b1)
+        ay = max(1.0, (idx[m][-1] - idx[m][0]).days / 30.44)
+        U = [rng.random(C[m].shape) for _ in range(30)]
+        L.append(f"== {ad_d} ({ay:.0f} ay)")
+        for ad, mg in (("CANLI (sure siniri yok)", None), ("en fazla 90 gun tut", 90), ("en fazla 60 gun tut", 60)):
+            v, sure = [], []
+            for u in U:
+                e, T, _ = sim(idx[m], C[m], S[m], PC[m], VR[m], TK[m], N=5, iz=(0.20, 0.15), karal=90, sira=u, max_gun=mg, **CANLI)
+                v.append(e["deger"].iloc[-1] / BAS)
+                if len(T):
+                    sure.append(float((pd.to_datetime(T.cikis) - pd.to_datetime(T.giris)).dt.days.median()))
+                    if mg is None and ad_d != "2015-2026 TEK PARCA":
+                        tum_T.append(T)
+            v = np.array(v)
+            aylik = lambda x: 100 * (x ** (1 / ay) - 1)
+            L.append(f"  {ad:26s} en kotu x{v.min():7.2f} | ortanca x{np.median(v):7.2f} | EN IYI x{v.max():7.2f} || aylik ortanca %{aylik(np.median(v)):.1f}"
+                     f" (en kotu %{aylik(v.min()):.1f}, en iyi %{aylik(v.max()):.1f}) | islem suresi ortanca {np.median(sure) if sure else float('nan'):.0f} gun")
+            print(L[-1])
+        L.append("")
+    if tum_T:
+        TT = pd.concat(tum_T).drop_duplicates(subset=["t", "giris"])
+        TT["gun"] = (pd.to_datetime(TT.cikis) - pd.to_datetime(TT.giris)).dt.days
+        L.append(f"ISLEMLER (canli, tekil {len(TT)}): ortalama %{TT.getiri.mean():.1f}, ortanca %{TT.getiri.median():.1f}, kazanan %{100 * (TT.getiri > 0).mean():.0f}, ortanca sure {TT.gun.median():.0f} gun")
+        L.append("  en buyuk 10 islem: " + ", ".join(f"{r.t} {pd.Timestamp(r.giris):%Y-%m} %{r.getiri:+.0f} ({r.gun}g)" for r in TT.sort_values("getiri", ascending=False).head(10).itertuples()))
+        L.append("  getiri dagilimi: " + ", ".join(f"{a}: %{100 * ((TT.getiri > lo) & (TT.getiri <= hi)).mean():.0f}" for a, lo, hi in
+                                                   (("< -20", -1e9, -20), ("-20..0", -20, 0), ("0..20", 0, 20), ("20..50", 20, 50), ("50..100", 50, 100), ("> 100", 100, 1e9))))
+        L.append("")
+    # 3) risk etiketi
+    cols = list(C.columns)
+    ret = C.pct_change(fill_method=None)
+    VOL60 = ret.rolling(60, min_periods=40).std()
+    Sv = S.values
+    al = np.isin(Sv, ["AL cift tik", "AL tek tik"])
+    onc = np.vstack([np.zeros((1, al.shape[1]), bool), al[:-1]])
+    ii, jj = np.nonzero(al & ~onc)
+    A = A.copy(); A["giris"] = pd.to_datetime(A["giris"])
+    num = lambda c: pd.to_numeric(A[c], errors="coerce") if c in A else pd.Series(np.nan, index=A.index)
+    A["mcap"] = num("pddd") * num("oz")
+    A["borc"] = num("netborc") / num("favok_ttm").where(num("favok_ttm") > 0)
+    A["netnakit"] = num("netborc") < 0
+    Ag = {t: g.sort_values("giris") for t, g in A.groupby("t")}
+    rows = []
+    Cv = C.values
+    for i, j in zip(ii, jj):
+        if i + 127 >= len(idx):
+            continue
+        t = cols[j]; g = Ag.get(t)
+        if g is None:
+            continue
+        k = g.giris.searchsorted(idx[i], side="right") - 1
+        if k < 0:
+            continue
+        e = g.iloc[k]
+        p0 = Cv[i + 1, j]
+        yol = Cv[i + 1:i + 128, j]
+        if not (p0 > 0) or np.isnan(yol).all():
+            continue
+        yol = pd.Series(yol).ffill().values
+        rows.append({"t": t, "g": idx[i], "vol": VOL60.iat[i, j], "mcap": e.mcap, "borc": e.borc, "netnakit": e.netnakit,
+                     "r": yol[-1] / p0 - 1, "dd": float((yol / np.maximum.accumulate(np.concatenate([[p0], yol]))[1:] - 1).min())})
+    R_ = pd.DataFrame(rows).dropna(subset=["vol", "mcap"])
+    R_["ay"] = R_.g.dt.to_period("Q")
+    R_["vr"] = R_.groupby("ay").vol.rank(pct=True)
+    R_["mr"] = R_.groupby("ay").mcap.rank(pct=True)
+    saglam = R_.netnakit.fillna(False) | (R_.borc < 2)
+    R_["etiket"] = np.where((R_.vr <= 1 / 3) & (R_.mr > 0.5) & saglam, "GUVENLI",
+                            np.where((R_.vr > 2 / 3) & (R_.mr <= 0.5), "RISKLI", "ORTA"))
+    R_["per"] = pd.cut(R_.g.dt.year, [2013, 2020, 2024, 2030], labels=["2014-20", "2021-24", "2025+"])
+    L.append(f"3) RISK ETIKETI: AL'a giris olayi {len(R_)} (126 gun sonucu belli). Etiket dagilimi: " + ", ".join(f"{k} %{100 * v:.0f}" for k, v in R_.etiket.value_counts(normalize=True).items()))
+    ok = []
+    for p_, x in R_.groupby("per", observed=True):
+        L.append(f"  -- {p_}")
+        st = {}
+        for et in ("GUVENLI", "ORTA", "RISKLI"):
+            y = x[x.etiket == et]
+            if len(y) < 15:
+                L.append(f"    {et:8s} n {len(y)}"); continue
+            st[et] = (y.dd.median(), (y.r <= -0.3).mean(), (y.r >= 0.5).mean())
+            L.append(f"    {et:8s} n {len(y):4d} | 6 ay getiri ortanca %{100 * y.r.median():+5.1f} ort %{100 * y.r.clip(-1, 3).mean():+5.1f}"
+                     f" | en buyuk dusus ortanca %{100 * y.dd.median():.0f} | -%30 alti %{100 * (y.r <= -0.3).mean():.0f} | +%50 ustu %{100 * (y.r >= 0.5).mean():.0f}")
+        if "GUVENLI" in st and "RISKLI" in st:
+            gv, rs = st["GUVENLI"], st["RISKLI"]
+            ok.append(gv[0] > rs[0] and gv[1] < rs[1] and rs[2] > gv[2])
+        else:
+            ok.append(False)
+    L.append(f"  -> KABUL (etiket risk bilgisi olarak gecerli): {'SAGLANDI' if all(ok) else 'SAGLANMADI'} ({sum(ok)}/{len(ok)} donem)")
+    txt = "\n".join(L)
+    (R / "dagilim_sonuc.txt").write_text(txt, encoding="utf-8")
     print(txt)
