@@ -1,60 +1,60 @@
-panel 0 A1CAP
-panel 100 BIZIM
-panel 200 ENDAE
-panel 300 ISGYO
-panel 400 MOPAS
-panel 500 SEYKM
-panel 600 YYLGD
-  CANLI (sure siniri yok)    en kotu x   1.74 | ortanca x   1.84 | EN IYI x   2.03 || aylik ortanca %1.7 (en kotu %1.6, en iyi %2.0) | islem suresi ortanca 66 gun
-  en fazla 90 gun tut        en kotu x   1.53 | ortanca x   1.63 | EN IYI x   1.72 || aylik ortanca %1.4 (en kotu %1.2, en iyi %1.5) | islem suresi ortanca 66 gun
-  en fazla 60 gun tut        en kotu x   1.55 | ortanca x   1.65 | EN IYI x   1.70 || aylik ortanca %1.4 (en kotu %1.2, en iyi %1.5) | islem suresi ortanca 61 gun
-  CANLI (sure siniri yok)    en kotu x  11.90 | ortanca x  18.38 | EN IYI x  23.40 || aylik ortanca %6.3 (en kotu %5.3, en iyi %6.8) | islem suresi ortanca 84 gun
-  en fazla 90 gun tut        en kotu x   9.69 | ortanca x  11.53 | EN IYI x  15.46 || aylik ortanca %5.2 (en kotu %4.9, en iyi %5.9) | islem suresi ortanca 83 gun
-  en fazla 60 gun tut        en kotu x  10.97 | ortanca x  15.49 | EN IYI x  20.34 || aylik ortanca %5.9 (en kotu %5.1, en iyi %6.5) | islem suresi ortanca 61 gun
-  CANLI (sure siniri yok)    en kotu x   1.12 | ortanca x   1.57 | EN IYI x   2.36 || aylik ortanca %2.0 (en kotu %0.5, en iyi %3.8) | islem suresi ortanca 77 gun
-  en fazla 90 gun tut        en kotu x   0.73 | ortanca x   1.36 | EN IYI x   2.14 || aylik ortanca %1.3 (en kotu %-1.4, en iyi %3.4) | islem suresi ortanca 71 gun
-  en fazla 60 gun tut        en kotu x   0.76 | ortanca x   1.12 | EN IYI x   1.39 || aylik ortanca %0.5 (en kotu %-1.2, en iyi %1.4) | islem suresi ortanca 62 gun
-  CANLI (sure siniri yok)    en kotu x  45.29 | ortanca x  63.16 | EN IYI x 137.80 || aylik ortanca %2.9 (en kotu %2.7, en iyi %3.5) | islem suresi ortanca 74 gun
-  en fazla 90 gun tut        en kotu x  21.30 | ortanca x  35.01 | EN IYI x  47.72 || aylik ortanca %2.5 (en kotu %2.2, en iyi %2.7) | islem suresi ortanca 74 gun
-  en fazla 60 gun tut        en kotu x  28.98 | ortanca x  41.26 | EN IYI x  59.72 || aylik ortanca %2.6 (en kotu %2.4, en iyi %2.9) | islem suresi ortanca 61 gun
-DAGILIM / KISA TUTMA / RISK ETIKETI (5 Ara 2026). Canli kural, 5 hisse.
-
-1-2) KOSU DAGILIMI (30 kosu) ve AZAMI TUTMA SURESI. Aylik = toplam getirinin aya bolunmus bilesik hali.
-== 2018-20 (36 ay)
-  CANLI (sure siniri yok)    en kotu x   1.74 | ortanca x   1.84 | EN IYI x   2.03 || aylik ortanca %1.7 (en kotu %1.6, en iyi %2.0) | islem suresi ortanca 66 gun
-  en fazla 90 gun tut        en kotu x   1.53 | ortanca x   1.63 | EN IYI x   1.72 || aylik ortanca %1.4 (en kotu %1.2, en iyi %1.5) | islem suresi ortanca 66 gun
-  en fazla 60 gun tut        en kotu x   1.55 | ortanca x   1.65 | EN IYI x   1.70 || aylik ortanca %1.4 (en kotu %1.2, en iyi %1.5) | islem suresi ortanca 61 gun
-
-== 2021-24 (48 ay)
-  CANLI (sure siniri yok)    en kotu x  11.90 | ortanca x  18.38 | EN IYI x  23.40 || aylik ortanca %6.3 (en kotu %5.3, en iyi %6.8) | islem suresi ortanca 84 gun
-  en fazla 90 gun tut        en kotu x   9.69 | ortanca x  11.53 | EN IYI x  15.46 || aylik ortanca %5.2 (en kotu %4.9, en iyi %5.9) | islem suresi ortanca 83 gun
-  en fazla 60 gun tut        en kotu x  10.97 | ortanca x  15.49 | EN IYI x  20.34 || aylik ortanca %5.9 (en kotu %5.1, en iyi %6.5) | islem suresi ortanca 61 gun
-
-== 2025-26 (23 ay)
-  CANLI (sure siniri yok)    en kotu x   1.12 | ortanca x   1.57 | EN IYI x   2.36 || aylik ortanca %2.0 (en kotu %0.5, en iyi %3.8) | islem suresi ortanca 77 gun
-  en fazla 90 gun tut        en kotu x   0.73 | ortanca x   1.36 | EN IYI x   2.14 || aylik ortanca %1.3 (en kotu %-1.4, en iyi %3.4) | islem suresi ortanca 71 gun
-  en fazla 60 gun tut        en kotu x   0.76 | ortanca x   1.12 | EN IYI x   1.39 || aylik ortanca %0.5 (en kotu %-1.2, en iyi %1.4) | islem suresi ortanca 62 gun
-
-== 2015-2026 TEK PARCA (143 ay)
-  CANLI (sure siniri yok)    en kotu x  45.29 | ortanca x  63.16 | EN IYI x 137.80 || aylik ortanca %2.9 (en kotu %2.7, en iyi %3.5) | islem suresi ortanca 74 gun
-  en fazla 90 gun tut        en kotu x  21.30 | ortanca x  35.01 | EN IYI x  47.72 || aylik ortanca %2.5 (en kotu %2.2, en iyi %2.7) | islem suresi ortanca 74 gun
-  en fazla 60 gun tut        en kotu x  28.98 | ortanca x  41.26 | EN IYI x  59.72 || aylik ortanca %2.6 (en kotu %2.4, en iyi %2.9) | islem suresi ortanca 61 gun
-
-ISLEMLER (canli, tekil 375): ortalama %13.1, ortanca %9.0, kazanan %63, ortanca sure 68 gun
-  en buyuk 10 islem: AKFGY 2022-07 %+130 (144g), NTHOL 2023-04 %+108 (149g), MAVI 2022-03 %+107 (143g), DZGYO 2022-07 %+97 (137g), LKMNH 2023-07 %+92 (108g), ALVES 2025-12 %+89 (44g), INDES 2020-04 %+87 (154g), LRSHO 2025-01 %+83 (117g), AKENR 2024-01 %+80 (63g), AVGYO 2023-04 %+80 (63g)
-  getiri dagilimi: < -20: %16, -20..0: %21, 0..20: %26, 20..50: %27, 50..100: %10, > 100: %1
-
-3) RISK ETIKETI: AL'a giris olayi 920 (126 gun sonucu belli). Etiket dagilimi: ORTA %61, RISKLI %22, GUVENLI %18
-  -- 2014-20
-    GUVENLI  n 11
-    ORTA     n   75 | 6 ay getiri ortanca % +7.3 ort %+12.4 | en buyuk dusus ortanca %-22 | -%30 alti %3 | +%50 ustu %9
-    RISKLI   n   22 | 6 ay getiri ortanca % +1.2 ort % +9.5 | en buyuk dusus ortanca %-27 | -%30 alti %9 | +%50 ustu %14
-  -- 2021-24
-    GUVENLI  n   75 | 6 ay getiri ortanca % +4.9 ort %+19.4 | en buyuk dusus ortanca %-25 | -%30 alti %7 | +%50 ustu %20
-    ORTA     n  223 | 6 ay getiri ortanca %+18.0 ort %+34.7 | en buyuk dusus ortanca %-26 | -%30 alti %2 | +%50 ustu %28
-    RISKLI   n   80 | 6 ay getiri ortanca %+16.0 ort %+34.7 | en buyuk dusus ortanca %-23 | -%30 alti %2 | +%50 ustu %24
-  -- 2025+
-    GUVENLI  n   75 | 6 ay getiri ortanca %+16.1 ort %+22.6 | en buyuk dusus ortanca %-19 | -%30 alti %0 | +%50 ustu %12
-    ORTA     n  260 | 6 ay getiri ortanca % +8.6 ort %+18.9 | en buyuk dusus ortanca %-24 | -%30 alti %6 | +%50 ustu %15
-    RISKLI   n   99 | 6 ay getiri ortanca %+15.7 ort %+31.1 | en buyuk dusus ortanca %-24 | -%30 alti %5 | +%50 ustu %23
-  -> KABUL (etiket risk bilgisi olarak gecerli): SAGLANMADI (1/3 donem)
+4CAF	  İşletme Sermayesindeki Değişiklikler	-218201636	-376833562	-313106187	-688461081
+4CAG	 Esas Faaliyet ile İlgili Oluşan Nakit (+)	1147936351	399034823	1198033419	265900982
+4CAH	  Diğer İşletme Faaliyetlerinden Nakit	-380015691	-238163055	-484362755	-196951388
+4CAI	  Sabit Sermaye Yatırımları	-1072257925	-410152769	-968155515	-547912798
+4CAJ	  Diğer Yatırım Faaliyetlerinden Nakit	102118295	13523049	90172706	74600669
+4CAK	 Yatırım Faaliyetlerinden Kaynaklanan Nakit	-970139630	-396629720	-877982809	-473312129
+4CB	Serbest Nakit Akım	-202218970	-235757952	-164312145	-404362535
+4CBA	Finansal Borçlardaki Değişim	-947435490	35660000	157580561	-152973253
+4CBB	Temettü Ödemeleri	-91469494	-110617298	-110617298	-340784497
+4CBC	Sermaye Artırımı	0	8409804	8960832	0
+4CBD	Diğer Finansman Faaliyetlerinden Nakit	2009704744	79186255	-39566994	657342401
+4CBE	Finansman Faaliyetlerden Kaynaklanan Nakit	970799760	12638761	16357101	163584651
+4CBF	Yab. Para Çev. Fark. Etk. Önc.Nak.Ve Nak. Benz. Net Artış/Azalış	768580790	-223119191	-147955044	-240777884
+4CBG	 Yab.ı Para Çevrim Fark. Nakit Ve Nakit Benz. Üzerindeki Etkisi	53862255	344517364	515130443	56518906
+4CBH	 Diğer Nakit Girişi/Çıkışı	0	0	0	0
+4CBI	Nakit ve Benzerlerindeki Değişim	822443045	121398173	367175399	-184258978
+4CBJ	Diğer Nakit ve Nakit Benzerlerindeki Artış	0	0	0	0
+4CBK	Dönem Başı Nakit Değerler	1950947616	2773390661	2773390661	3140566060
+4CBL	Dönem Sonu Nakit	2773390661	2894788834	3140566060	2956307082
+===== SISE XI_29 [(2013, 6), (2014, 3), (2014, 9), (2015, 9)]
+3C	Satış Gelirleri	2759383599	1637564359	5087051896	5389058257
+3Z	Ana Ortaklık Payları	159052927	132836874	390888014	565894650
+4B	Amortisman Giderleri	276053432	167697004	513601436	539355787
+4BA	Kıdem Tazminatı	29698683	10556362	27557402	40317226
+4BB	Finansman Giderleri	-516125942	-529702744	-1121135320	-1496675020
+4BC	Yurtiçi Satışlar	2106640216	1156444426	3752064648	4005474935
+4BD	Yurtdışı Satışlar	652743383	481119933	1614248941	1642701824
+4BE	Net Yabancı Para Pozisyonu	72611939	279239843	278380555	365323754
+4BEA	Parasal net yabancı para varlık/(yükümlülük) pozisyonu	0	34087693	196685021	232594293
+4BEB	Net YPP (Hedge Dahil)	-65973661	279239843	437903555	471835834
+4C	 İşletme Faaliyetlerinden Kaynaklanan Net Nakit	107134242	92843648	540256680	399727197
+4CA	 Düzeltme Öncesi Kar	160817849	131941290	424702880	638558278
+4CAA	 Düzeltmeler:	342399571	286952076	684239394	534927106
+4CAB	  Amortisman & İtfa Payları	276053432	167697004	513601436	539355787
+4CAC	  Karşılıklardaki Değişim	60854439	61746076	146792259	104336789
+4CAD	  Diğer Gelir/ Gider	5491700	57508996	23845699	-108765470
+4CAE	 İşletme Sermayesinde Değişikler Öncesi Faaliyet Karı (+)	503217420	418893366	1108942274	1173485384
+4CAF	  İşletme Sermayesindeki Değişiklikler	-276225263	-221024959	-304739913	-429393224
+4CAG	 Esas Faaliyet ile İlgili Oluşan Nakit (+)	226992157	197868407	804202361	744092160
+4CAH	  Diğer İşletme Faaliyetlerinden Nakit	-119857915	-105024759	-263945681	-344364963
+4CAI	  Sabit Sermaye Yatırımları	-607711311	-329927701	-831090763	-674670153
+4CAJ	  Diğer Yatırım Faaliyetlerinden Nakit	-27765447	-14666217	59630933	111383395
+4CAK	 Yatırım Faaliyetlerinden Kaynaklanan Nakit	-635476758	-344593918	-771459830	-563286758
+4CB	Serbest Nakit Akım	-528342516	-251750270	-231203150	-163559561
+4CBA	Finansal Borçlardaki Değişim	805350634	97544771	535416443	149780786
+4CBB	Temettü Ödemeleri	-84052442	-136772	-91469494	-110617298
+4CBC	Sermaye Artırımı	0	0	0	9647784
+4CBD	Diğer Finansman Faaliyetlerinden Nakit	174959605	-633245	5890084	84190821
+4CBE	Finansman Faaliyetlerden Kaynaklanan Nakit	896257797	96774754	449837033	133002093
+4CBF	Yab. Para Çev. Fark. Etk. Önc.Nak.Ve Nak. Benz. Net Artış/Azalış	367915281	-154975516	218633883	-30557468
+4CBG	 Yab.ı Para Çevrim Fark. Nakit Ve Nakit Benz. Üzerindeki Etkisi	163005409	67151686	71645091	737293608
+4CBH	 Diğer Nakit Girişi/Çıkışı	0	0	0	0
+4CBI	Nakit ve Benzerlerindeki Değişim	530920690	-87823830	290278974	706736140
+4CBJ	Diğer Nakit ve Nakit Benzerlerindeki Artış	0	0	0	0
+4CBK	Dönem Başı Nakit Değerler	1158326783	1950947616	1950947616	2773390661
+4CBL	Dönem Sonu Nakit	1689247473	1863123786	2241226590	3480126801
+===== TTKOM XI_29 [(2014, 12), (2015, 6), (2015, 12), (2016, 6)]
+3C	Satış Gelirleri	13601623000	6959881000	14522855000	7740916000
+3Z	Ana Ortaklık Payları	2007439000	361932000	907444000	655306000
+4B	Amortisman Giderleri	1952452000	1050853000	2235298000	1348515000

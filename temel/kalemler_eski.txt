@@ -1,0 +1,370 @@
+===== ARCLK XI_29 [(2014, 12), (2015, 6), (2015, 12), (2016, 6)]
+3C	Satış Gelirleri	12514033000	6221853000	14166100000	7487005000
+3Z	Ana Ortaklık Payları	617084000	467810000	891141000	807710000
+4B	Amortisman Giderleri	346293000	182046000	369823000	207460000
+4BA	Kıdem Tazminatı	10384000	12802000	14045000	14781000
+4BB	Finansman Giderleri	-746336000	-644621000	-1319670000	-480902000
+4BC	Yurtiçi Satışlar	5179326000	2649756000	6113517000	3180224000
+4BD	Yurtdışı Satışlar	8762311000	3572097000	9791584000	4306781000
+4BE	Net Yabancı Para Pozisyonu	-375611000	-1015032000	-483589000	-439919000
+4BEA	Parasal net yabancı para varlık/(yükümlülük) pozisyonu	-790744000	-1235165000	-483589000	-560965000
+4BEB	Net YPP (Hedge Dahil)	22951000	-38445000	19963000	-52215000
+4C	 İşletme Faaliyetlerinden Kaynaklanan Net Nakit	None	None	None	766321000
+4CA	 Düzeltme Öncesi Kar	None	None	None	809660000
+4CAA	 Düzeltmeler:	None	None	None	74567000
+4CAB	  Amortisman & İtfa Payları	None	None	None	207460000
+4CAC	  Karşılıklardaki Değişim	None	None	None	139481000
+4CAD	  Diğer Gelir/ Gider	None	None	None	-272374000
+4CAE	 İşletme Sermayesinde Değişikler Öncesi Faaliyet Karı (+)	None	None	None	884227000
+4CAF	  İşletme Sermayesindeki Değişiklikler	None	None	None	-99430000
+4CAG	 Esas Faaliyet ile İlgili Oluşan Nakit (+)	None	None	None	784797000
+4CAH	  Diğer İşletme Faaliyetlerinden Nakit	None	None	None	-18476000
+4CAI	  Sabit Sermaye Yatırımları	None	None	None	-285104000
+4CAJ	  Diğer Yatırım Faaliyetlerinden Nakit	None	None	None	571391000
+4CAK	 Yatırım Faaliyetlerinden Kaynaklanan Nakit	None	None	None	286287000
+4CB	Serbest Nakit Akım	None	None	None	1052608000
+4CBA	Finansal Borçlardaki Değişim	None	None	None	-324223000
+4CBB	Temettü Ödemeleri	None	None	None	-262000000
+4CBC	Sermaye Artırımı	None	None	None	0
+4CBD	Diğer Finansman Faaliyetlerinden Nakit	None	None	None	-184052000
+4CBE	Finansman Faaliyetlerden Kaynaklanan Nakit	None	None	None	-770275000
+4CBF	Yab. Para Çev. Fark. Etk. Önc.Nak.Ve Nak. Benz. Net Artış/Azalış	None	None	None	282333000
+4CBG	 Yab.ı Para Çevrim Fark. Nakit Ve Nakit Benz. Üzerindeki Etkisi	None	None	None	17937000
+4CBH	 Diğer Nakit Girişi/Çıkışı	None	None	None	0
+4CBI	Nakit ve Benzerlerindeki Değişim	None	None	None	300270000
+4CBJ	Diğer Nakit ve Nakit Benzerlerindeki Artış	None	None	None	0
+4CBK	Dönem Başı Nakit Değerler	None	None	None	2166153000
+4CBL	Dönem Sonu Nakit	None	None	None	2466423000
+===== ARCLK XI_29 [(2013, 6), (2014, 3), (2014, 9), (2015, 9)]
+3C	Satış Gelirleri	5095631000	2802266000	9112298000	10099139000
+3Z	Ana Ortaklık Payları	280744000	131161000	448078000	680170000
+4B	Amortisman Giderleri	146806000	84219000	258256000	275853000
+4BA	Kıdem Tazminatı	3687000	6668000	17879000	21108000
+4BB	Finansman Giderleri	-322132000	-196657000	-572090000	-1211944000
+4BC	Yurtiçi Satışlar	2260393000	1028591000	3515055000	4191365000
+4BD	Yurtdışı Satışlar	2827238000	1773675000	5597243000	5907774000
+4BE	Net Yabancı Para Pozisyonu	-740409000	-240877000	-482563000	-868895000
+4BEA	Parasal net yabancı para varlık/(yükümlülük) pozisyonu	-1082802000	-430661000	None	-1074693000
+4BEB	Net YPP (Hedge Dahil)	-10459000	101274000	None	50691000
+4C	 İşletme Faaliyetlerinden Kaynaklanan Net Nakit	158237000	124371000	None	None
+4CA	 Düzeltme Öncesi Kar	288568000	134505000	None	None
+4CAA	 Düzeltmeler:	317826000	227090000	None	None
+4CAB	  Amortisman & İtfa Payları	146806000	84219000	None	None
+4CAC	  Karşılıklardaki Değişim	126560000	40806000	None	None
+4CAD	  Diğer Gelir/ Gider	44460000	102065000	None	None
+4CAE	 İşletme Sermayesinde Değişikler Öncesi Faaliyet Karı (+)	606394000	361595000	None	None
+4CAF	  İşletme Sermayesindeki Değişiklikler	-448157000	-237224000	None	None
+4CAG	 Esas Faaliyet ile İlgili Oluşan Nakit (+)	158237000	124371000	None	None
+4CAH	  Diğer İşletme Faaliyetlerinden Nakit	0	0	None	None
+4CAI	  Sabit Sermaye Yatırımları	-188400000	-79168000	None	None
+4CAJ	  Diğer Yatırım Faaliyetlerinden Nakit	48893000	14100000	None	None
+4CAK	 Yatırım Faaliyetlerinden Kaynaklanan Nakit	-139507000	-65068000	None	None
+4CB	Serbest Nakit Akım	18730000	59303000	None	None
+4CBA	Finansal Borçlardaki Değişim	-651190000	277865000	None	None
+4CBB	Temettü Ödemeleri	0	0	None	None
+4CBC	Sermaye Artırımı	0	0	None	None
+4CBD	Diğer Finansman Faaliyetlerinden Nakit	486000000	-51859000	None	None
+4CBE	Finansman Faaliyetlerden Kaynaklanan Nakit	-165190000	226006000	None	None
+4CBF	Yab. Para Çev. Fark. Etk. Önc.Nak.Ve Nak. Benz. Net Artış/Azalış	-146460000	285309000	None	None
+4CBG	 Yab.ı Para Çevrim Fark. Nakit Ve Nakit Benz. Üzerindeki Etkisi	53136000	1329000	None	None
+4CBH	 Diğer Nakit Girişi/Çıkışı	0	0	None	None
+4CBI	Nakit ve Benzerlerindeki Değişim	-93324000	286638000	None	None
+4CBJ	Diğer Nakit ve Nakit Benzerlerindeki Artış	0	0	None	None
+4CBK	Dönem Başı Nakit Değerler	1739277000	1265726000	None	None
+4CBL	Dönem Sonu Nakit	1645953000	1552364000	None	None
+===== TUPRS XI_29 [(2014, 12), (2015, 6), (2015, 12), (2016, 6)]
+3C	Satış Gelirleri	39722712000	17549308000	36893328000	14644570000
+3Z	Ana Ortaklık Payları	1458963000	985232000	2550168000	409429000
+4B	Amortisman Giderleri	258123000	185682000	486013000	269862000
+4BA	Kıdem Tazminatı	7284000	0	24615000	0
+4BB	Finansman Giderleri	-734300000	-796805000	-1461751000	-472302000
+4BC	Yurtiçi Satışlar	31608288000	13300065000	29213323000	11802495000
+4BD	Yurtdışı Satışlar	8164696000	4259252000	7802431000	2969212000
+4BE	Net Yabancı Para Pozisyonu	-8572029000	-10124192000	-8302479000	-9482884000
+4BEA	Parasal net yabancı para varlık/(yükümlülük) pozisyonu	-8671879000	-10148745000	-8816646000	-9552168000
+4BEB	Net YPP (Hedge Dahil)	-6925610000	-7411029000	-7447303000	-6758254000
+4C	 İşletme Faaliyetlerinden Kaynaklanan Net Nakit	2435230000	None	-294387000	2006780000
+4CA	 Düzeltme Öncesi Kar	1470121000	None	2563927000	418125000
+4CAA	 Düzeltmeler:	-293828000	None	1100744000	555516000
+4CAB	  Amortisman & İtfa Payları	258123000	None	486013000	269862000
+4CAC	  Karşılıklardaki Değişim	191446000	None	83933000	41224000
+4CAD	  Diğer Gelir/ Gider	-743397000	None	530798000	244430000
+4CAE	 İşletme Sermayesinde Değişikler Öncesi Faaliyet Karı (+)	1176293000	None	3664671000	973641000
+4CAF	  İşletme Sermayesindeki Değişiklikler	1607179000	None	-3855384000	854855000
+4CAG	 Esas Faaliyet ile İlgili Oluşan Nakit (+)	2783472000	None	-190713000	1828496000
+4CAH	  Diğer İşletme Faaliyetlerinden Nakit	-348242000	None	-103674000	178284000
+4CAI	  Sabit Sermaye Yatırımları	-2257284000	None	-958504000	-372529000
+4CAJ	  Diğer Yatırım Faaliyetlerinden Nakit	70000000	None	70000000	42000000
+4CAK	 Yatırım Faaliyetlerinden Kaynaklanan Nakit	-2187284000	None	-888504000	-330529000
+4CB	Serbest Nakit Akım	247946000	None	-1182891000	1676251000
+4CBA	Finansal Borçlardaki Değişim	421841000	None	37123000	1686032000
+4CBB	Temettü Ödemeleri	-396163000	None	-6046000	-1627725000
+4CBC	Sermaye Artırımı	0	None	0	0
+4CBD	Diğer Finansman Faaliyetlerinden Nakit	-150088000	None	-280057000	-180764000
+4CBE	Finansman Faaliyetlerden Kaynaklanan Nakit	-124410000	None	-248980000	-122457000
+4CBF	Yab. Para Çev. Fark. Etk. Önc.Nak.Ve Nak. Benz. Net Artış/Azalış	123536000	None	-1431871000	1553794000
+4CBG	 Yab.ı Para Çevrim Fark. Nakit Ve Nakit Benz. Üzerindeki Etkisi	0	None	419633000	-68898000
+4CBH	 Diğer Nakit Girişi/Çıkışı	0	None	0	0
+4CBI	Nakit ve Benzerlerindeki Değişim	123536000	None	-1012238000	1484896000
+4CBJ	Diğer Nakit ve Nakit Benzerlerindeki Artış	0	None	0	0
+4CBK	Dönem Başı Nakit Değerler	3087870000	None	3211406000	2199168000
+4CBL	Dönem Sonu Nakit	3211406000	None	2199168000	3684064000
+===== TUPRS XI_29 [(2013, 6), (2014, 3), (2014, 9), (2015, 9)]
+3C	Satış Gelirleri	18315276000	9275731000	30685740000	27994812000
+3Z	Ana Ortaklık Payları	266122000	511209000	1246256000	1735255000
+4B	Amortisman Giderleri	120137000	62344000	189870000	317159000
+4BA	Kıdem Tazminatı	9873000	9664000	15676000	17160000
+4BB	Finansman Giderleri	-474863000	-111925000	-521741000	-1433523000
+4BC	Yurtiçi Satışlar	14537271000	7339225000	24756207000	22140297000
+4BD	Yurtdışı Satışlar	3804565000	1944752000	5946402000	5916877000
+4BE	Net Yabancı Para Pozisyonu	-6513937000	-8000248000	-8408499000	-11515296000
+4BEA	Parasal net yabancı para varlık/(yükümlülük) pozisyonu	None	None	-8456135000	-11548776000
+4BEB	Net YPP (Hedge Dahil)	None	None	-8408499000	-8450393000
+4C	 İşletme Faaliyetlerinden Kaynaklanan Net Nakit	None	None	1779932000	None
+4CA	 Düzeltme Öncesi Kar	None	None	1253535000	None
+4CAA	 Düzeltmeler:	None	None	-421557000	None
+4CAB	  Amortisman & İtfa Payları	None	None	189870000	None
+4CAC	  Karşılıklardaki Değişim	None	None	43539000	None
+4CAD	  Diğer Gelir/ Gider	None	None	-654966000	None
+4CAE	 İşletme Sermayesinde Değişikler Öncesi Faaliyet Karı (+)	None	None	831978000	None
+4CAF	  İşletme Sermayesindeki Değişiklikler	None	None	1286721000	None
+4CAG	 Esas Faaliyet ile İlgili Oluşan Nakit (+)	None	None	2118699000	None
+4CAH	  Diğer İşletme Faaliyetlerinden Nakit	None	None	-338767000	None
+4CAI	  Sabit Sermaye Yatırımları	None	None	-1603816000	None
+4CAJ	  Diğer Yatırım Faaliyetlerinden Nakit	None	None	70000000	None
+4CAK	 Yatırım Faaliyetlerinden Kaynaklanan Nakit	None	None	-1533816000	None
+4CB	Serbest Nakit Akım	None	None	246116000	None
+4CBA	Finansal Borçlardaki Değişim	None	None	235062000	None
+4CBB	Temettü Ödemeleri	None	None	-396163000	None
+4CBC	Sermaye Artırımı	None	None	0	None
+4CBD	Diğer Finansman Faaliyetlerinden Nakit	None	None	-94043000	None
+4CBE	Finansman Faaliyetlerden Kaynaklanan Nakit	None	None	-255144000	None
+4CBF	Yab. Para Çev. Fark. Etk. Önc.Nak.Ve Nak. Benz. Net Artış/Azalış	None	None	-9028000	None
+4CBG	 Yab.ı Para Çevrim Fark. Nakit Ve Nakit Benz. Üzerindeki Etkisi	None	None	0	None
+4CBH	 Diğer Nakit Girişi/Çıkışı	None	None	0	None
+4CBI	Nakit ve Benzerlerindeki Değişim	None	None	-9028000	None
+4CBJ	Diğer Nakit ve Nakit Benzerlerindeki Artış	None	None	0	None
+4CBK	Dönem Başı Nakit Değerler	None	None	3087870000	None
+4CBL	Dönem Sonu Nakit	None	None	3078842000	None
+===== EREGL XI_29 [(2014, 12), (2015, 6), (2015, 12), (2016, 6)]
+3C	Satış Gelirleri	11484137000	6066005000	11914581000	5245415000
+3Z	Ana Ortaklık Payları	1601415000	779137000	1125913000	481926000
+4B	Amortisman Giderleri	436622000	263077000	561442000	321716000
+4BA	Kıdem Tazminatı	26379000	20323000	40125000	20087000
+4BB	Finansman Giderleri	-358346000	-349839000	-191144000	-85229000
+4BC	Yurtiçi Satışlar	9962783000	5479711000	10592118000	4567370000
+4BD	Yurtdışı Satışlar	1230427000	499665000	1159922000	574188000
+4BE	Net Yabancı Para Pozisyonu	-1823517000	-1547597000	-1574393000	-1366397000
+4BEA	Parasal net yabancı para varlık/(yükümlülük) pozisyonu	-1838558000	-1702933000	-1553980000	-1454490000
+4BEB	Net YPP (Hedge Dahil)	-2401566000	-2103848000	-2457597000	-1779148000
+4C	 İşletme Faaliyetlerinden Kaynaklanan Net Nakit	None	None	None	798118000
+4CA	 Düzeltme Öncesi Kar	None	None	None	499438000
+4CAA	 Düzeltmeler:	None	None	None	461279000
+4CAB	  Amortisman & İtfa Payları	None	None	None	321716000
+4CAC	  Karşılıklardaki Değişim	None	None	None	22080000
+4CAD	  Diğer Gelir/ Gider	None	None	None	117483000
+4CAE	 İşletme Sermayesinde Değişikler Öncesi Faaliyet Karı (+)	None	None	None	960717000
+4CAF	  İşletme Sermayesindeki Değişiklikler	None	None	None	373625000
+4CAG	 Esas Faaliyet ile İlgili Oluşan Nakit (+)	None	None	None	1334342000
+4CAH	  Diğer İşletme Faaliyetlerinden Nakit	None	None	None	-536224000
+4CAI	  Sabit Sermaye Yatırımları	None	None	None	-253529000
+4CAJ	  Diğer Yatırım Faaliyetlerinden Nakit	None	None	None	-12253000
+4CAK	 Yatırım Faaliyetlerinden Kaynaklanan Nakit	None	None	None	-265782000
+4CB	Serbest Nakit Akım	None	None	None	532336000
+4CBA	Finansal Borçlardaki Değişim	None	None	None	624278000
+4CBB	Temettü Ödemeleri	None	None	None	-1048454000
+4CBC	Sermaye Artırımı	None	None	None	0
+4CBD	Diğer Finansman Faaliyetlerinden Nakit	None	None	None	1162000
+4CBE	Finansman Faaliyetlerden Kaynaklanan Nakit	None	None	None	-423014000
+4CBF	Yab. Para Çev. Fark. Etk. Önc.Nak.Ve Nak. Benz. Net Artış/Azalış	None	None	None	109322000
+4CBG	 Yab.ı Para Çevrim Fark. Nakit Ve Nakit Benz. Üzerindeki Etkisi	None	None	None	-31337000
+4CBH	 Diğer Nakit Girişi/Çıkışı	None	None	None	0
+4CBI	Nakit ve Benzerlerindeki Değişim	None	None	None	77985000
+4CBJ	Diğer Nakit ve Nakit Benzerlerindeki Artış	None	None	None	0
+4CBK	Dönem Başı Nakit Değerler	None	None	None	2934703000
+4CBL	Dönem Sonu Nakit	None	None	None	3012688000
+===== EREGL XI_29 [(2013, 6), (2014, 3), (2014, 9), (2015, 9)]
+3C	Satış Gelirleri	5047032000	2934637000	8594739000	8915238000
+3Z	Ana Ortaklık Payları	544289000	432377000	1214445000	1088125000
+4B	Amortisman Giderleri	206772000	104416000	320867000	398635000
+4BA	Kıdem Tazminatı	23951000	6568000	20114000	29921000
+4BB	Finansman Giderleri	-193620000	-89476000	-262896000	-575562000
+4BC	Yurtiçi Satışlar	4229219000	2514763000	7406287000	8012863000
+4BD	Yurtdışı Satışlar	694798000	334530000	938679000	782134000
+4BE	Net Yabancı Para Pozisyonu	-200898925	-2772193000	-1845409000	-1684754000
+4BEA	Parasal net yabancı para varlık/(yükümlülük) pozisyonu	None	-2805505000	None	1612095000
+4BEB	Net YPP (Hedge Dahil)	None	-2522047000	None	-2508677000
+4C	 İşletme Faaliyetlerinden Kaynaklanan Net Nakit	None	967396000	None	None
+4CA	 Düzeltme Öncesi Kar	None	511941000	None	None
+4CAA	 Düzeltmeler:	None	133222000	None	None
+4CAB	  Amortisman & İtfa Payları	None	104416000	None	None
+4CAC	  Karşılıklardaki Değişim	None	20789000	None	None
+4CAD	  Diğer Gelir/ Gider	None	8017000	None	None
+4CAE	 İşletme Sermayesinde Değişikler Öncesi Faaliyet Karı (+)	None	645163000	None	None
+4CAF	  İşletme Sermayesindeki Değişiklikler	None	322233000	None	None
+4CAG	 Esas Faaliyet ile İlgili Oluşan Nakit (+)	None	967396000	None	None
+4CAH	  Diğer İşletme Faaliyetlerinden Nakit	None	0	None	None
+4CAI	  Sabit Sermaye Yatırımları	None	-71595000	None	None
+4CAJ	  Diğer Yatırım Faaliyetlerinden Nakit	None	-1508000	None	None
+4CAK	 Yatırım Faaliyetlerinden Kaynaklanan Nakit	None	-73103000	None	None
+4CB	Serbest Nakit Akım	None	894293000	None	None
+4CBA	Finansal Borçlardaki Değişim	None	0	None	None
+4CBB	Temettü Ödemeleri	None	0	None	None
+4CBC	Sermaye Artırımı	None	0	None	None
+4CBD	Diğer Finansman Faaliyetlerinden Nakit	None	433069000	None	None
+4CBE	Finansman Faaliyetlerden Kaynaklanan Nakit	None	433069000	None	None
+4CBF	Yab. Para Çev. Fark. Etk. Önc.Nak.Ve Nak. Benz. Net Artış/Azalış	None	1327362000	None	None
+4CBG	 Yab.ı Para Çevrim Fark. Nakit Ve Nakit Benz. Üzerindeki Etkisi	None	26367000	None	None
+4CBH	 Diğer Nakit Girişi/Çıkışı	None	0	None	None
+4CBI	Nakit ve Benzerlerindeki Değişim	None	1353729000	None	None
+4CBJ	Diğer Nakit ve Nakit Benzerlerindeki Artış	None	0	None	None
+4CBK	Dönem Başı Nakit Değerler	None	759804000	None	None
+4CBL	Dönem Sonu Nakit	None	2113533000	None	None
+===== SISE XI_29 [(2014, 12), (2015, 6), (2015, 12), (2016, 6)]
+3C	Satış Gelirleri	6875894376	3529487564	7415128590	4002198543
+3Z	Ana Ortaklık Payları	413194370	379451548	722763185	297484241
+4B	Amortisman Giderleri	687882606	354333205	738188919	388829947
+4BA	Kıdem Tazminatı	42683356	24804498	60192269	32276809
+4BB	Finansman Giderleri	-1544314741	-1002157144	-1715085365	-434613448
+4BC	Yurtiçi Satışlar	4921837085	2549070808	5286656792	2808449755
+4BD	Yurtdışı Satışlar	1954057291	980416252	2128471798	1193748788
+4BE	Net Yabancı Para Pozisyonu	739333330	521308208	208020448	-76305433
+4BEA	Parasal net yabancı para varlık/(yükümlülük) pozisyonu	658046740	369230942	79690568	-132267625
+4BEB	Net YPP (Hedge Dahil)	901656330	612229416	317533048	234392567
+4C	 İşletme Faaliyetlerinden Kaynaklanan Net Nakit	767920660	160871768	713670664	68949594
+4CA	 Düzeltme Öncesi Kar	419776595	421146425	804866447	390529317
+4CAA	 Düzeltmeler:	946361392	354721960	706273159	563832746
+4CAB	  Amortisman & İtfa Payları	687882606	354333205	738188919	388829947
+4CAC	  Karşılıklardaki Değişim	40590905	81563884	61528773	131766580
+4CAD	  Diğer Gelir/ Gider	217887881	-81175129	-93444533	43236219
+4CAE	 İşletme Sermayesinde Değişikler Öncesi Faaliyet Karı (+)	1366137987	775868385	1511139606	954362063
+4CAF	  İşletme Sermayesindeki Değişiklikler	-218201636	-376833562	-313106187	-688461081
+4CAG	 Esas Faaliyet ile İlgili Oluşan Nakit (+)	1147936351	399034823	1198033419	265900982
+4CAH	  Diğer İşletme Faaliyetlerinden Nakit	-380015691	-238163055	-484362755	-196951388
+4CAI	  Sabit Sermaye Yatırımları	-1072257925	-410152769	-968155515	-547912798
+4CAJ	  Diğer Yatırım Faaliyetlerinden Nakit	102118295	13523049	90172706	74600669
+4CAK	 Yatırım Faaliyetlerinden Kaynaklanan Nakit	-970139630	-396629720	-877982809	-473312129
+4CB	Serbest Nakit Akım	-202218970	-235757952	-164312145	-404362535
+4CBA	Finansal Borçlardaki Değişim	-947435490	35660000	157580561	-152973253
+4CBB	Temettü Ödemeleri	-91469494	-110617298	-110617298	-340784497
+4CBC	Sermaye Artırımı	0	8409804	8960832	0
+4CBD	Diğer Finansman Faaliyetlerinden Nakit	2009704744	79186255	-39566994	657342401
+4CBE	Finansman Faaliyetlerden Kaynaklanan Nakit	970799760	12638761	16357101	163584651
+4CBF	Yab. Para Çev. Fark. Etk. Önc.Nak.Ve Nak. Benz. Net Artış/Azalış	768580790	-223119191	-147955044	-240777884
+4CBG	 Yab.ı Para Çevrim Fark. Nakit Ve Nakit Benz. Üzerindeki Etkisi	53862255	344517364	515130443	56518906
+4CBH	 Diğer Nakit Girişi/Çıkışı	0	0	0	0
+4CBI	Nakit ve Benzerlerindeki Değişim	822443045	121398173	367175399	-184258978
+4CBJ	Diğer Nakit ve Nakit Benzerlerindeki Artış	0	0	0	0
+4CBK	Dönem Başı Nakit Değerler	1950947616	2773390661	2773390661	3140566060
+4CBL	Dönem Sonu Nakit	2773390661	2894788834	3140566060	2956307082
+===== SISE XI_29 [(2013, 6), (2014, 3), (2014, 9), (2015, 9)]
+3C	Satış Gelirleri	2759383599	1637564359	5087051896	5389058257
+3Z	Ana Ortaklık Payları	159052927	132836874	390888014	565894650
+4B	Amortisman Giderleri	276053432	167697004	513601436	539355787
+4BA	Kıdem Tazminatı	29698683	10556362	27557402	40317226
+4BB	Finansman Giderleri	-516125942	-529702744	-1121135320	-1496675020
+4BC	Yurtiçi Satışlar	2106640216	1156444426	3752064648	4005474935
+4BD	Yurtdışı Satışlar	652743383	481119933	1614248941	1642701824
+4BE	Net Yabancı Para Pozisyonu	72611939	279239843	278380555	365323754
+4BEA	Parasal net yabancı para varlık/(yükümlülük) pozisyonu	0	34087693	196685021	232594293
+4BEB	Net YPP (Hedge Dahil)	-65973661	279239843	437903555	471835834
+4C	 İşletme Faaliyetlerinden Kaynaklanan Net Nakit	107134242	92843648	540256680	399727197
+4CA	 Düzeltme Öncesi Kar	160817849	131941290	424702880	638558278
+4CAA	 Düzeltmeler:	342399571	286952076	684239394	534927106
+4CAB	  Amortisman & İtfa Payları	276053432	167697004	513601436	539355787
+4CAC	  Karşılıklardaki Değişim	60854439	61746076	146792259	104336789
+4CAD	  Diğer Gelir/ Gider	5491700	57508996	23845699	-108765470
+4CAE	 İşletme Sermayesinde Değişikler Öncesi Faaliyet Karı (+)	503217420	418893366	1108942274	1173485384
+4CAF	  İşletme Sermayesindeki Değişiklikler	-276225263	-221024959	-304739913	-429393224
+4CAG	 Esas Faaliyet ile İlgili Oluşan Nakit (+)	226992157	197868407	804202361	744092160
+4CAH	  Diğer İşletme Faaliyetlerinden Nakit	-119857915	-105024759	-263945681	-344364963
+4CAI	  Sabit Sermaye Yatırımları	-607711311	-329927701	-831090763	-674670153
+4CAJ	  Diğer Yatırım Faaliyetlerinden Nakit	-27765447	-14666217	59630933	111383395
+4CAK	 Yatırım Faaliyetlerinden Kaynaklanan Nakit	-635476758	-344593918	-771459830	-563286758
+4CB	Serbest Nakit Akım	-528342516	-251750270	-231203150	-163559561
+4CBA	Finansal Borçlardaki Değişim	805350634	97544771	535416443	149780786
+4CBB	Temettü Ödemeleri	-84052442	-136772	-91469494	-110617298
+4CBC	Sermaye Artırımı	0	0	0	9647784
+4CBD	Diğer Finansman Faaliyetlerinden Nakit	174959605	-633245	5890084	84190821
+4CBE	Finansman Faaliyetlerden Kaynaklanan Nakit	896257797	96774754	449837033	133002093
+4CBF	Yab. Para Çev. Fark. Etk. Önc.Nak.Ve Nak. Benz. Net Artış/Azalış	367915281	-154975516	218633883	-30557468
+4CBG	 Yab.ı Para Çevrim Fark. Nakit Ve Nakit Benz. Üzerindeki Etkisi	163005409	67151686	71645091	737293608
+4CBH	 Diğer Nakit Girişi/Çıkışı	0	0	0	0
+4CBI	Nakit ve Benzerlerindeki Değişim	530920690	-87823830	290278974	706736140
+4CBJ	Diğer Nakit ve Nakit Benzerlerindeki Artış	0	0	0	0
+4CBK	Dönem Başı Nakit Değerler	1158326783	1950947616	1950947616	2773390661
+4CBL	Dönem Sonu Nakit	1689247473	1863123786	2241226590	3480126801
+===== TTKOM XI_29 [(2014, 12), (2015, 6), (2015, 12), (2016, 6)]
+3C	Satış Gelirleri	13601623000	6959881000	14522855000	7740916000
+3Z	Ana Ortaklık Payları	2007439000	361932000	907444000	655306000
+4B	Amortisman Giderleri	1952452000	1050853000	2235298000	1348515000
+4BA	Kıdem Tazminatı	94877000	24522000	55420000	27292000
+4BB	Finansman Giderleri	-2334158000	-1403812000	-2442617000	-448153000
+4BC	Yurtiçi Satışlar	13540887000	6947039000	14496507000	0
+4BD	Yurtdışı Satışlar	522015000	247654000	555727000	0
+4BE	Net Yabancı Para Pozisyonu	-8965760000	-10192164000	-14301369000	-13987093000
+4BEA	Parasal net yabancı para varlık/(yükümlülük) pozisyonu	-9018083000	-10284759000	-14364137000	-14060960000
+4BEB	Net YPP (Hedge Dahil)	-8895385000	-9084056000	-12768653000	-11448590000
+4C	 İşletme Faaliyetlerinden Kaynaklanan Net Nakit	None	1668018000	None	1376039000
+4CA	 Düzeltme Öncesi Kar	None	328316000	None	655306000
+4CAA	 Düzeltmeler:	None	2518936000	None	2155840000
+4CAB	  Amortisman & İtfa Payları	None	1050853000	None	1348515000
+4CAC	  Karşılıklardaki Değişim	None	221401000	None	168681000
+4CAD	  Diğer Gelir/ Gider	None	1246682000	None	638644000
+4CAE	 İşletme Sermayesinde Değişikler Öncesi Faaliyet Karı (+)	None	2847252000	None	2811146000
+4CAF	  İşletme Sermayesindeki Değişiklikler	None	-793830000	None	-777993000
+4CAG	 Esas Faaliyet ile İlgili Oluşan Nakit (+)	None	2053422000	None	2033153000
+4CAH	  Diğer İşletme Faaliyetlerinden Nakit	None	-385404000	None	-657114000
+4CAI	  Sabit Sermaye Yatırımları	None	-700742000	None	-1945422000
+4CAJ	  Diğer Yatırım Faaliyetlerinden Nakit	None	0	None	-27500000
+4CAK	 Yatırım Faaliyetlerinden Kaynaklanan Nakit	None	-700742000	None	-1972922000
+4CB	Serbest Nakit Akım	None	967276000	None	-596883000
+4CBA	Finansal Borçlardaki Değişim	None	311290000	None	1955327000
+4CBB	Temettü Ödemeleri	None	-1840853000	None	-840859000
+4CBC	Sermaye Artırımı	None	0	None	0
+4CBD	Diğer Finansman Faaliyetlerinden Nakit	None	-37999000	None	-177413000
+4CBE	Finansman Faaliyetlerden Kaynaklanan Nakit	None	-1567562000	None	937055000
+4CBF	Yab. Para Çev. Fark. Etk. Önc.Nak.Ve Nak. Benz. Net Artış/Azalış	None	-600286000	None	340172000
+4CBG	 Yab.ı Para Çevrim Fark. Nakit Ve Nakit Benz. Üzerindeki Etkisi	None	3714000	None	-11301000
+4CBH	 Diğer Nakit Girişi/Çıkışı	None	0	None	0
+4CBI	Nakit ve Benzerlerindeki Değişim	None	-596572000	None	328871000
+4CBJ	Diğer Nakit ve Nakit Benzerlerindeki Artış	None	0	None	0
+4CBK	Dönem Başı Nakit Değerler	None	2270791000	None	2514385000
+4CBL	Dönem Sonu Nakit	None	1674219000	None	2843256000
+===== TTKOM XI_29 [(2013, 6), (2014, 3), (2014, 9), (2015, 9)]
+3C	Satış Gelirleri	6472727000	3194707000	10006407000	10655445000
+3Z	Ana Ortaklık Payları	806677000	383991000	1503555000	-131511000
+4B	Amortisman Giderleri	880621000	476659000	1439278000	1643241000
+4BA	Kıdem Tazminatı	81076000	11036000	38787000	39846000
+4BB	Finansman Giderleri	-775113000	-691291000	-1894445000	-2756247000
+4BC	Yurtiçi Satışlar	6444127000	3169779000	9951852000	10620460000
+4BD	Yurtdışı Satışlar	226336000	133195000	396066000	400038000
+4BE	Net Yabancı Para Pozisyonu	-7077506000	-8225314000	-8805976000	-11234243000
+4BEA	Parasal net yabancı para varlık/(yükümlülük) pozisyonu	None	-8320032000	-8857695000	-11294940000
+4BEB	Net YPP (Hedge Dahil)	None	-7818243000	-9043238000	-9671228000
+4C	 İşletme Faaliyetlerinden Kaynaklanan Net Nakit	None	561757000	2795981000	None
+4CA	 Düzeltme Öncesi Kar	None	370434000	1472563000	None
+4CAA	 Düzeltmeler:	None	906429000	2519734000	None
+4CAB	  Amortisman & İtfa Payları	None	476659000	1439278000	None
+4CAC	  Karşılıklardaki Değişim	None	84427000	276767000	None
+4CAD	  Diğer Gelir/ Gider	None	345343000	803689000	None
+4CAE	 İşletme Sermayesinde Değişikler Öncesi Faaliyet Karı (+)	None	1276863000	3992297000	None
+4CAF	  İşletme Sermayesindeki Değişiklikler	None	-664957000	-714576000	None
+4CAG	 Esas Faaliyet ile İlgili Oluşan Nakit (+)	None	611906000	3277721000	None
+4CAH	  Diğer İşletme Faaliyetlerinden Nakit	None	-50149000	-481740000	None
+4CAI	  Sabit Sermaye Yatırımları	None	-116548000	-835212000	None
+4CAJ	  Diğer Yatırım Faaliyetlerinden Nakit	None	0	0	None
+4CAK	 Yatırım Faaliyetlerinden Kaynaklanan Nakit	None	-116548000	-835212000	None
+4CB	Serbest Nakit Akım	None	445209000	1960769000	None
+4CBA	Finansal Borçlardaki Değişim	None	0	0	None
+4CBB	Temettü Ödemeleri	None	0	-912131000	None
+4CBC	Sermaye Artırımı	None	0	0	None
+4CBD	Diğer Finansman Faaliyetlerinden Nakit	None	60631000	72501000	None
+4CBE	Finansman Faaliyetlerden Kaynaklanan Nakit	None	60631000	-839630000	None
+4CBF	Yab. Para Çev. Fark. Etk. Önc.Nak.Ve Nak. Benz. Net Artış/Azalış	None	505840000	1121139000	None
+4CBG	 Yab.ı Para Çevrim Fark. Nakit Ve Nakit Benz. Üzerindeki Etkisi	None	-10108000	-7512000	None
+4CBH	 Diğer Nakit Girişi/Çıkışı	None	0	0	None
+4CBI	Nakit ve Benzerlerindeki Değişim	None	495732000	1113627000	None
+4CBJ	Diğer Nakit ve Nakit Benzerlerindeki Artış	None	0	0	None
+4CBK	Dönem Başı Nakit Değerler	None	697377000	697377000	None
+4CBL	Dönem Sonu Nakit	None	1193109000	1811004000	None
