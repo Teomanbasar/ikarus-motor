@@ -971,6 +971,33 @@ if __name__ == "__main__":
                 out.append(f"{x.get('itemCode')}\t{x.get('itemDescTr')}\t{x.get('value1')}\t{x.get('value2')}\t{x.get('value3')}\t{x.get('value4')}")
         (R / "kalemler_sig.txt").write_text("\n".join(out), encoding="utf-8")
         print("\n".join(out[:200]))
+    elif sys.argv[1] == "favok_kontrol":
+        # 5 Ara: FAVOK tanimi kontrolu. Bizim: faaliyet kari (3DF, diger faaliyet gelir/gideri dahil) + amortisman (4B).
+        # Yaygin (sirketlerin ve veri sitelerinin cogu): brut kar - pazarlama - genel yonetim - Ar-Ge + amortisman (diger faaliyet haric).
+        # Son 4 ceyrek = 2026/9 (9 ay) + 2025/12 (yil) - 2025/9 (9 ay). Kira: 2AA+2BA (finansal borclar, kira yukumlulugu dahil mi),
+        # 1BFAA kullanim hakki varliklari, 4CBD diger finansman nakit (kira odemeleri cogunlukla burada).
+        HIS = ["SOKM", "BIMAS", "MGROS", "CRFSA", "MAVI", "TTKOM", "TCELL", "THYAO", "PGSUS", "ARCLK", "VESTL", "FROTO", "TOASO",
+               "TUPRS", "EREGL", "AEFES", "CCOLA", "ULKER", "SISE", "ENKAI", "ASELS", "TAVHL", "DOAS", "BRSAN", "OTKAR", "KRDMD", "PETKM", "AKSEN"]
+        KOD = ["3C", "3D", "3DA", "3DB", "3DC", "3DD", "3DE", "3DF", "4B", "2AA", "2BA", "1AA", "1AB", "1BFAA", "4CBD", "4CBA", "2AAGAA"]
+        sonuc = {}
+        for h in HIS:
+            v = _cek4(h, "XI_29", [(2026, 9), (2025, 12), (2025, 9), (2024, 12)])
+            d = {x.get("itemCode"): [x.get("value1"), x.get("value2"), x.get("value3"), x.get("value4")] for x in v}
+            def f(k, i):
+                try:
+                    return float(d[k][i])
+                except Exception:
+                    return None
+            r = {}
+            for k in KOD:
+                a, b, c = f(k, 0), f(k, 1), f(k, 2)
+                bil = k[0] in "12"
+                r[k] = a if bil else (None if None in (a, b, c) else a + b - c)
+                r[k + "_9a"] = a
+            sonuc[h] = r
+            time.sleep(1)
+        (R / "favok_kontrol.json").write_text(json.dumps(sonuc, ensure_ascii=False, indent=1), encoding="utf-8")
+        print(json.dumps(sonuc, ensure_ascii=False)[:3000])
     elif sys.argv[1] == "kalemler":
         # 22 Kas: Is Yatirim kalem kodlari ve adlari (net parasal pozisyon kalemini bulmak icin)
         out = []
