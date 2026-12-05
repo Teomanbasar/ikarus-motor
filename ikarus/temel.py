@@ -345,6 +345,67 @@ def yeniden_oran(h, tab, guncelle=True):
     return out
 
 
+
+# --- 5 Ara 2026: TMS 29 birim duzeltmesi (yalniz geriye donuk testler icin) ---
+# Is Yatirim bir donemin rakamini o donemi iceren EN SON rapordan verir. TMS 29 raporlari karsilastirma rakamlarini
+# kendi donem sonu TL'sine ceker. Bu yuzden tek seferde cekilen gecmis veride donemler farkli TL birimlerinde:
+#   - ara donem gelir/nakit (3x, 4x): sonraki yilin ayni ceyregi verideyse o raporun birimine cekilmis.
+#   - yil sonu (gelir ve bilanco): sonraki yilin verideki EN SON raporunun birimine cekilmis (birim_test: 2025/12 x1,056).
+#   - ara donem bilancosu: yalniz kendi raporunda -> degismez.
+#   - 2022 yil sonu: ilk TMS 29 raporunda (2023/12) duzeltildi; 2022 rakamlari nominaldi -> gelir/nakit ay ortalamasi TUFE
+#     ile geri cevrilir, bilanco parasal olmayan kalemler yuzunden cevrilemez -> silinir (Eylul 2022 bilancosu kullanilir).
+#   - 2023 ara donemleri: ilk rapor nominaldi (TMS 29 oncesi) -> ay ortalamasi TUFE ile.
+# Kontrol (gecmis.json.gz, satis): 4. ceyregin yildaki payi 2022'de 0,63 -> 0,29; 3. ceyregin 9 aydaki payi 2025'te 0,25 -> 0,39.
+# Kalan, muhasebe gecisinin kendisinden gelen ve gercek zamanda da gorulen tek pürüz: 2023 4. ceyrek (yil TMS 29, 9 ay nominal).
+# 3DD/3DE (gecmis_dig, 5 Ara'da ayri cekildi) ve 2OA (odenmis sermaye, nominal) dokunulmaz.
+def ilk_birim(G, haric=("3DD", "3DE", "2OA")):
+    tf = D.tufe(update=False)
+
+    def cpi(y, m):
+        v = tf.get(pd.Timestamp(y, m, 1))
+        return float(v) if v is not None and v == v else None
+
+    def ort(y, m):
+        ay = [cpi(y, i) for i in range(1, m + 1)]
+        return sum(ay) / len(ay) if all(ay) else None
+
+    out = {}
+    for h, g in G.items():
+        tab = g["tab"]
+        keys = {tuple(map(int, k.split("/"))) for k in tab}
+        yeni = {}
+        for k, v in tab.items():
+            y, m = map(int, k.split("/"))
+            fg = fb = 1.0
+            if m == 12:
+                son = max([mm for (yy, mm) in keys if yy == y + 1], default=None)
+                if y == 2022:
+                    if (2023, 12) in keys:
+                        a_, b_ = cpi(2023, 12), ort(2022, 12)
+                        fg = a_ / b_ if a_ and b_ else 1.0
+                        fb = None
+                elif y >= 2023 and son is not None:
+                    a_, b_ = cpi(y + 1, son), cpi(y, 12)
+                    if a_ and b_:
+                        fg = fb = a_ / b_
+            elif (y + 1, m) in keys and y + 1 >= 2024:
+                a_ = cpi(y + 1, m)
+                b_ = cpi(y, m) if y >= 2024 else ort(y, m)
+                if a_ and b_:
+                    fg = a_ / b_
+            nv = {}
+            for kod, val in v.items():
+                if val is None or kod in haric:
+                    nv[kod] = val
+                    continue
+                f = fg if kod[0] in "34" else fb
+                if f is None:
+                    continue
+                nv[kod] = val / f if f != 1.0 else val
+            yeni[k] = nv
+        out[h] = dict(g, tab=yeni)
+    return out
+
 def _ttm(tab, d, kod):
     """Son 4 ceyrek toplami (gelir/nakit kalemleri yil ici kumulatif gelir)."""
     y, m = d
@@ -1072,6 +1133,21 @@ if __name__ == "__main__":
             time.sleep(1)
         (R / "favok_kontrol.json").write_text(json.dumps(sonuc, ensure_ascii=False, indent=1), encoding="utf-8")
         print(json.dumps(sonuc, ensure_ascii=False)[:3000])
+    elif sys.argv[1] == "kalemler_eski":
+        # 5 Ara: 2013-2016 ceyreklerinde faaliyet nakit akisi (4C) cogu sirkette bos -> F-skoru olculemiyor, 2014-17'de AL yok.
+        # Eski donemlerde nakit akis kalemleri hangi kodla geliyor?
+        out = []
+        for h in ("ARCLK", "TUPRS", "EREGL", "SISE", "TTKOM"):
+            for dl in ([(2014, 12), (2015, 6), (2015, 12), (2016, 6)], [(2013, 6), (2014, 3), (2014, 9), (2015, 9)]):
+                v = _cek4(h, "XI_29", dl)
+                out.append(f"===== {h} XI_29 {dl}")
+                for x in v:
+                    kod = str(x.get("itemCode") or "")
+                    if kod.startswith("4") or kod in ("3Z", "3C"):
+                        out.append(f"{kod}\t{x.get('itemDescTr')}\t{x.get('value1')}\t{x.get('value2')}\t{x.get('value3')}\t{x.get('value4')}")
+                time.sleep(1)
+        (R / "kalemler_eski.txt").write_text("\n".join(out), encoding="utf-8")
+        print("\n".join(out[:300]))
     elif sys.argv[1] == "kalemler":
         # 22 Kas: Is Yatirim kalem kodlari ve adlari (net parasal pozisyon kalemini bulmak icin)
         out = []

@@ -69,7 +69,12 @@ def _tufe_oran(d1, d0):
     return a / b if a and b else None
 
 
+ILK_BIRIM = True  # 5 Ara: gecmis veriyi ilk aciklanan TL birimine cevir (TMS 29, temel.ilk_birim). False = eski davranis.
+
+
 def olaylar(G, m3):
+    if ILK_BIRIM:
+        G = T.ilk_birim(G)
     rows = []
     for h, g in G.items():
         tab = {tuple(map(int, k.split("/"))): v for k, v in g["tab"].items()}
