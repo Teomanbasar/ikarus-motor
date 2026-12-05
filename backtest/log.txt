@@ -1,60 +1,60 @@
-  -%15 | geri girmez                                         ortanca  +1747% | en kotu  +1489% | stop/kosu 10.6 | nakit %33
-  -%15 | fiyat cikisin %10 ustu | yer tut                    ortanca  +1434% | en kotu  +1264% | stop/kosu  9.3 | nakit %37
-  -%15 | fiyat cikisin %10 ustu | serbest                    ortanca  +1620% | en kotu  +1456% | stop/kosu 10.7 | nakit %33
-  -%15 | IKARUS AL geri geldi | yer tut                      ortanca  +1085% | en kotu   +930% | stop/kosu  9.8 | nakit %39
-  -%15 | IKARUS AL geri geldi | serbest                      ortanca  +1747% | en kotu  +1489% | stop/kosu 10.6 | nakit %33
-  -%15 | stop cizgisi ustu + cikis ustu | yer tut            ortanca  +1597% | en kotu  +1277% | stop/kosu  9.8 | nakit %32
-  -%15 | stop cizgisi ustu + cikis ustu | serbest            ortanca  +1594% | en kotu  +1305% | stop/kosu  9.7 | nakit %32
-  -%20 | geri girmez                                         ortanca  +1542% | en kotu  +1286% | stop/kosu  5.5 | nakit %33
-  -%20 | fiyat cikisin %10 ustu | yer tut                    ortanca  +1498% | en kotu  +1317% | stop/kosu  5.5 | nakit %34
-  -%20 | fiyat cikisin %10 ustu | serbest                    ortanca  +1542% | en kotu  +1286% | stop/kosu  5.5 | nakit %33
-  -%20 | IKARUS AL geri geldi | yer tut                      ortanca  +1394% | en kotu  +1249% | stop/kosu  5.5 | nakit %34
-  -%20 | IKARUS AL geri geldi | serbest                      ortanca  +1542% | en kotu  +1286% | stop/kosu  5.5 | nakit %33
-  -%20 | stop cizgisi ustu + cikis ustu | yer tut            ortanca  +1524% | en kotu  +1345% | stop/kosu  5.5 | nakit %33
-  -%20 | stop cizgisi ustu + cikis ustu | serbest            ortanca  +1552% | en kotu  +1345% | stop/kosu  5.5 | nakit %32
-  IKARUS stop (zararda) | geri girmez                        ortanca  +1217% | en kotu  +1025% | stop/kosu 24.3 | nakit %36
-  IKARUS stop (zararda) | fiyat cikisin %10 ustu | yer tut   ortanca  +1378% | en kotu  +1017% | stop/kosu 22.9 | nakit %43
-  IKARUS stop (zararda) | fiyat cikisin %10 ustu | serbest   ortanca  +1418% | en kotu  +1197% | stop/kosu 23.5 | nakit %35
-  IKARUS stop (zararda) | IKARUS AL geri geldi | yer tut     ortanca   +937% | en kotu   +876% | stop/kosu 18.1 | nakit %50
-  IKARUS stop (zararda) | IKARUS AL geri geldi | serbest     ortanca  +1217% | en kotu  +1025% | stop/kosu 24.3 | nakit %36
-  IKARUS stop (zararda) | stop cizgisi ustu + cikis ustu | yer tut ortanca  +1288% | en kotu  +1013% | stop/kosu 25.4 | nakit %34
-  IKARUS stop (zararda) | stop cizgisi ustu + cikis ustu | serbest ortanca  +1194% | en kotu  +1097% | stop/kosu 25.5 | nakit %33
-  endekse gore -%20 | geri girmez                            ortanca  +1598% | en kotu  +1354% | stop/kosu  6.5 | nakit %33
-  endekse gore -%20 | fiyat cikisin %10 ustu | yer tut       ortanca  +1753% | en kotu  +1486% | stop/kosu  5.7 | nakit %34
-  endekse gore -%20 | fiyat cikisin %10 ustu | serbest       ortanca  +1658% | en kotu  +1371% | stop/kosu  8.3 | nakit %34
-  endekse gore -%20 | IKARUS AL geri geldi | yer tut         ortanca  +1661% | en kotu  +1424% | stop/kosu  4.7 | nakit %35
-  endekse gore -%20 | IKARUS AL geri geldi | serbest         ortanca  +1596% | en kotu  +1354% | stop/kosu  6.5 | nakit %33
-  endekse gore -%20 | stop cizgisi ustu + cikis ustu | yer tut ortanca  +1611% | en kotu  +1288% | stop/kosu  6.9 | nakit %33
-  endekse gore -%20 | stop cizgisi ustu + cikis ustu | serbest ortanca  +1714% | en kotu  +1398% | stop/kosu  7.0 | nakit %33
+panel 0 A1CAP
+panel 100 BIZIM
+panel 200 ENDAE
+panel 300 ISGYO
+panel 400 MOPAS
+panel 500 SEYKM
+panel 600 YYLGD
+  CANLI (sure siniri yok)    en kotu x   1.72 | ortanca x   1.81 | EN IYI x   2.00 || aylik ortanca %1.7 (en kotu %1.5, en iyi %1.9) | islem suresi ortanca 68 gun
+  en fazla 90 gun tut        en kotu x   1.53 | ortanca x   1.62 | EN IYI x   1.71 || aylik ortanca %1.4 (en kotu %1.2, en iyi %1.5) | islem suresi ortanca 66 gun
+  en fazla 60 gun tut        en kotu x   1.58 | ortanca x   1.69 | EN IYI x   1.74 || aylik ortanca %1.5 (en kotu %1.3, en iyi %1.6) | islem suresi ortanca 61 gun
+  CANLI (sure siniri yok)    en kotu x  13.81 | ortanca x  17.48 | EN IYI x  20.50 || aylik ortanca %6.2 (en kotu %5.6, en iyi %6.5) | islem suresi ortanca 71 gun
+  en fazla 90 gun tut        en kotu x   8.53 | ortanca x  10.72 | EN IYI x  13.41 || aylik ortanca %5.1 (en kotu %4.6, en iyi %5.6) | islem suresi ortanca 73 gun
+  en fazla 60 gun tut        en kotu x  13.69 | ortanca x  17.38 | EN IYI x  22.77 || aylik ortanca %6.1 (en kotu %5.6, en iyi %6.7) | islem suresi ortanca 61 gun
+  CANLI (sure siniri yok)    en kotu x   0.94 | ortanca x   1.25 | EN IYI x   1.94 || aylik ortanca %1.0 (en kotu %-0.3, en iyi %2.9) | islem suresi ortanca 83 gun
+  en fazla 90 gun tut        en kotu x   0.85 | ortanca x   1.19 | EN IYI x   1.73 || aylik ortanca %0.8 (en kotu %-0.7, en iyi %2.4) | islem suresi ortanca 76 gun
+  en fazla 60 gun tut        en kotu x   0.78 | ortanca x   0.96 | EN IYI x   1.69 || aylik ortanca %-0.2 (en kotu %-1.1, en iyi %2.3) | islem suresi ortanca 62 gun
+  CANLI (sure siniri yok)    en kotu x  38.08 | ortanca x  48.85 | EN IYI x  92.24 || aylik ortanca %2.8 (en kotu %2.6, en iyi %3.2) | islem suresi ortanca 76 gun
+  en fazla 90 gun tut        en kotu x  20.20 | ortanca x  32.11 | EN IYI x  47.37 || aylik ortanca %2.5 (en kotu %2.1, en iyi %2.7) | islem suresi ortanca 76 gun
+  en fazla 60 gun tut        en kotu x  35.65 | ortanca x  55.40 | EN IYI x  74.77 || aylik ortanca %2.8 (en kotu %2.5, en iyi %3.1) | islem suresi ortanca 61 gun
+DAGILIM / KISA TUTMA / RISK ETIKETI (5 Ara 2026). Canli kural, 5 hisse.
 
-== 2025-26: mevduat +117% | BIST100 +10%
-  YOK (bugunku)                                              ortanca    -10% | en kotu    -33% | stop/kosu  0.0 | nakit %7
-  -%15 | geri girmez                                         ortanca    +16% | en kotu    -14% | stop/kosu 22.1 | nakit %6
-  -%15 | fiyat cikisin %10 ustu | yer tut                    ortanca    +51% | en kotu     +8% | stop/kosu 14.1 | nakit %23
-  -%15 | fiyat cikisin %10 ustu | serbest                    ortanca    +13% | en kotu    -16% | stop/kosu 22.0 | nakit %6
-  -%15 | IKARUS AL geri geldi | yer tut                      ortanca    +32% | en kotu     -1% | stop/kosu 15.0 | nakit %21
-  -%15 | IKARUS AL geri geldi | serbest                      ortanca    +16% | en kotu    -14% | stop/kosu 21.9 | nakit %6
-  -%15 | stop cizgisi ustu + cikis ustu | yer tut            ortanca    +15% | en kotu    -20% | stop/kosu 19.7 | nakit %11
-  -%15 | stop cizgisi ustu + cikis ustu | serbest            ortanca    +14% | en kotu    -18% | stop/kosu 21.2 | nakit %5
-  -%20 | geri girmez                                         ortanca     -1% | en kotu    -26% | stop/kosu 13.1 | nakit %6
-  -%20 | fiyat cikisin %10 ustu | yer tut                    ortanca    +23% | en kotu     -1% | stop/kosu 10.2 | nakit %17
-  -%20 | fiyat cikisin %10 ustu | serbest                    ortanca     +0% | en kotu    -24% | stop/kosu 13.0 | nakit %6
-  -%20 | IKARUS AL geri geldi | yer tut                      ortanca    +16% | en kotu     -8% | stop/kosu 10.9 | nakit %17
-  -%20 | IKARUS AL geri geldi | serbest                      ortanca     -1% | en kotu    -26% | stop/kosu 13.3 | nakit %6
-  -%20 | stop cizgisi ustu + cikis ustu | yer tut            ortanca     +4% | en kotu    -17% | stop/kosu 12.9 | nakit %7
-  -%20 | stop cizgisi ustu + cikis ustu | serbest            ortanca     -1% | en kotu    -24% | stop/kosu 13.5 | nakit %6
-  IKARUS stop (zararda) | geri girmez                        ortanca     +2% | en kotu    -34% | stop/kosu 28.8 | nakit %5
-  IKARUS stop (zararda) | fiyat cikisin %10 ustu | yer tut   ortanca    +48% | en kotu     +9% | stop/kosu 19.5 | nakit %24
-  IKARUS stop (zararda) | fiyat cikisin %10 ustu | serbest   ortanca     +3% | en kotu    -34% | stop/kosu 28.0 | nakit %6
-  IKARUS stop (zararda) | IKARUS AL geri geldi | yer tut     ortanca    +41% | en kotu    +11% | stop/kosu 22.3 | nakit %21
-  IKARUS stop (zararda) | IKARUS AL geri geldi | serbest     ortanca     +2% | en kotu    -34% | stop/kosu 28.9 | nakit %5
-  IKARUS stop (zararda) | stop cizgisi ustu + cikis ustu | yer tut ortanca    +15% | en kotu    -13% | stop/kosu 26.4 | nakit %10
-  IKARUS stop (zararda) | stop cizgisi ustu + cikis ustu | serbest ortanca    +10% | en kotu    -27% | stop/kosu 30.1 | nakit %5
-  endekse gore -%20 | geri girmez                            ortanca     -9% | en kotu    -23% | stop/kosu 10.3 | nakit %5
-  endekse gore -%20 | fiyat cikisin %10 ustu | yer tut       ortanca    +18% | en kotu    -12% | stop/kosu  8.8 | nakit %13
-  endekse gore -%20 | fiyat cikisin %10 ustu | serbest       ortanca     -8% | en kotu    -23% | stop/kosu 10.4 | nakit %5
-  endekse gore -%20 | IKARUS AL geri geldi | yer tut         ortanca     +5% | en kotu    -22% | stop/kosu  9.9 | nakit %11
-  endekse gore -%20 | IKARUS AL geri geldi | serbest         ortanca     -9% | en kotu    -21% | stop/kosu 10.1 | nakit %5
-  endekse gore -%20 | stop cizgisi ustu + cikis ustu | yer tut ortanca     +8% | en kotu    -17% | stop/kosu 10.0 | nakit %8
-  endekse gore -%20 | stop cizgisi ustu + cikis ustu | serbest ortanca     -9% | en kotu    -23% | stop/kosu 10.4 | nakit %5
+1-2) KOSU DAGILIMI (30 kosu) ve AZAMI TUTMA SURESI. Aylik = toplam getirinin aya bolunmus bilesik hali.
+== 2018-20 (36 ay)
+  CANLI (sure siniri yok)    en kotu x   1.72 | ortanca x   1.81 | EN IYI x   2.00 || aylik ortanca %1.7 (en kotu %1.5, en iyi %1.9) | islem suresi ortanca 68 gun
+  en fazla 90 gun tut        en kotu x   1.53 | ortanca x   1.62 | EN IYI x   1.71 || aylik ortanca %1.4 (en kotu %1.2, en iyi %1.5) | islem suresi ortanca 66 gun
+  en fazla 60 gun tut        en kotu x   1.58 | ortanca x   1.69 | EN IYI x   1.74 || aylik ortanca %1.5 (en kotu %1.3, en iyi %1.6) | islem suresi ortanca 61 gun
 
+== 2021-24 (48 ay)
+  CANLI (sure siniri yok)    en kotu x  13.81 | ortanca x  17.48 | EN IYI x  20.50 || aylik ortanca %6.2 (en kotu %5.6, en iyi %6.5) | islem suresi ortanca 71 gun
+  en fazla 90 gun tut        en kotu x   8.53 | ortanca x  10.72 | EN IYI x  13.41 || aylik ortanca %5.1 (en kotu %4.6, en iyi %5.6) | islem suresi ortanca 73 gun
+  en fazla 60 gun tut        en kotu x  13.69 | ortanca x  17.38 | EN IYI x  22.77 || aylik ortanca %6.1 (en kotu %5.6, en iyi %6.7) | islem suresi ortanca 61 gun
+
+== 2025-26 (23 ay)
+  CANLI (sure siniri yok)    en kotu x   0.94 | ortanca x   1.25 | EN IYI x   1.94 || aylik ortanca %1.0 (en kotu %-0.3, en iyi %2.9) | islem suresi ortanca 83 gun
+  en fazla 90 gun tut        en kotu x   0.85 | ortanca x   1.19 | EN IYI x   1.73 || aylik ortanca %0.8 (en kotu %-0.7, en iyi %2.4) | islem suresi ortanca 76 gun
+  en fazla 60 gun tut        en kotu x   0.78 | ortanca x   0.96 | EN IYI x   1.69 || aylik ortanca %-0.2 (en kotu %-1.1, en iyi %2.3) | islem suresi ortanca 62 gun
+
+== 2015-2026 TEK PARCA (143 ay)
+  CANLI (sure siniri yok)    en kotu x  38.08 | ortanca x  48.85 | EN IYI x  92.24 || aylik ortanca %2.8 (en kotu %2.6, en iyi %3.2) | islem suresi ortanca 76 gun
+  en fazla 90 gun tut        en kotu x  20.20 | ortanca x  32.11 | EN IYI x  47.37 || aylik ortanca %2.5 (en kotu %2.1, en iyi %2.7) | islem suresi ortanca 76 gun
+  en fazla 60 gun tut        en kotu x  35.65 | ortanca x  55.40 | EN IYI x  74.77 || aylik ortanca %2.8 (en kotu %2.5, en iyi %3.1) | islem suresi ortanca 61 gun
+
+ISLEMLER (canli, tekil 394): ortalama %11.8, ortanca %8.3, kazanan %63, ortanca sure 71 gun
+  en buyuk 10 islem: AKFGY 2022-07 %+130 (144g), NTHOL 2023-04 %+108 (149g), MAVI 2022-03 %+107 (143g), DZGYO 2022-07 %+97 (137g), LKMNH 2023-07 %+92 (108g), ALVES 2025-12 %+89 (44g), INDES 2020-04 %+87 (154g), GZNMI 2023-03 %+87 (172g), AKENR 2024-01 %+80 (63g), AVGYO 2023-04 %+80 (63g)
+  getiri dagilimi: < -20: %17, -20..0: %20, 0..20: %28, 20..50: %26, 50..100: %9, > 100: %1
+
+3) RISK ETIKETI: AL'a giris olayi 1006 (126 gun sonucu belli). Etiket dagilimi: ORTA %62, RISKLI %22, GUVENLI %16
+  -- 2014-20
+    GUVENLI  n   15 | 6 ay getiri ortanca %+12.7 ort %+12.9 | en buyuk dusus ortanca %-19 | -%30 alti %0 | +%50 ustu %0
+    ORTA     n  110 | 6 ay getiri ortanca % +7.8 ort %+10.2 | en buyuk dusus ortanca %-21 | -%30 alti %3 | +%50 ustu %6
+    RISKLI   n   33 | 6 ay getiri ortanca % +1.6 ort %+14.1 | en buyuk dusus ortanca %-27 | -%30 alti %6 | +%50 ustu %18
+  -- 2021-24
+    GUVENLI  n   69 | 6 ay getiri ortanca % +0.8 ort %+16.2 | en buyuk dusus ortanca %-25 | -%30 alti %7 | +%50 ustu %17
+    ORTA     n  244 | 6 ay getiri ortanca %+17.2 ort %+32.3 | en buyuk dusus ortanca %-26 | -%30 alti %3 | +%50 ustu %27
+    RISKLI   n   89 | 6 ay getiri ortanca %+10.3 ort %+30.2 | en buyuk dusus ortanca %-26 | -%30 alti %2 | +%50 ustu %21
+  -- 2025+
+    GUVENLI  n   77 | 6 ay getiri ortanca %+13.0 ort %+18.4 | en buyuk dusus ortanca %-18 | -%30 alti %0 | +%50 ustu %9
+    ORTA     n  267 | 6 ay getiri ortanca % +8.9 ort %+20.1 | en buyuk dusus ortanca %-23 | -%30 alti %7 | +%50 ustu %16
+    RISKLI   n  102 | 6 ay getiri ortanca %+16.8 ort %+29.1 | en buyuk dusus ortanca %-24 | -%30 alti %3 | +%50 ustu %20
+  -> KABUL (etiket risk bilgisi olarak gecerli): SAGLANMADI (2/3 donem)
