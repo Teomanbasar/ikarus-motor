@@ -1,0 +1,46 @@
+GERCEKCILIK TESTI (5 Ara 2026). Canli kural, 5 hisse, 15 kosu ortancasi. Reel = TUFE'den arindirilmis.
+
+== 2015-17: TUFE xnan | mevduat brut x1.32 (reel xnan), stopajli x1.27 (reel xnan) | BIST100 x1.35 (reel xnan)
+  TABAN (maliyet %0.2)                 nominal x    1.43 (en kotu x   1.43) | reel x   nan (en kotu x  nan) | stopajli mevduata gore x 1.13
+  maliyet %0.1                         nominal x    1.43 (en kotu x   1.43) | reel x   nan (en kotu x  nan) | stopajli mevduata gore x 1.13
+  maliyet %0.3                         nominal x    1.42 (en kotu x   1.42) | reel x   nan (en kotu x  nan) | stopajli mevduata gore x 1.12
+  taban kilidi                         nominal x    1.43 (en kotu x   1.43) | reel x   nan (en kotu x  nan) | stopajli mevduata gore x 1.13
+  en cok kazandiran 5 hisse yok        nominal x    1.32 (en kotu x   1.32) | reel x   nan (en kotu x  nan) | stopajli mevduata gore x 1.04
+  HEPSI (%0.3 + kilit + 5 hisse yok)   nominal x    1.32 (en kotu x   1.32) | reel x   nan (en kotu x  nan) | stopajli mevduata gore x 1.04
+  taban kilidi: 60 satistan 0 kez satis ertesi gune kaldi (15 kosu toplam)
+
+== 2018-20: TUFE x1.53 | mevduat brut x1.62 (reel x1.06), stopajli x1.51 (reel x0.99) | BIST100 x1.26 (reel x0.82)
+  TABAN (maliyet %0.2)                 nominal x    1.91 (en kotu x   1.74) | reel x  1.25 (en kotu x 1.14) | stopajli mevduata gore x 1.26
+  maliyet %0.1                         nominal x    1.93 (en kotu x   1.76) | reel x  1.27 (en kotu x 1.16) | stopajli mevduata gore x 1.28
+  maliyet %0.3                         nominal x    1.88 (en kotu x   1.72) | reel x  1.23 (en kotu x 1.12) | stopajli mevduata gore x 1.25
+  taban kilidi                         nominal x    1.91 (en kotu x   1.74) | reel x  1.25 (en kotu x 1.14) | stopajli mevduata gore x 1.26
+  en cok kazandiran 5 hisse yok        nominal x    1.31 (en kotu x   1.26) | reel x  0.86 (en kotu x 0.82) | stopajli mevduata gore x 0.87
+  HEPSI (%0.3 + kilit + 5 hisse yok)   nominal x    1.29 (en kotu x   1.24) | reel x  0.84 (en kotu x 0.81) | stopajli mevduata gore x 0.85
+  taban kilidi: 518 satistan 0 kez satis ertesi gune kaldi (15 kosu toplam)
+
+== 2021-24: TUFE x5.23 | mevduat brut x2.66 (reel x0.51), stopajli x2.30 (reel x0.44) | BIST100 x6.57 (reel x1.26)
+  TABAN (maliyet %0.2)                 nominal x   19.41 (en kotu x  15.86) | reel x  3.71 (en kotu x 3.03) | stopajli mevduata gore x 8.44
+  maliyet %0.1                         nominal x   19.82 (en kotu x  16.18) | reel x  3.79 (en kotu x 3.09) | stopajli mevduata gore x 8.62
+  maliyet %0.3                         nominal x   19.02 (en kotu x  15.55) | reel x  3.64 (en kotu x 2.97) | stopajli mevduata gore x 8.27
+  taban kilidi                         nominal x   18.16 (en kotu x  13.83) | reel x  3.47 (en kotu x 2.64) | stopajli mevduata gore x 7.90
+  en cok kazandiran 5 hisse yok        nominal x   15.22 (en kotu x  13.04) | reel x  2.91 (en kotu x 2.49) | stopajli mevduata gore x 6.62
+  HEPSI (%0.3 + kilit + 5 hisse yok)   nominal x   14.34 (en kotu x  11.38) | reel x  2.74 (en kotu x 2.18) | stopajli mevduata gore x 6.24
+  taban kilidi: 699 satistan 30 kez satis ertesi gune kaldi (15 kosu toplam)
+
+== 2025-26: TUFE x1.61 | mevduat brut x2.17 (reel x1.35), stopajli x1.93 (reel x1.20) | BIST100 x1.10 (reel x0.68)
+  TABAN (maliyet %0.2)                 nominal x    1.64 (en kotu x   1.28) | reel x  1.02 (en kotu x 0.80) | stopajli mevduata gore x 0.85
+  maliyet %0.1                         nominal x    1.67 (en kotu x   1.30) | reel x  1.04 (en kotu x 0.81) | stopajli mevduata gore x 0.86
+  maliyet %0.3                         nominal x    1.62 (en kotu x   1.26) | reel x  1.01 (en kotu x 0.79) | stopajli mevduata gore x 0.84
+  taban kilidi                         nominal x    1.64 (en kotu x   1.28) | reel x  1.02 (en kotu x 0.80) | stopajli mevduata gore x 0.85
+  en cok kazandiran 5 hisse yok        nominal x    1.11 (en kotu x   0.95) | reel x  0.69 (en kotu x 0.59) | stopajli mevduata gore x 0.57
+  HEPSI (%0.3 + kilit + 5 hisse yok)   nominal x    1.09 (en kotu x   0.93) | reel x  0.68 (en kotu x 0.58) | stopajli mevduata gore x 0.57
+  taban kilidi: 517 satistan 4 kez satis ertesi gune kaldi (15 kosu toplam)
+
+== 2015-2026 TEK PARCA: TUFE xnan | mevduat brut x12.44 (reel xnan), stopajli x8.52 (reel xnan) | BIST100 x12.78 (reel xnan)
+  TABAN (maliyet %0.2)                 nominal x   55.08 (en kotu x  39.54) | reel x   nan (en kotu x  nan) | stopajli mevduata gore x 6.46
+  maliyet %0.1                         nominal x   57.76 (en kotu x  41.41) | reel x   nan (en kotu x  nan) | stopajli mevduata gore x 6.78
+  maliyet %0.3                         nominal x   52.52 (en kotu x  37.75) | reel x   nan (en kotu x  nan) | stopajli mevduata gore x 6.16
+  taban kilidi                         nominal x   60.99 (en kotu x  36.87) | reel x   nan (en kotu x  nan) | stopajli mevduata gore x 7.16
+  en cok kazandiran 5 hisse yok        nominal x   44.92 (en kotu x  34.12) | reel x   nan (en kotu x  nan) | stopajli mevduata gore x 5.27
+  HEPSI (%0.3 + kilit + 5 hisse yok)   nominal x   45.25 (en kotu x  28.81) | reel x   nan (en kotu x  nan) | stopajli mevduata gore x 5.31
+  taban kilidi: 1823 satistan 34 kez satis ertesi gune kaldi (15 kosu toplam)
