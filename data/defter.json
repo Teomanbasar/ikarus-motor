@@ -59,7 +59,7 @@
      "karar": "AL ✓✓",
      "getiri": -7.78,
      "fazla": -0.51,
-     "kutu_bugun": "BEKLE teknik"
+     "kutu_bugun": "AL ✓"
     },
     "BRKO": {
      "t": "BRKO",
@@ -131,7 +131,7 @@
      "karar": "AL ✓✓",
      "getiri": -11.61,
      "fazla": -4.33,
-     "kutu_bugun": "AL ✓"
+     "kutu_bugun": "BEKLE teknik"
     },
     "KCHOL": {
      "t": "KCHOL",
@@ -147,7 +147,7 @@
      "karar": "AL ✓✓",
      "getiri": -15.13,
      "fazla": -7.85,
-     "kutu_bugun": "AL ✓"
+     "kutu_bugun": "BEKLE teknik"
     },
     "MHRGY": {
      "t": "MHRGY",
@@ -251,7 +251,7 @@
      "karar": "AL ✓✓",
      "getiri": -3.43,
      "fazla": 1.73,
-     "kutu_bugun": "BEKLE teknik"
+     "kutu_bugun": "BEKLE kacti"
     },
     "AFYON": {
      "t": "AFYON",
@@ -370,7 +370,7 @@
      "karar": "AL ✓✓",
      "getiri": -7.78,
      "fazla": -0.51,
-     "kutu_bugun": "BEKLE teknik",
+     "kutu_bugun": "AL ✓",
      "stop_aktif": false,
      "stop": 4.47,
      "stop_aktiflesme": 6.31
@@ -469,7 +469,7 @@
      "karar": "AL ✓✓",
      "getiri": -11.61,
      "fazla": -4.33,
-     "kutu_bugun": "AL ✓",
+     "kutu_bugun": "BEKLE teknik",
      "stop_aktif": false,
      "stop": 9.53,
      "stop_aktiflesme": 13.22
@@ -491,7 +491,7 @@
      "karar": "AL ✓✓",
      "getiri": -15.13,
      "fazla": -7.85,
-     "kutu_bugun": "AL ✓",
+     "kutu_bugun": "BEKLE teknik",
      "stop_aktif": false,
      "stop": 7.47,
      "stop_aktiflesme": 10.55
@@ -634,7 +634,7 @@
      "karar": "AL ✓✓",
      "getiri": -3.43,
      "fazla": 1.73,
-     "kutu_bugun": "BEKLE teknik",
+     "kutu_bugun": "BEKLE kacti",
      "stop_aktif": false,
      "stop": 103.36,
      "stop_aktiflesme": 138.0
@@ -768,7 +768,7 @@
      "karar": "AL ✓✓",
      "getiri": -7.78,
      "fazla": -0.51,
-     "kutu_bugun": "BEKLE teknik",
+     "kutu_bugun": "AL ✓",
      "stop_aktif": false,
      "stop": 4.47,
      "stop_aktiflesme": 6.31
@@ -867,7 +867,7 @@
      "karar": "AL ✓✓",
      "getiri": -11.61,
      "fazla": -4.33,
-     "kutu_bugun": "AL ✓",
+     "kutu_bugun": "BEKLE teknik",
      "stop_aktif": false,
      "stop": 9.53,
      "stop_aktiflesme": 13.22
@@ -889,7 +889,7 @@
      "karar": "AL ✓✓",
      "getiri": -15.13,
      "fazla": -7.85,
-     "kutu_bugun": "AL ✓",
+     "kutu_bugun": "BEKLE teknik",
      "stop_aktif": false,
      "stop": 7.47,
      "stop_aktiflesme": 10.55
@@ -1021,7 +1021,7 @@
      "karar": "AL ✓✓",
      "getiri": -3.43,
      "fazla": 1.73,
-     "kutu_bugun": "BEKLE teknik",
+     "kutu_bugun": "BEKLE kacti",
      "stop_aktif": false,
      "stop": 103.36,
      "stop_aktiflesme": 138.0
