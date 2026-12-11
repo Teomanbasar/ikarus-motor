@@ -251,7 +251,7 @@
      "karar": "AL ✓✓",
      "getiri": -3.43,
      "fazla": 1.73,
-     "kutu_bugun": "BEKLE teknik"
+     "kutu_bugun": "BEKLE ucuz degil"
     },
     "AFYON": {
      "t": "AFYON",
@@ -634,7 +634,7 @@
      "karar": "AL ✓✓",
      "getiri": -3.43,
      "fazla": 1.73,
-     "kutu_bugun": "BEKLE teknik",
+     "kutu_bugun": "BEKLE ucuz degil",
      "stop_aktif": false,
      "stop": 103.36,
      "stop_aktiflesme": 138.0
@@ -1021,7 +1021,7 @@
      "karar": "AL ✓✓",
      "getiri": -3.43,
      "fazla": 1.73,
-     "kutu_bugun": "BEKLE teknik",
+     "kutu_bugun": "BEKLE ucuz degil",
      "stop_aktif": false,
      "stop": 103.36,
      "stop_aktiflesme": 138.0
