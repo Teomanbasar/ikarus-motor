@@ -1,0 +1,25 @@
+BILESEN TESTI 2 (12 Ara 2026). Yeni CANLI = ucuzluk sarti yok + takip stop 20/25. 5 hisse, 15 kosu ortancasi (en kotu).
+
+== 2015-17
+  CANLI                  x   1.62 (en kotu x  1.55) | en buyuk dusus %-24 | nakit %46 | islem 36
+  K0 kar al yok          x   1.66 (en kotu x  1.64) | en buyuk dusus %-19 | nakit %26 | islem 26
+  KC0 kacti sarti yok    x   1.68 (en kotu x  1.56) | en buyuk dusus %-22 | nakit %46 | islem 36
+== 2018-20
+  CANLI                  x   1.89 (en kotu x  1.64) | en buyuk dusus %-30 | nakit %33 | islem 36
+  K0 kar al yok          x   1.86 (en kotu x  1.56) | en buyuk dusus %-29 | nakit %16 | islem 27
+  KC0 kacti sarti yok    x   1.88 (en kotu x  1.59) | en buyuk dusus %-28 | nakit %33 | islem 37
+== 2021-24
+  CANLI                  x  21.36 (en kotu x 15.25) | en buyuk dusus %-22 | nakit %32 | islem 48
+  K0 kar al yok          x  12.10 (en kotu x  8.29) | en buyuk dusus %-34 | nakit %22 | islem 33
+  KC0 kacti sarti yok    x  18.07 (en kotu x 14.58) | en buyuk dusus %-21 | nakit %31 | islem 47
+== 2025-26
+  CANLI                  x   1.42 (en kotu x  1.12) | en buyuk dusus %-22 | nakit %14 | islem 29
+  K0 kar al yok          x   1.15 (en kotu x  0.71) | en buyuk dusus %-36 | nakit %8 | islem 21
+  KC0 kacti sarti yok    x   1.51 (en kotu x  1.11) | en buyuk dusus %-21 | nakit %14 | islem 29
+== 2015-2026
+  CANLI                  x 105.02 (en kotu x 73.53) | en buyuk dusus %-33 | nakit %31 | islem 154
+  K0 kar al yok          x  47.70 (en kotu x 25.46) | en buyuk dusus %-35 | nakit %16 | islem 109
+  KC0 kacti sarti yok    x  91.73 (en kotu x 55.40) | en buyuk dusus %-30 | nakit %31 | islem 154
+
+KARAR K0 kar al yok: RET
+KARAR KC0 kacti sarti yok: RET

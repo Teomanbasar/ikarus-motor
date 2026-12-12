@@ -6,34 +6,28 @@ panel 300 ISGYO
 panel 400 MOPAS
 panel 500 SEYKM
 panel 600 YYLGD
-BILESEN TESTI (12 Ara 2026). 5 hisse, 15 kosu ortancasi (en kotu), nominal carpan; nakit = ortalama nakit payi.
+BILESEN TESTI 2 (12 Ara 2026). Yeni CANLI = ucuzluk sarti yok + takip stop 20/25. 5 hisse, 15 kosu ortancasi (en kotu).
 
 == 2015-17
-  CANLI                    x   1.60 (en kotu x  1.59) | nakit %54 | islem 30
-  U0 ucuzluk sarti yok     x   1.62 (en kotu x  1.55) | nakit %46 | islem 36
-  F0 faz sarti yok         x   1.48 (en kotu x  1.22) | nakit %14 | islem 50
-  UF0 ikisi de yok         x   1.44 (en kotu x  0.97) | nakit %8 | islem 59
+  CANLI                  x   1.62 (en kotu x  1.55) | en buyuk dusus %-24 | nakit %46 | islem 36
+  K0 kar al yok          x   1.66 (en kotu x  1.64) | en buyuk dusus %-19 | nakit %26 | islem 26
+  KC0 kacti sarti yok    x   1.68 (en kotu x  1.56) | en buyuk dusus %-22 | nakit %46 | islem 36
 == 2018-20
-  CANLI                    x   1.98 (en kotu x  1.67) | nakit %42 | islem 32
-  U0 ucuzluk sarti yok     x   1.89 (en kotu x  1.64) | nakit %33 | islem 36
-  F0 faz sarti yok         x   1.34 (en kotu x  1.16) | nakit %18 | islem 41
-  UF0 ikisi de yok         x   1.43 (en kotu x  1.18) | nakit %17 | islem 70
+  CANLI                  x   1.89 (en kotu x  1.64) | en buyuk dusus %-30 | nakit %33 | islem 36
+  K0 kar al yok          x   1.86 (en kotu x  1.56) | en buyuk dusus %-29 | nakit %16 | islem 27
+  KC0 kacti sarti yok    x   1.88 (en kotu x  1.59) | en buyuk dusus %-28 | nakit %33 | islem 37
 == 2021-24
-  CANLI                    x  16.78 (en kotu x 13.29) | nakit %31 | islem 46
-  U0 ucuzluk sarti yok     x  21.36 (en kotu x 15.25) | nakit %32 | islem 48
-  F0 faz sarti yok         x   8.35 (en kotu x  5.95) | nakit %13 | islem 59
-  UF0 ikisi de yok         x   7.50 (en kotu x  4.68) | nakit %10 | islem 92
+  CANLI                  x  21.36 (en kotu x 15.25) | en buyuk dusus %-22 | nakit %32 | islem 48
+  K0 kar al yok          x  12.10 (en kotu x  8.29) | en buyuk dusus %-34 | nakit %22 | islem 33
+  KC0 kacti sarti yok    x  18.07 (en kotu x 14.58) | en buyuk dusus %-21 | nakit %31 | islem 47
 == 2025-26
-  CANLI                    x   1.23 (en kotu x  0.79) | nakit %17 | islem 28
-  U0 ucuzluk sarti yok     x   1.42 (en kotu x  1.12) | nakit %14 | islem 29
-  F0 faz sarti yok         x   1.29 (en kotu x  1.03) | nakit %13 | islem 28
-  UF0 ikisi de yok         x   1.16 (en kotu x  0.86) | nakit %13 | islem 34
+  CANLI                  x   1.42 (en kotu x  1.12) | en buyuk dusus %-22 | nakit %14 | islem 29
+  K0 kar al yok          x   1.15 (en kotu x  0.71) | en buyuk dusus %-36 | nakit %8 | islem 21
+  KC0 kacti sarti yok    x   1.51 (en kotu x  1.11) | en buyuk dusus %-21 | nakit %14 | islem 29
 == 2015-2026
-  CANLI                    x  59.94 (en kotu x 31.83) | nakit %37 | islem 139
-  U0 ucuzluk sarti yok     x 105.02 (en kotu x 73.53) | nakit %31 | islem 154
-  F0 faz sarti yok         x  22.74 (en kotu x 15.18) | nakit %14 | islem 190
-  UF0 ikisi de yok         x  24.96 (en kotu x 17.17) | nakit %12 | islem 255
+  CANLI                  x 105.02 (en kotu x 73.53) | en buyuk dusus %-33 | nakit %31 | islem 154
+  K0 kar al yok          x  47.70 (en kotu x 25.46) | en buyuk dusus %-35 | nakit %16 | islem 109
+  KC0 kacti sarti yok    x  91.73 (en kotu x 55.40) | en buyuk dusus %-30 | nakit %31 | islem 154
 
-YORUM U0 ucuzluk sarti yok: cikarinca 1/4 donemde kotu, tek parcada iyi -> cikarilan sartin katkisi KANITLANMADI
-YORUM F0 faz sarti yok: cikarinca 3/4 donemde kotu, tek parcada kotu -> cikarilan sart ISE YARIYOR
-YORUM UF0 ikisi de yok: cikarinca 4/4 donemde kotu, tek parcada kotu -> cikarilan sart ISE YARIYOR
+KARAR K0 kar al yok: RET
+KARAR KC0 kacti sarti yok: RET
