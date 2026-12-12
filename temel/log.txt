@@ -1,15 +1,14 @@
-M3 (EVDS): 2026-11 eklendi
-TUFE (TCMB aylik degisim): 2026-11 eklendi
-50/625 58 sn
-100/625 98 sn
-150/625 133 sn
-200/625 179 sn
-250/625 215 sn
-300/625 253 sn
-350/625 292 sn
-400/625 329 sn
-450/625 365 sn
-500/625 407 sn
-550/625 444 sn
-600/625 482 sn
-625/625 hisse islendi, dosyada 609 hisse (503 sn)
+M3 (EVDS): 2026-11, 2026-12 eklendi
+50/625 323 sn
+100/625 370 sn
+150/625 411 sn
+200/625 460 sn
+250/625 502 sn
+300/625 545 sn
+350/625 589 sn
+400/625 633 sn
+450/625 741 sn
+500/625 784 sn
+550/625 827 sn
+600/625 870 sn
+625/625 hisse islendi, dosyada 609 hisse (942 sn)
