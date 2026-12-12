@@ -191,6 +191,7 @@ DEFAULTS = dict(
     faz_grup=__import__("os").environ.get("FAZ_GRUP") == "1",  # 17 Kas: 3 bar kalicilik kuralini durum yerine GRUBA uygula (alim: ALINABILIR/TOPLANIYOR/YAKIN)
     m3_gecikme_gun=0,
     c1_esik=35,
+    faz_yok=(),
     macro_mod="m3",  # v4.7: taban etiket M3'un son macro_k bardaki degisiminden (eski: "xu100")
     macro_k=15, macro_ok=False,  # macro_ok: ok kurali (RISK-ON 10 / ucuz+RS yukari 10 / TOPARLANMA 6)  # backtest icin: M3'u TCMB'nin gercek yayim tarihinden sonra kullan (or. 25 gun)
 )
@@ -351,6 +352,13 @@ def compute(daily: pd.DataFrame, xu100: pd.Series, m3: pd.Series, tf: str = "D",
     vr_s = pd.Series(vr).rolling(P["sig_kv"], min_periods=1).max().values if P["sig_kv"] > 1 else vr
     c5 = vr_s >= 1.2
     c6 = np.isin(macro, ["GENISLEME", "RISK-ON"])
+    if P["faz_yok"]:   # 12 Ara: test icin sart(lar)i devre disi birak (her zaman gecti say)
+        _T = np.ones(len(c), dtype=bool)
+        c2 = _T if "c2" in P["faz_yok"] else c2
+        c3 = _T if "c3" in P["faz_yok"] else c3
+        c4 = _T if "c4" in P["faz_yok"] else c4
+        c5 = _T if "c5" in P["faz_yok"] else c5
+        c6 = _T if "c6" in P["faz_yok"] else c6
     nMiss = (~c1).astype(int) + (~c2) + (~c3) + (~c4) + (~c5) + (~c6)
 
     chg1 = 100 * (adjC / shift(adjC, 1) - 1)

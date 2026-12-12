@@ -3783,3 +3783,70 @@ def nakit_teshis():
     txt = "\n".join(L)
     (R / "nakit_teshis_sonuc.txt").write_text(txt, encoding="utf-8")
     print(txt)
+
+
+def _panel_ayar(**ayar):
+    global UZUN
+    eski = {k: E.DEFAULTS[k] for k in ayar}
+    E.DEFAULTS.update(ayar)
+    UZUN = True
+    EKSTRA.clear()
+    try:
+        return panel()
+    finally:
+        UZUN = False
+        E.DEFAULTS.update(eski)
+
+
+def _sim_tablo(V, baslik, dosya, taban):
+    """V: {ad: panel tuple}. 5 hisse, 15 kosu, CANLI (faizsiz). KARAR: her donemde tabandan iyi + toplamda >= %10 iyi."""
+    L = [baslik, ""]
+    sonuc = {}
+    for ad_d, b0, b1 in _DONEMLER:
+        L.append(f"== {ad_d}")
+        for ad, (idx, C, S, PC, VR, TK, xu, m3) in V.items():
+            m = (idx >= b0) & (idx <= b1)
+            rng = np.random.default_rng(111)
+            vals, nak, dd = [], [], []
+            for _ in range(15):
+                e, T, _x = sim(idx[m], C[m], S[m], PC[m], VR[m], TK[m], N=5, sira=rng.random(C[m].shape), **_CANLI2)
+                d_ = e["deger"]
+                vals.append(d_.iloc[-1] / d_.iloc[0]); nak.append(float((e["nakit"] / d_).mean())); dd.append(float((d_ / d_.cummax() - 1).min()))
+            sonuc[(ad_d, ad)] = float(np.median(vals))
+            L.append(f"  {ad:34s} x{np.median(vals):7.2f} (en kotu x{np.min(vals):6.2f}) | en buyuk dusus %{100 * np.median(dd):.0f} | nakit %{100 * np.median(nak):.0f}")
+    L.append("")
+    for ad in V:
+        if ad == taban:
+            continue
+        ok = all(sonuc[(d, ad)] > sonuc[(d, taban)] for d, *_ in _DONEMLER[:4]) and sonuc[("2015-2026", ad)] >= 1.10 * sonuc[("2015-2026", taban)]
+        L.append(f"KARAR {ad}: {'KABUL' if ok else 'RET'}")
+    txt = "\n".join(L)
+    (R / dosya).write_text(txt, encoding="utf-8")
+    print(txt)
+
+
+def faz_ic_test():
+    """12 Ara. Faz motorunun ic sartlari tek tek devre disi (c1 ucuzluk ayri test edildi):
+    c2 toparlanma >= 6, c3 IKARUS toplam >= 36, c4 haftalik <= 50, c5 hacim >= 1,2, c6 makro GENISLEME/RISK-ON.
+    Canli kural, 5 hisse, 15 kosu, bos nakit faizsiz. KARAR (veriye bakmadan): her donemde CANLI'dan iyi ve toplamda en az %10 iyi -> KABUL."""
+    V = {"CANLI": _panel_ayar()}
+    for k, ad in (("c2", "toparlanma"), ("c3", "IKARUS toplam"), ("c4", "haftalik"), ("c5", "hacim"), ("c6", "makro")):
+        V[f"{k} {ad} sarti yok"] = _panel_ayar(faz_yok=(k,))
+    _sim_tablo(V, "FAZ IC SARTLARI (12 Ara 2026). 5 hisse, 15 kosu ortancasi, bos nakit faizsiz.", "faz_ic_sonuc.txt", "CANLI")
+
+
+def rejim_test():
+    """12 Ara (Teoman: 'piyasanin durumuna gore degisken bir sey'). Onceden sabit TEK varyant:
+    BIST100 200 gunluk ortalamasinin USTUNDEYSE (yukselis) faz ucuzluk esigi c1 = 50, ALTINDAYSA canli 35.
+    Mantik: yukseliste hisseler 35'e inmiyor, nakit birikiyor; dususte sikilik korunur. Ortalama o gun bilinenle (bir gun gecikmeli).
+    KARAR (veriye bakmadan): her donemde CANLI'dan iyi ve toplamda en az %10 iyi -> KABUL."""
+    P35 = _panel_ayar()
+    P50 = _panel_ayar(c1_esik=50)
+    idx, C, S, PC, VR, TK, xu, m3 = P35
+    x = xu.reindex(idx).ffill()
+    yuk = (x > x.rolling(200).mean()).shift(1).fillna(False).values
+    S2 = S.copy(); TK2 = TK.copy()
+    S50 = P50[2].reindex(index=idx, columns=S.columns); TK50 = P50[5].reindex(index=idx, columns=S.columns)
+    S2.loc[yuk] = S50.loc[yuk]; TK2.loc[yuk] = TK50.loc[yuk]
+    V = {"CANLI": P35, "REJIM: yukseliste c1 50": (idx, C, S2, PC, VR, TK2, xu, m3)}
+    _sim_tablo(V, f"REJIME GORE FAZ ESIGI (12 Ara 2026). Yukselis gunu orani %{100 * yuk.mean():.0f}. 5 hisse, 15 kosu, faizsiz.", "rejim_sonuc.txt", "CANLI")
