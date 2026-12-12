@@ -1,22 +1,45 @@
-[uyari] EVDS'ten M3 alinamadi, son bilinen deger kullaniliyor: HTTPSConnectionPool(host='evds3.tcmb.gov.tr', port=443): Read timed out. (read timeout=30)
-TESHIS FAZ (12 Ara 2026). Ucuz gunler (Percentile <= 20), tum hisseler. Sart gecme oranlari (%).
-c2 toparlanma>=6 | c3 kalite>=36 | c4 haftalik<=50 | c5 hacim>=1,2 | c6 makro GENISLEME/RISK-ON | eksik<=2 | faz alim | hacim verisi 0
-  2014: n  11505 | c2    3 c3   16 c4  100 c5   24 c6   56 | eksik<=2   25 | alim  7.8 | hacim0  6.6
-  2015: n  43884 | c2    2 c3   31 c4  100 c5   24 c6   62 | eksik<=2   35 | alim 13.4 | hacim0  4.7
-  2016: n  35899 | c2    3 c3   26 c4   98 c5   25 c6   66 | eksik<=2   34 | alim 12.6 | hacim0  7.1
-  2017: n  21629 | c2    3 c3   15 c4   88 c5   22 c6   69 | eksik<=2   23 | alim  7.4 | hacim0  6.4
-  2018: n  49401 | c2    3 c3   22 c4   86 c5   24 c6   40 | eksik<=2   20 | alim  4.3 | hacim0  6.9
-  2019: n  25797 | c2    2 c3   21 c4   90 c5   24 c6   67 | eksik<=2   27 | alim  9.4 | hacim0  8.4
-  2020: n  10388 | c2    2 c3   25 c4   85 c5   27 c6   72 | eksik<=2   31 | alim 10.7 | hacim0  3.1
-  2021: n  34792 | c2    1 c3   12 c4   42 c5   23 c6   70 | eksik<=2   13 | alim  3.9 | hacim0  1.2
-  2022: n  37690 | c2    2 c3   13 c4   65 c5   23 c6   75 | eksik<=2   19 | alim  5.7 | hacim0  1.4
-  2023: n  24291 | c2    4 c3   11 c4   80 c5   20 c6   65 | eksik<=2   17 | alim  3.6 | hacim0  1.3
-  2024: n  47551 | c2    2 c3   49 c4   79 c5   21 c6   72 | eksik<=2   40 | alim 13.3 | hacim0  0.7
-  2025: n  61990 | c2    2 c3   44 c4   88 c5   21 c6   74 | eksik<=2   41 | alim 13.9 | hacim0  0.3
-  2026: n  75312 | c2    1 c3   27 c4   96 c5   21 c6   63 | eksik<=2   31 | alim  8.3 | hacim0  0.4
+M3 (EVDS): 2026-11, 2026-12 eklendi
+panel 0 A1CAP
+panel 100 BIZIM
+panel 200 ENDAE
+panel 300 ISGYO
+panel 400 MOPAS
+panel 500 SEYKM
+panel 600 YYLGD
+BOS YER DOLDURMA + TAKIP EDEN STOP (12 Ara 2026). 5 hisse, 15 kosu ortancasi (en kotu), nominal carpan; nakit = ortalama nakit payi.
 
-Makro (M3 tabanli) yillara gore gun dagilimi:
-  2023: GENISLEME %60, NOTR %40
-  2024: GENISLEME %72, NOTR %28
-  2025: GENISLEME %72, NOTR %28
-  2026: GENISLEME %63, NOTR %30, DARALMA %6
+== 2015-17
+  CANLI                    x   1.45 (en kotu x  1.44) | nakit %53
+  A1 iz tepeden %25        x   1.60 (en kotu x  1.59) | nakit %54
+  A2 iz yok                x   1.56 (en kotu x  1.54) | nakit %53
+  B1 doldur P<=40          x   1.62 (en kotu x  1.59) | nakit %44
+  B2 doldur goreli ucuz    x   1.38 (en kotu x  1.37) | nakit %50
+== 2018-20
+  CANLI                    x   1.88 (en kotu x  1.72) | nakit %46
+  A1 iz tepeden %25        x   1.98 (en kotu x  1.67) | nakit %42
+  A2 iz yok                x   1.96 (en kotu x  1.67) | nakit %42
+  B1 doldur P<=40          x   1.70 (en kotu x  1.53) | nakit %38
+  B2 doldur goreli ucuz    x   1.98 (en kotu x  1.80) | nakit %44
+== 2021-24
+  CANLI                    x  16.45 (en kotu x 14.31) | nakit %34
+  A1 iz tepeden %25        x  16.78 (en kotu x 13.29) | nakit %31
+  A2 iz yok                x  15.40 (en kotu x 11.20) | nakit %32
+  B1 doldur P<=40          x  17.36 (en kotu x 14.94) | nakit %33
+  B2 doldur goreli ucuz    x  18.32 (en kotu x 15.20) | nakit %34
+== 2025-26
+  CANLI                    x   1.16 (en kotu x  0.79) | nakit %17
+  A1 iz tepeden %25        x   1.23 (en kotu x  0.79) | nakit %17
+  A2 iz yok                x   1.22 (en kotu x  0.79) | nakit %17
+  B1 doldur P<=40          x   1.40 (en kotu x  1.11) | nakit %13
+  B2 doldur goreli ucuz    x   1.16 (en kotu x  0.79) | nakit %17
+== 2015-2026
+  CANLI                    x  49.12 (en kotu x 29.16) | nakit %38
+  A1 iz tepeden %25        x  59.94 (en kotu x 31.83) | nakit %37
+  A2 iz yok                x  55.49 (en kotu x 44.81) | nakit %37
+  B1 doldur P<=40          x  55.71 (en kotu x 44.20) | nakit %33
+  B2 doldur goreli ucuz    x  51.37 (en kotu x 30.74) | nakit %37
+
+KARAR A1 iz tepeden %25: KABUL
+KARAR A2 iz yok: RET
+KARAR B1 doldur P<=40: RET
+KARAR B2 doldur goreli ucuz: RET

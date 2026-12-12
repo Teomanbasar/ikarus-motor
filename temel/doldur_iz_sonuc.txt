@@ -1,0 +1,37 @@
+BOS YER DOLDURMA + TAKIP EDEN STOP (12 Ara 2026). 5 hisse, 15 kosu ortancasi (en kotu), nominal carpan; nakit = ortalama nakit payi.
+
+== 2015-17
+  CANLI                    x   1.45 (en kotu x  1.44) | nakit %53
+  A1 iz tepeden %25        x   1.60 (en kotu x  1.59) | nakit %54
+  A2 iz yok                x   1.56 (en kotu x  1.54) | nakit %53
+  B1 doldur P<=40          x   1.62 (en kotu x  1.59) | nakit %44
+  B2 doldur goreli ucuz    x   1.38 (en kotu x  1.37) | nakit %50
+== 2018-20
+  CANLI                    x   1.88 (en kotu x  1.72) | nakit %46
+  A1 iz tepeden %25        x   1.98 (en kotu x  1.67) | nakit %42
+  A2 iz yok                x   1.96 (en kotu x  1.67) | nakit %42
+  B1 doldur P<=40          x   1.70 (en kotu x  1.53) | nakit %38
+  B2 doldur goreli ucuz    x   1.98 (en kotu x  1.80) | nakit %44
+== 2021-24
+  CANLI                    x  16.45 (en kotu x 14.31) | nakit %34
+  A1 iz tepeden %25        x  16.78 (en kotu x 13.29) | nakit %31
+  A2 iz yok                x  15.40 (en kotu x 11.20) | nakit %32
+  B1 doldur P<=40          x  17.36 (en kotu x 14.94) | nakit %33
+  B2 doldur goreli ucuz    x  18.32 (en kotu x 15.20) | nakit %34
+== 2025-26
+  CANLI                    x   1.16 (en kotu x  0.79) | nakit %17
+  A1 iz tepeden %25        x   1.23 (en kotu x  0.79) | nakit %17
+  A2 iz yok                x   1.22 (en kotu x  0.79) | nakit %17
+  B1 doldur P<=40          x   1.40 (en kotu x  1.11) | nakit %13
+  B2 doldur goreli ucuz    x   1.16 (en kotu x  0.79) | nakit %17
+== 2015-2026
+  CANLI                    x  49.12 (en kotu x 29.16) | nakit %38
+  A1 iz tepeden %25        x  59.94 (en kotu x 31.83) | nakit %37
+  A2 iz yok                x  55.49 (en kotu x 44.81) | nakit %37
+  B1 doldur P<=40          x  55.71 (en kotu x 44.20) | nakit %33
+  B2 doldur goreli ucuz    x  51.37 (en kotu x 30.74) | nakit %37
+
+KARAR A1 iz tepeden %25: KABUL
+KARAR A2 iz yok: RET
+KARAR B1 doldur P<=40: RET
+KARAR B2 doldur goreli ucuz: RET
