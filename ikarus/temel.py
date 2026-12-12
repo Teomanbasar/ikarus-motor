@@ -1049,6 +1049,10 @@ if __name__ == "__main__":
     elif sys.argv[1] == "geri_alim":
         from . import portfoy_bt
         portfoy_bt.geri_alim_test()
+    elif sys.argv[1] == "banka_kap":
+        # 13 Ara: bankalarin KAP PDF'lerinden SYR; toplama bitince onceden sabitlenmis test (banka_kap docstring)
+        from . import banka_kap
+        banka_kap.test() if sys.argv[2:] == ["test"] else banka_kap.topla()
     elif sys.argv[1] == "kaynak_yokla":
         # 13 Ara: yeni veri kaynaklari (KAP banka PDF'lerinde SYR / takipteki, TBB, BDDK, OSD, EPIAS, MKK, Borsa Istanbul)
         from . import kaynak
