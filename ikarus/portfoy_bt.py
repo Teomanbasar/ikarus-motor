@@ -3900,3 +3900,74 @@ def zirve52_test():
     txt = "\n".join(L)
     (R / "zirve52_sonuc.txt").write_text(txt, encoding="utf-8")
     print(txt)
+
+
+def yeni_olcu_test():
+    """13 Ara (Teoman: 'Is Yatirim disinda, klasik F/K-PD/DD disinda yontemler'). VERIYE BAKMADAN sabitlendi.
+    Not: kar kalitesi (tahakkuk, Sloan 1996) 22 Kas'ta 'nakit_kal' olarak denendi (egitimde iyi, testte ters) -> TEKRAR DENENMEZ.
+    Olculer (sanayi/hizmet, her bilanco olayi; giris = varsayilan yayin gunu, 126 gun piyasa ortancasina gore fazla getiri):
+      1) varlik_reel: toplam varligin 1 yillik reel (TUFE) buyumesi. DUSUK iyi. Cooper-Gulen-Schill (2008) 'asset growth';
+         Turkiye dahil uluslararasi orneklerde de bulunmus (Watanabe vd. 2013).
+      2) dovpoz: net yabanci para pozisyonu (4BE) / ozkaynak, ayni bilancodan ham degerler. YUKSEK iyi (doviz fazlasi olan
+         sirket TL deger kaybindan kazanir; Turkiye'de kronik deger kaybi). Kur soku donemleri (2018, 2021) dogal test.
+    Yontem: donem kesitinde 5 dilim (en az 25 hisse), D5 = olcude en iyi yon.
+    KABUL: tum olaylarda t >= 2 VE 2014-17, 2018-20, 2021-24, 2025+ donemlerinin HER BIRINDE D5-D1 > 0.
+    Kabul eden olcu v3'e eklenip canli kuralla portfoy testi ayrica yapilir. Ek bilgi (karara girmez): v3 >= 0,8 alt evreni."""
+    from . import firsat_bt as FB
+    from . import temel as _T
+    G = _T.gecmis_birlesik()
+    # doviz pozisyonu ham degerlerden (birim cevrimi oncesi; 4BE ve 2O ayni rapordan)
+    DP = {}
+    for h, g in G.items():
+        tab = {tuple(map(int, k.split("/"))): v for k, v in g["tab"].items()}
+        for d in tab:
+            b = tab.get(_T._bilanco_donemi(tab, d), {})
+            fx, oz = b.get("4BE"), b.get("2O")
+            if fx is not None and oz and oz > 0:
+                DP[(h, f"{d[0]}/{d[1]:02d}")] = fx / oz
+    O = B.olaylar(G, D.m3())
+    px = D.prices(sorted(O["t"].unique()), start="2013-01-01")
+    FB.HAM_DONDUR = True
+    A = FB.puanlar(O, px)
+    FB.HAM_DONDUR = False
+    Cx = pd.DataFrame({t: df["close"] for t, df in px.items()}).sort_index()
+    r = Cx.shift(-126) / Cx - 1
+    F126 = r.sub(r.median(axis=1), axis=0)
+    A["f126"] = [F126.at[pd.Timestamp(g), t] if pd.Timestamp(g) in F126.index and t in F126.columns else np.nan for t, g in zip(A.t, A.giris)]
+    A["yil"] = pd.to_datetime(A["giris"]).dt.year
+    v, v1, tf = (pd.to_numeric(A[c], errors="coerce") for c in ("varlik", "varlik1", "tufe1"))
+    A["varlik_reel"] = (v / v1 / tf - 1).where((v > 0) & (v1 > 0) & (tf > 0))
+    A["dovpoz"] = [DP.get((t, d), np.nan) for t, d in zip(A.t, A.donem)]
+    A["dovpoz"] = A["dovpoz"].clip(-5, 5)
+    km = lambda x: 100 * x.clip(x.quantile(.05), x.quantile(.95)).mean() if len(x) > 10 else np.nan
+    def tt(a, b):
+        a, b = a.clip(a.quantile(.05), a.quantile(.95)), b.clip(b.quantile(.05), b.quantile(.95))
+        return (a.mean() - b.mean()) / np.sqrt(a.var() / len(a) + b.var() / len(b))
+    donemler = (("2014-17", A.yil.between(2014, 2017)), ("2018-20", A.yil.between(2018, 2020)), ("2021-24", A.yil.between(2021, 2024)), ("2025+", A.yil >= 2025))
+    L = ["YENI OLCULER OLAY TESTI (13 Ara 2026). Sanayi/hizmet, 126g piyasa ortancasina gore fazla %, kirpik ort. D5 = iyi yon.",
+         "KABUL: tum olaylarda t >= 2 ve 4 donemin her birinde D5-D1 > 0.", ""]
+    for ad, f, yon in (("varlik_reel (dusuk iyi)", "varlik_reel", -1), ("dovpoz (yuksek iyi)", "dovpoz", 1)):
+        a = A[A[f].notna() & A.f126.notna()].copy()
+        a["s"] = yon * a[f]
+        a["dl"] = a.groupby("donem")["s"].transform(lambda s: (s.rank(pct=True) * 5).clip(upper=4.999).astype(int) + 1 if len(s) >= 25 else np.nan)
+        a = a.dropna(subset=["dl"])
+        if len(a) < 300:
+            L.append(f"{ad}: az veri ({len(a)}) -> RET"); continue
+        t_all = tt(a.loc[a.dl == 5, "f126"], a.loc[a.dl == 1, "f126"])
+        gecti = t_all >= 2
+        L.append(f"== {ad}: olay {len(a)}, hisse {a.t.nunique()}, donem {a.donem.min()}..{a.donem.max()} | D1..D5: "
+                 + " ".join(f"{km(a.loc[a.dl == i, 'f126']):+5.1f}" for i in range(1, 6)) + f" | t {t_all:+.1f}")
+        for p, m in donemler:
+            b = a[m.reindex(a.index, fill_value=False)]
+            if len(b) < 100:
+                L.append(f"   {p}: n={len(b)} az"); gecti = False; continue
+            fark = km(b.loc[b.dl == 5, "f126"]) - km(b.loc[b.dl == 1, "f126"])
+            gecti &= fark > 0
+            L.append(f"   {p}: n={len(b):5d} D5-D1 {fark:+5.1f} (t {tt(b.loc[b.dl == 5, 'f126'], b.loc[b.dl == 1, 'f126']):+.1f})")
+        u = a[a.v3r >= 0.8]
+        if len(u) > 100:
+            L.append(f"   bilgi, v3 >= 0,8 icinde: D5 {km(u.loc[u.dl == 5, 'f126']):+.1f} D1 {km(u.loc[u.dl == 1, 'f126']):+.1f} (n {len(u)})")
+        L.append(f"   KARAR: {'KABUL -> portfoy testi' if gecti else 'RET'}")
+    txt = "\n".join(L)
+    (R / "yeni_olcu_sonuc.txt").write_text(txt, encoding="utf-8")
+    print(txt)

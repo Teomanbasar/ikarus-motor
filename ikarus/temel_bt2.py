@@ -144,6 +144,9 @@ def olaylar(G, m3):
             row["tufe3"] = _tufe_oran(d, (d[0] - 3, d[1]))
             c4, c4b = T._ttm(tab, d, "4C"), T._ttm(tab, d, "4CB")
             row["capex_ttm"] = (c4 - c4b) if c4 is not None and c4b is not None else None
+            # 13 Ara: varlik buyumesi icin (nk_ttm isaretler icinden geliyor)
+            row["varlik1"] = tab.get(T._bilanco_donemi(tab, (d[0] - 1, d[1])), {}).get("1BL") if (d[0] - 1, d[1]) in tab else None
+            row["tufe1"] = _tufe_oran(d, (d[0] - 1, d[1]))
             rows.append(row)
     return pd.DataFrame(rows)
 

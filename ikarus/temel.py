@@ -196,6 +196,54 @@ def gecmis_dig(butce_dk: float = 150, isci: int = 4):
     return kalan
 
 
+EK_KOD = {"4BE", "4BEB"}  # 13 Ara: net yabanci para pozisyonu (ve hedge dahil); bilanco kalemi, ham (birim cevrilmez)
+
+
+def gecmis_ek(butce_dk: float = 150, isci: int = 4):
+    """13 Ara: doviz pozisyonu testi icin 4BE/4BEB, 2013/3-2026/9 -> temel/gecmis_ek.json.gz (artimli; gecmis_dig ile ayni yol)."""
+    import gzip
+    from concurrent.futures import ThreadPoolExecutor
+    fd = R / "gecmis_ek.json.gz"
+    G = json.loads(gzip.decompress((R / "gecmis.json.gz").read_bytes()))
+    U = json.loads(gzip.decompress(fd.read_bytes())) if fd.exists() else {}
+    donemler = [(y, m) for y in range(2013, 2027) for m in (3, 6, 9, 12) if (y, m) <= (2026, 9)]
+    yap = [h for h in G if G[h].get("grup") == "XI_29" and not U.get(h, {}).get("tamam")]
+    t0 = time.time()
+
+    def is_(h):
+        if time.time() - t0 > butce_dk * 60:
+            return h, None
+        tab = {}
+        for i in range(0, len(donemler), 4):
+            dl = donemler[i:i + 4]
+            for it in _cek4(h, "XI_29", dl):
+                kod = it.get("itemCode")
+                if kod not in EK_KOD:
+                    continue
+                for j, (y, m) in enumerate(dl, 1):
+                    v = it.get(f"value{j}")
+                    if v not in (None, ""):
+                        try:
+                            tab.setdefault(f"{y}/{m}", {})[kod] = float(v)
+                        except (TypeError, ValueError):
+                            pass
+        return h, tab
+    n = 0
+    with ThreadPoolExecutor(isci) as ex:
+        for h, tab in ex.map(is_, yap):
+            if tab is None:
+                continue
+            U[h] = {"tab": tab, "tamam": True}
+            n += 1
+            if n % 100 == 0:
+                print(f"ek {n}/{len(yap)} {time.time() - t0:.0f} sn")
+                fd.write_bytes(gzip.compress(json.dumps(U, separators=(",", ":")).encode()))
+    fd.write_bytes(gzip.compress(json.dumps(U, separators=(",", ":")).encode()))
+    kalan = sum(1 for h in G if G[h].get("grup") == "XI_29" and not U.get(h, {}).get("tamam"))
+    print(f"gecmis_ek: {n} yeni, dosyada {len(U)}, kalan {kalan}")
+    return kalan
+
+
 def gecmis_birlesik():
     """gecmis.json.gz + eski ceyrekler (uzun test icin)."""
     import gzip
@@ -211,6 +259,14 @@ def gecmis_birlesik():
     if fd.exists():   # 5 Ara: diger faaliyet gelir/giderleri (standart FAVOK icin)
         Dg = json.loads(gzip.decompress(fd.read_bytes()))
         for h, u in Dg.items():
+            if h in G:
+                for k, v in (u.get("tab") or {}).items():
+                    if k in G[h]["tab"]:
+                        G[h]["tab"][k].update(v)
+    fe = R / "gecmis_ek.json.gz"
+    if fe.exists():   # 13 Ara: doviz pozisyonu (4BE, 4BEB)
+        Eg = json.loads(gzip.decompress(fe.read_bytes()))
+        for h, u in Eg.items():
             if h in G:
                 for k, v in (u.get("tab") or {}).items():
                     if k in G[h]["tab"]:
@@ -358,7 +414,7 @@ def yeniden_oran(h, tab, guncelle=True):
 # Kontrol (gecmis.json.gz, satis): 4. ceyregin yildaki payi 2022'de 0,63 -> 0,29; 3. ceyregin 9 aydaki payi 2025'te 0,25 -> 0,39.
 # Kalan, muhasebe gecisinin kendisinden gelen ve gercek zamanda da gorulen tek pürüz: 2023 4. ceyrek (yil TMS 29, 9 ay nominal).
 # 3DD/3DE (gecmis_dig, 5 Ara'da ayri cekildi) ve 2OA (odenmis sermaye, nominal) dokunulmaz.
-def ilk_birim(G, haric=("3DD", "3DE", "2OA")):
+def ilk_birim(G, haric=("3DD", "3DE", "2OA", "4BE", "4BEB")):
     tf = D.tufe(update=False)
 
     def cpi(y, m):
@@ -1049,6 +1105,13 @@ if __name__ == "__main__":
     elif sys.argv[1] == "geri_alim":
         from . import portfoy_bt
         portfoy_bt.geri_alim_test()
+    elif sys.argv[1] == "yeni_olcu":
+        # 13 Ara: kar kalitesi (tahakkuk), reel varlik buyumesi, doviz pozisyonu; once 4BE verisi (KALAN ile devam)
+        if gecmis_ek() > 0:
+            print("KALAN doviz pozisyonu verisi: devam edecek")
+        else:
+            from . import portfoy_bt as P
+            P.yeni_olcu_test()
     elif sys.argv[1] == "banka_kap":
         # 13 Ara: bankalarin KAP PDF'lerinden SYR; toplama bitince onceden sabitlenmis test (banka_kap docstring)
         from . import banka_kap
