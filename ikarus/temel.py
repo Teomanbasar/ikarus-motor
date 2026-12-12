@@ -936,6 +936,19 @@ if __name__ == "__main__":
     elif sys.argv[1] == "dagilim":
         from . import portfoy_bt as P
         P.dagilim_test()
+    elif sys.argv[1] == "m3_gecikme":
+        # 12 Ara. Saglamlik kontrolu (yeni kural degil). Testte ay sonu M3 ertesi ayin 1'inden kullaniliyor; TCMB ~2 hafta sonra
+        # aciklar. Ayni gercekcilik testi M3 25 gun gec kullanilarak tekrarlanir.
+        # KABUL (veriye bakmadan): her donemde ve tek parcada TABAN sonucu 0 gunluk sonuctan en fazla %10 (goreli) farkliysa
+        # M3 zamanlamasi testleri bozmuyor sayilir; daha fazlaysa canli Percentile'in gecikmeli M3 ile hesaplanmasi tartisilir.
+        from . import engine as E, portfoy_bt as P
+        f = R / "gercekcilik_sonuc.txt"
+        eski = f.read_text(encoding="utf-8") if f.exists() else None
+        E.DEFAULTS["m3_gecikme_gun"] = 25
+        P.gercekcilik_test()
+        (R / "m3_gecikme_sonuc.txt").write_text("M3 25 GUN GECIKMELI\n" + f.read_text(encoding="utf-8"), encoding="utf-8")
+        if eski is not None:
+            f.write_text(eski, encoding="utf-8")
     elif sys.argv[1] == "gercekcilik":
         from . import portfoy_bt as P
         P.gercekcilik_test()
