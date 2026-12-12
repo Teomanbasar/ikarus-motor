@@ -1,0 +1,17 @@
+FAIZSIZ NAKIT (12 Ara 2026). Canli kural, 5 hisse, 15 kosu ortancasi (en kotu). Bos nakit faiz kazanmiyor.
+
+== 2015-17: stopajli mevduat x1.27 | BIST100 x1.35
+  nakit faizde   x   1.62 (en kotu x  1.55)
+  nakit faizsiz  x   1.42 (en kotu x  1.36)
+== 2018-20: stopajli mevduat x1.51 | BIST100 x1.26
+  nakit faizde   x   1.89 (en kotu x  1.64)
+  nakit faizsiz  x   1.61 (en kotu x  1.39)
+== 2021-24: stopajli mevduat x2.30 | BIST100 x6.57
+  nakit faizde   x  21.36 (en kotu x 15.25)
+  nakit faizsiz  x  16.83 (en kotu x 11.92)
+== 2025-26: stopajli mevduat x1.94 | BIST100 x1.08
+  nakit faizde   x   1.42 (en kotu x  1.12)
+  nakit faizsiz  x   1.29 (en kotu x  1.01)
+== 2015-2026: stopajli mevduat x8.57 | BIST100 x12.61
+  nakit faizde   x 105.02 (en kotu x 73.53)
+  nakit faizsiz  x  55.71 (en kotu x 40.27)

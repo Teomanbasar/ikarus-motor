@@ -1,4 +1,3 @@
-panel 600 YYLGD
 M3 (EVDS): 2026-11, 2026-12 eklendi
 panel 0 A1CAP
 panel 100 BIZIM
@@ -7,54 +6,20 @@ panel 300 ISGYO
 panel 400 MOPAS
 panel 500 SEYKM
 panel 600 YYLGD
-M3 (EVDS): 2026-11, 2026-12 eklendi
-panel 0 A1CAP
-panel 100 BIZIM
-panel 200 ENDAE
-panel 300 ISGYO
-panel 400 MOPAS
-panel 500 SEYKM
-panel 600 YYLGD
-NAKIT TESTI (12 Ara 2026). 5 hisse, 15 kosu ortancasi (en kotu), en buyuk dusus, nakit payi.
+FAIZSIZ NAKIT (12 Ara 2026). Canli kural, 5 hisse, 15 kosu ortancasi (en kotu). Bos nakit faiz kazanmiyor.
 
-== 2015-17
-  CANLI (c1 35, nakit mevduatta)   x   1.64 (en kotu x  1.54) | en buyuk dusus %-24 | nakit %46
-  A c1 50                          x   1.96 (en kotu x  1.86) | en buyuk dusus %-23 | nakit %39
-  A c1 65                          x   1.83 (en kotu x  1.71) | en buyuk dusus %-29 | nakit %28
-  A c1 yok                         x   2.06 (en kotu x  1.75) | en buyuk dusus %-23 | nakit %16
-  B nakit endekste                 x   1.72 (en kotu x  1.64) | en buyuk dusus %-28 | nakit %46
-  B nakit yari endeks              x   1.69 (en kotu x  1.59) | en buyuk dusus %-25 | nakit %46
-== 2018-20
-  CANLI (c1 35, nakit mevduatta)   x   1.90 (en kotu x  1.68) | en buyuk dusus %-28 | nakit %33
-  A c1 50                          x   2.44 (en kotu x  2.10) | en buyuk dusus %-32 | nakit %30
-  A c1 65                          x   2.82 (en kotu x  2.44) | en buyuk dusus %-33 | nakit %26
-  A c1 yok                         x   2.07 (en kotu x  1.62) | en buyuk dusus %-29 | nakit %19
-  B nakit endekste                 x   1.64 (en kotu x  1.52) | en buyuk dusus %-34 | nakit %34
-  B nakit yari endeks              x   1.77 (en kotu x  1.61) | en buyuk dusus %-31 | nakit %33
-== 2021-24
-  CANLI (c1 35, nakit mevduatta)   x  21.08 (en kotu x 17.49) | en buyuk dusus %-22 | nakit %31
-  A c1 50                          x  17.43 (en kotu x 12.99) | en buyuk dusus %-25 | nakit %27
-  A c1 65                          x  10.70 (en kotu x  8.38) | en buyuk dusus %-25 | nakit %23
-  A c1 yok                         x  14.97 (en kotu x 11.56) | en buyuk dusus %-22 | nakit %18
-  B nakit endekste                 x  19.99 (en kotu x 16.50) | en buyuk dusus %-25 | nakit %31
-  B nakit yari endeks              x  20.80 (en kotu x 17.28) | en buyuk dusus %-23 | nakit %31
-== 2025-26
-  CANLI (c1 35, nakit mevduatta)   x   1.53 (en kotu x  1.26) | en buyuk dusus %-23 | nakit %12
-  A c1 50                          x   1.40 (en kotu x  1.01) | en buyuk dusus %-25 | nakit %13
-  A c1 65                          x   1.46 (en kotu x  1.15) | en buyuk dusus %-24 | nakit %14
-  A c1 yok                         x   1.31 (en kotu x  1.09) | en buyuk dusus %-24 | nakit %16
-  B nakit endekste                 x   1.36 (en kotu x  1.10) | en buyuk dusus %-35 | nakit %12
-  B nakit yari endeks              x   1.42 (en kotu x  1.18) | en buyuk dusus %-28 | nakit %12
-== 2015-2026
-  CANLI (c1 35, nakit mevduatta)   x 107.77 (en kotu x 81.00) | en buyuk dusus %-31 | nakit %32
-  A c1 50                          x 115.97 (en kotu x 73.00) | en buyuk dusus %-32 | nakit %28
-  A c1 65                          x 100.50 (en kotu x 56.37) | en buyuk dusus %-34 | nakit %23
-  A c1 yok                         x  78.39 (en kotu x 46.41) | en buyuk dusus %-34 | nakit %17
-  B nakit endekste                 x  80.80 (en kotu x 57.14) | en buyuk dusus %-35 | nakit %32
-  B nakit yari endeks              x  98.43 (en kotu x 70.87) | en buyuk dusus %-33 | nakit %32
-
-KARAR A c1 50: RET
-KARAR A c1 65: RET
-KARAR A c1 yok: RET
-KARAR B nakit endekste: RET
-KARAR B nakit yari endeks: RET
+== 2015-17: stopajli mevduat x1.27 | BIST100 x1.35
+  nakit faizde   x   1.62 (en kotu x  1.55)
+  nakit faizsiz  x   1.42 (en kotu x  1.36)
+== 2018-20: stopajli mevduat x1.51 | BIST100 x1.26
+  nakit faizde   x   1.89 (en kotu x  1.64)
+  nakit faizsiz  x   1.61 (en kotu x  1.39)
+== 2021-24: stopajli mevduat x2.30 | BIST100 x6.57
+  nakit faizde   x  21.36 (en kotu x 15.25)
+  nakit faizsiz  x  16.83 (en kotu x 11.92)
+== 2025-26: stopajli mevduat x1.94 | BIST100 x1.08
+  nakit faizde   x   1.42 (en kotu x  1.12)
+  nakit faizsiz  x   1.29 (en kotu x  1.01)
+== 2015-2026: stopajli mevduat x8.57 | BIST100 x12.61
+  nakit faizde   x 105.02 (en kotu x 73.53)
+  nakit faizsiz  x  55.71 (en kotu x 40.27)
