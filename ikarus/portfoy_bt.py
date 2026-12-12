@@ -3580,7 +3580,8 @@ def bilesen2_test():
 _DONEMLER = [("2015-17", "2015-01-01", "2017-12-31"), ("2018-20", "2018-01-01", "2020-12-31"), ("2021-24", "2021-01-01", "2024-12-31"),
              ("2025-26", "2025-01-01", "2026-12-31"), ("2015-2026", "2015-01-01", "2026-12-31")]
 _CANLI2 = {"ek_stop": lambda i, j, p, gf, gt, gun: "STOP zarar 20" if p <= gf * 0.80 else None,
-           "geri_gir": lambda i, j, p, cp, cg, gun: p >= cp * 1.10, "slot_tut": True, "iz": (0.20, 0.25), "karal": 90}
+           "geri_gir": lambda i, j, p, cp, cg, gun: p >= cp * 1.10, "slot_tut": True, "iz": (0.20, 0.25), "karal": 90,
+           "faizli": False}   # 12 Ara (Teoman): bos nakit faiz kazanmaz, en kotu durumdan hesap
 
 
 def _kos_tablo(idx, C, S, PC, VR, TK, V, baslik, dosya, taban="CANLI"):
@@ -3734,7 +3735,7 @@ def faizsiz_test():
         U = [rng.random(C[m].shape) for _ in range(15)]
         out = {}
         for faizli in (True, False):
-            out[faizli] = [sim(idx[m], C[m], S[m], PC[m], VR[m], TK[m], N=5, sira=u, faizli=faizli, **_CANLI2)[0]["deger"].pipe(lambda d: d.iloc[-1] / d.iloc[0]) for u in U]
+            out[faizli] = [sim(idx[m], C[m], S[m], PC[m], VR[m], TK[m], N=5, sira=u, **{**_CANLI2, "faizli": faizli})[0]["deger"].pipe(lambda d: d.iloc[-1] / d.iloc[0]) for u in U]
         L.append(f"== {ad_d}: stopajli mevduat x{mevn:.2f} | BIST100 x{xm[-1] / xm[0]:.2f}")
         L.append(f"  nakit faizde   x{np.median(out[True]):7.2f} (en kotu x{np.min(out[True]):6.2f})")
         L.append(f"  nakit faizsiz  x{np.median(out[False]):7.2f} (en kotu x{np.min(out[False]):6.2f})")
