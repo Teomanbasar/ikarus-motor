@@ -105,3 +105,52 @@ def yokla():
     f = DATA.parent / "temel" / "kaynak_yokla_sonuc.txt"
     f.write_text("\n".join(out), encoding="utf-8")
     print("\n".join(out)[:6000])
+
+
+SYR_KAL = [r"Sermaye\s+Yeterlili[gğ]i\s+Oran[ıi]\s*\(%\)\s*%?\s*([\d]{1,2}[.,]\d{1,2})",
+           r"sermaye\s+yeterlili[gğ]i\s+standart\s+oran[ıi][^%]{0,120}?%\s*([\d]{1,2}[.,]\d{1,2})"]
+
+
+def syr_bul(metin: str):
+    for p in SYR_KAL:
+        m = re.search(p, metin, flags=re.I)
+        if m:
+            return float(m.group(1).replace(",", ".")), p[:20]
+    return None, None
+
+
+def yokla2():
+    """13 Ara: eski yillarin PDF bicimi + SYR ayristirici denemesi + takipteki kredi satirinin bicimi."""
+    H = {"User-Agent": K.BASLIK["User-Agent"]}
+    s = requests.Session()
+    s.get("https://www.kap.org.tr/tr/", headers=H, timeout=60)
+    hedef = {"GARAN", "HALKB", "ALBRK", "SKBNK", "AKBNK"}
+    out = []
+    for a, b in [("2015-07-25", "2015-08-20"), ("2017-07-20", "2017-08-20"), ("2019-07-20", "2019-08-15"), ("2022-07-20", "2022-08-20")]:
+        pa, pb = pd.Timestamp(a), pd.Timestamp(b)
+        gor = set()
+        while pa <= pb:
+            p2 = min(pa + pd.Timedelta(days=2), pb)
+            for r in K._cek(s, pa.strftime("%Y-%m-%d"), p2.strftime("%Y-%m-%d")) or []:
+                b_ = r.get("basic", r) if isinstance(r, dict) else {}
+                kod = [k.strip() for k in str(b_.get("stockCodes") or b_.get("stockCode") or "").split(",")]
+                h = next((k for k in kod if k in hedef), None)
+                if not h or h in gor or "finansal rapor" not in _kucuk(str(b_.get("subject") or b_.get("title") or "")):
+                    continue
+                gor.add(h)
+                idx = str(b_.get("disclosureIndex"))
+                try:
+                    _, metin = K.ek_metin(s, idx)
+                except Exception as e:
+                    out.append(f"===== {h} {a[:4]} idx {idx}: HATA {e}"); continue
+                syr, p = syr_bul(metin)
+                bas = re.sub(r"\s+", " ", metin[:400])
+                out.append(f"===== {h} {a[:4]} idx {idx} uzunluk {len(metin)} SYR={syr} ({p})\n   bas: {bas}")
+                for k in ("sermaye yeterlili", "takipteki krediler", "donuk alacaklar", "krediler ve alacaklar", "kredi riskine esas"):
+                    for c in _baglam(metin, k, n=3, gen=300):
+                        out.append(f"   [{k}] {c}")
+            pa = p2 + pd.Timedelta(days=1)
+            time.sleep(0.4)
+    f = DATA.parent / "temel" / "kaynak_yokla2_sonuc.txt"
+    f.write_text("\n".join(out), encoding="utf-8")
+    print("\n".join(out)[:3000])
