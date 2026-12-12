@@ -123,6 +123,7 @@ def panel(ham: dict | None = None):
         EKSTRA.setdefault("DS", {})[t] = f(rfz["d_stop"].values.astype(float))
         EKSTRA.setdefault("EK", {})[t] = f(rfz["eksik"].values.astype(float))
         EKSTRA.setdefault("DG", {})[t] = f((rfz["sinyal"].values == "DAGITIM").astype(float))
+        EKSTRA.setdefault("LK", {})[t] = f((vol > esik).astype(float))   # 12 Ara: likidite (bos yer doldurma testi)
         VR[t] = f(np.where(boz, -1.0, np.nan_to_num(v3r, nan=-1.0)))
         TK[t] = f(fz.astype(int) + ha.astype(int))
         if n_ % 100 == 0:
@@ -132,7 +133,7 @@ def panel(ham: dict | None = None):
 
 def sim(idx, C, S, PC, VR, TK, N=10, faizli=True, sadece_cift=False, iz=None, karal=80, iz_vol=None, agirlik=None, sert=False, sira=None, al_set=None,
         ek_stop=None, alim_kontrol=False, p5_oncelik=False, haric=None, geri_gir=None, slot_tut=False, bekle_max=120,
-        iz_geri=False, boyut=None, grup=None, grup_max=None, taban_kilit=False, max_gun=None):
+        iz_geri=False, boyut=None, grup=None, grup_max=None, taban_kilit=False, max_gun=None, doldur_son=False):
     """geri_gir(i, j, p, cikis_fiyat, cikis_gun, gun) -> True: ek_stop ile satilan hisse 'duzeltince' yeniden alinir (oncelikli).
     slot_tut=True: stoplanan hissenin yeri en fazla bekle_max gun nakitte bekler (yerine baska hisse alinmaz)."""
     """iz=(aktif, geri): fiyat girisin aktif kadar ustune ciktiktan sonra, girişten beri gorulen en yuksek
@@ -254,6 +255,8 @@ def sim(idx, C, S, PC, VR, TK, N=10, faizli=True, sadece_cift=False, iz=None, ka
                     if sira is not None:
                         k_ = sira[i, j]
                         on = (0 if PCv[i, j] <= 5 else 1) if p5_oncelik else 0
+                        if doldur_son:   # 12 Ara: "AL doldur" yalniz gercek AL'ler yetmezse
+                            on = 1 if s_ == "AL doldur" else 0
                         ad.append((on, -(k_ if not np.isnan(k_) else -1e18), t))
                     else:
                         ad.append((-TKv[i, j], -VRv[i, j], t))
@@ -3365,4 +3368,61 @@ def teshis_faz():
         L.append(f"  {y}: " + ", ".join(f"{k} %{100*v:.0f}" for k, v in vc.items()))
     txt = "\n".join(L)
     (R / "teshis_faz_sonuc.txt").write_text(txt, encoding="utf-8")
+    print(txt)
+
+
+
+def doldur_iz_test():
+    """12 Ara (Teoman onayi). Teshis_1212'den iki test. Canli kural, 5 hisse, 15 kosu (her varyantta ayni diziler), uzun veri.
+    A) Takip eden stop: CANLI (+%20 sonra tepeden %15) / GENIS (tepeden %25) / YOK (yalniz kar al P>=90 + bilanco + zarar stopu).
+    B) Bos yer doldurma (yukselis yillarinda nakit beklemesi): AL 5'ten azsa bos yerler, oncelik gercek AL'de olmak uzere,
+       B1: iyi bilanco (v3 >= 0,8, durum 'BEKLE UCUZ DEGIL') + Percentile <= 40 + faz alim (en az bir tik) + likit;
+       B2: ayni, ama ucuzluk goreli: o gun Percentile'i piyasanin en ucuz %20'sinde (mutlak P <= 20 sarti yerine).
+    KABUL (veriye bakmadan): 2015-17, 2018-20, 2021-24, 2025-26 donemlerinin HER BIRINDE ortanca sonuc CANLI'dan iyi ve
+    tek parca 2015-2026 sonucu CANLI'dan en az %10 iyi. Biri bile tutmazsa RET. A ve B ayri ayri degerlendirilir."""
+    global UZUN
+    UZUN = True
+    EKSTRA.clear()
+    idx, C, S, PC, VR, TK, xu, m3 = panel()
+    UZUN = False
+    LK = pd.DataFrame(EKSTRA["LK"]).reindex(index=idx, columns=C.columns).fillna(0) > 0
+    Sv = S.astype(str)
+    taban = (Sv == "BEKLE UCUZ DEGIL") & (TK >= 1) & LK & (VR >= 0.8)
+    S1 = S.where(~(taban & (PC <= 40)), "AL doldur")
+    prk = PC.rank(axis=1, pct=True)
+    S2 = S.where(~(taban & (prk <= 0.20)), "AL doldur")
+    stop20 = lambda i, j, p, gf, gt, gun: "STOP zarar 20" if p <= gf * 0.80 else None
+    CANLI = {"ek_stop": stop20, "geri_gir": lambda i, j, p, cp, cg, gun: p >= cp * 1.10, "slot_tut": True}
+    ALS = {"AL cift tik", "AL tek tik", "AL doldur"}
+    V = {
+        "CANLI": (S, dict(iz=(0.20, 0.15))),
+        "A1 iz tepeden %25": (S, dict(iz=(0.20, 0.25))),
+        "A2 iz yok": (S, dict(iz=None)),
+        "B1 doldur P<=40": (S1, dict(iz=(0.20, 0.15), al_set=ALS, doldur_son=True)),
+        "B2 doldur goreli ucuz": (S2, dict(iz=(0.20, 0.15), al_set=ALS, doldur_son=True)),
+    }
+    donemler = [("2015-17", "2015-01-01", "2017-12-31"), ("2018-20", "2018-01-01", "2020-12-31"), ("2021-24", "2021-01-01", "2024-12-31"),
+                ("2025-26", "2025-01-01", "2026-12-31"), ("2015-2026", "2015-01-01", "2026-12-31")]
+    L = ["BOS YER DOLDURMA + TAKIP EDEN STOP (12 Ara 2026). 5 hisse, 15 kosu ortancasi (en kotu), nominal carpan; nakit = ortalama nakit payi.", ""]
+    sonuc = {}
+    for ad_d, b0, b1 in donemler:
+        m = (idx >= b0) & (idx <= b1)
+        rng = np.random.default_rng(111)
+        U = [rng.random(C[m].shape) for _ in range(15)]
+        satir = []
+        for ad, (SS, kw) in V.items():
+            vals, nak = [], []
+            for u in U:
+                e, T, _ = sim(idx[m], C[m], SS[m], PC[m], VR[m], TK[m], N=5, karal=90, sira=u, **CANLI, **kw)
+                vals.append(e["deger"].iloc[-1] / e["deger"].iloc[0])
+                nak.append(float((e["nakit"] / e["deger"]).mean()))
+            sonuc[(ad_d, ad)] = float(np.median(vals))
+            satir.append(f"  {ad:24s} x{np.median(vals):7.2f} (en kotu x{np.min(vals):6.2f}) | nakit %{100 * np.median(nak):.0f}")
+        L.append(f"== {ad_d}"); L += satir
+    L.append("")
+    for ad in list(V)[1:]:
+        ok = all(sonuc[(d, ad)] > sonuc[(d, "CANLI")] for d, *_ in donemler[:4]) and sonuc[("2015-2026", ad)] >= 1.10 * sonuc[("2015-2026", "CANLI")]
+        L.append(f"KARAR {ad}: {'KABUL' if ok else 'RET'}")
+    txt = "\n".join(L)
+    (R / "doldur_iz_sonuc.txt").write_text(txt, encoding="utf-8")
     print(txt)
