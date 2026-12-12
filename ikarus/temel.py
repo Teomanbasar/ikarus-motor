@@ -936,6 +936,9 @@ if __name__ == "__main__":
     elif sys.argv[1] == "dagilim":
         from . import portfoy_bt as P
         P.dagilim_test()
+    elif sys.argv[1] == "teshis":
+        from . import portfoy_bt as P
+        P.teshis_test()
     elif sys.argv[1] == "m3_gecikme":
         # 12 Ara. Saglamlik kontrolu (yeni kural degil). Testte ay sonu M3 ertesi ayin 1'inden kullaniliyor; TCMB ~2 hafta sonra
         # aciklar. Ayni gercekcilik testi M3 25 gun gec kullanilarak tekrarlanir.

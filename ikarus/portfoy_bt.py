@@ -3240,3 +3240,85 @@ def dagilim_test():
     txt = "\n".join(L)
     (R / "dagilim_sonuc.txt").write_text(txt, encoding="utf-8")
     print(txt)
+
+
+def teshis_test():
+    """12 Ara (Teoman). Teshis, kural degistirmez. Canli kural, 5 hisse, uzun veri.
+      1) AL sinyali ne siklikla cikiyor? Yila gore gunluk AL sayisi ve hisselerin hangi durumda takildigi. Son 30 gun canliyla kiyas icin.
+      2) Her yilin en cok kazandiran 25 hissesi icin sistem ne dedi: AL verdi mi, aldi mi, ne kadar tuttu, neden satti.
+      3) Cikis nedenlerine gore islemler ve cikistan sonraki 126 gunde hisse ne yapti (kar al / stop erken mi?)."""
+    global UZUN
+    UZUN = True
+    EKSTRA.clear()
+    idx, C, S, PC, VR, TK, xu, m3 = panel()
+    UZUN = False
+    Sv = S.astype(str)
+    isAL = Sv.apply(lambda c: c.str.startswith("AL") & ~c.str.contains("likit"))
+    L = ["TESHIS (12 Ara 2026). Canli kural, 5 hisse, uzun veri.", "",
+         "1) AL SIKLIGI. gun basina ortalama hisse sayisi (veri olan hisse, AL, AL likit degil) ve AL'li gun orani.",
+         "   Son sutunlar: v3 sirasi >= 0,8 olan iyi bilancolu hisselerin gunluk ortalama durum dagilimi (nerede takiliyor?)."]
+    yil = idx.year
+    kats = ["AL cift tik", "AL tek tik", "BEKLE TEKNIK", "BEKLE UCUZ DEGIL", "BEKLE KACTI", "PAHALI (kar al)", "SERT DUSUS", "AL likit degil"]
+    for y in sorted(set(yil)):
+        m = yil == y
+        veri = C[m].notna().sum(axis=1).mean()
+        v3v = (~Sv[m].isin(["VERI YOK", "nan", "None"])).sum(axis=1).mean()
+        al = isAL[m].sum(axis=1)
+        dag = {k: (Sv[m] == k).sum(axis=1).mean() for k in kats}
+        L.append(f"  {y}: fiyat verisi {veri:5.0f} | bilanco puani olan {v3v:5.0f} | AL/gun {al.mean():4.1f} | AL'li gun %{100 * (al > 0).mean():3.0f} | >=5 AL gun %{100 * (al >= 5).mean():3.0f} || "
+                 + " ".join(f"{k.split(' (')[0]} {v:.1f}" for k, v in dag.items()))
+    son = idx >= idx[-1] - pd.Timedelta(days=30)
+    al = isAL[son].sum(axis=1)
+    L.append(f"  SON 30 GUN ({idx[son][0].date()} - {idx[-1].date()}): AL/gun {al.mean():.1f}, AL'li gun %{100 * (al > 0).mean():.0f}; son gun AL: {', '.join(isAL.columns[isAL.iloc[-1].values])}")
+    # 2) kazananlar
+    rng = np.random.default_rng(7)
+    CANLI = {"ek_stop": lambda i, j, p, gf, gt, gun: "STOP zarar 20" if p <= gf * 0.80 else None,
+             "geri_gir": lambda i, j, p, cp, cg, gun: p >= cp * 1.10, "slot_tut": True}
+    e, T, _ = sim(idx, C, S, PC, VR, TK, N=5, iz=(0.20, 0.15), karal=90, sira=rng.random(C.shape), **CANLI)
+    T["giris"] = pd.to_datetime(T["giris"]); T["cikis"] = pd.to_datetime(T["cikis"])
+    L += ["", f"2) YILIN EN COK KAZANDIRAN 25 HISSESI (yil ici en az 200 gun fiyat). Simulasyon: tek kosu, {len(T)} islem, sonuc x{e['deger'].iloc[-1] / e['deger'].iloc[0]:.1f}"]
+    toplam = {"n": 0, "al": 0, "tut": 0}
+    neden_kaz = {}
+    for y in sorted(set(yil)):
+        m = yil == y
+        Cy = C[m]
+        ok = Cy.notna().sum() >= 200
+        r = (Cy.ffill().iloc[-1] / Cy.bfill().iloc[0] - 1)[ok].dropna().sort_values(ascending=False)
+        top = list(r.index[:25])
+        if not top:
+            continue
+        al_say = isAL[m][top].sum()
+        Ty = T[(T.giris <= idx[m][-1]) & (T.cikis >= idx[m][0])]
+        tut = set(Ty.t) & set(top)
+        dur = Sv[m][top].stack().value_counts()
+        dur = dur / dur.sum()
+        yakalanan = []
+        for t in tut:
+            for _, x in Ty[Ty.t == t].iterrows():
+                yakalanan.append(x.getiri)
+                neden_kaz[x.neden] = neden_kaz.get(x.neden, 0) + 1
+        toplam["n"] += len(top); toplam["al"] += int((al_say > 0).sum()); toplam["tut"] += len(tut)
+        L.append(f"  {y}: ilk 25 ortanca yil getirisi %{100 * r.iloc[:25].median():.0f} | AL veren {int((al_say > 0).sum())}/25 (ort {al_say[al_say > 0].mean() if (al_say > 0).any() else 0:.0f} gun) | portfoye giren {len(tut)}/25"
+                 + (f" (islem getirisi ort %{np.mean(yakalanan):.0f})" if yakalanan else "")
+                 + " | yil boyu durum: " + ", ".join(f"{k} %{100 * v:.0f}" for k, v in dur.head(5).items()))
+    L.append(f"  TOPLAM: {toplam['n']} kazanandan AL veren {toplam['al']}, portfoye giren {toplam['tut']}. Kazananlarda cikis nedenleri: {neden_kaz}")
+    # 3) cikislar
+    L += ["", "3) CIKIS NEDENLERINE GORE: islem sayisi, islem getirisi ortalama/ortanca, cikistan sonra 63 ve 126 gunde hisse (ortalama / ortanca / +%30 ustu orani)"]
+    pos = {d: i for i, d in enumerate(idx)}
+    def sonra(t, d, n):
+        i = pos.get(d)
+        if i is None or i + n >= len(idx) or t not in C:
+            return np.nan
+        a, b = C[t].iloc[i], C[t].iloc[i + n]
+        return 100 * (b / a - 1) if a > 0 and b == b else np.nan
+    T["s63"] = [sonra(t, d, 63) for t, d in zip(T.t, T.cikis)]
+    T["s126"] = [sonra(t, d, 126) for t, d in zip(T.t, T.cikis)]
+    for nd, g in T.groupby("neden"):
+        L.append(f"  {nd:28s} n {len(g):4d} | getiri ort %{g.getiri.mean():+6.1f} ort. %{g.getiri.median():+6.1f} | sonra 63g ort %{g.s63.mean():+6.1f} ort. %{g.s63.median():+6.1f} | "
+                 f"126g ort %{g.s126.mean():+6.1f} ort. %{g.s126.median():+6.1f} +%30 ustu %{100 * (g.s126 > 30).mean():.0f}")
+    xr = [100 * (xu.iloc[min(pos[d] + 126, len(xu) - 1)] / xu.iloc[pos[d]] - 1) for d in T.cikis if d in pos]
+    L.append(f"  Karsilastirma: ayni cikis gunlerinden sonra BIST100 126g ortalama %{np.nanmean(xr):+.1f}")
+    T.to_csv(R / "teshis_islemler.csv", index=False)
+    txt = "\n".join(L)
+    (R / "teshis_sonuc.txt").write_text(txt, encoding="utf-8")
+    print(txt)
