@@ -1105,6 +1105,11 @@ if __name__ == "__main__":
     elif sys.argv[1] == "geri_alim":
         from . import portfoy_bt
         portfoy_bt.geri_alim_test()
+    elif sys.argv[1] == "bedelsiz":
+        # 13 Ara: KAP bedelsiz duyurulari; tarama bitince onceden sabitlenmis olay testi (bedelsiz.py docstring)
+        from . import bedelsiz
+        if bedelsiz.topla():
+            bedelsiz.test()
     elif sys.argv[1] == "yeni_olcu":
         # 13 Ara: kar kalitesi (tahakkuk), reel varlik buyumesi, doviz pozisyonu; once 4BE verisi (KALAN ile devam)
         if gecmis_ek() > 0:
