@@ -1,31 +1,60 @@
-
-1 Failed download:
-['BALAT.IS']: OperationalError('database is locked')
-M3 (EVDS): 2026-11, 2026-12 eklendi
-panel 0 A1CAP
-panel 100 BJKAS
-panel 200 ENERY
-panel 300 ISKPL
-panel 400 MPARK
-panel 500 SILVR
-panel 600 ZEDUR
-52 HAFTALIK ZIRVE (12 Ara 2026). Bos yerlere trend stratejisi. 5 hisse, 15 kosu ortancasi, faizsiz.
-Gunluk trend aday ortalamasi: 11.9
-
-== 2015-17
-  CANLI                x   1.44 (en kotu x  1.35) | en buyuk dusus %-25 | nakit %45
-  TREND bos yerlere    x   1.39 (en kotu x  1.04) | en buyuk dusus %-33 | nakit %11 | trend islem 18, ort getiri %-1.8
-== 2018-20
-  CANLI                x   1.63 (en kotu x  1.45) | en buyuk dusus %-31 | nakit %33
-  TREND bos yerlere    x   1.80 (en kotu x  1.42) | en buyuk dusus %-31 | nakit %9 | trend islem 23, ort getiri %10.1
-== 2021-24
-  CANLI                x  16.01 (en kotu x 13.39) | en buyuk dusus %-22 | nakit %31
-  TREND bos yerlere    x  11.62 (en kotu x  5.53) | en buyuk dusus %-31 | nakit %6 | trend islem 36, ort getiri %41.0
-== 2025-26
-  CANLI                x   1.37 (en kotu x  1.14) | en buyuk dusus %-27 | nakit %13
-  TREND bos yerlere    x   1.32 (en kotu x  1.04) | en buyuk dusus %-27 | nakit %6 | trend islem 11, ort getiri %8.9
-== 2015-2026
-  CANLI                x  57.91 (en kotu x 37.29) | en buyuk dusus %-34 | nakit %31
-  TREND bos yerlere    x  37.87 (en kotu x 20.46) | en buyuk dusus %-37 | nakit %9 | trend islem 92, ort getiri %23.4
-
-KARAR TREND bos yerlere: RET
+pdf hata GARAN 2020 4 905483 ek-detay 429
+pdf hata QNBTR 2020 4 905599 ek-detay 429
+pdf hata QNBTR 2020 4 905603 ek-detay 429
+pdf hata TSKB 2020 4 906751 ek-detay 429
+pdf hata TSKB 2020 4 906757 ek-detay 429
+pdf hata AKBNK 2020 4 907035 ek-detay 429
+pdf hata AKBNK 2020 4 907036 ek-detay 429
+pdf hata YKBNK 2020 4 907274 ek-detay 429
+pdf hata YKBNK 2020 4 907276 ek-detay 429
+pdf hata ISCTR 2020 4 908344 ek-detay 429
+pdf hata ISCTR 2020 4 908366 ek-detay 429
+pdf hata VAKBN 2020 4 908697 ek-detay 429
+pdf hata VAKBN 2020 4 910938 ek-detay 429
+pdf hata KLNMA 2020 4 909235 ek-detay 429
+pdf hata KLNMA 2020 4 917118 ek-detay 429
+pdf hata HALKB 2020 4 909718 ek-detay 429
+pdf hata HALKB 2020 4 909719 ek-detay 429
+pdf hata ALBRK 2020 4 910916 ek-detay 429
+pdf hata ALBRK 2020 4 915552 ek-detay 429
+pdf hata ICBCT 2020 4 912440 ek-detay 429
+pdf hata ICBCT 2020 4 912469 ek-detay 429
+pdf hata SKBNK 2020 4 912545 ek-detay 429
+pdf hata SKBNK 2020 4 912546 ek-detay 429
+pdf hata AKBNK 2021 3 972528 ek-detay 429
+pdf hata AKBNK 2021 3 972530 ek-detay 429
+pdf hata ICBCT 2021 3 972883 ek-detay 429
+pdf hata ICBCT 2021 3 972889 ek-detay 429
+pdf hata GARAN 2021 3 972885 ek-detay 429
+pdf hata GARAN 2021 3 972890 ek-detay 429
+pdf hata QNBTR 2021 3 972898 ek-detay 429
+pdf hata QNBTR 2021 3 972909 ek-detay 429
+pdf hata SKBNK 2021 3 973067 ek-detay 429
+pdf hata SKBNK 2021 3 973085 ek-detay 429
+pdf hata TSKB 2021 3 973500 ek-detay 429
+pdf hata TSKB 2021 3 973526 ek-detay 429
+pdf hata KLNMA 2021 3 973503 ek-detay 429
+pdf hata KLNMA 2021 3 973659 ek-detay 429
+pdf hata YKBNK 2021 3 973510 ek-detay 429
+pdf hata YKBNK 2021 3 973572 ek-detay 429
+pdf hata VAKBN 2021 3 974835 ek-detay 429
+pdf hata VAKBN 2021 3 974844 ek-detay 429
+pdf hata ISCTR 2021 3 975277 ek-detay 429
+pdf hata ISCTR 2021 3 975286 ek-detay 429
+pdf hata ALBRK 2021 3 975979 ek-detay 429
+pdf hata ALBRK 2021 3 977505 ek-detay 429
+pdf hata HALKB 2021 3 977106 ek-detay 429
+pdf hata HALKB 2021 3 977107 ek-detay 429
+pdf hata AKBNK 2021 4 998624 ek-detay 429
+pdf hata AKBNK 2021 4 998625 ek-detay 429
+pdf hata GARAN 2021 4 999045 ek-detay 429
+pdf hata GARAN 2021 4 999046 ek-detay 429
+pdf hata QNBTR 2021 4 999057 ek-detay 429
+pdf hata QNBTR 2021 4 999059 ek-detay 429
+pdf hata YKBNK 2021 4 999303 ek-detay 429
+pdf hata YKBNK 2021 4 999304 ek-detay 429
+pdf hata TSKB 2021 4 999324 ek-detay 429
+pdf hata TSKB 2021 4 999334 ek-detay 429
+banka KAP: dizin eksik, 454 banka-donem, SYR bulunan 177, bu kosuda 454
+{'AKBNK': 14, 'ALBRK': 16, 'GARAN': 15, 'HALKB': 15, 'ICBCT': 15, 'ISCTR': 15, 'KLNMA': 15, 'QNBTR': 14, 'SKBNK': 15, 'TSKB': 15, 'VAKBN': 13, 'YKBNK': 15}
+KALAN 0: banka KAP okuma suruyor
