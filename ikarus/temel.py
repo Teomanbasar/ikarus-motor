@@ -859,6 +859,11 @@ def birim_test(adet: int = 120):
 
 
 if __name__ == "__main__":
+    # 13 Ara (Teoman onayi): testlerde M3 varsayilan 25 gun gecikmeli (TCMB yayim gecikmesi, o gun bilinen deger).
+    # Canli tarama (ikarus.scan) ve hesapla etkilenmez; canli TradingView gibi ay kapaninca kullanir.
+    if sys.argv[1] not in ("hesapla",):
+        from . import engine as _E
+        _E.DEFAULTS["m3_gecikme_gun"] = 25
     if sys.argv[1] == "bt_karsilastir":
         from . import temel_bt
         for sv in (1, 2):
