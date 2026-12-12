@@ -1,60 +1,48 @@
-  HEPSI (%0.3 + kilit + 5 hisse yok)   nominal x   10.97 (en kotu x   9.47) | reel x  2.10 (en kotu x 1.81) | stopajli mevduata gore x 4.77
-  TABAN (maliyet %0.2)                 nominal x    1.25 (en kotu x   0.88) | reel x  0.78 (en kotu x 0.55) | stopajli mevduata gore x 0.64
-  maliyet %0.1                         nominal x    1.26 (en kotu x   0.89) | reel x  0.78 (en kotu x 0.55) | stopajli mevduata gore x 0.65
-  maliyet %0.3                         nominal x    1.23 (en kotu x   0.88) | reel x  0.77 (en kotu x 0.55) | stopajli mevduata gore x 0.63
-  taban kilidi                         nominal x    1.20 (en kotu x   0.82) | reel x  0.74 (en kotu x 0.51) | stopajli mevduata gore x 0.62
-  en cok kazandiran 5 hisse yok        nominal x    1.10 (en kotu x   0.94) | reel x  0.68 (en kotu x 0.59) | stopajli mevduata gore x 0.57
-  HEPSI (%0.3 + kilit + 5 hisse yok)   nominal x    1.03 (en kotu x   0.80) | reel x  0.64 (en kotu x 0.50) | stopajli mevduata gore x 0.53
-  TABAN (maliyet %0.2)                 nominal x   69.26 (en kotu x  42.92) | reel x   nan (en kotu x  nan) | stopajli mevduata gore x 8.08
-  maliyet %0.1                         nominal x   73.63 (en kotu x  45.66) | reel x   nan (en kotu x  nan) | stopajli mevduata gore x 8.59
-  maliyet %0.3                         nominal x   65.16 (en kotu x  40.34) | reel x   nan (en kotu x  nan) | stopajli mevduata gore x 7.60
-  taban kilidi                         nominal x   62.99 (en kotu x  36.39) | reel x   nan (en kotu x  nan) | stopajli mevduata gore x 7.35
-  en cok kazandiran 5 hisse yok        nominal x   52.85 (en kotu x  35.87) | reel x   nan (en kotu x  nan) | stopajli mevduata gore x 6.16
-  HEPSI (%0.3 + kilit + 5 hisse yok)   nominal x   47.51 (en kotu x  27.09) | reel x   nan (en kotu x  nan) | stopajli mevduata gore x 5.54
-GERCEKCILIK TESTI (5 Ara 2026). Canli kural, 5 hisse, 15 kosu ortancasi. Reel = TUFE'den arindirilmis.
+M3 (EVDS): 2026-11, 2026-12 eklendi
+panel 0 A1CAP
+panel 100 BIZIM
+panel 200 ENDAE
+panel 300 ISGYO
+panel 400 MOPAS
+panel 500 SEYKM
+panel 600 YYLGD
+TESHIS (12 Ara 2026). Canli kural, 5 hisse, uzun veri.
 
-== 2015-17: TUFE xnan | mevduat brut x1.32 (reel xnan), stopajli x1.27 (reel xnan) | BIST100 x1.35 (reel xnan)
-  TABAN (maliyet %0.2)                 nominal x    1.53 (en kotu x   1.51) | reel x   nan (en kotu x  nan) | stopajli mevduata gore x 1.20
-  maliyet %0.1                         nominal x    1.54 (en kotu x   1.53) | reel x   nan (en kotu x  nan) | stopajli mevduata gore x 1.22
-  maliyet %0.3                         nominal x    1.51 (en kotu x   1.49) | reel x   nan (en kotu x  nan) | stopajli mevduata gore x 1.19
-  taban kilidi                         nominal x    1.53 (en kotu x   1.51) | reel x   nan (en kotu x  nan) | stopajli mevduata gore x 1.20
-  en cok kazandiran 5 hisse yok        nominal x    1.17 (en kotu x   1.16) | reel x   nan (en kotu x  nan) | stopajli mevduata gore x 0.93
-  HEPSI (%0.3 + kilit + 5 hisse yok)   nominal x    1.16 (en kotu x   1.15) | reel x   nan (en kotu x  nan) | stopajli mevduata gore x 0.92
-  taban kilidi: 450 satistan 0 kez satis ertesi gune kaldi (15 kosu toplam)
+1) AL SIKLIGI. gun basina ortalama hisse sayisi (veri olan hisse, AL, AL likit degil) ve AL'li gun orani.
+   Son sutunlar: v3 sirasi >= 0,8 olan iyi bilancolu hisselerin gunluk ortalama durum dagilimi (nerede takiliyor?).
+  2014: fiyat verisi   322 | bilanco puani olan   479 | AL/gun  0.0 | AL'li gun %  1 | >=5 AL gun %  0 || AL cift tik 0.0 AL tek tik 0.0 BEKLE TEKNIK 4.7 BEKLE UCUZ DEGIL 22.4 BEKLE KACTI 0.8 PAHALI 22.4 SERT DUSUS 0.4 AL likit degil 0.6
+  2015: fiyat verisi   330 | bilanco puani olan   516 | AL/gun  0.8 | AL'li gun % 35 | >=5 AL gun %  1 || AL cift tik 0.4 AL tek tik 0.4 BEKLE TEKNIK 16.5 BEKLE UCUZ DEGIL 20.5 BEKLE KACTI 3.3 PAHALI 15.7 SERT DUSUS 0.7 AL likit degil 3.2
+  2016: fiyat verisi   333 | bilanco puani olan   530 | AL/gun  0.3 | AL'li gun % 27 | >=5 AL gun %  0 || AL cift tik 0.0 AL tek tik 0.3 BEKLE TEKNIK 12.8 BEKLE UCUZ DEGIL 26.8 BEKLE KACTI 2.6 PAHALI 18.0 SERT DUSUS 0.3 AL likit degil 2.6
+  2017: fiyat verisi   335 | bilanco puani olan   528 | AL/gun  0.2 | AL'li gun % 13 | >=5 AL gun %  0 || AL cift tik 0.0 AL tek tik 0.2 BEKLE TEKNIK 6.2 BEKLE UCUZ DEGIL 24.1 BEKLE KACTI 1.5 PAHALI 30.6 SERT DUSUS 0.7 AL likit degil 0.5
+  2018: fiyat verisi   344 | bilanco puani olan   527 | AL/gun  0.5 | AL'li gun % 34 | >=5 AL gun %  0 || AL cift tik 0.2 AL tek tik 0.4 BEKLE TEKNIK 22.1 BEKLE UCUZ DEGIL 21.6 BEKLE KACTI 5.1 PAHALI 14.2 SERT DUSUS 1.4 AL likit degil 0.8
+  2019: fiyat verisi   348 | bilanco puani olan   530 | AL/gun  0.4 | AL'li gun % 29 | >=5 AL gun %  0 || AL cift tik 0.2 AL tek tik 0.3 BEKLE TEKNIK 9.0 BEKLE UCUZ DEGIL 26.1 BEKLE KACTI 3.4 PAHALI 26.3 SERT DUSUS 0.6 AL likit degil 0.9
+  2020: fiyat verisi   355 | bilanco puani olan   532 | AL/gun  0.7 | AL'li gun % 31 | >=5 AL gun %  4 || AL cift tik 0.2 AL tek tik 0.5 BEKLE TEKNIK 5.1 BEKLE UCUZ DEGIL 20.3 BEKLE KACTI 5.7 PAHALI 35.0 SERT DUSUS 2.4 AL likit degil 0.0
+  2021: fiyat verisi   382 | bilanco puani olan   531 | AL/gun  0.6 | AL'li gun % 46 | >=5 AL gun %  0 || AL cift tik 0.2 AL tek tik 0.4 BEKLE TEKNIK 14.3 BEKLE UCUZ DEGIL 30.5 BEKLE KACTI 4.3 PAHALI 22.2 SERT DUSUS 2.5 AL likit degil 0.1
+  2022: fiyat verisi   429 | bilanco puani olan   535 | AL/gun  1.2 | AL'li gun % 60 | >=5 AL gun %  2 || AL cift tik 0.4 AL tek tik 0.8 BEKLE TEKNIK 16.4 BEKLE UCUZ DEGIL 20.8 BEKLE KACTI 5.3 PAHALI 36.8 SERT DUSUS 3.8 AL likit degil 0.3
+  2023: fiyat verisi   463 | bilanco puani olan   537 | AL/gun  0.5 | AL'li gun % 33 | >=5 AL gun %  0 || AL cift tik 0.2 AL tek tik 0.3 BEKLE TEKNIK 11.7 BEKLE UCUZ DEGIL 44.0 BEKLE KACTI 8.1 PAHALI 25.0 SERT DUSUS 3.6 AL likit degil 0.1
+  2024: fiyat verisi   514 | bilanco puani olan   534 | AL/gun  4.7 | AL'li gun % 79 | >=5 AL gun % 38 || AL cift tik 1.8 AL tek tik 2.9 BEKLE TEKNIK 21.7 BEKLE UCUZ DEGIL 38.1 BEKLE KACTI 11.4 PAHALI 23.2 SERT DUSUS 2.5 AL likit degil 0.1
+  2025: fiyat verisi   547 | bilanco puani olan   539 | AL/gun  7.6 | AL'li gun % 96 | >=5 AL gun % 54 || AL cift tik 2.6 AL tek tik 5.0 BEKLE TEKNIK 30.8 BEKLE UCUZ DEGIL 36.7 BEKLE KACTI 9.3 PAHALI 21.0 SERT DUSUS 2.3 AL likit degil 0.7
+  2026: fiyat verisi   549 | bilanco puani olan   545 | AL/gun  5.1 | AL'li gun % 90 | >=5 AL gun % 42 || AL cift tik 1.4 AL tek tik 3.7 BEKLE TEKNIK 38.9 BEKLE UCUZ DEGIL 32.8 BEKLE KACTI 7.2 PAHALI 21.8 SERT DUSUS 6.6 AL likit degil 0.4
+  SON 30 GUN (2026-11-11 - 2026-12-11): AL/gun 10.1, AL'li gun %100; son gun AL: BNTAS
 
-== 2018-20: TUFE x1.53 | mevduat brut x1.62 (reel x1.06), stopajli x1.51 (reel x0.99) | BIST100 x1.26 (reel x0.82)
-  TABAN (maliyet %0.2)                 nominal x    2.37 (en kotu x   2.12) | reel x  1.56 (en kotu x 1.39) | stopajli mevduata gore x 1.57
-  maliyet %0.1                         nominal x    2.41 (en kotu x   2.15) | reel x  1.58 (en kotu x 1.41) | stopajli mevduata gore x 1.60
-  maliyet %0.3                         nominal x    2.34 (en kotu x   2.09) | reel x  1.53 (en kotu x 1.37) | stopajli mevduata gore x 1.55
-  taban kilidi                         nominal x    2.37 (en kotu x   2.12) | reel x  1.56 (en kotu x 1.39) | stopajli mevduata gore x 1.57
-  en cok kazandiran 5 hisse yok        nominal x    1.62 (en kotu x   1.59) | reel x  1.06 (en kotu x 1.04) | stopajli mevduata gore x 1.08
-  HEPSI (%0.3 + kilit + 5 hisse yok)   nominal x    1.60 (en kotu x   1.57) | reel x  1.05 (en kotu x 1.03) | stopajli mevduata gore x 1.06
-  taban kilidi: 536 satistan 0 kez satis ertesi gune kaldi (15 kosu toplam)
+2) YILIN EN COK KAZANDIRAN 25 HISSESI (yil ici en az 200 gun fiyat). Simulasyon: tek kosu, 150 islem, sonuc x39.9
+  2015: ilk 25 ortanca yil getirisi %98 | AL veren 0/25 (ort 0 gun) | portfoye giren 0/25 | yil boyu durum: ZAYIF %40, VERI YOK %19, ORTA diger %18, PAHALI (kar al) %11, BEKLE UCUZ DEGIL %6
+  2016: ilk 25 ortanca yil getirisi %124 | AL veren 0/25 (ort 0 gun) | portfoye giren 0/25 | yil boyu durum: ZAYIF %53, VERI YOK %14, ORTA diger %14, PAHALI (kar al) %10, BEKLE UCUZ DEGIL %8
+  2017: ilk 25 ortanca yil getirisi %270 | AL veren 1/25 (ort 1 gun) | portfoye giren 0/25 | yil boyu durum: ZAYIF %27, PAHALI (kar al) %23, ORTA diger %22, VERI YOK %20, BEKLE UCUZ DEGIL %7
+  2018: ilk 25 ortanca yil getirisi %78 | AL veren 0/25 (ort 0 gun) | portfoye giren 0/25 | yil boyu durum: ZAYIF %42, VERI YOK %21, ORTA diger %12, PAHALI (kar al) %11, BEKLE UCUZ DEGIL %7
+  2019: ilk 25 ortanca yil getirisi %410 | AL veren 0/25 (ort 0 gun) | portfoye giren 0/25 | yil boyu durum: ZAYIF %57, ORTA diger %19, PAHALI (kar al) %15, BEKLE UCUZ DEGIL %6, BEKLE TEKNIK %1
+  2020: ilk 25 ortanca yil getirisi %858 | AL veren 0/25 (ort 0 gun) | portfoye giren 0/25 | yil boyu durum: ZAYIF %60, VERI YOK %15, PAHALI (kar al) %12, ORTA diger %8, BEKLE UCUZ DEGIL %2
+  2021: ilk 25 ortanca yil getirisi %174 | AL veren 0/25 (ort 0 gun) | portfoye giren 0/25 | yil boyu durum: ZAYIF %62, PAHALI (kar al) %12, ORTA diger %11, VERI YOK %7, BEKLE UCUZ DEGIL %7
+  2022: ilk 25 ortanca yil getirisi %583 | AL veren 1/25 (ort 7 gun) | portfoye giren 0/25 | yil boyu durum: ZAYIF %45, PAHALI (kar al) %29, ORTA diger %18, BEKLE UCUZ DEGIL %4, BEKLE KACTI %2
+  2023: ilk 25 ortanca yil getirisi %449 | AL veren 1/25 (ort 4 gun) | portfoye giren 0/25 | yil boyu durum: ZAYIF %60, ORTA diger %17, PAHALI (kar al) %7, BEKLE UCUZ DEGIL %6, VERI YOK %5
+  2024: ilk 25 ortanca yil getirisi %204 | AL veren 4/25 (ort 5 gun) | portfoye giren 1/25 (islem getirisi ort %50) | yil boyu durum: ZAYIF %60, ORTA diger %15, PAHALI (kar al) %13, BEKLE UCUZ DEGIL %7, BEKLE KACTI %2
+  2025: ilk 25 ortanca yil getirisi %364 | AL veren 2/25 (ort 9 gun) | portfoye giren 0/25 | yil boyu durum: ZAYIF %73, ORTA diger %15, PAHALI (kar al) %6, BEKLE UCUZ DEGIL %3, BEKLE KACTI %2
+  2026: ilk 25 ortanca yil getirisi %84 | AL veren 6/25 (ort 15 gun) | portfoye giren 2/25 (islem getirisi ort %14) | yil boyu durum: ZAYIF %46, ORTA diger %21, PAHALI (kar al) %14, BEKLE UCUZ DEGIL %10, BEKLE TEKNIK %4
+  TOPLAM: 300 kazanandan AL veren 15, portfoye giren 3. Kazananlarda cikis nedenleri: {'pahali (kar al)': 2, 'bilanco bozuldu': 1}
 
-== 2021-24: TUFE x5.23 | mevduat brut x2.66 (reel x0.51), stopajli x2.30 (reel x0.44) | BIST100 x6.57 (reel x1.26)
-  TABAN (maliyet %0.2)                 nominal x   13.59 (en kotu x  12.19) | reel x  2.60 (en kotu x 2.33) | stopajli mevduata gore x 5.91
-  maliyet %0.1                         nominal x   13.88 (en kotu x  12.45) | reel x  2.65 (en kotu x 2.38) | stopajli mevduata gore x 6.04
-  maliyet %0.3                         nominal x   13.30 (en kotu x  11.94) | reel x  2.54 (en kotu x 2.28) | stopajli mevduata gore x 5.78
-  taban kilidi                         nominal x   13.22 (en kotu x  11.66) | reel x  2.53 (en kotu x 2.23) | stopajli mevduata gore x 5.75
-  en cok kazandiran 5 hisse yok        nominal x   11.67 (en kotu x   9.82) | reel x  2.23 (en kotu x 1.88) | stopajli mevduata gore x 5.08
-  HEPSI (%0.3 + kilit + 5 hisse yok)   nominal x   10.97 (en kotu x   9.47) | reel x  2.10 (en kotu x 1.81) | stopajli mevduata gore x 4.77
-  taban kilidi: 751 satistan 40 kez satis ertesi gune kaldi (15 kosu toplam)
-
-== 2025-26: TUFE x1.61 | mevduat brut x2.18 (reel x1.36), stopajli x1.94 (reel x1.21) | BIST100 x1.08 (reel x0.67)
-  TABAN (maliyet %0.2)                 nominal x    1.25 (en kotu x   0.88) | reel x  0.78 (en kotu x 0.55) | stopajli mevduata gore x 0.64
-  maliyet %0.1                         nominal x    1.26 (en kotu x   0.89) | reel x  0.78 (en kotu x 0.55) | stopajli mevduata gore x 0.65
-  maliyet %0.3                         nominal x    1.23 (en kotu x   0.88) | reel x  0.77 (en kotu x 0.55) | stopajli mevduata gore x 0.63
-  taban kilidi                         nominal x    1.20 (en kotu x   0.82) | reel x  0.74 (en kotu x 0.51) | stopajli mevduata gore x 0.62
-  en cok kazandiran 5 hisse yok        nominal x    1.10 (en kotu x   0.94) | reel x  0.68 (en kotu x 0.59) | stopajli mevduata gore x 0.57
-  HEPSI (%0.3 + kilit + 5 hisse yok)   nominal x    1.03 (en kotu x   0.80) | reel x  0.64 (en kotu x 0.50) | stopajli mevduata gore x 0.53
-  taban kilidi: 368 satistan 364 kez satis ertesi gune kaldi (15 kosu toplam)
-
-== 2015-2026 TEK PARCA: TUFE xnan | mevduat brut x12.52 (reel xnan), stopajli x8.57 (reel xnan) | BIST100 x12.61 (reel xnan)
-  TABAN (maliyet %0.2)                 nominal x   69.26 (en kotu x  42.92) | reel x   nan (en kotu x  nan) | stopajli mevduata gore x 8.08
-  maliyet %0.1                         nominal x   73.63 (en kotu x  45.66) | reel x   nan (en kotu x  nan) | stopajli mevduata gore x 8.59
-  maliyet %0.3                         nominal x   65.16 (en kotu x  40.34) | reel x   nan (en kotu x  nan) | stopajli mevduata gore x 7.60
-  taban kilidi                         nominal x   62.99 (en kotu x  36.39) | reel x   nan (en kotu x  nan) | stopajli mevduata gore x 7.35
-  en cok kazandiran 5 hisse yok        nominal x   52.85 (en kotu x  35.87) | reel x   nan (en kotu x  nan) | stopajli mevduata gore x 6.16
-  HEPSI (%0.3 + kilit + 5 hisse yok)   nominal x   47.51 (en kotu x  27.09) | reel x   nan (en kotu x  nan) | stopajli mevduata gore x 5.54
-  taban kilidi: 2283 satistan 402 kez satis ertesi gune kaldi (15 kosu toplam)
-
+3) CIKIS NEDENLERINE GORE: islem sayisi, islem getirisi ortalama/ortanca, cikistan sonra 63 ve 126 gunde hisse (ortalama / ortanca / +%30 ustu orani)
+  STOP zarar 20                n   31 | getiri ort % -22.3 ort. % -22.9 | sonra 63g ort %  +5.8 ort. %  -2.8 | 126g ort %  +8.0 ort. %  -1.5 +%30 ustu %19
+  bilanco bozuldu              n   41 | getiri ort %  +1.8 ort. %  -1.8 | sonra 63g ort %  +6.2 ort. %  -0.5 | 126g ort % +12.7 ort. %  +4.3 +%30 ustu %17
+  pahali (kar al)              n   51 | getiri ort % +44.8 ort. % +39.8 | sonra 63g ort %  +9.2 ort. %  +4.4 | 126g ort % +16.5 ort. % +11.9 +%30 ustu %25
+  takip eden stop              n   27 | getiri ort % +11.7 ort. %  +9.5 | sonra 63g ort % +15.8 ort. %  +7.5 | 126g ort % +46.6 ort. % +21.1 +%30 ustu %48
+  Karsilastirma: ayni cikis gunlerinden sonra BIST100 126g ortalama %+15.8
