@@ -3713,3 +3713,31 @@ def nakit_test():
     txt = "\n".join(L)
     (R / "nakit_sonuc.txt").write_text(txt, encoding="utf-8")
     print(txt)
+
+
+def faizsiz_test():
+    """12 Ara (Teoman): bos nakit faiz kazanmasin (en kotu durum), sonuc nasil? Canli kural, 5 hisse, 15 kosu. Karar yok, bilgi."""
+    global UZUN
+    UZUN = True
+    EKSTRA.clear()
+    idx, C, S, PC, VR, TK, xu, m3 = panel()
+    UZUN = False
+    rr = faiz_serisi(idx)
+    L = ["FAIZSIZ NAKIT (12 Ara 2026). Canli kural, 5 hisse, 15 kosu ortancasi (en kotu). Bos nakit faiz kazanmiyor.", ""]
+    for ad_d, b0, b1 in _DONEMLER:
+        m = (idx >= b0) & (idx <= b1)
+        ii = np.flatnonzero(m)
+        dt = np.diff(idx.values[ii]).astype("timedelta64[D]").astype(float) / 365.0
+        mevn = float(np.prod(1 + rr[ii[1:]] * 0.85 * dt))
+        xm = xu.values[m]
+        rng = np.random.default_rng(111)
+        U = [rng.random(C[m].shape) for _ in range(15)]
+        out = {}
+        for faizli in (True, False):
+            out[faizli] = [sim(idx[m], C[m], S[m], PC[m], VR[m], TK[m], N=5, sira=u, faizli=faizli, **_CANLI2)[0]["deger"].pipe(lambda d: d.iloc[-1] / d.iloc[0]) for u in U]
+        L.append(f"== {ad_d}: stopajli mevduat x{mevn:.2f} | BIST100 x{xm[-1] / xm[0]:.2f}")
+        L.append(f"  nakit faizde   x{np.median(out[True]):7.2f} (en kotu x{np.min(out[True]):6.2f})")
+        L.append(f"  nakit faizsiz  x{np.median(out[False]):7.2f} (en kotu x{np.min(out[False]):6.2f})")
+    txt = "\n".join(L)
+    (R / "faizsiz_sonuc.txt").write_text(txt, encoding="utf-8")
+    print(txt)
