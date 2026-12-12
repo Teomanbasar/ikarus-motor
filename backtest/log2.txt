@@ -1,11 +1,24 @@
-===== HALKB 2015 idx 455270 uzunluk 30535 SYR=None (None)
-   bas: TÜRKİYE HALK BANKASI AŞ UNCONSOLIDATED BALANCE SHEET AS OF 30 JUNE 2015 (Amounts expressed in thousand Turkish Lira (TRY) unless otherwise stated.) I. BALANCE SHEET (STATEMENT OF FINANCIAL POSITION) Reviewed Audited Current period Prior period 30 June 2015 31 December 2014 ASSETS TRY FC Total TRY FC Total I. CASH AND BALANCES WITH THE CENTRAL BANK 3.433.982 18.081.500 
-===== GARAN 2015 idx 455240 uzunluk 332413 SYR=14.28 (sermaye\s+yeterlili[)
-   bas:  Türkiye Garanti Bankası Anonim Şirketi 30 Haziran 2015 Hesap Dönemine Ait Finansal Tablolar ve Sınırlı Denetim Raporu DRT Bağımsız Denetim ve Serbest Muhasebeci Mali Müşavirlik A.Ş. 30 Temmuz 2015 Bu rapor 1 sayfa sınırl
-   [sermaye yeterlili] in açıklamalar 28 DÖRDÜNCÜ BÖLÜM Mali Bünyeye İlişkin Bilgiler I. Sermaye yeterliliği standart oranına ilişkin açıklamalar 29 II. Kredi riskine ilişkin açıklamalar 35 III. Piyasa riskine ilişkin açıklamalar 35 IV. Operasyonel riske ilişkin açıklamalar 36 V. Kur riskine ilişkin açıklamalar 37 VI. Faiz oranı riskine ilişkin açıklamalar 39 VII. Bankacılık 
-   [sermaye yeterlili]  4 Mali bünyeye ilişkin bilgiler 4.1 Sermaye yeterliliği standart oranına ilişkin açıklamalar 1 Temmuz 2012 tarihinden itibaren geçerli olmak üzere revize edilen Bankaların Sermaye Yeterliliğinin Ölçülmesine ve Değerlendirilmesine İlişkin Yönetmelik çerçevesinde 30 Haziran 2015 tarihi itibarıyla Banka’nın konsolide olmayan sermaye
-   [sermaye yeterlili]  1 Temmuz 2012 tarihinden itibaren geçerli olmak üzere revize edilen Bankaların Sermaye Yeterliliğinin Ölçülmesine ve Değerlendirilmesine İlişkin Yönetmelik çerçevesinde 30 Haziran 2015 tarihi itibarıyla Banka’nın konsolide olmayan sermaye yeterliliği standart oranı %14.28’dir (31 Aralık 2014: %15.23). 4.1.1 Sermaye yeterliliği standart oranının tespitinde kullanılan risk 
-   [takipteki krediler] 3 Diğer 94,451,969 50,983,120 145,435,089 84,217,515 46,669,778 130,887,293 6.2 Takipteki Krediler 3,662,377 - 3,662,377 3,300,829 - 3,300,829 6.3 Özel Karşılıklar (-) 2,969,229 - 2,969,229 2,673,961 - 2,673,961 VII. FAKTORİNG ALACAKLARI - - - 
-   [donuk alacaklar] e Edilen Diğer Kazançlar 744,214 (61,791) 1.1.6 Zarar Olarak Muhasebeleştirilen Donuk Alacaklardan Tahsilatlar 39,483 46,094 1.1.7 Personele ve Hizmet Tedarik Edenlere Yapılan Nakit Ödemeler (2,018,916) (1,682,696) 1.1.8 Ödenen Vergiler (782,110) (334,090) 1.1.9 Diğer (5.6) (1,992,133) (858,641) 1.2 Bankacılık Faaliyetleri Konusu Aktif ve Pasiflerdeki Değişim (2,269,826) (1,953
-   [donuk alacaklar] in Ayrılanlar 2,096,342 1,767,967 Toplam 2,969,229 2,673,961 5.1.5.10 Donuk alacaklara ilişkin bilgiler (Net) Donuk alacaklardan bankaca yeniden yapılandırılan ya da yeni bir itfa planına bağlanan krediler ve diğer alacaklara ilişkin bilgiler III. Grup IV. Grup V. Grup Tahsil İmkanı Sınırlı Krediler ve Diğer Alacaklar Tahsili Şüpheli Krediler ve Diğer Ala
-   [donuk alacaklar] lam 2,969,229 2,673,961 5.1.5.10 Donuk alacaklara i
+ek 100/588 832 sn
+ek 200/588 1967 sn
+ek 300/588 2613 sn
+ek 400/588 3212 sn
+ek 500/588 3709 sn
+gecmis_ek: 588 yeni, dosyada 588, kalan 0
+M3 (EVDS): 2026-11, 2026-12 eklendi
+YENI OLCULER OLAY TESTI (13 Ara 2026). Sanayi/hizmet, 126g piyasa ortancasina gore fazla %, kirpik ort. D5 = iyi yon.
+KABUL: tum olaylarda t >= 2 ve 4 donemin her birinde D5-D1 > 0.
+
+== varlik_reel (dusuk iyi): olay 12535, hisse 568, donem 2019/03..2026/03 | D1..D5: +13.1 +12.1 +10.2  +8.3 +11.1 | t -1.4
+   2014-17: n=0 az
+   2018-20: n= 2355 D5-D1  +3.2 (t +0.6)
+   2021-24: n= 6899 D5-D1  -4.2 (t -2.5)
+   2025+: n= 3281 D5-D1  -0.7 (t -0.3)
+   bilgi, v3 >= 0,8 icinde: D5 +14.6 D1 +14.4 (n 2502)
+   KARAR: RET
+== dovpoz (yuksek iyi): olay 19374, hisse 567, donem 2013/03..2025/12 | D1..D5:  +7.2  +8.2  +9.6  +8.0 +10.4 | t +3.8
+   2014-17: n= 4880 D5-D1  +2.2 (t +2.0)
+   2018-20: n= 3925 D5-D1  +5.3 (t +2.2)
+   2021-24: n= 7003 D5-D1  +0.7 (t +0.4)
+   2025+: n= 2712 D5-D1  +3.8 (t +1.9)
+   bilgi, v3 >= 0,8 icinde: D5 +12.6 D1 +14.0 (n 3609)
+   KARAR: KABUL -> portfoy testi

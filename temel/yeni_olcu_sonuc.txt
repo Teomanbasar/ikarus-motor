@@ -1,0 +1,17 @@
+YENI OLCULER OLAY TESTI (13 Ara 2026). Sanayi/hizmet, 126g piyasa ortancasina gore fazla %, kirpik ort. D5 = iyi yon.
+KABUL: tum olaylarda t >= 2 ve 4 donemin her birinde D5-D1 > 0.
+
+== varlik_reel (dusuk iyi): olay 12535, hisse 568, donem 2019/03..2026/03 | D1..D5: +13.1 +12.1 +10.2  +8.3 +11.1 | t -1.4
+   2014-17: n=0 az
+   2018-20: n= 2355 D5-D1  +3.2 (t +0.6)
+   2021-24: n= 6899 D5-D1  -4.2 (t -2.5)
+   2025+: n= 3281 D5-D1  -0.7 (t -0.3)
+   bilgi, v3 >= 0,8 icinde: D5 +14.6 D1 +14.4 (n 2502)
+   KARAR: RET
+== dovpoz (yuksek iyi): olay 19374, hisse 567, donem 2013/03..2025/12 | D1..D5:  +7.2  +8.2  +9.6  +8.0 +10.4 | t +3.8
+   2014-17: n= 4880 D5-D1  +2.2 (t +2.0)
+   2018-20: n= 3925 D5-D1  +5.3 (t +2.2)
+   2021-24: n= 7003 D5-D1  +0.7 (t +0.4)
+   2025+: n= 2712 D5-D1  +3.8 (t +1.9)
+   bilgi, v3 >= 0,8 icinde: D5 +12.6 D1 +14.0 (n 3609)
+   KARAR: KABUL -> portfoy testi
