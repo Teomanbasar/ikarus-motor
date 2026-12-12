@@ -1,0 +1,43 @@
+FAZ IC SARTLARI (12 Ara 2026). 5 hisse, 15 kosu ortancasi, bos nakit faizsiz.
+
+== 2015-17
+  CANLI                              x   1.42 (en kotu x  1.36) | en buyuk dusus %-25 | nakit %45
+  c2 toparlanma sarti yok            x   1.40 (en kotu x  1.33) | en buyuk dusus %-40 | nakit %22
+  c3 IKARUS toplam sarti yok         x   1.51 (en kotu x  1.47) | en buyuk dusus %-31 | nakit %22
+  c4 haftalik sarti yok              x   1.37 (en kotu x  1.29) | en buyuk dusus %-25 | nakit %42
+  c5 hacim sarti yok                 x   1.43 (en kotu x  1.37) | en buyuk dusus %-37 | nakit %22
+  c6 makro sarti yok                 x   1.55 (en kotu x  1.50) | en buyuk dusus %-28 | nakit %39
+== 2018-20
+  CANLI                              x   1.61 (en kotu x  1.39) | en buyuk dusus %-34 | nakit %33
+  c2 toparlanma sarti yok            x   1.82 (en kotu x  1.55) | en buyuk dusus %-32 | nakit %24
+  c3 IKARUS toplam sarti yok         x   1.91 (en kotu x  1.66) | en buyuk dusus %-31 | nakit %23
+  c4 haftalik sarti yok              x   1.66 (en kotu x  1.51) | en buyuk dusus %-35 | nakit %30
+  c5 hacim sarti yok                 x   2.00 (en kotu x  1.87) | en buyuk dusus %-33 | nakit %26
+  c6 makro sarti yok                 x   1.75 (en kotu x  1.44) | en buyuk dusus %-39 | nakit %27
+== 2021-24
+  CANLI                              x  16.83 (en kotu x 11.92) | en buyuk dusus %-22 | nakit %31
+  c2 toparlanma sarti yok            x  10.98 (en kotu x  6.96) | en buyuk dusus %-27 | nakit %22
+  c3 IKARUS toplam sarti yok         x  11.81 (en kotu x  6.59) | en buyuk dusus %-24 | nakit %22
+  c4 haftalik sarti yok              x  14.59 (en kotu x  9.18) | en buyuk dusus %-22 | nakit %28
+  c5 hacim sarti yok                 x   9.41 (en kotu x  5.64) | en buyuk dusus %-27 | nakit %22
+  c6 makro sarti yok                 x  15.57 (en kotu x 11.83) | en buyuk dusus %-21 | nakit %29
+== 2025-26
+  CANLI                              x   1.29 (en kotu x  1.01) | en buyuk dusus %-26 | nakit %13
+  c2 toparlanma sarti yok            x   1.21 (en kotu x  0.80) | en buyuk dusus %-29 | nakit %13
+  c3 IKARUS toplam sarti yok         x   1.17 (en kotu x  0.89) | en buyuk dusus %-29 | nakit %14
+  c4 haftalik sarti yok              x   1.22 (en kotu x  0.88) | en buyuk dusus %-28 | nakit %13
+  c5 hacim sarti yok                 x   1.25 (en kotu x  0.92) | en buyuk dusus %-27 | nakit %15
+  c6 makro sarti yok                 x   1.27 (en kotu x  1.00) | en buyuk dusus %-31 | nakit %12
+== 2015-2026
+  CANLI                              x  55.71 (en kotu x 40.27) | en buyuk dusus %-36 | nakit %31
+  c2 toparlanma sarti yok            x  37.91 (en kotu x 28.21) | en buyuk dusus %-39 | nakit %19
+  c3 IKARUS toplam sarti yok         x  44.84 (en kotu x 21.82) | en buyuk dusus %-33 | nakit %20
+  c4 haftalik sarti yok              x  37.61 (en kotu x 25.82) | en buyuk dusus %-39 | nakit %28
+  c5 hacim sarti yok                 x  32.73 (en kotu x 23.33) | en buyuk dusus %-37 | nakit %20
+  c6 makro sarti yok                 x  50.77 (en kotu x 35.45) | en buyuk dusus %-43 | nakit %27
+
+KARAR c2 toparlanma sarti yok: RET
+KARAR c3 IKARUS toplam sarti yok: RET
+KARAR c4 haftalik sarti yok: RET
+KARAR c5 hacim sarti yok: RET
+KARAR c6 makro sarti yok: RET
