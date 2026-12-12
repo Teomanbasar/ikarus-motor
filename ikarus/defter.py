@@ -22,7 +22,7 @@ MAL = 0.002
 BASLANGIC = "2026-11-16"
 KURALLAR = {"yeni": {"karal": 90, "iz": (0.20, 0.15)}, "eski": {"karal": 80, "iz": None},
             # 24 Kas (temel/stop2_sonuc.txt): + zarar stopu %20; satistan sonra fiyat satis fiyatinin %10 ustune cikarsa 120 gun icinde geri gir
-            "stoplu": {"karal": 90, "iz": (0.20, 0.15), "zarar": 0.20, "geri": 0.10, "bekle": 120}}
+            "stoplu": {"karal": 90, "iz": (0.20, 0.25), "zarar": 0.20, "geri": 0.10, "bekle": 120}}
 GECERLI = "stoplu"
 
 

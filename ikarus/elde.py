@@ -99,7 +99,7 @@ def bolunme_duzelt(px: dict) -> list[str]:
 
 
 def iz_hesap(L: list, px: dict) -> dict:
-    """18 Kas: Eldekiler icin takip eden stop (alistan %20 yukari ciktiktan sonra zirveden %15). Alis tarihi gerekir.
+    """18 Kas: Eldekiler icin takip eden stop (alistan %20 yukari ciktiktan sonra zirveden %25; 12 Ara, eskiden %15). Alis tarihi gerekir.
     Fiyatlar duzeltmeli kapanis; seviye bugunku fiyat cinsinden."""
     from .defter import iz_durum, _fiyat
     out = {}
@@ -108,7 +108,7 @@ def iz_hesap(L: list, px: dict) -> dict:
         if not t or not tarih or t not in px:
             continue
         son = px[t]["close"].index[-1]
-        ak, tepe, sev, tet = iz_durum(px, t, tarih, son, (0.20, 0.15))
+        ak, tepe, sev, tet = iz_durum(px, t, tarih, son, (0.20, 0.25))
         g0 = _fiyat(px, t, tarih)
         out[t] = {"aktif": ak, "tepe": round(tepe, 2) if tepe else None, "stop": round(sev, 2) if sev else None,
                   "tetik": tet, "aktiflesme": round(g0 * 1.2, 2) if g0 else None}

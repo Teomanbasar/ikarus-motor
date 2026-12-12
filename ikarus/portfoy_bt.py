@@ -3426,3 +3426,102 @@ def doldur_iz_test():
     txt = "\n".join(L)
     (R / "doldur_iz_sonuc.txt").write_text(txt, encoding="utf-8")
     print(txt)
+
+
+def bilesen_test():
+    """12 Ara (Teoman: 'Percentile uzerinden cok sey yurutuyoruz, calismayan Zippo replikasina gore teknik sart koyuyoruz').
+    AL kutusunun iki sartini tek tek cikar, gerisi ayni. Canli kural (takip stop 20/25), 5 hisse, 15 kosu, uzun veri.
+      U0: ucuzluk sarti (Percentile <= 20) yok -> iyi bilanco + kacmamis + faz alim + Percentile < 80
+      F0: faz sarti yok -> iyi bilanco + ucuz + kacmamis
+      UF0: ikisi de yok -> iyi bilanco + kacmamis + Percentile < 80 (yalniz temel)
+    YORUM KURALI (veriye bakmadan): bir sart, cikarildiginda 4 donemin en az 3'unde VE 2015-2026 tek parcada sonuc kotulesiyorsa
+    'ise yariyor' sayilir; yoksa 'katkisi kanitlanmadi' denir (kaldirmak ayri karar ve ayri onay ister)."""
+    global UZUN
+    UZUN = True
+    EKSTRA.clear()
+    idx, C, S, PC, VR, TK, xu, m3 = panel()
+    UZUN = False
+    LK = pd.DataFrame(EKSTRA["LK"]).reindex(index=idx, columns=C.columns).fillna(0) > 0
+    Sv = S.astype(str)
+    ud = (Sv == "BEKLE UCUZ DEGIL") & LK
+    tk = (Sv == "BEKLE TEKNIK") & LK
+    S_u = S.where(~(ud & (TK >= 1)), "AL doldur")
+    S_f = S.where(~tk, "AL doldur")
+    S_uf = S.where(~(ud | tk), "AL doldur")
+    stop20 = lambda i, j, p, gf, gt, gun: "STOP zarar 20" if p <= gf * 0.80 else None
+    CANLI = {"ek_stop": stop20, "geri_gir": lambda i, j, p, cp, cg, gun: p >= cp * 1.10, "slot_tut": True, "iz": (0.20, 0.25)}
+    ALS = {"AL cift tik", "AL tek tik", "AL doldur"}
+    V = {"CANLI": (S, {}), "U0 ucuzluk sarti yok": (S_u, dict(al_set=ALS)), "F0 faz sarti yok": (S_f, dict(al_set=ALS)),
+         "UF0 ikisi de yok": (S_uf, dict(al_set=ALS))}
+    donemler = [("2015-17", "2015-01-01", "2017-12-31"), ("2018-20", "2018-01-01", "2020-12-31"), ("2021-24", "2021-01-01", "2024-12-31"),
+                ("2025-26", "2025-01-01", "2026-12-31"), ("2015-2026", "2015-01-01", "2026-12-31")]
+    L = ["BILESEN TESTI (12 Ara 2026). 5 hisse, 15 kosu ortancasi (en kotu), nominal carpan; nakit = ortalama nakit payi.", ""]
+    sonuc = {}
+    for ad_d, b0, b1 in donemler:
+        m = (idx >= b0) & (idx <= b1)
+        rng = np.random.default_rng(111)
+        U = [rng.random(C[m].shape) for _ in range(15)]
+        L.append(f"== {ad_d}")
+        for ad, (SS, kw) in V.items():
+            vals, nak, nis = [], [], []
+            for u in U:
+                e, T, _ = sim(idx[m], C[m], SS[m], PC[m], VR[m], TK[m], N=5, karal=90, sira=u, **CANLI, **kw)
+                vals.append(e["deger"].iloc[-1] / e["deger"].iloc[0]); nak.append(float((e["nakit"] / e["deger"]).mean())); nis.append(len(T))
+            sonuc[(ad_d, ad)] = float(np.median(vals))
+            L.append(f"  {ad:24s} x{np.median(vals):7.2f} (en kotu x{np.min(vals):6.2f}) | nakit %{100 * np.median(nak):.0f} | islem {int(np.median(nis))}")
+    L.append("")
+    for ad in list(V)[1:]:
+        kot = sum(sonuc[(d, ad)] < sonuc[(d, "CANLI")] for d, *_ in donemler[:4])
+        tek = sonuc[("2015-2026", ad)] < sonuc[("2015-2026", "CANLI")]
+        L.append(f"YORUM {ad}: cikarinca {kot}/4 donemde kotu, tek parcada {'kotu' if tek else 'iyi'} -> "
+                 + ("cikarilan sart ISE YARIYOR" if kot >= 3 and tek else "cikarilan sartin katkisi KANITLANMADI"))
+    txt = "\n".join(L)
+    (R / "bilesen_sonuc.txt").write_text(txt, encoding="utf-8")
+    print(txt)
+
+
+def potansiyel2_test():
+    """12 Ara. 'Potansiyel' bolumu icin olay testi. Ana sistemin eledigi hisseler (v3 sirasi < 0,6) icinde bilanco ivmesi
+    (kar surprizi, faaliyet kari surprizi, satis buyumesi, ROE ivmesi; en az 2'si dolu) en guclu %20 ile en zayif %20.
+    Mantik: bilanco sonrasi fiyat suruklenmesi (PEAD), kucuk hisselerde guclu. 126 gun, piyasa ortancasina gore fazla getiri.
+    KABUL (veriye bakmadan): 2014-17, 2018-20, 2021-24, 2025+ donemlerinin HER BIRINDE D5-D1 > 0 ve t >= 2, ve D5 kirpik
+    ortalamasi > 0. Ek bilgi (karara girmez): zarardan kara donenler ve en guclu %20'nin ana sistemin en iyi %20'siyle kiyasi."""
+    from . import firsat_bt as FB
+    from . import temel as _T
+    G = _T.gecmis_birlesik()
+    O = B.olaylar(G, D.m3())
+    px = D.prices(sorted(O["t"].unique()), start="2013-01-01")
+    FB.HAM_DONDUR = True
+    A = FB.puanlar(O, px)
+    FB.HAM_DONDUR = False
+    Cx = pd.DataFrame({t: df["close"] for t, df in px.items()}).sort_index()
+    r = Cx.shift(-126) / Cx - 1
+    F126 = r.sub(r.median(axis=1), axis=0)
+    A["f126"] = [F126.at[pd.Timestamp(g), t] if pd.Timestamp(g) in F126.index and t in F126.columns else np.nan for t, g in zip(A.t, A.giris)]
+    A["yil"] = pd.to_datetime(A["giris"]).dt.year
+    g = A.groupby("donem")
+    H4 = pd.concat([g[f].rank(pct=True) for f in ("sue_nk", "sue_faal", "satis_reel", "roe_ivme")], axis=1)
+    A["h"] = H4.mean(axis=1).where(H4.notna().sum(axis=1) >= 2)
+    km = lambda v: 100 * v.clip(v.quantile(.05), v.quantile(.95)).mean()
+    L = ["POTANSIYEL OLAY TESTI (12 Ara 2026). Evren: v3 sirasi < 0,6 (ana sistemin elediigi). 126g piyasa ortancasina gore fazla %, kirpik ort.", ""]
+    gecti = True
+    for ad, m in (("2014-17", A.yil.between(2014, 2017)), ("2018-20", A.yil.between(2018, 2020)), ("2021-24", A.yil.between(2021, 2024)), ("2025+", A.yil >= 2025)):
+        a = A[m & (A.v3r < 0.6) & A.h.notna() & A.f126.notna()].copy()
+        if len(a) < 150:
+            L.append(f"  {ad}: n={len(a)} az"); gecti = False; continue
+        a["dl"] = a["h"].groupby(a["donem"]).rank(pct=True).mul(5).clip(upper=4.999).astype(int) + 1
+        v5, v1 = a.loc[a.dl == 5, "f126"], a.loc[a.dl == 1, "f126"]
+        c5, c1 = v5.clip(v5.quantile(.05), v5.quantile(.95)), v1.clip(v1.quantile(.05), v1.quantile(.95))
+        t_ = (c5.mean() - c1.mean()) / np.sqrt(c5.var() / len(c5) + c1.var() / len(c1))
+        d5, d1 = km(v5), km(v1)
+        ok = (d5 - d1 > 0) and (t_ >= 2) and (d5 > 0)
+        gecti &= ok
+        kd = a[a.get("kara_donus", pd.Series(0, index=a.index)).fillna(0) > 0]["f126"]
+        ust = A[m & (A.v3r >= 0.8) & A.f126.notna()]["f126"]
+        L.append(f"  {ad}: n={len(a):5d} | " + " ".join(f"D{i} {km(a.loc[a.dl == i, 'f126']):+5.1f}" for i in range(1, 6))
+                 + f" | D5-D1 {d5 - d1:+5.1f} (t={t_:+.1f}) | D5 ortanca {100 * v5.median():+.1f} | {'TUTTU' if ok else 'TUTMADI'}"
+                 + f" || zarardan kara n={len(kd)} {km(kd) if len(kd) > 20 else float('nan'):+.1f} | ana sistem en iyi %20: {km(ust):+.1f}")
+    L += ["", f"KARAR: {'KABUL -> portfoy testi' if gecti else 'RET'}"]
+    txt = "\n".join(L)
+    (R / "potansiyel2_sonuc.txt").write_text(txt, encoding="utf-8")
+    print(txt)
