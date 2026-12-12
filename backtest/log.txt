@@ -1,3 +1,4 @@
+panel 600 YYLGD
 M3 (EVDS): 2026-11, 2026-12 eklendi
 panel 0 A1CAP
 panel 100 BIZIM
@@ -6,52 +7,54 @@ panel 300 ISGYO
 panel 400 MOPAS
 panel 500 SEYKM
 panel 600 YYLGD
-HISSE SAYISI VE SECIM SIRASI (12 Ara 2026). Yeni CANLI. Rastgele: 15 kosu ortancasi.
+M3 (EVDS): 2026-11, 2026-12 eklendi
+panel 0 A1CAP
+panel 100 BIZIM
+panel 200 ENDAE
+panel 300 ISGYO
+panel 400 MOPAS
+panel 500 SEYKM
+panel 600 YYLGD
+NAKIT TESTI (12 Ara 2026). 5 hisse, 15 kosu ortancasi (en kotu), en buyuk dusus, nakit payi.
 
 == 2015-17
-  CANLI                          x   1.62 (en kotu x  1.55) | en buyuk dusus %-24 | nakit %46
-  3 hisse                        x   1.78 (en kotu x  1.58) | en buyuk dusus %-33 | nakit %32
-  7 hisse                        x   1.59 (en kotu x  1.59) | en buyuk dusus %-20 | nakit %55
-  10 hisse                       x   1.60 (en kotu x  1.60) | en buyuk dusus %-15 | nakit %63
-  sira: v3 yuksek once           x   1.60 (en kotu x  1.60) | en buyuk dusus %-24 | nakit %46
-  sira: cift tik once, sonra v3  x   1.60 (en kotu x  1.60) | en buyuk dusus %-24 | nakit %46
-  sira: Percentile dusuk once    x   1.67 (en kotu x  1.67) | en buyuk dusus %-24 | nakit %44
+  CANLI (c1 35, nakit mevduatta)   x   1.64 (en kotu x  1.54) | en buyuk dusus %-24 | nakit %46
+  A c1 50                          x   1.96 (en kotu x  1.86) | en buyuk dusus %-23 | nakit %39
+  A c1 65                          x   1.83 (en kotu x  1.71) | en buyuk dusus %-29 | nakit %28
+  A c1 yok                         x   2.06 (en kotu x  1.75) | en buyuk dusus %-23 | nakit %16
+  B nakit endekste                 x   1.72 (en kotu x  1.64) | en buyuk dusus %-28 | nakit %46
+  B nakit yari endeks              x   1.69 (en kotu x  1.59) | en buyuk dusus %-25 | nakit %46
 == 2018-20
-  CANLI                          x   1.89 (en kotu x  1.64) | en buyuk dusus %-30 | nakit %33
-  3 hisse                        x   1.98 (en kotu x  1.65) | en buyuk dusus %-26 | nakit %26
-  7 hisse                        x   1.71 (en kotu x  1.62) | en buyuk dusus %-28 | nakit %42
-  10 hisse                       x   1.66 (en kotu x  1.64) | en buyuk dusus %-23 | nakit %50
-  sira: v3 yuksek once           x   1.75 (en kotu x  1.75) | en buyuk dusus %-30 | nakit %34
-  sira: cift tik once, sonra v3  x   1.69 (en kotu x  1.69) | en buyuk dusus %-32 | nakit %33
-  sira: Percentile dusuk once    x   2.09 (en kotu x  2.09) | en buyuk dusus %-28 | nakit %33
+  CANLI (c1 35, nakit mevduatta)   x   1.90 (en kotu x  1.68) | en buyuk dusus %-28 | nakit %33
+  A c1 50                          x   2.44 (en kotu x  2.10) | en buyuk dusus %-32 | nakit %30
+  A c1 65                          x   2.82 (en kotu x  2.44) | en buyuk dusus %-33 | nakit %26
+  A c1 yok                         x   2.07 (en kotu x  1.62) | en buyuk dusus %-29 | nakit %19
+  B nakit endekste                 x   1.64 (en kotu x  1.52) | en buyuk dusus %-34 | nakit %34
+  B nakit yari endeks              x   1.77 (en kotu x  1.61) | en buyuk dusus %-31 | nakit %33
 == 2021-24
-  CANLI                          x  21.36 (en kotu x 15.25) | en buyuk dusus %-22 | nakit %32
-  3 hisse                        x  23.07 (en kotu x 15.43) | en buyuk dusus %-27 | nakit %28
-  7 hisse                        x  18.37 (en kotu x 14.42) | en buyuk dusus %-16 | nakit %34
-  10 hisse                       x  15.64 (en kotu x 14.25) | en buyuk dusus %-15 | nakit %38
-  sira: v3 yuksek once           x  23.62 (en kotu x 23.62) | en buyuk dusus %-24 | nakit %31
-  sira: cift tik once, sonra v3  x  21.44 (en kotu x 21.44) | en buyuk dusus %-24 | nakit %31
-  sira: Percentile dusuk once    x  18.27 (en kotu x 18.27) | en buyuk dusus %-24 | nakit %31
+  CANLI (c1 35, nakit mevduatta)   x  21.08 (en kotu x 17.49) | en buyuk dusus %-22 | nakit %31
+  A c1 50                          x  17.43 (en kotu x 12.99) | en buyuk dusus %-25 | nakit %27
+  A c1 65                          x  10.70 (en kotu x  8.38) | en buyuk dusus %-25 | nakit %23
+  A c1 yok                         x  14.97 (en kotu x 11.56) | en buyuk dusus %-22 | nakit %18
+  B nakit endekste                 x  19.99 (en kotu x 16.50) | en buyuk dusus %-25 | nakit %31
+  B nakit yari endeks              x  20.80 (en kotu x 17.28) | en buyuk dusus %-23 | nakit %31
 == 2025-26
-  CANLI                          x   1.42 (en kotu x  1.12) | en buyuk dusus %-22 | nakit %14
-  3 hisse                        x   1.43 (en kotu x  0.89) | en buyuk dusus %-25 | nakit %11
-  7 hisse                        x   1.46 (en kotu x  1.23) | en buyuk dusus %-20 | nakit %14
-  10 hisse                       x   1.48 (en kotu x  1.17) | en buyuk dusus %-22 | nakit %14
-  sira: v3 yuksek once           x   1.26 (en kotu x  1.26) | en buyuk dusus %-38 | nakit %8
-  sira: cift tik once, sonra v3  x   1.62 (en kotu x  1.62) | en buyuk dusus %-22 | nakit %12
-  sira: Percentile dusuk once    x   1.09 (en kotu x  1.09) | en buyuk dusus %-30 | nakit %15
+  CANLI (c1 35, nakit mevduatta)   x   1.53 (en kotu x  1.26) | en buyuk dusus %-23 | nakit %12
+  A c1 50                          x   1.40 (en kotu x  1.01) | en buyuk dusus %-25 | nakit %13
+  A c1 65                          x   1.46 (en kotu x  1.15) | en buyuk dusus %-24 | nakit %14
+  A c1 yok                         x   1.31 (en kotu x  1.09) | en buyuk dusus %-24 | nakit %16
+  B nakit endekste                 x   1.36 (en kotu x  1.10) | en buyuk dusus %-35 | nakit %12
+  B nakit yari endeks              x   1.42 (en kotu x  1.18) | en buyuk dusus %-28 | nakit %12
 == 2015-2026
-  CANLI                          x 105.02 (en kotu x 73.53) | en buyuk dusus %-33 | nakit %31
-  3 hisse                        x 112.20 (en kotu x 48.80) | en buyuk dusus %-37 | nakit %26
-  7 hisse                        x  72.10 (en kotu x 57.95) | en buyuk dusus %-31 | nakit %37
-  10 hisse                       x  58.42 (en kotu x 45.34) | en buyuk dusus %-25 | nakit %43
-  sira: v3 yuksek once           x  92.11 (en kotu x 92.11) | en buyuk dusus %-33 | nakit %31
-  sira: cift tik once, sonra v3  x 117.80 (en kotu x117.80) | en buyuk dusus %-34 | nakit %30
-  sira: Percentile dusuk once    x  65.87 (en kotu x 65.87) | en buyuk dusus %-31 | nakit %31
+  CANLI (c1 35, nakit mevduatta)   x 107.77 (en kotu x 81.00) | en buyuk dusus %-31 | nakit %32
+  A c1 50                          x 115.97 (en kotu x 73.00) | en buyuk dusus %-32 | nakit %28
+  A c1 65                          x 100.50 (en kotu x 56.37) | en buyuk dusus %-34 | nakit %23
+  A c1 yok                         x  78.39 (en kotu x 46.41) | en buyuk dusus %-34 | nakit %17
+  B nakit endekste                 x  80.80 (en kotu x 57.14) | en buyuk dusus %-35 | nakit %32
+  B nakit yari endeks              x  98.43 (en kotu x 70.87) | en buyuk dusus %-33 | nakit %32
 
-KARAR 3 hisse: RET
-KARAR 7 hisse: RET
-KARAR 10 hisse: RET
-KARAR sira: v3 yuksek once: RET
-KARAR sira: cift tik once, sonra v3: RET
-KARAR sira: Percentile dusuk once: RET
+KARAR A c1 50: RET
+KARAR A c1 65: RET
+KARAR A c1 yok: RET
+KARAR B nakit endekste: RET
+KARAR B nakit yari endeks: RET
