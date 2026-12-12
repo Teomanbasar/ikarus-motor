@@ -1,40 +1,11 @@
-== tbb_verisistemi: HATA HTTPSConnectionPool(host='verisistemi.tbb.org.tr', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))
-== tbb_istatistik: 200 text/html; charset=utf-8 uzunluk 103421
-   api izleri: ['/bankacilik/duzenlemeler/tbb-tarafindan-yapilan-duzenlemeler', '/finansal-tuketici/bireysel-musteri-hakem-heyeti/e-devlet-kapisi']
-   dosyalar: []
-   bas: <!DOCTYPE html> <html lang="tr" dir="ltr"> <head> <meta charset="utf-8" /> <meta name="Generator" content="Drupal 11 (https://www.drupal.org)" /> <meta name="MobileOptimized" content="width" /> <meta name="HandheldFriendly" content="true" /> <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <style>div#sliding-popup, div#sliding-popup .eu-cookie-withdraw-banner, .eu-cookie-withdraw-tab {background: #ffffff} div#sliding-popup.eu-cookie-withdraw-wrapper { background: transparent; } #sliding-popup h1, #sliding-popup h2, #sliding-popup h3, #sliding-popup p, #sliding-pop
-== bddk_bulten: HATA HTTPSConnectionPool(host='www.bddk.org.tr', port=443): Max retries exceeded with url: /BultenAylik/tr/Home/Gelismis (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))
-== osd: 404 None uzunluk 0
-   api izleri: []
-   dosyalar: []
-   bas: 
-== epias: 200 text/html; charset=utf-8 uzunluk 3992
-   api izleri: []
-   dosyalar: []
-   bas: <!doctype html><html lang="tr" translate="no"><head><meta charset="utf-8"/><link rel="icon" href="https://seffaflik.epias.com.tr/favicon.ico"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#000000"/><meta name="google" value="notranslate"/><meta name="color-scheme" content="light only"/><link rel="apple-touch-icon" href="https://seffaflik.epias.com.tr/logo192.png"/><link rel="manifest" href="https://seffaflik.epias.com.tr/manifest.json"/><title>EPiAŞ | Şeffaflık</title><meta name="author" content="EPİAŞ"/><meta name="keywords" content="EP
-== mkk_veri: 404 text/html; charset=UTF-8 uzunluk 144454
-   api izleri: ['/global-cozumlerimiz/altyapi-hizmeti-mkk-gabim', '/sites/default/files/styles/large/public/2025-09/menuapiportal.png?itok=8s6eO09X', 'menuapiportal.png']
-   dosyalar: []
-   bas: <!DOCTYPE html> <html lang="tr" dir="ltr" prefix="og: https://ogp.me/ns#"> <head> <!-- Google tag (gtag.js) --> <script async src="https://www.googletagmanager.com/gtag/js?id=G-E23LTSLLEC"></script> <script> window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-E23LTSLLEC'); </script> <meta charset="utf-8" /> <style>/* @see https://github.com/aFarkas/lazysizes#broken-image-symbol */.js img.lazyload:not([src]) { visibility: hidden; }/* @see https://github.com/aFarkas/lazysiz
-== borsaist_veri: HATA ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
-== KAP 2026-07-25..2026-08-15: banka finansal rapor bildirimi 22 (6 sn)
-   FIN, QNBTR | Finansal Rapor | 30.07.2026 18:12:20 | 1639736 | {'year': 2026, 'period': 2, 'ruleType': '6 Aylık', 'disclosureClass': 'FR'}
-   FIN, QNBTR | Finansal Rapor | 30.07.2026 18:11:41 | 1639728 | {'year': 2026, 'period': 2, 'ruleType': '6 Aylık', 'disclosureClass': 'FR'}
-   GARAN, TGB | Finansal Rapor | 30.07.2026 08:00:49 | 1639061 | {'year': 2026, 'period': 2, 'ruleType': '6 Aylık', 'disclosureClass': 'FR'}
-   GARAN, TGB | Finansal Rapor | 30.07.2026 08:00:37 | 1639060 | {'year': 2026, 'period': 2, 'ruleType': '6 Aylık', 'disclosureClass': 'FR'}
-   TSK, TSKB | Finansal Rapor | 29.07.2026 19:08:10 | 1638974 | {'year': 2026, 'period': 2, 'ruleType': '6 Aylık', 'disclosureClass': 'FR'}
-   TSK, TSKB | Finansal Rapor | 29.07.2026 19:07:43 | 1638972 | {'year': 2026, 'period': 2, 'ruleType': '6 Aylık', 'disclosureClass': 'FR'}
-   AKBNK | Finansal Rapor | 28.07.2026 18:15:32 | 1637885 | {'year': 2026, 'period': 2, 'ruleType': '6 Aylık', 'disclosureClass': 'FR'}
-   AKBNK | Finansal Rapor | 28.07.2026 18:15:15 | 1637884 | {'year': 2026, 'period': 2, 'ruleType': '6 Aylık', 'disclosureClass': 'FR'}
-   YKB, YKBNK | Finansal Rapor | 31.07.2026 08:01:12 | 1639925 | {'year': 2026, 'period': 2, 'ruleType': '6 Aylık', 'disclosureClass': 'FR'}
-   YKB, YKBNK | Finansal Rapor | 31.07.2026 08:00:31 | 1639924 | {'year': 2026, 'period': 2, 'ruleType': '6 Aylık', 'disclosureClass': 'FR'}
-   SEK, SKBNK | Finansal Rapor | 05.08.2026 22:03:25 | 1643993 | {'year': 2026, 'period': 2, 'ruleType': '6 Aylık', 'disclosureClass': 'FR'}
-   SEK, SKBNK | Finansal Rapor | 05.08.2026 22:03:05 | 1643992 | {'year': 2026, 'period': 2, 'ruleType': '6 Aylık', 'disclosureClass': 'FR'}
-   ISATR, ISBTR, ISCTR, ISKUR, TIB | Finansal Rapor | 03.08.2026 18:15:18 | 1642312 | {'year': 2026, 'period': 2, 'ruleType': '6 Aylık', 'disclosureClass': 'FR'}
-   ISATR, ISBTR, ISCTR, ISKUR, TIB | Finansal Rapor | 03.08.2026 18:11:40 | 1642281 | {'year': 2026, 'period': 2, 'ruleType': '6 Aylık', 'disclosureClass': 'FR'}
-   TVB, VAKBN | Finansal Rapor | 07.08.2026 19:21:40 | 1645710 | {'year': 2026, 'period': 2, 'ruleType': '6 Aylık', 'disclosureClass': 'FR'}
-   HALKB, THL | Finansal Rapor | 07.08.2026 18:33:14 | 1645596 | {'year': 2026, 'period': 2, 'ruleType': '6 Aylık', 'disclosureClass': 'FR'}
-   HALKB, THL | Finansal Rapor | 07.08.2026 18:32:51 | 1645595 | {'year': 2026, 'period': 2, 'ruleType': '6 Aylık', 'disclosureClass': 'FR'}
-   TVB, VAKBN | Finansal Rapor | 07.08.2026 18:28:56 | 1645580 | {'year': 2026, 'period': 2, 'ruleType': '6 Aylık', 'disclosureClass': 'FR'}
-   ALBRK, ALK | Finansal Rapor | 06.08.2026 20:08:52 | 1644748 | {'year': 2026, 'period': 2, 'ruleType': '6 Aylık', 'disclosureClass': 'FR'}
-   ALBRK, ALK | Finansal Rapor | 06.08.2026 20:07:59 | 1644744 | {'year': 2026, 'period': 2, 'ruleType': '6 Aylık
+===== HALKB 2015 idx 455270 uzunluk 30535 SYR=None (None)
+   bas: TÜRKİYE HALK BANKASI AŞ UNCONSOLIDATED BALANCE SHEET AS OF 30 JUNE 2015 (Amounts expressed in thousand Turkish Lira (TRY) unless otherwise stated.) I. BALANCE SHEET (STATEMENT OF FINANCIAL POSITION) Reviewed Audited Current period Prior period 30 June 2015 31 December 2014 ASSETS TRY FC Total TRY FC Total I. CASH AND BALANCES WITH THE CENTRAL BANK 3.433.982 18.081.500 
+===== GARAN 2015 idx 455240 uzunluk 332413 SYR=14.28 (sermaye\s+yeterlili[)
+   bas:  Türkiye Garanti Bankası Anonim Şirketi 30 Haziran 2015 Hesap Dönemine Ait Finansal Tablolar ve Sınırlı Denetim Raporu DRT Bağımsız Denetim ve Serbest Muhasebeci Mali Müşavirlik A.Ş. 30 Temmuz 2015 Bu rapor 1 sayfa sınırl
+   [sermaye yeterlili] in açıklamalar 28 DÖRDÜNCÜ BÖLÜM Mali Bünyeye İlişkin Bilgiler I. Sermaye yeterliliği standart oranına ilişkin açıklamalar 29 II. Kredi riskine ilişkin açıklamalar 35 III. Piyasa riskine ilişkin açıklamalar 35 IV. Operasyonel riske ilişkin açıklamalar 36 V. Kur riskine ilişkin açıklamalar 37 VI. Faiz oranı riskine ilişkin açıklamalar 39 VII. Bankacılık 
+   [sermaye yeterlili]  4 Mali bünyeye ilişkin bilgiler 4.1 Sermaye yeterliliği standart oranına ilişkin açıklamalar 1 Temmuz 2012 tarihinden itibaren geçerli olmak üzere revize edilen Bankaların Sermaye Yeterliliğinin Ölçülmesine ve Değerlendirilmesine İlişkin Yönetmelik çerçevesinde 30 Haziran 2015 tarihi itibarıyla Banka’nın konsolide olmayan sermaye
+   [sermaye yeterlili]  1 Temmuz 2012 tarihinden itibaren geçerli olmak üzere revize edilen Bankaların Sermaye Yeterliliğinin Ölçülmesine ve Değerlendirilmesine İlişkin Yönetmelik çerçevesinde 30 Haziran 2015 tarihi itibarıyla Banka’nın konsolide olmayan sermaye yeterliliği standart oranı %14.28’dir (31 Aralık 2014: %15.23). 4.1.1 Sermaye yeterliliği standart oranının tespitinde kullanılan risk 
+   [takipteki krediler] 3 Diğer 94,451,969 50,983,120 145,435,089 84,217,515 46,669,778 130,887,293 6.2 Takipteki Krediler 3,662,377 - 3,662,377 3,300,829 - 3,300,829 6.3 Özel Karşılıklar (-) 2,969,229 - 2,969,229 2,673,961 - 2,673,961 VII. FAKTORİNG ALACAKLARI - - - 
+   [donuk alacaklar] e Edilen Diğer Kazançlar 744,214 (61,791) 1.1.6 Zarar Olarak Muhasebeleştirilen Donuk Alacaklardan Tahsilatlar 39,483 46,094 1.1.7 Personele ve Hizmet Tedarik Edenlere Yapılan Nakit Ödemeler (2,018,916) (1,682,696) 1.1.8 Ödenen Vergiler (782,110) (334,090) 1.1.9 Diğer (5.6) (1,992,133) (858,641) 1.2 Bankacılık Faaliyetleri Konusu Aktif ve Pasiflerdeki Değişim (2,269,826) (1,953
+   [donuk alacaklar] in Ayrılanlar 2,096,342 1,767,967 Toplam 2,969,229 2,673,961 5.1.5.10 Donuk alacaklara ilişkin bilgiler (Net) Donuk alacaklardan bankaca yeniden yapılandırılan ya da yeni bir itfa planına bağlanan krediler ve diğer alacaklara ilişkin bilgiler III. Grup IV. Grup V. Grup Tahsil İmkanı Sınırlı Krediler ve Diğer Alacaklar Tahsili Şüpheli Krediler ve Diğer Ala
+   [donuk alacaklar] lam 2,969,229 2,673,961 5.1.5.10 Donuk alacaklara i
