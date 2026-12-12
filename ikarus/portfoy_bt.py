@@ -66,6 +66,7 @@ def _xu_duzelt(xu):
     return xu
 
 
+TRENDLER = set()   # 12 Ara: 52 haftalik zirve stratejisiyle alinan pozisyonlar (kar al muaf)
 IZLEME = None   # 12 Ara: nakit teshisi icin gunluk (gun, elde, stop sonrasi bos tutulan yer, satis bekleyen)
 EKSTRA = {}   # 24 Kas: stop testleri icin IKARUS ic durumlari (d_stop, eksik sart sayisi, DAGITIM)
 
@@ -134,7 +135,7 @@ def panel(ham: dict | None = None):
 
 def sim(idx, C, S, PC, VR, TK, N=10, faizli=True, sadece_cift=False, iz=None, karal=80, iz_vol=None, agirlik=None, sert=False, sira=None, al_set=None,
         ek_stop=None, alim_kontrol=False, p5_oncelik=False, haric=None, geri_gir=None, slot_tut=False, bekle_max=120,
-        iz_geri=False, boyut=None, grup=None, grup_max=None, taban_kilit=False, max_gun=None, doldur_son=False, nakit_endeks=None):
+        iz_geri=False, boyut=None, grup=None, grup_max=None, taban_kilit=False, max_gun=None, doldur_son=False, nakit_endeks=None, trend_muaf=False):
     """geri_gir(i, j, p, cikis_fiyat, cikis_gun, gun) -> True: ek_stop ile satilan hisse 'duzeltince' yeniden alinir (oncelikli).
     slot_tut=True: stoplanan hissenin yeri en fazla bekle_max gun nakitte bekler (yerine baska hisse alinmaz)."""
     """iz=(aktif, geri): fiyat girisin aktif kadar ustune ciktiktan sonra, girişten beri gorulen en yuksek
@@ -169,6 +170,8 @@ def sim(idx, C, S, PC, VR, TK, N=10, faizli=True, sadece_cift=False, iz=None, ka
                 kalan_sat.append((t, neden)); KILIT["n"] += 1; continue   # 5 Ara: tabana kilitli, satilamaz -> ertesi gun
             if t in poz and not np.isnan(p):
                 a, gf, gt = poz.pop(t); tepe.pop(t, None)
+                if trend_muaf and t in TRENDLER:
+                    TRENDLER.discard(t); neden = neden + " [trend]"
                 cash += a * p * (1 - MAL)
                 isl.append((t, gt, gun, gf, p, 100 * (p * (1 - MAL) / (gf * (1 + MAL)) - 1), neden))
                 if geri_gir is not None and (neden.startswith("STOP") or (iz_geri and neden == "takip eden stop")):
@@ -195,6 +198,8 @@ def sim(idx, C, S, PC, VR, TK, N=10, faizli=True, sadece_cift=False, iz=None, ka
             a = tutar / (p * (1 + MAL))
             cash -= a * p * (1 + MAL)
             poz[t] = (a, p, gun); tepe[t] = p
+            if trend_muaf and i > 0 and Sv[i - 1, col[t]] == "AL trend":
+                TRENDLER.add(t)
         bek_al = []
         for t, j in col.items():
             p = Cv[i, j]
@@ -211,7 +216,7 @@ def sim(idx, C, S, PC, VR, TK, N=10, faizli=True, sadece_cift=False, iz=None, ka
             if not np.isnan(p):
                 tepe[t] = max(tepe.get(t, p), p)
             gf = poz[t][1]
-            if PCv[i, j] >= kv[i]:
+            if PCv[i, j] >= kv[i] and not (trend_muaf and t in TRENDLER):
                 bek_sat.append((t, "pahali (kar al)"))
             elif max_gun is not None and (gun - poz[t][2]).days >= max_gun:
                 bek_sat.append((t, "zaman doldu"))   # 5 Ara: azami tutma suresi (takvim gunu)
@@ -3850,3 +3855,48 @@ def rejim_test():
     S2.loc[yuk] = S50.loc[yuk]; TK2.loc[yuk] = TK50.loc[yuk]
     V = {"CANLI": P35, "REJIM: yukseliste c1 50": (idx, C, S2, PC, VR, TK2, xu, m3)}
     _sim_tablo(V, f"REJIME GORE FAZ ESIGI (12 Ara 2026). Yukselis gunu orani %{100 * yuk.mean():.0f}. 5 hisse, 15 kosu, faizsiz.", "rejim_sonuc.txt", "CANLI")
+
+
+
+def zirve52_test():
+    """12 Ara. Ikinci strateji: 52 haftalik zirveye yakinlik (George ve Hwang 2004), yalniz ana sistemin bos biraktigi yerlere.
+    Aday: iyi bilanco (v3 sirasi >= 0,8), likit, ana sistemde AL degil (bilanco/pahali/kacti/teknik durumlarindan biri),
+    kapanis son 252 gunun en yuksek kapanisinin %95'i ya da ustunde. Oncelik her zaman gercek AL'de.
+    Trend pozisyonuna kar al (P >= 90) uygulanmaz (zirvedeki hisse zaten pahali bolgede); cikis takip stop 20/25, bilanco bozuldu,
+    zarar stopu -%20. 5 hisse, 15 kosu, bos nakit faizsiz.
+    KARAR (veriye bakmadan): 2015-17, 2018-20, 2021-24, 2025-26 her birinde CANLI'dan iyi ve 2015-2026'da en az %10 iyi -> KABUL."""
+    global TRENDLER
+    idx, C, S, PC, VR, TK, xu, m3 = _panel_ayar()
+    LK = pd.DataFrame(EKSTRA["LK"]).reindex(index=idx, columns=C.columns).fillna(0) > 0
+    zirve = C.ffill().rolling(252, min_periods=200).max()
+    yakin = (C >= 0.95 * zirve) & C.notna()
+    Sv = S.astype(str)
+    aday = yakin & LK & (VR >= 0.8) & Sv.isin(["BEKLE TEKNIK", "BEKLE KACTI", "PAHALI (kar al)"])
+    S2 = S.where(~aday, "AL trend")
+    ALS = {"AL cift tik", "AL tek tik", "AL trend"}
+    L = ["52 HAFTALIK ZIRVE (12 Ara 2026). Bos yerlere trend stratejisi. 5 hisse, 15 kosu ortancasi, faizsiz.",
+         f"Gunluk trend aday ortalamasi: {aday.sum(axis=1).mean():.1f}", ""]
+    sonuc = {}
+    for ad_d, b0, b1 in _DONEMLER:
+        m = (idx >= b0) & (idx <= b1)
+        L.append(f"== {ad_d}")
+        for ad, SS, kw in (("CANLI", S, {}), ("TREND bos yerlere", S2, dict(al_set=ALS, doldur_son=True, trend_muaf=True))):
+            rng = np.random.default_rng(111)
+            vals, nak, dd, tr = [], [], [], []
+            for _ in range(15):
+                TRENDLER = set()
+                e, T, _x = sim(idx[m], C[m], SS[m], PC[m], VR[m], TK[m], N=5, sira=rng.random(C[m].shape), **_CANLI2, **kw)
+                d_ = e["deger"]
+                vals.append(d_.iloc[-1] / d_.iloc[0]); nak.append(float((e["nakit"] / d_).mean())); dd.append(float((d_ / d_.cummax() - 1).min()))
+                t_ = T[T["neden"].str.contains("trend", na=False)] if len(T) else T
+                tr.append((len(t_), float(t_["getiri"].mean()) if len(t_) else float("nan")))
+            sonuc[(ad_d, ad)] = float(np.median(vals))
+            ek = f" | trend islem {int(np.median([a for a, _ in tr]))}, ort getiri %{np.nanmedian([b for _, b in tr]):.1f}" if ad != "CANLI" else ""
+            L.append(f"  {ad:20s} x{np.median(vals):7.2f} (en kotu x{np.min(vals):6.2f}) | en buyuk dusus %{100 * np.median(dd):.0f} | nakit %{100 * np.median(nak):.0f}{ek}")
+    ok = all(sonuc[(d, "TREND bos yerlere")] > sonuc[(d, "CANLI")] for d, *_ in _DONEMLER[:4]) and \
+        sonuc[("2015-2026", "TREND bos yerlere")] >= 1.10 * sonuc[("2015-2026", "CANLI")]
+    L += ["", f"KARAR TREND bos yerlere: {'KABUL' if ok else 'RET'}"]
+    TRENDLER = set()
+    txt = "\n".join(L)
+    (R / "zirve52_sonuc.txt").write_text(txt, encoding="utf-8")
+    print(txt)
