@@ -3322,3 +3322,47 @@ def teshis_test():
     txt = "\n".join(L)
     (R / "teshis_sonuc.txt").write_text(txt, encoding="utf-8")
     print(txt)
+
+
+def teshis_faz():
+    """12 Ara. Teshis 1b: eski yillarda ucuz + iyi hisselerde faz neden donmuyor? Ucuz gunlerde (Percentile <= 20) faz motorunun
+    6 sartinin (c1 ucuz, c2 toparlanma, c3 kalite, c4 haftalik, c5 hacim, c6 makro) yillara gore gecme orani, eksik sayisi, hacim verisi."""
+    from . import temel as _T
+    G = _T.gecmis_birlesik()
+    m3 = D.m3()
+    O = B.olaylar(G, m3)
+    px = D.prices(sorted(O["t"].unique()), start="2013-01-01")
+    xu = _xu_duzelt(D.xu100(start="2013-01-01"))
+    rows = []
+    for t, df in sorted(px.items()):
+        if len(df) < 300:
+            continue
+        try:
+            r = E.compute(df, xu, m3, "D", sig_mod="faz")
+        except Exception:
+            continue
+        r = r[r.index >= "2014-06-01"]
+        v0 = (r["volume"].fillna(0) <= 0)
+        u = r[r["percentile"] <= 20]
+        if len(u):
+            g = pd.DataFrame({"y": u.index.year, "c2": u.c2.astype(float), "c3": u.c3.astype(float), "c4": u.c4.astype(float),
+                              "c5": u.c5.astype(float), "c6": u.c6.astype(float), "e2": (u.eksik <= 2).astype(float),
+                              "alim": u.sinyal.isin(AL).astype(float), "hac0": v0[u.index].astype(float)})
+            rows.append(g)
+    A = pd.concat(rows)
+    s = A.groupby("y").mean()
+    s["n"] = A.groupby("y").size()
+    mk = E.compute(px[sorted(px)[0]], xu, m3, "D")
+    mb = mk[mk.index >= "2014-06-01"]["macro_base"]
+    L = ["TESHIS FAZ (12 Ara 2026). Ucuz gunler (Percentile <= 20), tum hisseler. Sart gecme oranlari (%).",
+         "c2 toparlanma>=6 | c3 kalite>=36 | c4 haftalik<=50 | c5 hacim>=1,2 | c6 makro GENISLEME/RISK-ON | eksik<=2 | faz alim | hacim verisi 0"]
+    for y, x in s.iterrows():
+        L.append(f"  {y}: n {int(x.n):6d} | c2 {100*x.c2:4.0f} c3 {100*x.c3:4.0f} c4 {100*x.c4:4.0f} c5 {100*x.c5:4.0f} c6 {100*x.c6:4.0f} | eksik<=2 {100*x.e2:4.0f} | alim {100*x.alim:4.1f} | hacim0 {100*x.hac0:4.1f}")
+    L.append("")
+    L.append("Makro (M3 tabanli) yillara gore gun dagilimi:")
+    for y, g in mb.groupby(mb.index.year):
+        vc = g.value_counts(normalize=True)
+        L.append(f"  {y}: " + ", ".join(f"{k} %{100*v:.0f}" for k, v in vc.items()))
+    txt = "\n".join(L)
+    (R / "teshis_faz_sonuc.txt").write_text(txt, encoding="utf-8")
+    print(txt)

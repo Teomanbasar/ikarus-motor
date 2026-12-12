@@ -936,6 +936,9 @@ if __name__ == "__main__":
     elif sys.argv[1] == "dagilim":
         from . import portfoy_bt as P
         P.dagilim_test()
+    elif sys.argv[1] == "teshis_faz":
+        from . import portfoy_bt as P
+        P.teshis_faz()
     elif sys.argv[1] == "teshis":
         from . import portfoy_bt as P
         P.teshis_test()
