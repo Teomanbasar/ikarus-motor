@@ -1049,6 +1049,10 @@ if __name__ == "__main__":
     elif sys.argv[1] == "geri_alim":
         from . import portfoy_bt
         portfoy_bt.geri_alim_test()
+    elif sys.argv[1] == "kaynak_yokla":
+        # 13 Ara: yeni veri kaynaklari (KAP banka PDF'lerinde SYR / takipteki, TBB, BDDK, OSD, EPIAS, MKK, Borsa Istanbul)
+        from . import kaynak
+        kaynak.yokla()
     elif sys.argv[1] == "kapdene":
         from . import kap
         kap.geri_alim_topla(bas="2026-11-01", gun=7, butce_dk=5)
