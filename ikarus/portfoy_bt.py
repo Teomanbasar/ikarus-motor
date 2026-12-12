@@ -133,7 +133,7 @@ def panel(ham: dict | None = None):
 
 def sim(idx, C, S, PC, VR, TK, N=10, faizli=True, sadece_cift=False, iz=None, karal=80, iz_vol=None, agirlik=None, sert=False, sira=None, al_set=None,
         ek_stop=None, alim_kontrol=False, p5_oncelik=False, haric=None, geri_gir=None, slot_tut=False, bekle_max=120,
-        iz_geri=False, boyut=None, grup=None, grup_max=None, taban_kilit=False, max_gun=None, doldur_son=False):
+        iz_geri=False, boyut=None, grup=None, grup_max=None, taban_kilit=False, max_gun=None, doldur_son=False, nakit_endeks=None):
     """geri_gir(i, j, p, cikis_fiyat, cikis_gun, gun) -> True: ek_stop ile satilan hisse 'duzeltince' yeniden alinir (oncelikli).
     slot_tut=True: stoplanan hissenin yeri en fazla bekle_max gun nakitte bekler (yerine baska hisse alinmaz)."""
     """iz=(aktif, geri): fiyat girisin aktif kadar ustune ciktiktan sonra, girişten beri gorulen en yuksek
@@ -154,7 +154,12 @@ def sim(idx, C, S, PC, VR, TK, N=10, faizli=True, sadece_cift=False, iz=None, ka
     bekleyen = {}   # stoplanan hisse -> (cikis fiyati, cikis gunu)
     for i, gun in enumerate(idx):
         if i > 0 and faizli:
-            cash *= 1 + r[i] * (gun - idx[i - 1]).days / 365.0
+            fz_ = 1 + r[i] * (gun - idx[i - 1]).days / 365.0
+            if nakit_endeks is not None:   # 12 Ara: bos nakdin w payi endekste (nakit endekslenmesi / cash equitization)
+                w_, xv_ = nakit_endeks
+                ex_ = xv_[i] / xv_[i - 1] if xv_[i - 1] > 0 and xv_[i] == xv_[i] else 1.0
+                fz_ = w_ * ex_ + (1 - w_) * fz_
+            cash *= fz_
         # dunku kararlari bugun kapanistan uygula
         kalan_sat = []
         for t, neden in bek_sat:
@@ -3661,4 +3666,50 @@ def faz_m_test():
         L.append(f"KARAR faz_m={fm}: {'KABUL' if ok else 'RET'}")
     txt = "\n".join(L)
     (R / "faz_m_sonuc.txt").write_text(txt, encoding="utf-8")
+    print(txt)
+
+
+
+def nakit_test():
+    """12 Ara (Teoman: 'nakitte bekleme sorunu ne yaratiyor, cozumu ne?').
+    Teshis: faz motoru alim tarafini yalniz Percentile <= 35 iken veriyor (engine c1). Ucuzluk sarti kutudan kalkti ama faz icinde duruyor;
+    yukseliste hisseler bu bolgeye inmedigi icin sistem nakitte bekliyor, dususte ise her sey ucuz oldugundan cok islem aciyor.
+    A) faz ucuzluk esigi (c1): 35 (CANLI) / 50 / 65 / 100 (sartsiz). Panel her ayar icin yeniden hesaplanir.
+    B) bos nakit: mevduat (CANLI) / BIST100 (nakit endekslenmesi, kurumsal fonlarin 'cash equitization' uygulamasi) / yari yariya.
+    5 hisse, 15 kosu, yeni CANLI kural. KARAR (veriye bakmadan): her donemde CANLI'dan iyi ve 2015-2026'da en az %10 iyi -> KABUL."""
+    global UZUN
+    Pn = {}
+    for c1 in (35, 50, 65, 100):
+        E.DEFAULTS["c1_esik"] = c1
+        UZUN = True
+        EKSTRA.clear()
+        Pn[c1] = panel()
+        UZUN = False
+    E.DEFAULTS["c1_esik"] = 35
+    xv = Pn[35][6].values.astype(float)
+    V = {"CANLI (c1 35, nakit mevduatta)": (35, None), "A c1 50": (50, None), "A c1 65": (65, None), "A c1 yok": (100, None),
+         "B nakit endekste": (35, 1.0), "B nakit yari endeks": (35, 0.5)}
+    L = ["NAKIT TESTI (12 Ara 2026). 5 hisse, 15 kosu ortancasi (en kotu), en buyuk dusus, nakit payi.", ""]
+    sonuc = {}
+    for ad_d, b0, b1 in _DONEMLER:
+        L.append(f"== {ad_d}")
+        for ad, (c1, w) in V.items():
+            idx, C, S, PC, VR, TK, xu, m3 = Pn[c1]
+            m = (idx >= b0) & (idx <= b1)
+            rng = np.random.default_rng(111)
+            vals, nak, dd = [], [], []
+            for _ in range(15):
+                u = rng.random(C[m].shape)
+                e, T, _x = sim(idx[m], C[m], S[m], PC[m], VR[m], TK[m], N=5, sira=u, nakit_endeks=None if w is None else (w, xv[m]), **_CANLI2)
+                d_ = e["deger"]
+                vals.append(d_.iloc[-1] / d_.iloc[0]); nak.append(float((e["nakit"] / d_).mean())); dd.append(float((d_ / d_.cummax() - 1).min()))
+            sonuc[(ad_d, ad)] = float(np.median(vals))
+            L.append(f"  {ad:32s} x{np.median(vals):7.2f} (en kotu x{np.min(vals):6.2f}) | en buyuk dusus %{100 * np.median(dd):.0f} | nakit %{100 * np.median(nak):.0f}")
+    L.append("")
+    tb = "CANLI (c1 35, nakit mevduatta)"
+    for ad in list(V)[1:]:
+        ok = all(sonuc[(d, ad)] > sonuc[(d, tb)] for d, *_ in _DONEMLER[:4]) and sonuc[("2015-2026", ad)] >= 1.10 * sonuc[("2015-2026", tb)]
+        L.append(f"KARAR {ad}: {'KABUL' if ok else 'RET'}")
+    txt = "\n".join(L)
+    (R / "nakit_sonuc.txt").write_text(txt, encoding="utf-8")
     print(txt)

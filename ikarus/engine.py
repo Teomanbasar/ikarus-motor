@@ -190,6 +190,7 @@ DEFAULTS = dict(
     faz_m=3, faz_kr=1,
     faz_grup=__import__("os").environ.get("FAZ_GRUP") == "1",  # 17 Kas: 3 bar kalicilik kuralini durum yerine GRUBA uygula (alim: ALINABILIR/TOPLANIYOR/YAKIN)
     m3_gecikme_gun=0,
+    c1_esik=35,
     macro_mod="m3",  # v4.7: taban etiket M3'un son macro_k bardaki degisiminden (eski: "xu100")
     macro_k=15, macro_ok=False,  # macro_ok: ok kurali (RISK-ON 10 / ucuz+RS yukari 10 / TOPARLANMA 6)  # backtest icin: M3'u TCMB'nin gercek yayim tarihinden sonra kullan (or. 25 gun)
 )
@@ -343,7 +344,7 @@ def compute(daily: pd.DataFrame, xu100: pd.Series, m3: pd.Series, tf: str = "D",
     total = value + np.nan_to_num(mem) + comp + rec + macroSc + rs
     stars = np.where(total >= P["kal5"], 5, np.where(total >= 41, 4, np.where(total >= 36, 3, 2)))
 
-    c1 = pct <= 35
+    c1 = pct <= P["c1_esik"]   # 12 Ara: parametre (canli 35); faz motoru alim tarafi bu ucuzluk sartina bagli
     c2 = rec >= 6
     c3 = total >= 36
     c4 = mtf <= 50
