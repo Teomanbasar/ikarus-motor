@@ -18,8 +18,16 @@
   },
   {
    "t": "HLGYO",
-   "fiyat": 3.31,
-   "tarih": "2026-12-01"
+   "fiyat": 2.1184,
+   "tarih": "2026-12-01",
+   "bolunme": [
+    {
+     "gun": "2026-12-12",
+     "oran": 0.64,
+     "eski": 3.31,
+     "not": "%56,25 bedelsiz, hak kullanimi 11.12.2026"
+    }
+   ]
   }
  ],
  "stop": []

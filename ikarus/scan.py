@@ -553,6 +553,11 @@ def run(tickers: list[str] | None = None) -> dict:
         print("[uyari] defter", e); defter_ozet = {}
     try:
         from . import elde as _elde
+        try:
+            for n_ in _elde.bolunme_duzelt(px):
+                print("[elde]", n_)
+        except Exception as e:
+            print("[uyari] elde bolunme", e)
         elde_iz = _elde.iz_hesap(_elde.yukle(), px)
     except Exception as e:
         print("[uyari] elde iz", e); elde_iz = {}

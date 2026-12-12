@@ -60,6 +60,44 @@ def stop_durum(x: dict, s: dict | None) -> dict:
     return {"durum": "BEKLE", "seviye": seviye, "kalan": kalan, "neden": f"geri giris {seviye:.2f} ustunde"}
 
 
+def bolunme_duzelt(px: dict) -> list[str]:
+    """12 Ara: Bedelsiz/bolunme sonrasi kayitli alis fiyatini bugunku fiyat birimine cevirir (or. HLGYO %56,25 bedelsiz:
+    3,31 kayitli, fiyat 2,00 -> zarar stopu yanlislikla -%40 goruyordu). Fiyat serisi bolunme duzeltmeli (yfinance +
+    data.fix_splits); alis gunundeki duzeltmeli kapanis kayitli fiyattan %20'den fazla saparsa bolunme sayilir ve kayitli
+    fiyat o orana cekilir. Gunluk limit %10 oldugu icin %20 sapma alis-kapanis farkiyla olmaz. Degisiklik dosyaya yazilir."""
+    from .defter import _fiyat
+    L, S, notlar, degisti = yukle(), stop_yukle(), [], False
+
+    def oran(t, gun, fy):
+        if not (t in px and gun and fy):
+            return None
+        g = _fiyat(px, t, gun)
+        if not g:
+            return None
+        r = g / float(fy)
+        return r if (r < 0.8 or r > 1.25) else None
+
+    for h in L:
+        r = oran(h.get("t"), h.get("tarih"), h.get("fiyat"))
+        if r:
+            eski = h["fiyat"]
+            h["fiyat"] = round(eski * r, 4)
+            h.setdefault("bolunme", []).append({"gun": date.today().isoformat(), "oran": round(r, 4), "eski": eski})
+            notlar.append(f"{h['t']} alış {eski} → {h['fiyat']:.2f} (bölünme/bedelsiz, oran {r:.3f})")
+            degisti = True
+    for x in S:
+        r = oran(x.get("t"), x.get("tarih"), x.get("cikis"))
+        if r:
+            x["cikis"] = round(x["cikis"] * r, 4)
+            if x.get("alis"):
+                x["alis"] = round(x["alis"] * r, 4)
+            notlar.append(f"{x['t']} stop kaydı bölünmeye göre düzeltildi (oran {r:.3f})")
+            degisti = True
+    if degisti:
+        kaydet(L, S)
+    return notlar
+
+
 def iz_hesap(L: list, px: dict) -> dict:
     """18 Kas: Eldekiler icin takip eden stop (alistan %20 yukari ciktiktan sonra zirveden %15). Alis tarihi gerekir.
     Fiyatlar duzeltmeli kapanis; seviye bugunku fiyat cinsinden."""
