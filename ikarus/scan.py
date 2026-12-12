@@ -96,6 +96,8 @@ def _temel_ekle(stocks):
         sermaye, nk, oz = ham.get("sermaye"), ham.get("net_kar"), ham.get("ozkaynak")
         if not sermaye and fiyat and MC.get(s["t"]) and MC[s["t"]] == MC[s["t"]]:
             sermaye = float(MC[s["t"]]) / fiyat
+        if s["t"] in AYRI_SINIF:   # 12 Ara: ayni sirketin ayri pay grubu; fiyat x toplam sermaye anlamsiz (ISBTR PD/DD 19.682 cikiyordu)
+            sermaye = None
         if fiyat and sermaye and sermaye > 0:
             pd_ = fiyat * sermaye
             k["piyasa_degeri"] = pd_
@@ -138,11 +140,15 @@ V3_TEST = {"hareket": "+8.4 puan, donemlerin %86'sinda", "kalite": "+2.6 puan, %
 BANKA_GENIS = ["nim_deg", "maliyet_gelir", "risk_maliyeti", "komisyon_reel"]
 
 
+AYRI_SINIF = {"ISBTR": "ISCTR"}   # 12 Ara: ayni sirketin ikinci pay grubu -> deger olculeri ve temel siralama asil koddan
+
+
 def _temel_v3(stocks, tip="sanayi"):
     """Temel puan v3: Hareket (bilanco ivmesi), Kalite, Deger esit agirlik (12 Kas; 10 Kas-12 Kas arasi 50/25/25); hepsi sanayi hisseleri icinde siralama (0-1).
     Bankalar ayri muhasebe yapisinda oldugu icin siralamaya girmez (F-skoru karti kalir)."""
     SIGORTA = {"AGESA", "AKGRT", "ANHYT", "ANSGR", "RAYSG", "TURSG", "GUSGR"}   # 17 Kas: finans_bt yalniz bankalari dogruladi
-    S = [s for s in stocks if s.get("temel") and s["temel"].get("tip") == tip and not (tip == "banka" and s["t"] in SIGORTA)]
+    S = [s for s in stocks if s.get("temel") and s["temel"].get("tip") == tip and not (tip == "banka" and s["t"] in SIGORTA)
+         and s["t"] not in AYRI_SINIF]
     if len(S) < (50 if tip == "sanayi" else 8):
         return
     fin = tip == "banka"
@@ -297,7 +303,7 @@ def _bakim(m3, xu, stocks):
     try:
         cfg = json.loads((D.DATA / "nad.json").read_text(encoding="utf-8"))
         for h, c in cfg.items():
-            if h.startswith("_"):
+            if h.startswith("_") or c.get("test_only"):   # 12 Ara: yalniz test icin eklenenler (ALARK, GLYHO...) sitede gosterilmiyor, bakim da istemez
                 continue
             yas = (bugun - pd.Timestamp(c["ref_tarih"])).days
             if yas > 120:
