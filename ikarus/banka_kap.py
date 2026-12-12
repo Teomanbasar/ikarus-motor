@@ -158,8 +158,9 @@ def topla(butce_dk: float = 150):
     print(tum[ok].groupby("t").size().to_dict())
     if kalan or not dizin_tamam:
         print(f"KALAN {kalan}: banka KAP okuma suruyor")
-    else:
-        test()
+        return False
+    test()
+    return True
 
 
 def test():
