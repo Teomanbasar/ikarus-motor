@@ -1,0 +1,20 @@
+52 HAFTALIK ZIRVE (12 Ara 2026). Bos yerlere trend stratejisi. 5 hisse, 15 kosu ortancasi, faizsiz.
+Gunluk trend aday ortalamasi: 11.9
+
+== 2015-17
+  CANLI                x   1.44 (en kotu x  1.35) | en buyuk dusus %-25 | nakit %45
+  TREND bos yerlere    x   1.39 (en kotu x  1.04) | en buyuk dusus %-33 | nakit %11 | trend islem 18, ort getiri %-1.8
+== 2018-20
+  CANLI                x   1.63 (en kotu x  1.45) | en buyuk dusus %-31 | nakit %33
+  TREND bos yerlere    x   1.80 (en kotu x  1.42) | en buyuk dusus %-31 | nakit %9 | trend islem 23, ort getiri %10.1
+== 2021-24
+  CANLI                x  16.01 (en kotu x 13.39) | en buyuk dusus %-22 | nakit %31
+  TREND bos yerlere    x  11.62 (en kotu x  5.53) | en buyuk dusus %-31 | nakit %6 | trend islem 36, ort getiri %41.0
+== 2025-26
+  CANLI                x   1.37 (en kotu x  1.14) | en buyuk dusus %-27 | nakit %13
+  TREND bos yerlere    x   1.32 (en kotu x  1.04) | en buyuk dusus %-27 | nakit %6 | trend islem 11, ort getiri %8.9
+== 2015-2026
+  CANLI                x  57.91 (en kotu x 37.29) | en buyuk dusus %-34 | nakit %31
+  TREND bos yerlere    x  37.87 (en kotu x 20.46) | en buyuk dusus %-37 | nakit %9 | trend islem 92, ort getiri %23.4
+
+KARAR TREND bos yerlere: RET
