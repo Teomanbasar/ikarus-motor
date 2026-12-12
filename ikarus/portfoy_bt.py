@@ -66,6 +66,7 @@ def _xu_duzelt(xu):
     return xu
 
 
+IZLEME = None   # 12 Ara: nakit teshisi icin gunluk (gun, elde, stop sonrasi bos tutulan yer, satis bekleyen)
 EKSTRA = {}   # 24 Kas: stop testleri icin IKARUS ic durumlari (d_stop, eksik sart sayisi, DAGITIM)
 
 
@@ -201,6 +202,8 @@ def sim(idx, C, S, PC, VR, TK, N=10, faizli=True, sadece_cift=False, iz=None, ka
                 son_fiyat[t] = p
         eq = cash + sum(a * son_fiyat.get(t, gf) for t, (a, gf, _) in poz.items())
         egri.append((gun, eq, len(poz), cash))
+        if IZLEME is not None:
+            IZLEME.append((gun, len(poz), len(bekleyen), len(bek_sat)))
         # bugunun kapanisina gore yarin icin karar
         for t in list(poz):
             j = col[t]
@@ -3741,4 +3744,42 @@ def faizsiz_test():
         L.append(f"  nakit faizsiz  x{np.median(out[False]):7.2f} (en kotu x{np.min(out[False]):6.2f})")
     txt = "\n".join(L)
     (R / "faizsiz_sonuc.txt").write_text(txt, encoding="utf-8")
+    print(txt)
+
+
+
+def nakit_teshis():
+    """12 Ara. Nakit nereden geliyor? Canli kural, 5 hisse, faizsiz, 15 kosu. Her gun bos yerler uce ayrilir:
+      (a) stop sonrasi 120 gun bos tutulan yer (slot_tut), (b) AL veren aday yok, (c) aday var ama alinmadi (olmamali).
+    Ayrica gunluk AL aday sayisi ve faz alim kosulunda hangi IKARUS sartlarinin takildigi (bilgi)."""
+    global UZUN, IZLEME
+    UZUN = True
+    EKSTRA.clear()
+    idx, C, S, PC, VR, TK, xu, m3 = panel()
+    UZUN = False
+    Sv = S.astype(str).values
+    al = np.isin(Sv, ["AL cift tik", "AL tek tik"]).sum(axis=1)
+    durum = {k: (Sv == k).sum(axis=1) for k in ["BEKLE TEKNIK", "BEKLE KACTI", "PAHALI (kar al)", "ORTA diger", "ORTA ucuz+faz alim", "ZAYIF", "VERI YOK"]}
+    L = ["NAKIT TESHISI (12 Ara 2026). Canli kural, 5 hisse, faizsiz, 15 kosu. Gunluk ortalama bos yer (5 uzerinden) ve sebebi.", ""]
+    for ad_d, b0, b1 in _DONEMLER:
+        m = (idx >= b0) & (idx <= b1)
+        rng = np.random.default_rng(111)
+        bos, stp, adaysiz, elde_, gun_n = 0.0, 0.0, 0.0, 0.0, 0
+        for _ in range(15):
+            IZLEME = []
+            sim(idx[m], C[m], S[m], PC[m], VR[m], TK[m], N=5, sira=rng.random(C[m].shape), **_CANLI2)
+            Z = pd.DataFrame(IZLEME, columns=["gun", "elde", "stop_bos", "sat"]).set_index("gun")
+            IZLEME = None
+            a = pd.Series(al[m], index=idx[m]).reindex(Z.index).fillna(0).values
+            b = 5 - Z["elde"].values
+            sb = np.minimum(Z["stop_bos"].values, b)
+            kalan = b - sb
+            ad_yok = np.where(a == 0, kalan, np.maximum(kalan - a, 0))
+            bos += b.mean(); stp += sb.mean(); adaysiz += ad_yok.mean(); elde_ += Z["elde"].mean(); gun_n += 1
+        mm = m
+        L.append(f"== {ad_d}: bos yer {bos / gun_n:.2f}/5 = %{20 * bos / gun_n:.0f} nakit | stop sonrasi bos tutulan {stp / gun_n:.2f} | AL aday yok {adaysiz / gun_n:.2f}"
+                 f" | gunluk AL aday ort {al[mm].mean():.1f}, AL'siz gun %{100 * (al[mm] == 0).mean():.0f}")
+        L.append("   iyi bilancolu hisselerin gunluk durumu: " + ", ".join(f"{k} {v[mm].mean():.1f}" for k, v in durum.items()))
+    txt = "\n".join(L)
+    (R / "nakit_teshis_sonuc.txt").write_text(txt, encoding="utf-8")
     print(txt)
