@@ -1,0 +1,8 @@
+POTANSIYEL OLAY TESTI (12 Ara 2026). Evren: v3 sirasi < 0,6 (ana sistemin elediigi). 126g piyasa ortancasina gore fazla %, kirpik ort.
+
+  2014-17: n= 2680 | D1  +2.8 D2  +1.0 D3  +2.5 D4  +2.3 D5  +2.4 | D5-D1  -0.4 (t=-0.3) | D5 ortanca -2.7 | TUTMADI || zarardan kara n=103 +1.6 | ana sistem en iyi %20: +10.8
+  2018-20: n= 2344 | D1  +7.8 D2 +11.0 D3 +12.2 D4 +14.8 D5 +14.7 | D5-D1  +6.9 (t=+2.2) | D5 ortanca +0.2 | TUTTU || zarardan kara n=95 +15.6 | ana sistem en iyi %20: +11.8
+  2021-24: n= 4187 | D1  +4.4 D2  +6.9 D3  +6.1 D4  +7.0 D5 +14.7 | D5-D1 +10.3 (t=+4.5) | D5 ortanca -0.5 | TUTTU || zarardan kara n=187 +6.4 | ana sistem en iyi %20: +15.7
+  2025+: n= 1952 | D1  +2.6 D2  +2.8 D3  +4.9 D4  +8.3 D5  +6.0 | D5-D1  +3.4 (t=+1.3) | D5 ortanca -2.9 | TUTMADI || zarardan kara n=34 -10.3 | ana sistem en iyi %20: +12.6
+
+KARAR: RET
