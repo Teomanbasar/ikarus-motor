@@ -1,0 +1,19 @@
+REJIME GORE FAZ ESIGI (12 Ara 2026). Yukselis gunu orani %67. 5 hisse, 15 kosu, faizsiz.
+
+== 2015-17
+  CANLI                              x   1.40 (en kotu x  1.31) | en buyuk dusus %-25 | nakit %44
+  REJIM: yukseliste c1 50            x   1.71 (en kotu x  1.65) | en buyuk dusus %-28 | nakit %40
+== 2018-20
+  CANLI                              x   1.63 (en kotu x  1.43) | en buyuk dusus %-31 | nakit %33
+  REJIM: yukseliste c1 50            x   1.96 (en kotu x  1.81) | en buyuk dusus %-36 | nakit %31
+== 2021-24
+  CANLI                              x  16.01 (en kotu x 13.53) | en buyuk dusus %-22 | nakit %31
+  REJIM: yukseliste c1 50            x  14.41 (en kotu x 10.69) | en buyuk dusus %-26 | nakit %27
+== 2025-26
+  CANLI                              x   1.37 (en kotu x  1.11) | en buyuk dusus %-27 | nakit %12
+  REJIM: yukseliste c1 50            x   1.31 (en kotu x  1.11) | en buyuk dusus %-30 | nakit %12
+== 2015-2026
+  CANLI                              x  59.23 (en kotu x 39.56) | en buyuk dusus %-34 | nakit %31
+  REJIM: yukseliste c1 50            x  73.34 (en kotu x 35.48) | en buyuk dusus %-36 | nakit %28
+
+KARAR REJIM: yukseliste c1 50: RET
