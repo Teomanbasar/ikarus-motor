@@ -1,0 +1,25 @@
+FAZ KALICILIK (faz_m) TESTI (12 Ara 2026). Yeni CANLI, 5 hisse, 15 kosu ortancasi.
+
+== 2015-17
+  faz_m=3 (CANLI)   x   1.62 (en kotu x  1.55) | nakit %46
+  faz_m=2   x   1.41 (en kotu x  1.31) | nakit %35
+  faz_m=1   x   1.48 (en kotu x  1.35) | nakit %18
+== 2018-20
+  faz_m=3 (CANLI)   x   1.89 (en kotu x  1.64) | nakit %33
+  faz_m=2   x   1.56 (en kotu x  1.38) | nakit %28
+  faz_m=1   x   1.82 (en kotu x  1.66) | nakit %23
+== 2021-24
+  faz_m=3 (CANLI)   x  21.36 (en kotu x 15.25) | nakit %32
+  faz_m=2   x  11.59 (en kotu x  8.90) | nakit %23
+  faz_m=1   x  11.15 (en kotu x  7.92) | nakit %20
+== 2025-26
+  faz_m=3 (CANLI)   x   1.42 (en kotu x  1.12) | nakit %14
+  faz_m=2   x   1.40 (en kotu x  1.16) | nakit %13
+  faz_m=1   x   1.33 (en kotu x  0.94) | nakit %12
+== 2015-2026
+  faz_m=3 (CANLI)   x 105.02 (en kotu x 73.53) | nakit %31
+  faz_m=2   x  32.65 (en kotu x 28.03) | nakit %25
+  faz_m=1   x  43.64 (en kotu x 31.30) | nakit %18
+
+KARAR faz_m=2: RET
+KARAR faz_m=1: RET

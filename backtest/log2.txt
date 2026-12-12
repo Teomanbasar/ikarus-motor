@@ -1,9 +1,49 @@
 M3 (EVDS): 2026-11, 2026-12 eklendi
-POTANSIYEL OLAY TESTI (12 Ara 2026). Evren: v3 sirasi < 0,6 (ana sistemin elediigi). 126g piyasa ortancasina gore fazla %, kirpik ort.
+panel 0 A1CAP
+panel 100 BIZIM
+panel 200 ENDAE
+panel 300 ISGYO
+panel 400 MOPAS
+panel 500 SEYKM
+panel 600 YYLGD
+M3 (EVDS): 2026-11, 2026-12 eklendi
+panel 0 A1CAP
+panel 100 BIZIM
+panel 200 ENDAE
+panel 300 ISGYO
+panel 400 MOPAS
+panel 500 SEYKM
+panel 600 YYLGD
+M3 (EVDS): 2026-11, 2026-12 eklendi
+panel 0 A1CAP
+panel 100 BIZIM
+panel 200 ENDAE
+panel 300 ISGYO
+panel 400 MOPAS
+panel 500 SEYKM
+panel 600 YYLGD
+FAZ KALICILIK (faz_m) TESTI (12 Ara 2026). Yeni CANLI, 5 hisse, 15 kosu ortancasi.
 
-  2014-17: n= 2680 | D1  +2.8 D2  +1.0 D3  +2.5 D4  +2.3 D5  +2.4 | D5-D1  -0.4 (t=-0.3) | D5 ortanca -2.7 | TUTMADI || zarardan kara n=103 +1.6 | ana sistem en iyi %20: +10.8
-  2018-20: n= 2344 | D1  +7.8 D2 +11.0 D3 +12.2 D4 +14.8 D5 +14.7 | D5-D1  +6.9 (t=+2.2) | D5 ortanca +0.2 | TUTTU || zarardan kara n=95 +15.6 | ana sistem en iyi %20: +11.8
-  2021-24: n= 4187 | D1  +4.4 D2  +6.9 D3  +6.1 D4  +7.0 D5 +14.7 | D5-D1 +10.3 (t=+4.5) | D5 ortanca -0.5 | TUTTU || zarardan kara n=187 +6.4 | ana sistem en iyi %20: +15.7
-  2025+: n= 1952 | D1  +2.6 D2  +2.8 D3  +4.9 D4  +8.3 D5  +6.0 | D5-D1  +3.4 (t=+1.3) | D5 ortanca -2.9 | TUTMADI || zarardan kara n=34 -10.3 | ana sistem en iyi %20: +12.6
+== 2015-17
+  faz_m=3 (CANLI)   x   1.62 (en kotu x  1.55) | nakit %46
+  faz_m=2   x   1.41 (en kotu x  1.31) | nakit %35
+  faz_m=1   x   1.48 (en kotu x  1.35) | nakit %18
+== 2018-20
+  faz_m=3 (CANLI)   x   1.89 (en kotu x  1.64) | nakit %33
+  faz_m=2   x   1.56 (en kotu x  1.38) | nakit %28
+  faz_m=1   x   1.82 (en kotu x  1.66) | nakit %23
+== 2021-24
+  faz_m=3 (CANLI)   x  21.36 (en kotu x 15.25) | nakit %32
+  faz_m=2   x  11.59 (en kotu x  8.90) | nakit %23
+  faz_m=1   x  11.15 (en kotu x  7.92) | nakit %20
+== 2025-26
+  faz_m=3 (CANLI)   x   1.42 (en kotu x  1.12) | nakit %14
+  faz_m=2   x   1.40 (en kotu x  1.16) | nakit %13
+  faz_m=1   x   1.33 (en kotu x  0.94) | nakit %12
+== 2015-2026
+  faz_m=3 (CANLI)   x 105.02 (en kotu x 73.53) | nakit %31
+  faz_m=2   x  32.65 (en kotu x 28.03) | nakit %25
+  faz_m=1   x  43.64 (en kotu x 31.30) | nakit %18
 
-KARAR: RET
+KARAR faz_m=2: RET
+KARAR faz_m=1: RET
