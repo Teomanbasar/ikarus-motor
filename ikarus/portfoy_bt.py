@@ -3570,3 +3570,95 @@ def bilesen2_test():
     txt = "\n".join(L)
     (R / "bilesen2_sonuc.txt").write_text(txt, encoding="utf-8")
     print(txt)
+
+
+_DONEMLER = [("2015-17", "2015-01-01", "2017-12-31"), ("2018-20", "2018-01-01", "2020-12-31"), ("2021-24", "2021-01-01", "2024-12-31"),
+             ("2025-26", "2025-01-01", "2026-12-31"), ("2015-2026", "2015-01-01", "2026-12-31")]
+_CANLI2 = {"ek_stop": lambda i, j, p, gf, gt, gun: "STOP zarar 20" if p <= gf * 0.80 else None,
+           "geri_gir": lambda i, j, p, cp, cg, gun: p >= cp * 1.10, "slot_tut": True, "iz": (0.20, 0.25), "karal": 90}
+
+
+def _kos_tablo(idx, C, S, PC, VR, TK, V, baslik, dosya, taban="CANLI"):
+    """V: {ad: (N, sira_fn | None)}; sira_fn(m) -> matris (yuksek once). None = 15 rastgele kosu ortancasi.
+    KARAR: her donemde tabandan iyi ve tek parcada en az %10 iyi -> KABUL."""
+    L = [baslik, ""]
+    sonuc = {}
+    for ad_d, b0, b1 in _DONEMLER:
+        m = (idx >= b0) & (idx <= b1)
+        rng = np.random.default_rng(111)
+        U = [rng.random(C[m].shape) for _ in range(15)]
+        L.append(f"== {ad_d}")
+        for ad, (N, sf) in V.items():
+            Us = U if sf is None else [sf(m)]
+            vals, nak, dd = [], [], []
+            for u in Us:
+                e, T, _ = sim(idx[m], C[m], S[m], PC[m], VR[m], TK[m], N=N, sira=u, **_CANLI2)
+                d_ = e["deger"]
+                vals.append(d_.iloc[-1] / d_.iloc[0]); nak.append(float((e["nakit"] / d_).mean())); dd.append(float((d_ / d_.cummax() - 1).min()))
+            sonuc[(ad_d, ad)] = float(np.median(vals))
+            L.append(f"  {ad:30s} x{np.median(vals):7.2f} (en kotu x{np.min(vals):6.2f}) | en buyuk dusus %{100 * np.median(dd):.0f} | nakit %{100 * np.median(nak):.0f}")
+    L.append("")
+    for ad in V:
+        if ad == taban:
+            continue
+        ok = all(sonuc[(d, ad)] > sonuc[(d, taban)] for d, *_ in _DONEMLER[:4]) and sonuc[("2015-2026", ad)] >= 1.10 * sonuc[("2015-2026", taban)]
+        L.append(f"KARAR {ad}: {'KABUL' if ok else 'RET'}")
+    txt = "\n".join(L)
+    (R / dosya).write_text(txt, encoding="utf-8")
+    print(txt)
+
+
+def secim_n_test():
+    """12 Ara. Yeni CANLI (ucuzluk sarti yok, takip stop 20/25) ile:
+      1) hisse sayisi 3 / 7 / 10 (taban 5, rastgele secim);
+      2) AL 5'ten fazlayken secim sirasi: v3 yuksek once / cift tik once sonra v3 (sitedeki siralama) / Percentile dusuk once.
+    KARAR (veriye bakmadan): her donemde 5 hisse rastgele secimden iyi ve 2015-2026'da en az %10 iyi -> KABUL."""
+    global UZUN
+    UZUN = True
+    EKSTRA.clear()
+    idx, C, S, PC, VR, TK, xu, m3 = panel()
+    UZUN = False
+    vr, tk, pc = VR.values, TK.fillna(0).values, PC.values
+    V = {"CANLI": (5, None), "3 hisse": (3, None), "7 hisse": (7, None), "10 hisse": (10, None),
+         "sira: v3 yuksek once": (5, lambda m: np.nan_to_num(vr[m], nan=-1)),
+         "sira: cift tik once, sonra v3": (5, lambda m: 10 * tk[m] + np.nan_to_num(vr[m], nan=-1)),
+         "sira: Percentile dusuk once": (5, lambda m: -np.nan_to_num(pc[m], nan=100))}
+    _kos_tablo(idx, C, S, PC, VR, TK, V, "HISSE SAYISI VE SECIM SIRASI (12 Ara 2026). Yeni CANLI. Rastgele: 15 kosu ortancasi.", "secim_n_sonuc.txt")
+
+
+def faz_m_test():
+    """12 Ara (madde 3: nakitte bekleme). Faz motoru yeni sinyali faz_m bar surmeden degistirmiyor (canli 3).
+    Daha erken donus: faz_m = 2 ve 1. Panel her ayar icin yeniden hesaplanir. 5 hisse, 15 kosu, yeni CANLI.
+    KARAR (veriye bakmadan): her donemde faz_m=3'ten iyi ve 2015-2026'da en az %10 iyi -> KABUL."""
+    global UZUN
+    sonuc_L = []
+    P_ = {}
+    for fm in (3, 2, 1):
+        E.DEFAULTS["faz_m"] = fm
+        UZUN = True
+        EKSTRA.clear()
+        P_[fm] = panel()
+        UZUN = False
+    E.DEFAULTS["faz_m"] = 3
+    L = ["FAZ KALICILIK (faz_m) TESTI (12 Ara 2026). Yeni CANLI, 5 hisse, 15 kosu ortancasi.", ""]
+    sonuc = {}
+    for ad_d, b0, b1 in _DONEMLER:
+        L.append(f"== {ad_d}")
+        for fm in (3, 2, 1):
+            idx, C, S, PC, VR, TK, xu, m3 = P_[fm]
+            m = (idx >= b0) & (idx <= b1)
+            rng = np.random.default_rng(111)
+            vals, nak = [], []
+            for _ in range(15):
+                u = rng.random(C[m].shape)
+                e, T, _x = sim(idx[m], C[m], S[m], PC[m], VR[m], TK[m], N=5, sira=u, **_CANLI2)
+                vals.append(e["deger"].iloc[-1] / e["deger"].iloc[0]); nak.append(float((e["nakit"] / e["deger"]).mean()))
+            sonuc[(ad_d, fm)] = float(np.median(vals))
+            L.append(f"  faz_m={fm}{' (CANLI)' if fm == 3 else ''}   x{np.median(vals):7.2f} (en kotu x{np.min(vals):6.2f}) | nakit %{100 * np.median(nak):.0f}")
+    L.append("")
+    for fm in (2, 1):
+        ok = all(sonuc[(d, fm)] > sonuc[(d, 3)] for d, *_ in _DONEMLER[:4]) and sonuc[("2015-2026", fm)] >= 1.10 * sonuc[("2015-2026", 3)]
+        L.append(f"KARAR faz_m={fm}: {'KABUL' if ok else 'RET'}")
+    txt = "\n".join(L)
+    (R / "faz_m_sonuc.txt").write_text(txt, encoding="utf-8")
+    print(txt)

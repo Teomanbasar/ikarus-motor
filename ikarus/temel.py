@@ -936,6 +936,12 @@ if __name__ == "__main__":
     elif sys.argv[1] == "dagilim":
         from . import portfoy_bt as P
         P.dagilim_test()
+    elif sys.argv[1] == "secim_n":
+        from . import portfoy_bt as P
+        P.secim_n_test()
+    elif sys.argv[1] == "faz_m":
+        from . import portfoy_bt as P
+        P.faz_m_test()
     elif sys.argv[1] == "bilesen2":
         from . import portfoy_bt as P
         P.bilesen2_test()
