@@ -1,0 +1,21 @@
+TESHIS FAZ (12 Ara 2026). Ucuz gunler (Percentile <= 20), tum hisseler. Sart gecme oranlari (%).
+c2 toparlanma>=6 | c3 kalite>=36 | c4 haftalik<=50 | c5 hacim>=1,2 | c6 makro GENISLEME/RISK-ON | eksik<=2 | faz alim | hacim verisi 0
+  2014: n  11505 | c2    3 c3   16 c4  100 c5   24 c6   56 | eksik<=2   25 | alim  7.8 | hacim0  6.6
+  2015: n  43884 | c2    2 c3   31 c4  100 c5   24 c6   62 | eksik<=2   35 | alim 13.4 | hacim0  4.7
+  2016: n  35899 | c2    3 c3   26 c4   98 c5   25 c6   66 | eksik<=2   34 | alim 12.6 | hacim0  7.1
+  2017: n  21629 | c2    3 c3   15 c4   88 c5   22 c6   69 | eksik<=2   23 | alim  7.4 | hacim0  6.4
+  2018: n  49401 | c2    3 c3   22 c4   86 c5   24 c6   40 | eksik<=2   20 | alim  4.3 | hacim0  6.9
+  2019: n  25797 | c2    2 c3   21 c4   90 c5   24 c6   67 | eksik<=2   27 | alim  9.4 | hacim0  8.4
+  2020: n  10388 | c2    2 c3   25 c4   85 c5   27 c6   72 | eksik<=2   31 | alim 10.7 | hacim0  3.1
+  2021: n  34792 | c2    1 c3   12 c4   42 c5   23 c6   70 | eksik<=2   13 | alim  3.9 | hacim0  1.2
+  2022: n  37690 | c2    2 c3   13 c4   65 c5   23 c6   75 | eksik<=2   19 | alim  5.7 | hacim0  1.4
+  2023: n  24291 | c2    4 c3   11 c4   80 c5   20 c6   65 | eksik<=2   17 | alim  3.6 | hacim0  1.3
+  2024: n  47551 | c2    2 c3   49 c4   79 c5   21 c6   72 | eksik<=2   40 | alim 13.3 | hacim0  0.7
+  2025: n  61990 | c2    2 c3   44 c4   88 c5   21 c6   74 | eksik<=2   41 | alim 13.9 | hacim0  0.3
+  2026: n  75312 | c2    1 c3   27 c4   96 c5   21 c6   63 | eksik<=2   31 | alim  8.3 | hacim0  0.4
+
+Makro (M3 tabanli) yillara gore gun dagilimi:
+  2023: GENISLEME %60, NOTR %40
+  2024: GENISLEME %72, NOTR %28
+  2025: GENISLEME %72, NOTR %28
+  2026: GENISLEME %63, NOTR %30, DARALMA %6

@@ -1,48 +1,22 @@
-M3 (EVDS): 2026-11, 2026-12 eklendi
-panel 0 A1CAP
-panel 100 BIZIM
-panel 200 ENDAE
-panel 300 ISGYO
-panel 400 MOPAS
-panel 500 SEYKM
-panel 600 YYLGD
-TESHIS (12 Ara 2026). Canli kural, 5 hisse, uzun veri.
+[uyari] EVDS'ten M3 alinamadi, son bilinen deger kullaniliyor: HTTPSConnectionPool(host='evds3.tcmb.gov.tr', port=443): Read timed out. (read timeout=30)
+TESHIS FAZ (12 Ara 2026). Ucuz gunler (Percentile <= 20), tum hisseler. Sart gecme oranlari (%).
+c2 toparlanma>=6 | c3 kalite>=36 | c4 haftalik<=50 | c5 hacim>=1,2 | c6 makro GENISLEME/RISK-ON | eksik<=2 | faz alim | hacim verisi 0
+  2014: n  11505 | c2    3 c3   16 c4  100 c5   24 c6   56 | eksik<=2   25 | alim  7.8 | hacim0  6.6
+  2015: n  43884 | c2    2 c3   31 c4  100 c5   24 c6   62 | eksik<=2   35 | alim 13.4 | hacim0  4.7
+  2016: n  35899 | c2    3 c3   26 c4   98 c5   25 c6   66 | eksik<=2   34 | alim 12.6 | hacim0  7.1
+  2017: n  21629 | c2    3 c3   15 c4   88 c5   22 c6   69 | eksik<=2   23 | alim  7.4 | hacim0  6.4
+  2018: n  49401 | c2    3 c3   22 c4   86 c5   24 c6   40 | eksik<=2   20 | alim  4.3 | hacim0  6.9
+  2019: n  25797 | c2    2 c3   21 c4   90 c5   24 c6   67 | eksik<=2   27 | alim  9.4 | hacim0  8.4
+  2020: n  10388 | c2    2 c3   25 c4   85 c5   27 c6   72 | eksik<=2   31 | alim 10.7 | hacim0  3.1
+  2021: n  34792 | c2    1 c3   12 c4   42 c5   23 c6   70 | eksik<=2   13 | alim  3.9 | hacim0  1.2
+  2022: n  37690 | c2    2 c3   13 c4   65 c5   23 c6   75 | eksik<=2   19 | alim  5.7 | hacim0  1.4
+  2023: n  24291 | c2    4 c3   11 c4   80 c5   20 c6   65 | eksik<=2   17 | alim  3.6 | hacim0  1.3
+  2024: n  47551 | c2    2 c3   49 c4   79 c5   21 c6   72 | eksik<=2   40 | alim 13.3 | hacim0  0.7
+  2025: n  61990 | c2    2 c3   44 c4   88 c5   21 c6   74 | eksik<=2   41 | alim 13.9 | hacim0  0.3
+  2026: n  75312 | c2    1 c3   27 c4   96 c5   21 c6   63 | eksik<=2   31 | alim  8.3 | hacim0  0.4
 
-1) AL SIKLIGI. gun basina ortalama hisse sayisi (veri olan hisse, AL, AL likit degil) ve AL'li gun orani.
-   Son sutunlar: v3 sirasi >= 0,8 olan iyi bilancolu hisselerin gunluk ortalama durum dagilimi (nerede takiliyor?).
-  2014: fiyat verisi   322 | bilanco puani olan   479 | AL/gun  0.0 | AL'li gun %  1 | >=5 AL gun %  0 || AL cift tik 0.0 AL tek tik 0.0 BEKLE TEKNIK 4.7 BEKLE UCUZ DEGIL 22.4 BEKLE KACTI 0.8 PAHALI 22.4 SERT DUSUS 0.4 AL likit degil 0.6
-  2015: fiyat verisi   330 | bilanco puani olan   516 | AL/gun  0.8 | AL'li gun % 35 | >=5 AL gun %  1 || AL cift tik 0.4 AL tek tik 0.4 BEKLE TEKNIK 16.5 BEKLE UCUZ DEGIL 20.5 BEKLE KACTI 3.3 PAHALI 15.7 SERT DUSUS 0.7 AL likit degil 3.2
-  2016: fiyat verisi   333 | bilanco puani olan   530 | AL/gun  0.3 | AL'li gun % 27 | >=5 AL gun %  0 || AL cift tik 0.0 AL tek tik 0.3 BEKLE TEKNIK 12.8 BEKLE UCUZ DEGIL 26.8 BEKLE KACTI 2.6 PAHALI 18.0 SERT DUSUS 0.3 AL likit degil 2.6
-  2017: fiyat verisi   335 | bilanco puani olan   528 | AL/gun  0.2 | AL'li gun % 13 | >=5 AL gun %  0 || AL cift tik 0.0 AL tek tik 0.2 BEKLE TEKNIK 6.2 BEKLE UCUZ DEGIL 24.1 BEKLE KACTI 1.5 PAHALI 30.6 SERT DUSUS 0.7 AL likit degil 0.5
-  2018: fiyat verisi   344 | bilanco puani olan   527 | AL/gun  0.5 | AL'li gun % 34 | >=5 AL gun %  0 || AL cift tik 0.2 AL tek tik 0.4 BEKLE TEKNIK 22.1 BEKLE UCUZ DEGIL 21.6 BEKLE KACTI 5.1 PAHALI 14.2 SERT DUSUS 1.4 AL likit degil 0.8
-  2019: fiyat verisi   348 | bilanco puani olan   530 | AL/gun  0.4 | AL'li gun % 29 | >=5 AL gun %  0 || AL cift tik 0.2 AL tek tik 0.3 BEKLE TEKNIK 9.0 BEKLE UCUZ DEGIL 26.1 BEKLE KACTI 3.4 PAHALI 26.3 SERT DUSUS 0.6 AL likit degil 0.9
-  2020: fiyat verisi   355 | bilanco puani olan   532 | AL/gun  0.7 | AL'li gun % 31 | >=5 AL gun %  4 || AL cift tik 0.2 AL tek tik 0.5 BEKLE TEKNIK 5.1 BEKLE UCUZ DEGIL 20.3 BEKLE KACTI 5.7 PAHALI 35.0 SERT DUSUS 2.4 AL likit degil 0.0
-  2021: fiyat verisi   382 | bilanco puani olan   531 | AL/gun  0.6 | AL'li gun % 46 | >=5 AL gun %  0 || AL cift tik 0.2 AL tek tik 0.4 BEKLE TEKNIK 14.3 BEKLE UCUZ DEGIL 30.5 BEKLE KACTI 4.3 PAHALI 22.2 SERT DUSUS 2.5 AL likit degil 0.1
-  2022: fiyat verisi   429 | bilanco puani olan   535 | AL/gun  1.2 | AL'li gun % 60 | >=5 AL gun %  2 || AL cift tik 0.4 AL tek tik 0.8 BEKLE TEKNIK 16.4 BEKLE UCUZ DEGIL 20.8 BEKLE KACTI 5.3 PAHALI 36.8 SERT DUSUS 3.8 AL likit degil 0.3
-  2023: fiyat verisi   463 | bilanco puani olan   537 | AL/gun  0.5 | AL'li gun % 33 | >=5 AL gun %  0 || AL cift tik 0.2 AL tek tik 0.3 BEKLE TEKNIK 11.7 BEKLE UCUZ DEGIL 44.0 BEKLE KACTI 8.1 PAHALI 25.0 SERT DUSUS 3.6 AL likit degil 0.1
-  2024: fiyat verisi   514 | bilanco puani olan   534 | AL/gun  4.7 | AL'li gun % 79 | >=5 AL gun % 38 || AL cift tik 1.8 AL tek tik 2.9 BEKLE TEKNIK 21.7 BEKLE UCUZ DEGIL 38.1 BEKLE KACTI 11.4 PAHALI 23.2 SERT DUSUS 2.5 AL likit degil 0.1
-  2025: fiyat verisi   547 | bilanco puani olan   539 | AL/gun  7.6 | AL'li gun % 96 | >=5 AL gun % 54 || AL cift tik 2.6 AL tek tik 5.0 BEKLE TEKNIK 30.8 BEKLE UCUZ DEGIL 36.7 BEKLE KACTI 9.3 PAHALI 21.0 SERT DUSUS 2.3 AL likit degil 0.7
-  2026: fiyat verisi   549 | bilanco puani olan   545 | AL/gun  5.1 | AL'li gun % 90 | >=5 AL gun % 42 || AL cift tik 1.4 AL tek tik 3.7 BEKLE TEKNIK 38.9 BEKLE UCUZ DEGIL 32.8 BEKLE KACTI 7.2 PAHALI 21.8 SERT DUSUS 6.6 AL likit degil 0.4
-  SON 30 GUN (2026-11-11 - 2026-12-11): AL/gun 10.1, AL'li gun %100; son gun AL: BNTAS
-
-2) YILIN EN COK KAZANDIRAN 25 HISSESI (yil ici en az 200 gun fiyat). Simulasyon: tek kosu, 150 islem, sonuc x39.9
-  2015: ilk 25 ortanca yil getirisi %98 | AL veren 0/25 (ort 0 gun) | portfoye giren 0/25 | yil boyu durum: ZAYIF %40, VERI YOK %19, ORTA diger %18, PAHALI (kar al) %11, BEKLE UCUZ DEGIL %6
-  2016: ilk 25 ortanca yil getirisi %124 | AL veren 0/25 (ort 0 gun) | portfoye giren 0/25 | yil boyu durum: ZAYIF %53, VERI YOK %14, ORTA diger %14, PAHALI (kar al) %10, BEKLE UCUZ DEGIL %8
-  2017: ilk 25 ortanca yil getirisi %270 | AL veren 1/25 (ort 1 gun) | portfoye giren 0/25 | yil boyu durum: ZAYIF %27, PAHALI (kar al) %23, ORTA diger %22, VERI YOK %20, BEKLE UCUZ DEGIL %7
-  2018: ilk 25 ortanca yil getirisi %78 | AL veren 0/25 (ort 0 gun) | portfoye giren 0/25 | yil boyu durum: ZAYIF %42, VERI YOK %21, ORTA diger %12, PAHALI (kar al) %11, BEKLE UCUZ DEGIL %7
-  2019: ilk 25 ortanca yil getirisi %410 | AL veren 0/25 (ort 0 gun) | portfoye giren 0/25 | yil boyu durum: ZAYIF %57, ORTA diger %19, PAHALI (kar al) %15, BEKLE UCUZ DEGIL %6, BEKLE TEKNIK %1
-  2020: ilk 25 ortanca yil getirisi %858 | AL veren 0/25 (ort 0 gun) | portfoye giren 0/25 | yil boyu durum: ZAYIF %60, VERI YOK %15, PAHALI (kar al) %12, ORTA diger %8, BEKLE UCUZ DEGIL %2
-  2021: ilk 25 ortanca yil getirisi %174 | AL veren 0/25 (ort 0 gun) | portfoye giren 0/25 | yil boyu durum: ZAYIF %62, PAHALI (kar al) %12, ORTA diger %11, VERI YOK %7, BEKLE UCUZ DEGIL %7
-  2022: ilk 25 ortanca yil getirisi %583 | AL veren 1/25 (ort 7 gun) | portfoye giren 0/25 | yil boyu durum: ZAYIF %45, PAHALI (kar al) %29, ORTA diger %18, BEKLE UCUZ DEGIL %4, BEKLE KACTI %2
-  2023: ilk 25 ortanca yil getirisi %449 | AL veren 1/25 (ort 4 gun) | portfoye giren 0/25 | yil boyu durum: ZAYIF %60, ORTA diger %17, PAHALI (kar al) %7, BEKLE UCUZ DEGIL %6, VERI YOK %5
-  2024: ilk 25 ortanca yil getirisi %204 | AL veren 4/25 (ort 5 gun) | portfoye giren 1/25 (islem getirisi ort %50) | yil boyu durum: ZAYIF %60, ORTA diger %15, PAHALI (kar al) %13, BEKLE UCUZ DEGIL %7, BEKLE KACTI %2
-  2025: ilk 25 ortanca yil getirisi %364 | AL veren 2/25 (ort 9 gun) | portfoye giren 0/25 | yil boyu durum: ZAYIF %73, ORTA diger %15, PAHALI (kar al) %6, BEKLE UCUZ DEGIL %3, BEKLE KACTI %2
-  2026: ilk 25 ortanca yil getirisi %84 | AL veren 6/25 (ort 15 gun) | portfoye giren 2/25 (islem getirisi ort %14) | yil boyu durum: ZAYIF %46, ORTA diger %21, PAHALI (kar al) %14, BEKLE UCUZ DEGIL %10, BEKLE TEKNIK %4
-  TOPLAM: 300 kazanandan AL veren 15, portfoye giren 3. Kazananlarda cikis nedenleri: {'pahali (kar al)': 2, 'bilanco bozuldu': 1}
-
-3) CIKIS NEDENLERINE GORE: islem sayisi, islem getirisi ortalama/ortanca, cikistan sonra 63 ve 126 gunde hisse (ortalama / ortanca / +%30 ustu orani)
-  STOP zarar 20                n   31 | getiri ort % -22.3 ort. % -22.9 | sonra 63g ort %  +5.8 ort. %  -2.8 | 126g ort %  +8.0 ort. %  -1.5 +%30 ustu %19
-  bilanco bozuldu              n   41 | getiri ort %  +1.8 ort. %  -1.8 | sonra 63g ort %  +6.2 ort. %  -0.5 | 126g ort % +12.7 ort. %  +4.3 +%30 ustu %17
-  pahali (kar al)              n   51 | getiri ort % +44.8 ort. % +39.8 | sonra 63g ort %  +9.2 ort. %  +4.4 | 126g ort % +16.5 ort. % +11.9 +%30 ustu %25
-  takip eden stop              n   27 | getiri ort % +11.7 ort. %  +9.5 | sonra 63g ort % +15.8 ort. %  +7.5 | 126g ort % +46.6 ort. % +21.1 +%30 ustu %48
-  Karsilastirma: ayni cikis gunlerinden sonra BIST100 126g ortalama %+15.8
+Makro (M3 tabanli) yillara gore gun dagilimi:
+  2023: GENISLEME %60, NOTR %40
+  2024: GENISLEME %72, NOTR %28
+  2025: GENISLEME %72, NOTR %28
+  2026: GENISLEME %63, NOTR %30, DARALMA %6
