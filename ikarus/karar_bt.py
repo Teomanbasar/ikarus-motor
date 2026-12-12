@@ -32,6 +32,9 @@ R = D.ROOT / "temel"
 ADIM = 5
 
 
+UCUZ = 80   # 12 Ara: ucuzluk sarti kaldirildi (eskisi 20; >= 80 zaten PAHALI). Eski kurali test etmek icin 20 yap.
+
+
 def durumlar(v3r, kotu, guncel, pct, o5, o20x, taban10, fz, ha):
     n = len(pct)
     d = np.array(["?"] * n, dtype=object)
@@ -48,7 +51,7 @@ def durumlar(v3r, kotu, guncel, pct, o5, o20x, taban10, fz, ha):
             d[i] = "PAHALI (kar al)"
         elif o20x[i] > 10 or o5[i] > 15:
             d[i] = "BEKLE KACTI"
-        elif pct[i] > 20:
+        elif pct[i] > UCUZ:
             d[i] = "BEKLE UCUZ DEGIL"
         elif fz[i] and ha[i]:
             d[i] = "AL cift tik"

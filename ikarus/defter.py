@@ -46,8 +46,7 @@ def kutu(s: dict) -> str:
         return "PAHALI"
     if (fi.get("o20_x") or 0) > 10 or (fi.get("o5") or 0) > 15:
         return "BEKLE kacti"
-    if p > 20:
-        return "BEKLE ucuz degil"
+    # 12 Ara: ucuzluk sarti (P <= 20) kaldirildi (bilesen testi)
     tik = int(bool((fz.get("normal") or {}).get("alim"))) + int(bool((fz.get("ha") or {}).get("alim")))
     return "AL ✓✓" if tik == 2 else ("AL ✓" if tik == 1 else "BEKLE teknik")
 

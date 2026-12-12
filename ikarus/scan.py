@@ -539,7 +539,9 @@ def run(tickers: list[str] | None = None) -> dict:
         temel = sorted([s for s in S if v3(s).get("toplam") is not None], key=lambda s: -v3(s)["toplam"])
         temel_ucuz = [s for s in temel if v3(s).get("dilim") == 5 and g(s)["percentile"] <= 20]
         fv = lambda s: s.get("fiyat_ivme") or {}
-        firsat = [s for s in temel_ucuz if "Kotu bilanco surprizi" not in v3(s).get("etiketler", [])
+        # 12 Ara (bilesen testi, Teoman onayi): ucuzluk sarti (P <= 20) kaldirildi; yalniz pahali olmayan (P < 80)
+        aday = [s for s in temel if v3(s).get("dilim") == 5 and g(s)["percentile"] < 80]
+        firsat = [s for s in aday if "Kotu bilanco surprizi" not in v3(s).get("etiketler", [])
                   and (fv(s).get("o20_x") or 0) <= 10 and (fv(s).get("o5") or 0) <= 15
                   and "Sert dusus" not in v3(s).get("etiketler", [])]
         fz = lambda s: s.get("faz") or {}
