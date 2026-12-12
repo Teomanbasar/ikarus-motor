@@ -3525,3 +3525,48 @@ def potansiyel2_test():
     txt = "\n".join(L)
     (R / "potansiyel2_sonuc.txt").write_text(txt, encoding="utf-8")
     print(txt)
+
+
+def bilesen2_test():
+    """12 Ara, ikinci tur. Yeni CANLI (ucuzluk sarti yok, takip stop 20/25). Iki parca daha tek tek cikarilir:
+      K0: kar al (Percentile >= 90) yok -> cikis yalniz takip stop + bilanco bozuldu + zarar stopu
+      KC0: 'fiyat kacti' sarti (20 gunde endeksten +%10 / 5 gunde +%15) yok
+    KARAR (veriye bakmadan, 12 Ara ilk turdaki kabul sartiyla ayni): degisiklik 2015-17, 2018-20, 2021-24, 2025-26 donemlerinin
+    HER BIRINDE CANLI'dan iyi ve 2015-2026 tek parcada en az %10 iyiyse KABUL; degilse RET."""
+    global UZUN
+    UZUN = True
+    EKSTRA.clear()
+    idx, C, S, PC, VR, TK, xu, m3 = panel()
+    UZUN = False
+    LK = pd.DataFrame(EKSTRA["LK"]).reindex(index=idx, columns=C.columns).fillna(0) > 0
+    Sv = S.astype(str)
+    S_k = S.where(~((Sv == "BEKLE KACTI") & (TK >= 1) & LK), "AL doldur")
+    stop20 = lambda i, j, p, gf, gt, gun: "STOP zarar 20" if p <= gf * 0.80 else None
+    CANLI = {"ek_stop": stop20, "geri_gir": lambda i, j, p, cp, cg, gun: p >= cp * 1.10, "slot_tut": True, "iz": (0.20, 0.25)}
+    ALS = {"AL cift tik", "AL tek tik", "AL doldur"}
+    V = {"CANLI": (S, dict(karal=90)), "K0 kar al yok": (S, dict(karal=101)), "KC0 kacti sarti yok": (S_k, dict(karal=90, al_set=ALS))}
+    donemler = [("2015-17", "2015-01-01", "2017-12-31"), ("2018-20", "2018-01-01", "2020-12-31"), ("2021-24", "2021-01-01", "2024-12-31"),
+                ("2025-26", "2025-01-01", "2026-12-31"), ("2015-2026", "2015-01-01", "2026-12-31")]
+    L = ["BILESEN TESTI 2 (12 Ara 2026). Yeni CANLI = ucuzluk sarti yok + takip stop 20/25. 5 hisse, 15 kosu ortancasi (en kotu).", ""]
+    sonuc = {}
+    for ad_d, b0, b1 in donemler:
+        m = (idx >= b0) & (idx <= b1)
+        rng = np.random.default_rng(111)
+        U = [rng.random(C[m].shape) for _ in range(15)]
+        L.append(f"== {ad_d}")
+        for ad, (SS, kw) in V.items():
+            vals, nak, nis, dd = [], [], [], []
+            for u in U:
+                e, T, _ = sim(idx[m], C[m], SS[m], PC[m], VR[m], TK[m], N=5, sira=u, **CANLI, **kw)
+                d_ = e["deger"]
+                vals.append(d_.iloc[-1] / d_.iloc[0]); nak.append(float((e["nakit"] / d_).mean())); nis.append(len(T))
+                dd.append(float((d_ / d_.cummax() - 1).min()))
+            sonuc[(ad_d, ad)] = float(np.median(vals))
+            L.append(f"  {ad:22s} x{np.median(vals):7.2f} (en kotu x{np.min(vals):6.2f}) | en buyuk dusus %{100 * np.median(dd):.0f} | nakit %{100 * np.median(nak):.0f} | islem {int(np.median(nis))}")
+    L.append("")
+    for ad in list(V)[1:]:
+        ok = all(sonuc[(d, ad)] > sonuc[(d, "CANLI")] for d, *_ in donemler[:4]) and sonuc[("2015-2026", ad)] >= 1.10 * sonuc[("2015-2026", "CANLI")]
+        L.append(f"KARAR {ad}: {'KABUL' if ok else 'RET'}")
+    txt = "\n".join(L)
+    (R / "bilesen2_sonuc.txt").write_text(txt, encoding="utf-8")
+    print(txt)
