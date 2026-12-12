@@ -6,20 +6,15 @@ panel 300 ISGYO
 panel 400 MOPAS
 panel 500 SEYKM
 panel 600 YYLGD
-FAIZSIZ NAKIT (12 Ara 2026). Canli kural, 5 hisse, 15 kosu ortancasi (en kotu). Bos nakit faiz kazanmiyor.
+NAKIT TESHISI (12 Ara 2026). Canli kural, 5 hisse, faizsiz, 15 kosu. Gunluk ortalama bos yer (5 uzerinden) ve sebebi.
 
-== 2015-17: stopajli mevduat x1.27 | BIST100 x1.35
-  nakit faizde   x   1.62 (en kotu x  1.55)
-  nakit faizsiz  x   1.42 (en kotu x  1.36)
-== 2018-20: stopajli mevduat x1.51 | BIST100 x1.26
-  nakit faizde   x   1.89 (en kotu x  1.64)
-  nakit faizsiz  x   1.61 (en kotu x  1.39)
-== 2021-24: stopajli mevduat x2.30 | BIST100 x6.57
-  nakit faizde   x  21.36 (en kotu x 15.25)
-  nakit faizsiz  x  16.83 (en kotu x 11.92)
-== 2025-26: stopajli mevduat x1.94 | BIST100 x1.08
-  nakit faizde   x   1.42 (en kotu x  1.12)
-  nakit faizsiz  x   1.29 (en kotu x  1.01)
-== 2015-2026: stopajli mevduat x8.57 | BIST100 x12.61
-  nakit faizde   x 105.02 (en kotu x 73.53)
-  nakit faizsiz  x  55.71 (en kotu x 40.27)
+== 2015-17: bos yer 2.29/5 = %46 nakit | stop sonrasi bos tutulan 0.27 | AL aday yok 1.78 | gunluk AL aday ort 0.7, AL'siz gun %65
+   iyi bilancolu hisselerin gunluk durumu: BEKLE TEKNIK 34.8, BEKLE KACTI 2.5, PAHALI (kar al) 21.4, ORTA diger 55.7, ORTA ucuz+faz alim 3.1, ZAYIF 186.5, VERI YOK 24.5
+== 2018-20: bos yer 1.59/5 = %32 nakit | stop sonrasi bos tutulan 0.33 | AL aday yok 1.12 | gunluk AL aday ort 1.0, AL'siz gun %54
+   iyi bilancolu hisselerin gunluk durumu: BEKLE TEKNIK 34.0, BEKLE KACTI 4.8, PAHALI (kar al) 25.2, ORTA diger 60.9, ORTA ucuz+faz alim 1.4, ZAYIF 199.9, VERI YOK 19.5
+== 2021-24: bos yer 1.36/5 = %27 nakit | stop sonrasi bos tutulan 0.08 | AL aday yok 1.16 | gunluk AL aday ort 2.7, AL'siz gun %35
+   iyi bilancolu hisselerin gunluk durumu: BEKLE TEKNIK 48.3, BEKLE KACTI 7.3, PAHALI (kar al) 26.8, ORTA diger 79.7, ORTA ucuz+faz alim 2.6, ZAYIF 261.8, VERI YOK 14.4
+== 2025-26: bos yer 0.45/5 = %9 nakit | stop sonrasi bos tutulan 0.40 | AL aday yok 0.03 | gunluk AL aday ort 8.6, AL'siz gun %3
+   iyi bilancolu hisselerin gunluk durumu: BEKLE TEKNIK 67.4, BEKLE KACTI 8.3, PAHALI (kar al) 21.4, ORTA diger 94.2, ORTA ucuz+faz alim 8.2, ZAYIF 327.4, VERI YOK 7.5
+== 2015-2026: bos yer 1.42/5 = %28 nakit | stop sonrasi bos tutulan 0.24 | AL aday yok 1.04 | gunluk AL aday ort 2.7, AL'siz gun %42
+   iyi bilancolu hisselerin gunluk durumu: BEKLE TEKNIK 44.4, BEKLE KACTI 5.6, PAHALI (kar al) 24.2, ORTA diger 71.3, ORTA ucuz+faz alim 3.4, ZAYIF 237.9, VERI YOK 17.1
