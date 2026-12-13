@@ -1,60 +1,60 @@
-pdf hata TSKB 2019 3 796702 indirme 429
-pdf hata ISCTR 2019 3 797035 indirme 429
-pdf hata ISCTR 2019 3 797040 indirme 429
-pdf hata VAKBN 2019 3 797712 indirme 429
-pdf hata VAKBN 2019 3 797815 indirme 429
-pdf hata SKBNK 2019 3 797844 indirme 429
-pdf hata SKBNK 2019 3 797845 indirme 429
-pdf hata HALKB 2019 3 799003 indirme 429
-pdf hata HALKB 2019 3 799004 indirme 429
-pdf hata AKBNK 2021 1 931897 indirme 429
-pdf hata AKBNK 2021 1 931903 indirme 429
-pdf hata ICBCT 2021 1 931979 indirme 429
-pdf hata ICBCT 2021 1 931981 indirme 429
-pdf hata GARAN 2021 1 932479 indirme 429
-pdf hata GARAN 2021 1 932487 indirme 429
-pdf hata QNBTR 2021 1 932778 indirme 429
-pdf hata QNBTR 2021 1 932783 indirme 429
-pdf hata YKBNK 2021 1 933511 indirme 429
-pdf hata YKBNK 2021 1 933515 indirme 429
-pdf hata KLNMA 2021 1 933726 indirme 429
-pdf hata KLNMA 2021 1 933728 indirme 429
-pdf hata SKBNK 2021 1 933921 indirme 429
-pdf hata SKBNK 2021 1 933923 indirme 429
-pdf hata TSKB 2021 1 934214 indirme 429
-pdf hata TSKB 2021 1 934232 indirme 429
-pdf hata ALBRK 2021 1 934792 indirme 429
-pdf hata ALBRK 2021 1 938474 indirme 429
-pdf hata VAKBN 2021 1 935055 indirme 429
-pdf hata VAKBN 2021 1 935095 indirme 429
-pdf hata HALKB 2021 1 935337 indirme 429
-pdf hata HALKB 2021 1 935338 indirme 429
-pdf hata ISCTR 2021 1 935381 indirme 429
-pdf hata ISCTR 2021 1 935424 indirme 429
-pdf hata AKBNK 2021 2 952361 indirme 429
-pdf hata AKBNK 2021 2 952364 indirme 429
-pdf hata GARAN 2021 2 952701 indirme 429
-pdf hata GARAN 2021 2 952703 indirme 429
-pdf hata QNBTR 2021 2 952733 indirme 429
-pdf hata QNBTR 2021 2 952735 indirme 429
-pdf hata KLNMA 2021 2 953384 indirme 429
-pdf hata KLNMA 2021 2 953931 indirme 429
-pdf hata YKBNK 2021 2 953385 indirme 429
-pdf hata YKBNK 2021 2 953387 indirme 429
-pdf hata TSKB 2021 2 954766 indirme 429
-pdf hata TSKB 2021 2 954775 indirme 429
-pdf hata ICBCT 2021 2 954767 indirme 429
-pdf hata ICBCT 2021 2 954774 indirme 429
-pdf hata SKBNK 2021 2 955735 indirme 429
-pdf hata SKBNK 2021 2 955737 indirme 429
-pdf hata ALBRK 2021 2 956166 indirme 429
-pdf hata ALBRK 2021 2 959330 indirme 429
-pdf hata VAKBN 2021 2 956340 indirme 429
-pdf hata VAKBN 2021 2 956368 indirme 429
-pdf hata ISCTR 2021 2 957050 indirme 429
-pdf hata ISCTR 2021 2 957053 indirme 429
-pdf hata HALKB 2021 2 957707 indirme 429
-pdf hata HALKB 2021 2 957709 indirme 429
-banka KAP: dizin eksik, 586 banka-donem, SYR bulunan 233, bu kosuda 132
-{'AKBNK': 19, 'ALBRK': 21, 'GARAN': 21, 'HALKB': 20, 'ICBCT': 19, 'ISCTR': 19, 'KLNMA': 19, 'QNBTR': 20, 'SKBNK': 19, 'TSKB': 19, 'VAKBN': 17, 'YKBNK': 20}
-KALAN 0: banka KAP okuma suruyor
+kap 2026-08-10 2026-08-10 429 
+kap 2026-08-11 2026-08-11 429 
+kap 2026-08-11 2026-08-11 429 
+kap 2026-08-11 2026-08-11 429 
+kap 2026-08-11 2026-08-11 429 
+kap 2026-08-12 2026-08-18 429 
+kap 2026-08-12 2026-08-18 429 
+kap 2026-08-12 2026-08-18 429 
+kap 2026-08-12 2026-08-18 429 
+kap 2026-08-12 2026-08-18 429 
+kap 2026-08-12 2026-08-18 429 
+kap 2026-08-12 2026-08-18 429 
+kap 2026-08-12 2026-08-18 429 
+kap 2026-08-12 2026-08-18 429 
+kap 2026-08-12 2026-08-18 429 
+kap 2026-08-12 2026-08-18 429 
+kap 2026-08-12 2026-08-18 429 
+kap 2026-08-12 2026-08-18 429 
+kap 2026-08-12 2026-08-18 429 
+kap 2026-08-12 2026-08-18 429 
+kap 2026-08-12 2026-08-18 429 
+kap 2026-08-12 2026-08-18 429 
+kap 2026-08-12 2026-08-18 429 
+kap 2026-08-12 2026-08-18 429 
+kap 2026-08-12 2026-08-18 429 
+kap 2026-08-12 2026-08-18 429 
+kap 2026-08-12 2026-08-18 429 
+kap 2026-08-12 2026-08-18 429 
+kap 2026-08-12 2026-08-18 429 
+kap 2026-08-12 2026-08-18 429 
+kap 2026-08-12 2026-08-18 429 
+kap 2026-08-12 2026-08-18 429 
+kap 2026-08-12 2026-08-18 429 
+kap 2026-08-12 2026-08-18 429 
+kap 2026-08-12 2026-08-18 429 
+kap 2026-08-12 2026-08-18 429 
+kap 2026-08-12 2026-08-18 429 
+kap 2026-08-12 2026-08-18 429 
+kap 2026-08-12 2026-08-18 429 
+kap 2026-08-12 2026-08-18 429 
+kap 2026-08-12 2026-08-18 429 
+kap 2026-08-12 2026-08-18 429 
+kap 2026-08-12 2026-08-18 429 
+kap 2026-08-12 2026-08-18 429 
+kap 2026-08-12 2026-08-18 429 
+kap 2026-08-12 2026-08-18 429 
+kap 2026-08-12 2026-08-18 429 
+kap 2026-08-12 2026-08-18 429 
+bedelsiz: 3164 yeni satir, dosyada 3164; tarandi 2026-12-14'e kadar
+BEDELSIZ DUYURU OLAY TESTI (13 Ara 2026). Giris = ilk KAP bildiriminden sonraki gun. Piyasa ortancasina gore fazla %, kirpik ort.
+KABUL: 126g kirpik ort > 0 ve t >= 2, ve 4 donemin her birinde > 0.
+olay 698, hisse 348
+
+tum: 21g +0.4 | 63g +1.3 | 126g +3.2 (t +2.2, ortanca -2.5, kazanan %46) | duyuru oncesi 21g +6.8
+  2014-17: n= 107 126g  +0.2 (t +0.1) 21g  +0.9 | once21  +4.1
+  2018-20: n=  92 126g  -2.2 (t -0.4) 21g  +0.7 | once21  +5.3
+  2021-24: n= 322 126g  +3.5 (t +1.6) 21g  +0.2 | once21  +7.4
+  2025+: n= 141 126g  +8.3 (t +2.4) 21g  +0.2 | once21  +8.5
+
+KARAR: RET

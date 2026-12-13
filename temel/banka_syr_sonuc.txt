@@ -1,0 +1,9 @@
+BANKALAR: KAP PDF'lerinden SYR (13 Ara 2026). Kabul: t > 2 ve 4 donemin hepsinde iyi 1/3 - kotu 1/3 ortanca farki > 0.
+banka 12, olay 267, donem 20134..20263, tip {'solo': 253, 'kons': 13, '?': 1}
+
+syr      iyi 1/3 ort.ca  +4.7 (n 104) | kotu 1/3  +6.2 (n 77) | t +0.6 | RET
+         donem farki: 2014-17  +2.4 (n 13/6) | 2018-20 +28.7 (n 6/4) | 2021-24 +10.2 (n 57/45) | 2025+ -13.0 (n 28/22)
+syr_deg  iyi 1/3 ort.ca  +5.1 (n 64) | kotu 1/3  +8.7 (n 48) | t +0.3 | RET
+         donem farki: 2014-17 az | 2018-20 az | 2021-24  +3.3 (n 36/28) | 2025+  -4.0 (n 26/20)
+
+son SYR: ICBCT 20263 %43.4 (-12.6) | KLNMA 20263 %22.5 (+1.1) | SKBNK 20263 %20.5 (-3.7) | TSKB 20263 %19.4 (-5.8) | GARAN 20263 %18.5 (-1.8) | AKBNK 20263 %17.7 (-2.5) | ISCTR 20263 %17.2 (-0.6) | ALBRK 20263 %16.6 (-2.1) | YKBNK 20263 %15.7 (-1.2) | QNBTR 20263 %15.4 (-2.3) | VAKBN 20253 %14.7 (-1.3) | HALKB 20263 %14.5 (-1.0)
