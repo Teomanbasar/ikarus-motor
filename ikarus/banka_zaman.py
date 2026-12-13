@@ -93,6 +93,8 @@ def yabanci_akis(L):
             L.append(f"   seri: {kod} | {ad[:110]} | {s.get('START_DATE')}..{s.get('END_DATE')}")
             if "hisse" in ad.lower().replace("İ", "i") and kod:
                 adaylar.append(kod)
+        # 13 Ara duzeltme: '1.1.1 Hisse Senedi' STOK serisi (M1), net alim degil. Net degisim = '2.1.1 Hisse Senedi' (M7).
+        adaylar = ["TP.MKNETHAR.M7"]
     except Exception as e:
         L.append(f"   serieList hata: {e}")
     if not adaylar:
