@@ -1110,6 +1110,10 @@ if __name__ == "__main__":
         from . import bedelsiz
         if bedelsiz.topla():
             bedelsiz.test()
+    elif sys.argv[1] == "banka_zaman":
+        # 13 Ara: banka sektoru zamanlama alarmi (faiz, reel faiz, yabanci akisi), onceden sabit
+        from . import banka_zaman
+        banka_zaman.test()
     elif sys.argv[1] == "dovpoz_portfoy":
         # 13 Ara: doviz pozisyonu portfoy testi (A: v3 bileseni, B: en kotu %20 filtre)
         from . import portfoy_bt as P
