@@ -1,0 +1,75 @@
+BANKA ZAMANLAMA ALARMI (13 Ara 2026). Banka sepeti 126g, piyasa ortancasina gore fazla %. 21 gunde bir gozlem.
+KABUL: alarm acik > kapali, 4 donemin HER BIRINDE, ve >= 3 bagimsiz alarm donemi. S1 sonucu 24 Kas'ta gorulmustu (bagimsiz degil).
+
+Yabanci akis serileri (EVDS bie_mknethar):
+   seri: TP.MKNETHAR.M13 | 1. Stok Genel Toplam | 11-09-2020..04-12-2026
+   seri: TP.MKNETHAR.M14 | 1.1. Yurt İçi Piyasa Toplam | 11-09-2020..04-12-2026
+   seri: TP.MKNETHAR.M1 | 1.1.1. Hisse Senedi | 11-09-2020..04-12-2026
+   seri: TP.MKNETHAR.M2 | 1.1.2. DİBS (Kesin Alım) | 11-09-2020..04-12-2026
+   seri: TP.MKNETHAR.M80 | 1.1.2.i. Bilgi İçin: Türkiye'deki Bankaların Yurt Dışı Şubeleri | 11-09-2020..04-12-2026
+   seri: TP.MKNETHAR.M6 | 1.1.3. Genel Yönetim Dışındaki Sektörlerce İhraç Edilen Borçlanma Senetleri | 11-09-2020..04-12-2026
+   seri: TP.MKNETHAR.M15 | 1.2. Yurt Dışı Piyasa Toplam | 11-09-2020..04-12-2026
+   seri: TP.MKNETHAR.M16 | 1.2.1. Genel Yönetim İhraçları | 11-09-2020..04-12-2026
+   seri: TP.MKNETHAR.M81 | 1.2.1.i. Bilgi İçin: Türkiye'deki Bankaların Yurt Dışı Şubeleri | 11-09-2020..04-12-2026
+   seri: TP.MKNETHAR.M17 | 1.2.2. Finansal Olmayan Kuruluş İhraçları | 11-09-2020..04-12-2026
+   seri: TP.MKNETHAR.M18 | 1.2.3. Banka İhraçları | 11-09-2020..04-12-2026
+   seri: TP.MKNETHAR.M19 | 1.2.4. Diğer Finansal Kuruluş İhraçları | 11-09-2020..04-12-2026
+   seri: TP.MKNETHAR.M20 | 2. Net Değişim Genel Toplam | 11-09-2020..04-12-2026
+   seri: TP.MKNETHAR.M21 | 2.1. Yurt İçi Piyasa Toplam | 11-09-2020..04-12-2026
+   seri: TP.MKNETHAR.M7 | 2.1.1. Hisse Senedi | 11-09-2020..04-12-2026
+   seri: TP.MKNETHAR.M8 | 2.1.2. DİBS (Kesin Alım) | 11-09-2020..04-12-2026
+   seri: TP.MKNETHAR.M82 | 2.1.2.i. Bilgi İçin: Türkiye'deki Bankaların Yurt Dışı Şubeleri | 11-09-2020..04-12-2026
+   seri: TP.MKNETHAR.M12 | 2.1.3. Genel Yönetim Dışındaki Sektörlerce İhraç Edilen Borçlanma Senetleri | 11-09-2020..04-12-2026
+   seri: TP.MKNETHAR.M22 | 2.2. Yurt Dışı Piyasa Toplam | 11-09-2020..04-12-2026
+   seri: TP.MKNETHAR.M23 | 2.2.1. Genel Yönetim İhraçları | 11-09-2020..04-12-2026
+   seri: TP.MKNETHAR.M83 | 2.2.1.i. Bilgi İçin: Türkiye'deki Bankaların Yurt Dışı Şubeleri | 11-09-2020..04-12-2026
+   seri: TP.MKNETHAR.M24 | 2.2.2. Finansal Olmayan Kuruluş İhraçları | 11-09-2020..04-12-2026
+   seri: TP.MKNETHAR.M25 | 2.2.3. Banka İhraçları | 11-09-2020..04-12-2026
+   seri: TP.MKNETHAR.M26 | 2.2.4. Diğer Finansal Kuruluş İhraçları | 11-09-2020..04-12-2026
+   seri: TP.MKNETHAR.M84 | 3. Geçici İşlemler Stok Genel Toplam | 11-09-2020..04-12-2026
+   seri: TP.MKNETHAR.M3 | 3.1. DİBS (Ters Repo) | 11-09-2020..04-12-2026
+   seri: TP.MKNETHAR.M4 | 3.2. DİBS (Teminat Alım) | 11-09-2020..04-12-2026
+   seri: TP.MKNETHAR.M5 | 3.3. DİBS (Ödünç Alım) | 11-09-2020..04-12-2026
+   seri: TP.MKNETHAR.M85 | 4. Geçici İşlemler Net Değişim Genel Toplam | 11-09-2020..04-12-2026
+   seri: TP.MKNETHAR.M9 | 4.1. DİBS (Ters Repo) | 11-09-2020..04-12-2026
+   seri: TP.MKNETHAR.M10 | 4.2. DİBS (Teminat Alım) | 11-09-2020..04-12-2026
+   seri: TP.MKNETHAR.M11 | 4.3. DİBS (Ödünç Alım) | 11-09-2020..04-12-2026
+   TP.MKNETHAR.M1: 326 hafta 2020-09-11..2026-12-04
+   TP.MKNETHAR.M7: 326 hafta 2020-09-11..2026-12-04
+   TUFE: 2005-01..2026-11
+
+== ALARM = (S1 veya S2) ve S3: acik n 26 ort +17.5 kazanma %92 | kapali n 40 ort +14.8 | bagimsiz donem 4
+   2014-17: acik 0 / kapali 0 gozlem -> karsilastirma yok
+   2018-20: acik 1 / kapali 0 gozlem -> karsilastirma yok
+   2021-24: acik +18.9 (n 19) kapali +16.8 (n 28) fark  +2.1
+   2025+: acik +19.1 (n 6) kapali +10.2 (n 12) fark  +8.9
+   alarm donemleri: 2020-12(6), 2023-07(12), 2024-11(5), 2025-05(3)
+   KARAR: RET
+
+Bilgi (karara girmez):
+== S1 veya S2 (yabanci sartsiz, 2014'ten): acik n 73 ort +10.3 kazanma %73 | kapali n 74 ort +3.8 | bagimsiz donem 11
+   2014-17: acik  +4.2 (n 28) kapali  +0.1 (n 17) fark  +4.2
+   2018-20: acik  +8.0 (n 20) kapali -18.2 (n 17) fark +26.2
+   2021-24: acik +18.9 (n 19) kapali +16.8 (n 28) fark  +2.1
+   2025+: acik +19.1 (n 6) kapali +10.2 (n 12) fark  +8.9
+   alarm donemleri: 2014-06(1), 2015-02(1), 2015-07(6), 2016-03(6), 2016-09(14), 2018-01(8), 2018-10(8), 2020-09(9), 2023-07(12), 2024-11(5), 2025-05(3)
+== S1 faiz artisi: acik n 40 ort +13.5 kazanma %75 | kapali n 107 ort +4.6 | bagimsiz donem 7
+   2014-17: acik  +5.2 (n 10) kapali  +1.9 (n 35) fark  +3.2
+   2018-20: acik  +7.6 (n 10) kapali  -8.4 (n 27) fark +16.0
+   2021-24: acik +20.4 (n 17) kapali +16.1 (n 30) fark  +4.4
+   2025+: acik +21.3 (n 3) kapali +11.6 (n 15) fark  +9.7
+   alarm donemleri: 2015-09(3), 2017-01(7), 2018-06(3), 2018-10(3), 2020-09(9), 2023-07(12), 2025-05(3)
+== S2 reel faiz eksiden artiya: acik n 49 ort +6.2 kazanma %67 | kapali n 98 ort +7.5 | bagimsiz donem 10
+   2014-17: acik  +3.9 (n 27) kapali  +0.8 (n 18) fark  +3.0
+   2018-20: acik  +9.1 (n 13) kapali -11.1 (n 24) fark +20.2
+   2021-24: acik  +4.8 (n 6) kapali +19.5 (n 41) fark -14.7
+   2025+: acik +16.9 (n 3) kapali +12.4 (n 15) fark  +4.5
+   alarm donemleri: 2014-06(1), 2015-02(1), 2015-07(6), 2016-03(6), 2016-09(7), 2017-05(6), 2018-01(6), 2019-01(5), 2020-11(6), 2024-11(5)
+== S3 yabanci 13 hafta net alici: acik n 66 ort +15.9 kazanma %86 | kapali n 0 ort +nan | bagimsiz donem 1
+   2014-17: acik 0 / kapali 0 gozlem -> karsilastirma yok
+   2018-20: acik 1 / kapali 0 gozlem -> karsilastirma yok
+   2021-24: acik 47 / kapali 0 gozlem -> karsilastirma yok
+   2025+: acik 18 / kapali 0 gozlem -> karsilastirma yok
+   alarm donemleri: 2020-12(66)
+
+BUGUN (2026-12-08): politika %36.0, reel faiz +5.9 puan, yabanci 13 hafta +459608 mn$ | S1 False S2 False S3 True -> ALARM False
