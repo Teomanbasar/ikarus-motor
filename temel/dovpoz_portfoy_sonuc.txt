@@ -1,0 +1,25 @@
+DOVIZ POZISYONU PORTFOY TESTI (13 Ara 2026). Canli kural, faizsiz nakit, 5 hisse, 15 kosu ortancasi (en kotu).
+
+== 2015-17
+  CANLI                      x   1.36 (en kotu x  1.35) | en buyuk dusus %-33 | nakit %48 | islem 35
+  A v3'e dorduncu bilesen    x   1.70 (en kotu x  1.66) | en buyuk dusus %-26 | nakit %43 | islem 27
+  B en kotu %20 alinmaz      x   1.85 (en kotu x  1.85) | en buyuk dusus %-21 | nakit %52 | islem 35
+== 2018-20
+  CANLI                      x   2.25 (en kotu x  2.03) | en buyuk dusus %-25 | nakit %28 | islem 39
+  A v3'e dorduncu bilesen    x   2.47 (en kotu x  2.24) | en buyuk dusus %-19 | nakit %29 | islem 36
+  B en kotu %20 alinmaz      x   1.98 (en kotu x  1.87) | en buyuk dusus %-33 | nakit %34 | islem 39
+== 2021-24
+  CANLI                      x  10.91 (en kotu x  8.88) | en buyuk dusus %-22 | nakit %35 | islem 48
+  A v3'e dorduncu bilesen    x   6.57 (en kotu x  5.68) | en buyuk dusus %-22 | nakit %38 | islem 38
+  B en kotu %20 alinmaz      x   8.34 (en kotu x  7.41) | en buyuk dusus %-26 | nakit %39 | islem 45
+== 2025-26
+  CANLI                      x   1.16 (en kotu x  0.93) | en buyuk dusus %-29 | nakit %12 | islem 26
+  A v3'e dorduncu bilesen    x   1.30 (en kotu x  0.96) | en buyuk dusus %-31 | nakit %11 | islem 32
+  B en kotu %20 alinmaz      x   1.51 (en kotu x  1.20) | en buyuk dusus %-30 | nakit %13 | islem 33
+== 2015-2026
+  CANLI                      x  35.30 (en kotu x 24.44) | en buyuk dusus %-33 | nakit %31 | islem 154
+  A v3'e dorduncu bilesen    x  31.49 (en kotu x 25.22) | en buyuk dusus %-32 | nakit %32 | islem 136
+  B en kotu %20 alinmaz      x  41.09 (en kotu x 31.49) | en buyuk dusus %-36 | nakit %35 | islem 157
+
+KARAR A v3'e dorduncu bilesen: RET
+KARAR B en kotu %20 alinmaz: RET
