@@ -36,6 +36,7 @@ HAM_DONDUR = False
 DEGER_AGIRLIK = 1.0
 SEKTOR = False
 POTANSIYEL = False
+DOVPOZ = None   # 13 Ara: "A" = v3e dorduncu bilesen (esit agirlik), "B" = doviz pozisyonu en kotu %20 v3r=0 (alinmaz/elde ise bilanco bozuldu)
 SEKTOR_MAP = {}
 GYO_GRUP = False
 GYO_SET = set()
@@ -107,7 +108,13 @@ def puanlar(O, px):
     if POTANSIYEL:
         p = pd.concat([q["buyume3"], q["marj_deg"], q["capex_amort"]], axis=1).mean(axis=1)
         A["v3"] = (A["v3"] * 3 + p.fillna(0.5)) / 4
+    if DOVPOZ == "A" and "dovpoz" in A:
+        qd = g["dovpoz"].rank(pct=True)
+        w_ = 0 if d is None else DEGER_AGIRLIK
+        A["v3"] = (A["v3"] * (2 + w_) + qd.fillna(0.5)) / (3 + w_)
     A["v3r"] = A["v3"].groupby(A["donem"]).rank(pct=True)
+    if DOVPOZ == "B" and "dovpoz" in A:
+        A.loc[g["dovpoz"].rank(pct=True) <= 0.2, "v3r"] = 0.0
     if GYO_GRUP and GYO_SET:  # 23 Kas: GYO'lar kendi icinde (ama tum piyasada en az %60 sirada olmali)
         g_ = A["t"].isin(GYO_SET)
         rg = A.loc[g_, "v3"].groupby(A.loc[g_, "donem"]).rank(pct=True)

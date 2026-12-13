@@ -3971,3 +3971,64 @@ def yeni_olcu_test():
     txt = "\n".join(L)
     (R / "yeni_olcu_sonuc.txt").write_text(txt, encoding="utf-8")
     print(txt)
+
+
+def _dovpoz_ek(O, G):
+    """OLAY_EK: olaylara doviz pozisyonu (4BE / 2O, ayni bilancodan ham degerler)."""
+    from . import temel as _T
+    DP = {}
+    for h, g in G.items():
+        tab = {tuple(map(int, k.split("/"))): v for k, v in g["tab"].items()}
+        for d in tab:
+            b = tab.get(_T._bilanco_donemi(tab, d), {})
+            fx, oz = b.get("4BE"), b.get("2O")
+            if fx is not None and oz and oz > 0:
+                DP[(h, f"{d[0]}/{d[1]:02d}")] = max(-5.0, min(5.0, fx / oz))
+    O = O.copy()
+    O["dovpoz"] = [DP.get((t, d), np.nan) for t, d in zip(O.t, O.donem)]
+    return O
+
+
+def dovpoz_portfoy_test():
+    """13 Ara. Doviz pozisyonu olay testinde KABUL (t 3,8, 4 donemin hepsi +). Portfoye katkisi var mi? VERIYE BAKMADAN sabit:
+      A: v3'e dorduncu bilesen (doviz pozisyonu donem ici sirasi; hareket, kalite, deger ile esit agirlik; eksikse 0,5)
+      B: doviz pozisyonu donem ici en kotu %20'lik dilimde v3r = 0 (AL alinmaz; eldeyse yeni bilancoda 'bilanco bozuldu' satilir)
+    Canli kural (_CANLI2: bos nakit faizsiz), 5 hisse, 15 rastgele kosu ortancasi, uzun veri; M3 25 gun gecikmeli (temel.py).
+    KARAR: 4 donemin her birinde CANLI'dan iyi VE 2015-2026'da en az %10 iyi -> KABUL (canliya almak Teoman onayi)."""
+    global UZUN, OLAY_EK
+    from . import firsat_bt as FB
+    Pn = {}
+    OLAY_EK = _dovpoz_ek
+    for v in (None, "A", "B"):
+        FB.DOVPOZ = v
+        UZUN = True
+        EKSTRA.clear()
+        Pn[v] = panel()
+        UZUN = False
+    FB.DOVPOZ = None
+    OLAY_EK = None
+    V = {"CANLI": None, "A v3'e dorduncu bilesen": "A", "B en kotu %20 alinmaz": "B"}
+    L = ["DOVIZ POZISYONU PORTFOY TESTI (13 Ara 2026). Canli kural, faizsiz nakit, 5 hisse, 15 kosu ortancasi (en kotu).", ""]
+    sonuc = {}
+    for ad_d, b0, b1 in _DONEMLER:
+        L.append(f"== {ad_d}")
+        for ad, v in V.items():
+            idx, C, S, PC, VR, TK, xu, m3 = Pn[v]
+            m = (idx >= b0) & (idx <= b1)
+            rng = np.random.default_rng(111)
+            vals, nak, dd, nis = [], [], [], []
+            for _ in range(15):
+                u = rng.random(C[m].shape)
+                e, T, _x = sim(idx[m], C[m], S[m], PC[m], VR[m], TK[m], N=5, sira=u, **_CANLI2)
+                d_ = e["deger"]
+                vals.append(d_.iloc[-1] / d_.iloc[0]); nak.append(float((e["nakit"] / d_).mean())); dd.append(float((d_ / d_.cummax() - 1).min()))
+                nis.append(len(T))
+            sonuc[(ad_d, ad)] = float(np.median(vals))
+            L.append(f"  {ad:26s} x{np.median(vals):7.2f} (en kotu x{np.min(vals):6.2f}) | en buyuk dusus %{100 * np.median(dd):.0f} | nakit %{100 * np.median(nak):.0f} | islem {int(np.median(nis))}")
+    L.append("")
+    for ad in list(V)[1:]:
+        ok = all(sonuc[(d, ad)] > sonuc[(d, "CANLI")] for d, *_ in _DONEMLER[:4]) and sonuc[("2015-2026", ad)] >= 1.10 * sonuc[("2015-2026", "CANLI")]
+        L.append(f"KARAR {ad}: {'KABUL' if ok else 'RET'}")
+    txt = "\n".join(L)
+    (R / "dovpoz_portfoy_sonuc.txt").write_text(txt, encoding="utf-8")
+    print(txt)
