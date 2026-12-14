@@ -51,3 +51,30 @@ def tim_liste():
         L += ["  " + u.split("/rakamlar/")[1][:110] for u in lnk if f"/rakamlar/{y}/" in u][:40]
     (DATA.parent / "temel" / "oncu_yokla2_sonuc.txt").write_text("\n".join(L), encoding="utf-8")
     print("\n".join(L))
+
+
+def tim_ornek():
+    import io
+    import pandas as pd
+    lnk = (DATA / "tim_linkler.txt").read_text(encoding="utf-8").split("\n")
+    sec = []
+    for ym in ("2014/1/", "2016/6/", "2019/6/", "2025/11/"):
+        ad = lambda u: u.split("/")[-1].lower()
+        c = [u for u in lnk if f"/rakamlar/{ym}" in u and re.search(r"sektorel.bazda|_ihracat_rakamlari|_ihr_rakam", ad(u)) and not re.search(r"ulke|iller|yillik", ad(u))]
+        sec += c[:1]
+    sec += [u for u in lnk if re.search(r"/rakamlar/(2014/1|2025/11)/.*ulkelere-gore-sektorel", u)]
+    L = []
+    for u in sec:
+        try:
+            r = requests.get("https://tim.org.tr" + u.replace(" ", "%20"), headers={"User-Agent": "Mozilla/5.0"}, timeout=60)
+            x = pd.read_excel(io.BytesIO(r.content), header=None, sheet_name=None)
+            for sh, df in list(x.items())[:2]:
+                L.append(f"===== {u.split('/rakamlar/')[1][:80]} | sayfa {sh} | {df.shape}")
+                for _, row in df.head(45).iterrows():
+                    v = [str(z)[:22] for z in row.tolist() if str(z) != "nan"]
+                    if v:
+                        L.append("   " + " | ".join(v[:9]))
+        except Exception as e:
+            L.append(f"===== {u}: HATA {str(e)[:150]}")
+    (DATA.parent / "temel" / "oncu_yokla3_sonuc.txt").write_text("\n".join(L), encoding="utf-8")
+    print("\n".join(L)[:3000])
