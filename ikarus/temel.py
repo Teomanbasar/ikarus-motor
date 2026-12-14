@@ -1110,6 +1110,10 @@ if __name__ == "__main__":
         from . import bedelsiz
         if bedelsiz.topla():
             bedelsiz.test()
+    elif sys.argv[1] == "oncu":
+        # 14 Ara: TIM sektor ihracat ivmesi havuz testi (oncu.py docstring, onceden sabit)
+        from . import oncu
+        oncu.test()
     elif sys.argv[1] == "oncu_yokla":
         from . import oncu_yokla
         {"2": oncu_yokla.tim_liste, "3": oncu_yokla.tim_ornek}.get((sys.argv[2:] or ["1"])[0], oncu_yokla.yokla)()
