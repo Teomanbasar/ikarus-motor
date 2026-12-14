@@ -78,3 +78,24 @@ def tim_ornek():
             L.append(f"===== {u}: HATA {str(e)[:150]}")
     (DATA.parent / "temel" / "oncu_yokla3_sonuc.txt").write_text("\n".join(L), encoding="utf-8")
     print("\n".join(L)[:3000])
+
+
+def tim_sayfalar():
+    import io
+    import pandas as pd
+    lnk = (DATA / "tim_linkler.txt").read_text(encoding="utf-8").split("\n")
+    L = []
+    for pat in (r"/2017/6/sektorel_bazda", r"/2019/6/sektorel_bazda", r"/2022/6/2022-06-sektorel-bazda", r"/2025/11/2025-11-sektorel-bazda"):
+        u = next((x for x in lnk if re.search(pat, x)), None)
+        if not u:
+            L.append(f"{pat}: yok"); continue
+        r = requests.get("https://tim.org.tr" + u, headers={"User-Agent": "Mozilla/5.0"}, timeout=60)
+        xs = pd.read_excel(io.BytesIO(r.content), header=None, sheet_name=None)
+        L.append(f"===== {pat} sayfalar: {list(xs)}")
+        for sh, df in xs.items():
+            for _, row in df.iterrows():
+                v = [str(z)[:14] for z in row.tolist() if str(z) != "nan"]
+                if v and re.search(r"otomotiv|s e k t|sektör|tarih", " ".join(v[:2]), re.I):
+                    L.append(f"   [{sh}] " + " | ".join(v[:15]))
+    (DATA.parent / "temel" / "oncu_yokla4_sonuc.txt").write_text("\n".join(L), encoding="utf-8")
+    print("\n".join(L))
