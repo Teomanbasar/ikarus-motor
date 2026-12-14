@@ -1,23 +1,60 @@
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/openpyxl/reader/workbook.py:118: UserWarning: Print area cannot be set to Defined name: SEKTOR!$A:$N.
   warn(f"Print area cannot be set to Defined name: {defn.value}.")
-===== 2014/1/ocak_2014_ihracat_rakamlari.xlsx?v=2&l=608e05 | sayfa SEKTÖR (U S D) | (50, 9)
-   OCAK 2014 İHRACAT RAKA
-   SEKTÖREL BAZDA İHRACAT
-   OCAK | SON 12 AYLIK
-   SEKTÖRLER | 2013 | 2014.0 | Değişim    ('14/'13) |  Pay(14)  (%) | 2012-2013 | 2013-2014 | Değişim    ('14/'13) |  Pay(14)  (%)
-   I. TARIM | 1699673.14457 | 1932835.14967 | 13.718049605295585 | 16.08664279773457 | 19320084.397 | 21579367.55467 | 11.693961119656484 | 14.1595897496398
-      A. BİTKİSEL ÜRÜNLER | 1220034.53904 | 1359789.09145 | 11.454966883148053 | 11.31728248948022 | 13730001.496 | 15039848.68845 | 9.540036778813182 | 9.868597250850565
-        Hububat, Bakliyat | 500356.07278 | 615412.18815 | 22.994847395524392 | 5.121966064116496 | 5912890.514 | 6700387.127150001 | 13.31830195883787 | 4.3965483531365015
-        Yaş Meyve Sebze | 223137.13498 | 220050.24488 | -1.3834049183595867 | 1.8314390068614776 | 2209840.0829999996 | 2348474.64388 | 6.273511008624431 | 1.5409829509843926
-        Meyve Sebze Mamul | 94905.94807 | 111598.58782 | 17.588612820861314 | 0.9288151756234674 | 1262021.22 | 1346836.6818199998 | 6.720605048146484 | 0.8837448468321893
-        Kuru Meyve ve Mam | 106856.59821 | 116496.49463 | 9.021339422629937 | 0.9695795819012162 | 1365975.1460000002 | 1448166.08063 | 6.0170153806004745 | 0.9502334829375945
-        Fındık ve Mamulle | 178057.44443 | 154800.60639 | -13.061424145702032 | 1.2883778838013176 | 1855051.3139999998 | 1747937.5923900001 | -5.774164887063586 | 1.1469325573843958
-        Zeytin ve Zeytiny | 44842.03837 | 24538.39641 | -45.27814233704292 | 0.20422870411078656 | 231030.096 | 419264.14841 | 81.47598761764789 | 0.2751057612405769
-        Tütün | 66631.06681 | 109533.84698 | 64.38855360418924 | 0.9116307052517206 | 819548.9010000001 | 949600.0319800001 | 15.868623680821702 | 0.623092722482119
-        Süs Bitkileri ve  | 5248.23539 | 7358.72619 | 40.21334111692732 | 0.061245367813739945 | 73644.22 | 79182.38119 | 7.520157304945315 | 0.05195657519663306
-      B. HAYVANSAL ÜRÜNLE | 171195.69291 | 210311.22862 | 22.848434469997787 | 1.7503829086201468 | 1685910.1719999998 | 2027661.83262 | 20.271048024734277 | 1.3304773473163571
-        Su Ürünleri ve Ha | 171195.69291 | 210311.22862 | 22.848434469997787 | 1.7503829086201468 | 1685910.1719999998 | 2027661.83262 | 20.271048024734277 | 1.3304773473163571
-      C. AĞAÇ VE ORMAN ÜR | 308442.91262 | 362734.8296 | 17.601933699441922 | 3.0189773996342 | 3904172.729000001 | 4511857.0356 | 15.564995423643785 | 2.9605151527852063
-        Ağaç Mamulleri ve | 308442.91262 | 362734.8296 | 17.601933699441922 | 3.0189773996342 | 3904172.729000001 | 4511857.0356 | 15.564995423643785 | 2.9605151527852063
-   II. SANAYİ | 8872407.67486 | 9679609.03043 | 9.097883969615234 | 80.56166244743562 | 114437366.865 | 119856733.53343 | 4.735661800767527 | 78.64559381852642
-      A. TARIMA DAYALI İŞ | 963199.06301 | 1071607.72263 | 11.25506281964421 | 8.918800269224118 | 11639062.390999999 | 12632614.761629999 | 8.5363
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/openpyxl/reader/workbook.py:118: UserWarning: Print area cannot be set to Defined name: SEKTOR!$A:$N.
+  warn(f"Print area cannot be set to Defined name: {defn.value}.")
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/openpyxl/reader/workbook.py:118: UserWarning: Print area cannot be set to Defined name: SEKTOR!$A:$N.
+  warn(f"Print area cannot be set to Defined name: {defn.value}.")
+
+1 Failed download:
+['AKCNS.IS']: OperationalError('database is locked')
+$OLMIP.IS: possibly delisted; no timezone found
+
+1 Failed download:
+['OLMIP.IS']: possibly delisted; no timezone found
+$OLMIP.IS: possibly delisted; no timezone found
+
+1 Failed download:
+['OLMIP.IS']: possibly delisted; no timezone found
+2013 sayfa: SEKTÖR (U S D) | dosya: ocak_ 2013_ihracat_rakamlari.xls?v=2&l=752e52
+2014 sayfa: SEKTÖR (U S D) | dosya: ocak_2014_ihracat_rakamlari.xlsx?v=2&l=608e05
+2015 sayfa: SEKTÖR (U S D) | dosya: ocak_2015_ihracat_rakamlari.xlsx?v=2&l=26cbe5
+2016 sayfa: SEKTÖR (U S D) | dosya: ocak_2016_ihracat_rakamlari.xlsx?v=2&l=012985
+2017 sayfa: SEKTOR | dosya: sektorel_bazda_rakamlar_ocak_2017.xlsx?v=2&l=765d86
+2018 sayfa: SEKTOR | dosya: sektorel_bazda_ihracat_rakamlari_ocak_2018.xlsx?v=2&l=041473
+2019 sayfa: SEKTOR | dosya: sektorel_bazda_ihracat_rakamlari_Ocak_2019.xlsx?v=2&l=777951
+2020 sayfa: SEKTOR | dosya: 2020-01-sektorel-bazda-rakamlar.xlsx?v=1&l=8c80f1
+2021 sayfa: SEKTOR | dosya: 2021-01-sektorel-bazda-rakamlar.xlsx?v=1&l=0bf07b
+2022 sayfa: SEKTOR | dosya: 2022-01-sektorel-bazda-rakamlar.xlsx?v=1&l=bd63b1
+2023 sayfa: SEKTOR | dosya: 2023-01-sektorel-bazda-rakamlar.xlsx?v=1&l=8a3bb9
+2024 sayfa: SEKTOR | dosya: 2024-01-sektorel-bazda-rakamlar.xlsx?v=1&l=f329d5
+2025 sayfa: SEKTOR | dosya: 2025-01-sektorel-bazda-rakamlar.xlsx?v=1&l=78f7b9
+2026 sayfa: SEKTOR | dosya: 2026-01-sektorel-bazda-rakamlar.xlsx?v=1&l=c3df2c
+TIM: 2490 satir, 166 ay, sektorler ['celik', 'cimento', 'demir_dd', 'deri', 'elektrik', 'gemi', 'hali', 'hazirgiyim', 'iklim', 'kimya', 'makine', 'mobilya', 'otomotiv', 'savunma', 'tekstil']
+eksik/sorunlu: ['2016-4']
+SEKTOR ONCU GOSTERGE (TIM IHRACAT IVMESI) HAVUZ TESTI (14 Ara 2026).
+KABUL: d = ust 1/3 - alt 1/3 sektor 126g fazla getirisi; Newey-West t >= 2 ve 4 donemin her birinde ort d > 0.
+veri: 2490 satir, eksik/sorunlu aylar: ['2016-4']
+
+hisse kapsami: otomotiv 11/11, celik 7/7, elektrik 4/4, savunma 2/2, cimento 6/6, kimya 7/7, tekstil 4/4, mobilya 2/3, iklim 1/1, makine 1/1
+
+== Ust 1/3 - alt 1/3 (aylik, 150 ay): ort +5.6 puan, ortanca +2.4, pozitif ay %59, NW t +2.45
+   2014-17: n= 42 ort  +0.2 (NW t +0.1)
+   2018-20: n= 36 ort  +6.4 (NW t +1.3)
+   2021-24: n= 48 ort +12.8 (NW t +3.2)
+   2025+: n= 18 ort  -1.0 (NW t -0.3)
+   KARAR: RET
+
+Bilgi (karara girmez):
+  ivme > 0: ort +10.7 (n 661) | ivme < 0: ort +10.0 (n 838)
+  celik      ivme>0  +11.9 (n  62) | ivme<0  +14.4 (n  88)
+  cimento    ivme>0   +7.1 (n  65) | ivme<0  +11.1 (n  85)
+  elektrik   ivme>0   +1.7 (n  61) | ivme<0   +6.2 (n  89)
+  iklim      ivme>0  +13.3 (n  76) | ivme<0  +11.7 (n  73)
+  kimya      ivme>0  +10.5 (n  63) | ivme<0  +13.5 (n  87)
+  makine     ivme>0  +11.8 (n  64) | ivme<0   -1.9 (n  86)
+  mobilya    ivme>0  +12.3 (n  63) | ivme<0   +9.5 (n  87)
+  otomotiv   ivme>0   +8.0 (n  67) | ivme<0  +13.3 (n  83)
+  savunma    ivme>0  +19.5 (n  76) | ivme<0  +10.3 (n  74)
+  tekstil    ivme>0   +9.1 (n  64) | ivme<0  +12.5 (n  86)
+
+SON AY (2026-11) ivme (puan): savunma +0.9, celik +0.0, makine +0.0, mobilya +0.0, kimya +0.0, otomotiv +0.0, hazirgiyim -0.0, deri -0.0, cimento -0.0, elektrik -0.0, hali -0.0, tekstil -0.0, demir_dd -0.0, iklim -0.1, gemi -4.5
