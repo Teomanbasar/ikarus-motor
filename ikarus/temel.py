@@ -1110,6 +1110,9 @@ if __name__ == "__main__":
         from . import bedelsiz
         if bedelsiz.topla():
             bedelsiz.test()
+    elif sys.argv[1] == "oncu_yokla":
+        from . import oncu_yokla
+        oncu_yokla.yokla()
     elif sys.argv[1] == "banka_zaman":
         # 13 Ara: banka sektoru zamanlama alarmi (faiz, reel faiz, yabanci akisi), onceden sabit
         from . import banka_zaman
