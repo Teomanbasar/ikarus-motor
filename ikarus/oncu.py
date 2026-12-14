@@ -6,7 +6,7 @@ bilancolara ve fiyata yansir (oncu gosterge / 'nowcasting'; ornegin Huang-Zhou v
 hisse getirisini ongordugune dair kanitlar: Rapach vd. 2013 'industry interdependencies', Menzly-Ozbas 2010).
 Veri: tim.org.tr aylik 'sektorel bazda' Excel dosyalari, 2013-01'den beri. Ay m verisi m+1 ayin 5'inden sonra bilinir.
 
-topla(): data/tim_sektor.csv (yil, ay, sektor, onceki_yil_ay, bu_ay; bin $).
+topla(): data/tim_sektor.csv (sektor, yil, ay, deger; bin $). 14 Ara duzeltme: 2017+ dosyalari Ocak-Aralik sutunlu; ilk kosu yanlis sutun okudu (gecersiz).
 test()  VERIYE BAKMADAN sabitlendi (14 Ara):
   ivme(s, m) = son 3 ayin yillik buyume ortalamasi - ondan onceki 3 ayin ortalamasi (USD).
   Her ay: haritadaki sektorler ivmeye gore ucte birlere; sektor getirisi = sektor hisselerinin 126 gun getirisi
@@ -89,36 +89,69 @@ def _ayristir(icerik: bytes):
     return out
 
 
+def _ayristir_yeni(icerik: bytes):
+    """2017+ bicimi: SEKTOR sayfasi, sutunlar OCAK..ARALIK (+TOPLAM), bin $."""
+    x = pd.read_excel(io.BytesIO(icerik), header=None, sheet_name=0)
+    out = {}
+    for _, row in x.iterrows():
+        v = row.tolist()
+        txt = next((str(z) for z in v if isinstance(z, str) and z.strip()), None)
+        if not txt:
+            continue
+        t = _k(re.sub(r"^[\s.IVX]+\.\s*|^[A-Z]\.\s*", "", txt.strip()))
+        key = next((k for a, k in SEKTOR_ADI.items() if t.startswith(a)), None)
+        if not key or key in out:
+            continue
+        nums = [float(z) for z in v if isinstance(z, (int, float, np.floating)) and not (isinstance(z, float) and np.isnan(z))]
+        if len(nums) >= 12:
+            out[key] = nums[:12]
+    return out
+
+
 def topla():
+    """Seviye serisi (bin $): 2013-2016 aylik eski bicim dosyalari (bu ay + gecen yilin ayni ayi);
+    2017+ her yilin SON dosyasi (Aralik; 2026'da en son ay) -> 12 ay kesinlesmis degerler.
+    Not: 2017+ icin yil sonu (revize) degerler kullaniliyor; TIM revizyonlari kucuk, ama tam 'o gun bilinen' deger degil."""
     lnk = (D.DATA / "tim_linkler.txt").read_text(encoding="utf-8").split("\n")
     H = {"User-Agent": "Mozilla/5.0"}
-    rows, eksik = [], []
-    for y in range(2013, 2027):
+    lev, eksik = {}, []
+    al = lambda u: requests.get("https://tim.org.tr" + u.replace(" ", "%20"), headers=H, timeout=60)
+    for y in range(2013, 2017):
         for m in range(1, 13):
             u = _dosya_sec(lnk, y, m)
             if not u:
-                if pd.Timestamp(y, m, 1) < pd.Timestamp.today() - pd.Timedelta(days=40):
-                    eksik.append(f"{y}-{m}")
-                continue
+                eksik.append(f"{y}-{m}"); continue
             try:
-                r = requests.get("https://tim.org.tr" + u.replace(" ", "%20"), headers=H, timeout=60)
-                r.raise_for_status()
-                p = _ayristir(r.content)
-                sayfa = p.pop("_sayfa")
-                if m == 1:
-                    print(y, "sayfa:", sayfa, "| dosya:", u.split("/")[-1][:60])
-                for s, (a, b) in p.items():
-                    rows.append({"yil": y, "ay": m, "sektor": s, "onceki": a, "bu": b})
-                if len(p) < 8:
-                    eksik.append(f"{y}-{m}:{len(p)}sektor")
+                p = _ayristir(al(u).content); p.pop("_sayfa", None)
+                for s_, (a, b) in p.items():
+                    lev[(s_, y, m)] = b
+                    lev.setdefault((s_, y - 1, m), a)
             except Exception as e:
-                eksik.append(f"{y}-{m}:hata {str(e)[:60]}")
+                eksik.append(f"{y}-{m}:hata {str(e)[:50]}")
             time.sleep(0.3)
-    T = pd.DataFrame(rows)
+    for y in range(2017, 2027):
+        u = None
+        for m in range(12, 0, -1):
+            c = [x for x in lnk if f"/rakamlar/{y}/{m}/" in x and re.search(r"sektorel.bazda", x.split("/")[-1], re.I)]
+            if c:
+                u = c[0]; break
+        if not u:
+            eksik.append(f"{y}:dosya yok"); continue
+        try:
+            p = _ayristir_yeni(al(u).content)
+            for s_, ay12 in p.items():
+                for i, v in enumerate(ay12, 1):
+                    if v > 0:
+                        lev[(s_, y, i)] = v
+            print(y, "dosya:", u.split("/")[-1][:50], "sektor", len(p))
+        except Exception as e:
+            eksik.append(f"{y}:hata {str(e)[:50]}")
+    T = pd.DataFrame([{"sektor": k[0], "yil": k[1], "ay": k[2], "deger": v} for k, v in lev.items()]).sort_values(["sektor", "yil", "ay"])
     T.to_csv(F, index=False)
-    print(f"TIM: {len(T)} satir, {T[['yil', 'ay']].drop_duplicates().shape[0]} ay, sektorler {sorted(T.sektor.unique())}")
+    yt = T[T.sektor.isin(["otomotiv", "celik", "kimya"])].groupby(["sektor", "yil"]).deger.sum().unstack(0) / 1e6
+    print("Yillik toplam (milyar $) kontrol:\n", yt.round(1).to_string())
     print("eksik/sorunlu:", eksik)
-    return T, eksik
+    return T, eksik, yt
 
 
 def _nw_t(x, lag=6):
@@ -134,14 +167,14 @@ def _nw_t(x, lag=6):
 
 
 def test():
-    T, eksik = topla()
+    T, eksik, yt = topla()
     L = ["SEKTOR ONCU GOSTERGE (TIM IHRACAT IVMESI) HAVUZ TESTI (14 Ara 2026).",
          "KABUL: d = ust 1/3 - alt 1/3 sektor 126g fazla getirisi; Newey-West t >= 2 ve 4 donemin her birinde ort d > 0.",
-         f"veri: {len(T)} satir, eksik/sorunlu aylar: {eksik[:30]}", ""]
-    T["yoy"] = T.bu / T.onceki - 1
+         f"veri: {len(T)} satir, eksik/sorunlu: {eksik[:30]}", "yillik toplam kontrol (milyar $):", yt.round(1).to_string(), ""]
     T["tarih"] = pd.to_datetime(dict(year=T.yil, month=T.ay, day=1))
-    P = T.pivot_table(index="tarih", columns="sektor", values="yoy").sort_index()
-    P = P.reindex(pd.date_range(P.index.min(), P.index.max(), freq="MS"))
+    Lv = T.pivot_table(index="tarih", columns="sektor", values="deger").sort_index()
+    Lv = Lv.reindex(pd.date_range(Lv.index.min(), Lv.index.max(), freq="MS"))
+    P = Lv / Lv.shift(12) - 1
     ivme = P.rolling(3, min_periods=3).mean() - P.shift(3).rolling(3, min_periods=3).mean()
     hs = sorted({h for v in HARITA.values() for h in v})
     uni = json.loads(gzip.decompress((R / "gecmis.json.gz").read_bytes())).keys()
