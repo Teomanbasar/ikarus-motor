@@ -1,27 +1,45 @@
 SEKTOR ONCU GOSTERGE (TIM IHRACAT IVMESI) HAVUZ TESTI (14 Ara 2026).
 KABUL: d = ust 1/3 - alt 1/3 sektor 126g fazla getirisi; Newey-West t >= 2 ve 4 donemin her birinde ort d > 0.
-veri: 2490 satir, eksik/sorunlu aylar: ['2016-4']
+veri: 2670 satir, eksik/sorunlu: ['2016-4']
+yillik toplam kontrol (milyar $):
+sektor  celik  kimya  otomotiv
+yil                           
+2012     15.5   17.5      19.1
+2013     14.0   17.6      21.4
+2014     13.3   17.9      22.3
+2015     10.0   15.5      21.2
+2016     10.5   13.9      16.3
+2017     11.5   16.0      28.5
+2018     15.6   17.4      31.6
+2019     13.9   20.6      30.6
+2020     12.7   18.3      25.5
+2021     22.4   25.3      29.3
+2022     21.1   33.5      31.0
+2023     14.9   30.6      35.0
+2024     16.1   30.8      37.2
+2025     16.5   31.9      41.5
+2026     15.7   31.8      38.6
 
 hisse kapsami: otomotiv 11/11, celik 7/7, elektrik 4/4, savunma 2/2, cimento 6/6, kimya 7/7, tekstil 4/4, mobilya 2/3, iklim 1/1, makine 1/1
 
-== Ust 1/3 - alt 1/3 (aylik, 150 ay): ort +5.6 puan, ortanca +2.4, pozitif ay %59, NW t +2.45
-   2014-17: n= 42 ort  +0.2 (NW t +0.1)
-   2018-20: n= 36 ort  +6.4 (NW t +1.3)
-   2021-24: n= 48 ort +12.8 (NW t +3.2)
-   2025+: n= 18 ort  -1.0 (NW t -0.3)
+== Ust 1/3 - alt 1/3 (aylik, 144 ay): ort -0.3 puan, ortanca +1.1, pozitif ay %54, NW t -0.14
+   2014-17: n= 36 ort  -2.1 (NW t -0.5)
+   2018-20: n= 36 ort  +0.2 (NW t +0.1)
+   2021-24: n= 48 ort  +4.7 (NW t +1.2)
+   2025+: n= 18 ort -12.0 (NW t -4.2)
    KARAR: RET
 
 Bilgi (karara girmez):
-  ivme > 0: ort +10.7 (n 661) | ivme < 0: ort +10.0 (n 838)
-  celik      ivme>0  +11.9 (n  62) | ivme<0  +14.4 (n  88)
-  cimento    ivme>0   +7.1 (n  65) | ivme<0  +11.1 (n  85)
-  elektrik   ivme>0   +1.7 (n  61) | ivme<0   +6.2 (n  89)
-  iklim      ivme>0  +13.3 (n  76) | ivme<0  +11.7 (n  73)
-  kimya      ivme>0  +10.5 (n  63) | ivme<0  +13.5 (n  87)
-  makine     ivme>0  +11.8 (n  64) | ivme<0   -1.9 (n  86)
-  mobilya    ivme>0  +12.3 (n  63) | ivme<0   +9.5 (n  87)
-  otomotiv   ivme>0   +8.0 (n  67) | ivme<0  +13.3 (n  83)
-  savunma    ivme>0  +19.5 (n  76) | ivme<0  +10.3 (n  74)
-  tekstil    ivme>0   +9.1 (n  64) | ivme<0  +12.5 (n  86)
+  ivme > 0: ort +11.4 (n 656) | ivme < 0: ort +9.1 (n 784)
+  celik      ivme>0  +13.4 (n  66) | ivme<0  +12.5 (n  78)
+  cimento    ivme>0   +8.3 (n  66) | ivme<0  +10.9 (n  78)
+  elektrik   ivme>0   +7.6 (n  64) | ivme<0   +2.6 (n  80)
+  iklim      ivme>0  +20.9 (n  63) | ivme<0   +6.4 (n  81)
+  kimya      ivme>0  +15.9 (n  74) | ivme<0   +8.5 (n  70)
+  makine     ivme>0   +1.3 (n  66) | ivme<0   +7.1 (n  78)
+  mobilya    ivme>0  +10.2 (n  63) | ivme<0   +7.5 (n  81)
+  otomotiv   ivme>0  +11.4 (n  63) | ivme<0  +10.6 (n  81)
+  savunma    ivme>0  +13.6 (n  67) | ivme<0  +15.0 (n  77)
+  tekstil    ivme>0  +10.9 (n  64) | ivme<0   +9.8 (n  80)
 
-SON AY (2026-11) ivme (puan): savunma +0.9, celik +0.0, makine +0.0, mobilya +0.0, kimya +0.0, otomotiv +0.0, hazirgiyim -0.0, deri -0.0, cimento -0.0, elektrik -0.0, hali -0.0, tekstil -0.0, demir_dd -0.0, iklim -0.1, gemi -4.5
+SON AY (2026-11) ivme (puan): savunma +44.8, kimya +14.9, elektrik +4.3, otomotiv -1.2, celik -2.1, iklim -5.4, hali -6.6, cimento -6.7, tekstil -8.0, makine -9.2, demir_dd -10.6, mobilya -11.4, hazirgiyim -13.4, deri -15.4, gemi -51.9
