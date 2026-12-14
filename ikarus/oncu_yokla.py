@@ -39,3 +39,15 @@ def yokla():
     txt = "\n".join(L)
     (DATA.parent / "temel" / "oncu_yokla_sonuc.txt").write_text(txt, encoding="utf-8")
     print(txt[:5000])
+
+
+def tim_liste():
+    r = requests.get("https://tim.org.tr/tr/ihracat-rakamlari", headers={"User-Agent": "Mozilla/5.0"}, timeout=60)
+    lnk = sorted(set(re.findall(r'href="(/files/downloads/rakamlar/[^"]+)"', r.text)))
+    (DATA / "tim_linkler.txt").write_text("\n".join(lnk), encoding="utf-8")
+    L = [f"toplam {len(lnk)} dosya"]
+    for y in ("2013", "2014", "2018", "2022", "2025", "2026"):
+        L.append(f"== {y}")
+        L += ["  " + u.split("/rakamlar/")[1][:110] for u in lnk if f"/rakamlar/{y}/" in u][:40]
+    (DATA.parent / "temel" / "oncu_yokla2_sonuc.txt").write_text("\n".join(L), encoding="utf-8")
+    print("\n".join(L))
