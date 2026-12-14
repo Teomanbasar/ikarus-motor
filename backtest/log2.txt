@@ -1,60 +1,23 @@
-  2025/11/2025-11-ulke-gruplari-bazinda-rakamlar.xlsx?v=1&l=78a2f6
-  2025/11/2025-11-ulkeler-konsolide-ihracat-rakamlari.xlsx?v=1&l=58e30c
-  2025/11/2025-11-ulkelere-gore-sektorel-ihracat-rakamlari.xlsx?v=1&l=faac3b
-  2025/11/2025-11-yillik-ihracat-rakamlari.xlsx?v=1&l=e277e2
-  2025/12/2025-12-il-bazinda-sektor-rakamlari.xlsx?v=1&l=51521f
-  2025/12/2025-12-il-bazinda-ulke-rakamlari.xlsx?v=1&l=629d5a
-  2025/12/2025-12-iller-bazinda-rakamlar.xlsx?v=1&l=b57f07
-  2025/12/2025-12-sektorel-bazda-rakamlar.xlsx?v=1&l=9ddb44
-  2025/12/2025-12-ulke-gruplari-bazinda-rakamlar.xlsx?v=1&l=8bbf0a
-  2025/12/2025-12-ulkeler-konsolide-ihracat-rakamlari.xlsx?v=1&l=f04702
-  2025/12/2025-12-ulkelere-gore-sektorel-ihracat-rakamlari.xlsx?v=1&l=f2a69e
-  2025/12/2025-12-yillik-ihracat-rakamlari.xlsx?v=1&l=ff0d3a
-  2025/2/2025-02-alt-mal-grubu-bazinda-rakamlar.xlsx?v=1&l=f6a43b
-  2025/2/2025-02-il-bazinda-sektor-rakamlari.xlsx?v=1&l=492a5d
-  2025/2/2025-02-il-bazinda-ulke-rakamlari.xlsx?v=1&l=358dd2
-  2025/2/2025-02-iller-bazinda-rakamlar.xlsx?v=1&l=d74fa7
-  2025/2/2025-02-sektorel-bazda-rakamlar.xlsx?v=1&l=c0cd30
-  2025/2/2025-02-ulke-gruplari-bazinda-rakamlar.xlsx?v=1&l=245e0a
-  2025/2/2025-02-ulkeler-konsolide-ihracat-rakamlari.xlsx?v=1&l=811314
-== 2026
-  2026/1/2026-01-il-bazinda-sektor-rakamlari.xlsx?v=1&l=926285
-  2026/1/2026-01-il-bazinda-ulke-rakamlari.xlsx?v=1&l=f9feac
-  2026/1/2026-01-iller-bazinda-rakamlar.xlsx?v=1&l=0ad113
-  2026/1/2026-01-sektorel-bazda-rakamlar.xlsx?v=1&l=c3df2c
-  2026/1/2026-01-ulke-gruplari-bazinda-rakamlar.xlsx?v=1&l=49794d
-  2026/1/2026-01-ulkeler-konsolide-ihracat-rakamlari.xlsx?v=1&l=b9e366
-  2026/1/2026-01-ulkelere-gore-sektorel-ihracat-rakamlari.xlsx?v=1&l=e1b404
-  2026/1/2026-01-yillik-ihracat-rakamlari.xlsx?v=1&l=60e5c8
-  2026/10/2026-10-il-bazinda-sektor-rakamlari.xlsx?v=1&l=b123ff
-  2026/10/2026-10-il-bazinda-ulke-rakamlari.xlsx?v=1&l=e5600b
-  2026/10/2026-10-iller-bazinda-rakamlar.xlsx?v=1&l=4b2e2c
-  2026/10/2026-10-sektorel-bazda-rakamlar.xlsx?v=1&l=71fac9
-  2026/10/2026-10-ulke-gruplari-bazinda-rakamlar.xlsx?v=1&l=2fd0b6
-  2026/10/2026-10-ulkeler-konsolide-ihracat-rakamlari.xlsx?v=1&l=261f3b
-  2026/10/2026-10-ulkelere-gore-sektorel-ihracat-rakamlari.xlsx?v=1&l=fa87a0
-  2026/10/2026-10-yillik-ihracat-rakamlari.xlsx?v=1&l=0ff400
-  2026/11/2026-11-il-bazinda-sektor-rakamlari.xlsx?v=1&l=fb83e5
-  2026/11/2026-11-il-bazinda-ulke-rakamlari.xlsx?v=1&l=97cc07
-  2026/11/2026-11-iller-bazinda-rakamlar.xlsx?v=1&l=412e1c
-  2026/11/2026-11-sektorel-bazda-rakamlar.xlsx?v=1&l=89a119
-  2026/11/2026-11-ulke-gruplari-bazinda-rakamlar.xlsx?v=1&l=99a169
-  2026/11/2026-11-ulkeler-konsolide-ihracat-rakamlari.xlsx?v=1&l=4709ba
-  2026/11/2026-11-ulkelere-gore-sektorel-ihracat-rakamlari.xlsx?v=1&l=b991fd
-  2026/11/2026-11-yillik-ihracat-rakamlari.xlsx?v=1&l=45f6ef
-  2026/2/2026-02-il-bazinda-sektor-rakamlari.xlsx?v=1&l=c041f5
-  2026/2/2026-02-il-bazinda-ulke-rakamlari.xlsx?v=1&l=5a3e6d
-  2026/2/2026-02-iller-bazinda-rakamlar.xlsx?v=1&l=0e67cf
-  2026/2/2026-02-sektorel-bazda-rakamlar.xlsx?v=1&l=d7a8f2
-  2026/2/2026-02-ulke-gruplari-bazinda-rakamlar.xlsx?v=1&l=ca3a7d
-  2026/2/2026-02-ulkeler-konsolide-ihracat-rakamlari.xlsx?v=1&l=61877b
-  2026/2/2026-02-ulkelere-gore-sektorel-ihracat-rakamlari.xlsx?v=1&l=e650b5
-  2026/2/2026-02-yillik-ihracat-rakamlari.xlsx?v=1&l=633ed6
-  2026/3/2026-03-il-bazinda-sektor-rakamlari.xlsx?v=1&l=153dde
-  2026/3/2026-03-il-bazinda-ulke-rakamlari.xlsx?v=1&l=d8de70
-  2026/3/2026-03-iller-bazinda-rakamlar.xlsx?v=1&l=bacdbe
-  2026/3/2026-03-sektorel-bazda-rakamlar.xlsx?v=1&l=abc3f1
-  2026/3/2026-03-ulke-gruplari-bazinda-rakamlar.xlsx?v=1&l=80d2d1
-  2026/3/2026-03-ulkeler-konsolide-ihracat-rakamlari.xlsx?v=1&l=afd7da
-  2026/3/2026-03-ulkelere-gore-sektorel-ihracat-rakamlari.xlsx?v=1&l=933d89
-  2026/3/2026-03-yillik-ihracat-rakamlari.xlsx?v=1&l=ce3ae8
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/openpyxl/reader/workbook.py:118: UserWarning: Print area cannot be set to Defined name: SEKTOR!$A:$N.
+  warn(f"Print area cannot be set to Defined name: {defn.value}.")
+===== 2014/1/ocak_2014_ihracat_rakamlari.xlsx?v=2&l=608e05 | sayfa SEKTÖR (U S D) | (50, 9)
+   OCAK 2014 İHRACAT RAKA
+   SEKTÖREL BAZDA İHRACAT
+   OCAK | SON 12 AYLIK
+   SEKTÖRLER | 2013 | 2014.0 | Değişim    ('14/'13) |  Pay(14)  (%) | 2012-2013 | 2013-2014 | Değişim    ('14/'13) |  Pay(14)  (%)
+   I. TARIM | 1699673.14457 | 1932835.14967 | 13.718049605295585 | 16.08664279773457 | 19320084.397 | 21579367.55467 | 11.693961119656484 | 14.1595897496398
+      A. BİTKİSEL ÜRÜNLER | 1220034.53904 | 1359789.09145 | 11.454966883148053 | 11.31728248948022 | 13730001.496 | 15039848.68845 | 9.540036778813182 | 9.868597250850565
+        Hububat, Bakliyat | 500356.07278 | 615412.18815 | 22.994847395524392 | 5.121966064116496 | 5912890.514 | 6700387.127150001 | 13.31830195883787 | 4.3965483531365015
+        Yaş Meyve Sebze | 223137.13498 | 220050.24488 | -1.3834049183595867 | 1.8314390068614776 | 2209840.0829999996 | 2348474.64388 | 6.273511008624431 | 1.5409829509843926
+        Meyve Sebze Mamul | 94905.94807 | 111598.58782 | 17.588612820861314 | 0.9288151756234674 | 1262021.22 | 1346836.6818199998 | 6.720605048146484 | 0.8837448468321893
+        Kuru Meyve ve Mam | 106856.59821 | 116496.49463 | 9.021339422629937 | 0.9695795819012162 | 1365975.1460000002 | 1448166.08063 | 6.0170153806004745 | 0.9502334829375945
+        Fındık ve Mamulle | 178057.44443 | 154800.60639 | -13.061424145702032 | 1.2883778838013176 | 1855051.3139999998 | 1747937.5923900001 | -5.774164887063586 | 1.1469325573843958
+        Zeytin ve Zeytiny | 44842.03837 | 24538.39641 | -45.27814233704292 | 0.20422870411078656 | 231030.096 | 419264.14841 | 81.47598761764789 | 0.2751057612405769
+        Tütün | 66631.06681 | 109533.84698 | 64.38855360418924 | 0.9116307052517206 | 819548.9010000001 | 949600.0319800001 | 15.868623680821702 | 0.623092722482119
+        Süs Bitkileri ve  | 5248.23539 | 7358.72619 | 40.21334111692732 | 0.061245367813739945 | 73644.22 | 79182.38119 | 7.520157304945315 | 0.05195657519663306
+      B. HAYVANSAL ÜRÜNLE | 171195.69291 | 210311.22862 | 22.848434469997787 | 1.7503829086201468 | 1685910.1719999998 | 2027661.83262 | 20.271048024734277 | 1.3304773473163571
+        Su Ürünleri ve Ha | 171195.69291 | 210311.22862 | 22.848434469997787 | 1.7503829086201468 | 1685910.1719999998 | 2027661.83262 | 20.271048024734277 | 1.3304773473163571
+      C. AĞAÇ VE ORMAN ÜR | 308442.91262 | 362734.8296 | 17.601933699441922 | 3.0189773996342 | 3904172.729000001 | 4511857.0356 | 15.564995423643785 | 2.9605151527852063
+        Ağaç Mamulleri ve | 308442.91262 | 362734.8296 | 17.601933699441922 | 3.0189773996342 | 3904172.729000001 | 4511857.0356 | 15.564995423643785 | 2.9605151527852063
+   II. SANAYİ | 8872407.67486 | 9679609.03043 | 9.097883969615234 | 80.56166244743562 | 114437366.865 | 119856733.53343 | 4.735661800767527 | 78.64559381852642
+      A. TARIMA DAYALI İŞ | 963199.06301 | 1071607.72263 | 11.25506281964421 | 8.918800269224118 | 11639062.390999999 | 12632614.761629999 | 8.5363
