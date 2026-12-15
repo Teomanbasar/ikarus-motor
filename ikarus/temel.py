@@ -1110,6 +1110,9 @@ if __name__ == "__main__":
         from . import bedelsiz
         if bedelsiz.topla():
             bedelsiz.test()
+    elif sys.argv[1] == "likidite":
+        from . import portfoy_bt as P
+        P.likidite_test()
     elif sys.argv[1] == "al_hunisi":
         from . import portfoy_bt as P
         P.al_hunisi()

@@ -68,6 +68,8 @@ def _xu_duzelt(xu):
 
 TRENDLER = set()   # 12 Ara: 52 haftalik zirve stratejisiyle alinan pozisyonlar (kar al muaf)
 IZLEME = None   # 12 Ara: nakit teshisi icin gunluk (gun, elde, stop sonrasi bos tutulan yer, satis bekleyen)
+LIKIT_MOD = "goreli"   # 15 Ara: "goreli" = 5 mn TL'nin son 1 yildaki kesit yuzdeligi her gun ayni yuzdelikle; "m3" = eski (5e6 x M3 orani)
+LIKIT_BILGI = {}
 EKSTRA = {}   # 24 Kas: stop testleri icin IKARUS ic durumlari (d_stop, eksik sart sayisi, DAGITIM)
 
 
@@ -88,6 +90,16 @@ def panel(ham: dict | None = None):
     m3g = m3.copy(); m3g.index = m3g.index + pd.offsets.MonthBegin(1)
     m3_ref = float(m3[m3.index <= pd.Timestamp("2021-01-01")].iloc[-1])
     C, S, PC, VR, TK = {}, {}, {}, {}, {}
+    # 15 Ara: goreli likidite esigi. Borsa islem hacmi M3'ten cok hizli buyudu; M3 ile kucultulen sabit esik eski yillarda
+    # AL'lerin cogunu siliyordu (al_hunisi). Bugunku 5 mn TL'nin kesitteki yuzdeligi (son 250 gun ortalamasi) her gun uygulanir.
+    ESIK = None
+    if UZUN and LIKIT_MOD == "goreli":
+        VV = pd.DataFrame({t: (df["close"] * df["volume"]).rolling(20).mean() for t, df in px.items()}).sort_index()
+        VV = VV[VV.index >= "2013-06-01"]
+        son = VV.iloc[-250:]
+        p_ = float((son <= 5e6).sum(axis=1).div(son.notna().sum(axis=1)).mean())
+        ESIK = VV.quantile(p_, axis=1)
+        LIKIT_BILGI.update({"p": p_, "esik": ESIK, "esik_yil": ESIK.groupby(ESIK.index.year).median().to_dict()})
     for n_, (t, df) in enumerate(sorted(px.items())):
         ev = P[P["t"] == t].sort_values("giris")
         if ev.empty or len(df) < 300:
@@ -117,7 +129,10 @@ def panel(ham: dict | None = None):
         if ham is not None:
             ham[t] = (ix, v3r, kotu, yas <= 200, pct, o5, o20x, taban10, fz, ha, vol)
         d = durumlar(v3r, kotu, yas <= 200, pct, o5, o20x, taban10, fz, ha)
-        esik = 5e6 * np.minimum(1.0, m3g.reindex(ix, method="ffill").values / m3_ref) if UZUN else 5e6  # likidite esigi M3 ile (2021 oncesi)
+        if ESIK is not None:
+            esik = ESIK.reindex(ix).ffill().fillna(5e6).values
+        else:
+            esik = 5e6 * np.minimum(1.0, m3g.reindex(ix, method="ffill").values / m3_ref) if UZUN else 5e6  # likidite esigi M3 ile (2021 oncesi)
         d = np.where(vol > esik, d, np.where(np.char.startswith(d.astype(str), "AL"), "AL likit degil", d))
         boz = (yas > 200) | np.isnan(v3r) | (v3r < 0.6) | kotu
         f = lambda a: pd.Series(a, index=ix).reindex(idx)
@@ -4118,7 +4133,7 @@ def al_hunisi():
     m3_ref = float(m3[m3.index <= pd.Timestamp("2021-01-01")].iloc[-1])
     rows = []
     for t, (ix, v3r, kotu, guncel, pct, o5, o20x, taban10, fz, ha, vol) in ham.items():
-        esik = 5e6 * np.minimum(1.0, m3g.reindex(ix, method="ffill").values / m3_ref)
+        esik = 5e6 * np.minimum(1.0, m3g.reindex(ix, method="ffill").values / m3_ref) if LIKIT_MOD != "goreli" or "esik" not in LIKIT_BILGI else LIKIT_BILGI["esik"].reindex(ix).ffill().fillna(5e6).values
         var = guncel & ~np.isnan(v3r)
         iyi = var & (np.nan_to_num(v3r) >= 0.8) & ~kotu
         sert = (o20x < -25) | ((taban10 >= 4) & (o20x < -15))
@@ -4146,4 +4161,41 @@ def al_hunisi():
                  f"{r.faz:5.1f} / {r.faz_var:5.1f} / {r.faz_iyi:5.2f} / {r.faz_zayif:5.1f} || faz% iyi {o1:4.1f} | diger {o2:4.1f}")
     txt = "\n".join(L)
     (R / "al_hunisi_sonuc.txt").write_text(txt, encoding="utf-8")
+    print(txt)
+
+
+
+def likidite_test():
+    """15 Ara. Olcum duzeltmesi (kural degisikligi degil): test likidite esigi M3 olcekli sabit TL yerine goreli yuzdelik.
+    Canli taramada likidite sarti yok. CANLI kural (_CANLI2, bos nakit faizsiz), 5 hisse, 15 rastgele kosu ortancasi.
+    Iki olcum yan yana: ESKI (m3 olcekli) / YENI (goreli). Kabul sarti yok; yeni olcum testlerin varsayilani olur."""
+    global UZUN, LIKIT_MOD
+    Pn = {}
+    for mod in ("m3", "goreli"):
+        LIKIT_MOD = mod
+        UZUN = True
+        EKSTRA.clear()
+        Pn[mod] = panel()
+        UZUN = False
+    LIKIT_MOD = "goreli"
+    L = ["LIKIDITE OLCUM DUZELTMESI (15 Ara 2026). Canli kural, faizsiz, 5 hisse, 15 kosu ortancasi (en kotu).",
+         f"goreli esik yuzdeligi p = {LIKIT_BILGI.get('p', float('nan')):.3f}; yillara gore esik (mn TL, ortanca): "
+         + ", ".join(f"{y} {v / 1e6:.2f}" for y, v in sorted(LIKIT_BILGI.get('esik_yil', {}).items())), ""]
+    for ad_d, b0, b1 in _DONEMLER:
+        L.append(f"== {ad_d}")
+        for mod, ad in (("m3", "ESKI (M3 olcekli 5 mn TL)"), ("goreli", "YENI (goreli yuzdelik)")):
+            idx, C, S, PC, VR, TK, xu, m3 = Pn[mod]
+            m = (idx >= b0) & (idx <= b1)
+            rng = np.random.default_rng(111)
+            vals, nak, dd, nis = [], [], [], []
+            for _ in range(15):
+                u = rng.random(C[m].shape)
+                e, T, _x = sim(idx[m], C[m], S[m], PC[m], VR[m], TK[m], N=5, sira=u, **_CANLI2)
+                d_ = e["deger"]
+                vals.append(d_.iloc[-1] / d_.iloc[0]); nak.append(float((e["nakit"] / d_).mean())); dd.append(float((d_ / d_.cummax() - 1).min()))
+                nis.append(len(T))
+            alg = (S[m].astype(str).apply(lambda c: c.str.startswith("AL") & ~c.str.contains("likit")).sum(axis=1)).mean()
+            L.append(f"  {ad:28s} x{np.median(vals):7.2f} (en kotu x{np.min(vals):6.2f}) | dusus %{100 * np.median(dd):.0f} | nakit %{100 * np.median(nak):.0f} | islem {int(np.median(nis))} | gunluk AL {alg:.2f}")
+    txt = "\n".join(L)
+    (R / "likidite_sonuc.txt").write_text(txt, encoding="utf-8")
     print(txt)
