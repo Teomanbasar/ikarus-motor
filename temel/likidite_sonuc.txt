@@ -1,18 +1,24 @@
 LIKIDITE OLCUM DUZELTMESI (15 Ara 2026). Canli kural, faizsiz, 5 hisse, 15 kosu ortancasi (en kotu).
-goreli esik yuzdeligi p = 0.075; yillara gore esik (mn TL, ortanca): 2013 0.01, 2014 0.01, 2015 0.00, 2016 0.00, 2017 0.01, 2018 0.02, 2019 0.03, 2020 0.48, 2021 0.68, 2022 0.88, 2023 4.17, 2024 7.88, 2025 5.68, 2026 6.34
+goreli esik yuzdeligi p = 0.075; yillara gore esik (mn TL, ortanca): 2013 0.01, 2014 0.01, 2015 0.00, 2016 0.00, 2017 0.01, 2018 0.02, 2019 0.03, 2020 0.48, 2021 0.67, 2022 0.88, 2023 4.13, 2024 7.83, 2025 5.67, 2026 6.33
+piyasa hacmi olcekli esik (mn TL, ortanca): 2013 0.04, 2014 0.04, 2015 0.04, 2016 0.07, 2017 0.08, 2018 0.15, 2019 0.16, 2020 0.26, 2021 0.69, 2022 0.86, 2023 2.15, 2024 3.20, 2025 3.11, 2026 4.93
 
 == 2015-17
   ESKI (M3 olcekli 5 mn TL)    x   1.36 (en kotu x  1.35) | dusus %-33 | nakit %48 | islem 35 | gunluk AL 0.69
-  YENI (goreli yuzdelik)       x   2.94 (en kotu x  2.62) | dusus %-20 | nakit %28 | islem 51 | gunluk AL 3.20
+  goreli yuzdelik (gevsek)     x   2.94 (en kotu x  2.62) | dusus %-20 | nakit %28 | islem 50 | gunluk AL 3.18
+  piyasa hacmi olcekli         x   2.36 (en kotu x  1.76) | dusus %-20 | nakit %29 | islem 45 | gunluk AL 2.63
 == 2018-20
   ESKI (M3 olcekli 5 mn TL)    x   1.95 (en kotu x  1.79) | dusus %-32 | nakit %31 | islem 37 | gunluk AL 0.99
-  YENI (goreli yuzdelik)       x   2.44 (en kotu x  1.82) | dusus %-31 | nakit %24 | islem 45 | gunluk AL 1.66
+  goreli yuzdelik (gevsek)     x   2.57 (en kotu x  1.88) | dusus %-31 | nakit %24 | islem 45 | gunluk AL 1.69
+  piyasa hacmi olcekli         x   2.47 (en kotu x  2.14) | dusus %-29 | nakit %24 | islem 45 | gunluk AL 1.59
 == 2021-24
   ESKI (M3 olcekli 5 mn TL)    x  10.81 (en kotu x  8.88) | dusus %-22 | nakit %35 | islem 48 | gunluk AL 2.52
-  YENI (goreli yuzdelik)       x  13.24 (en kotu x  9.44) | dusus %-20 | nakit %35 | islem 50 | gunluk AL 2.58
+  goreli yuzdelik (gevsek)     x  12.62 (en kotu x  9.00) | dusus %-20 | nakit %35 | islem 49 | gunluk AL 2.60
+  piyasa hacmi olcekli         x  11.21 (en kotu x  9.20) | dusus %-20 | nakit %35 | islem 50 | gunluk AL 2.65
 == 2025-26
   ESKI (M3 olcekli 5 mn TL)    x   1.15 (en kotu x  0.90) | dusus %-29 | nakit %11 | islem 26 | gunluk AL 8.91
-  YENI (goreli yuzdelik)       x   1.11 (en kotu x  0.92) | dusus %-30 | nakit %12 | islem 27 | gunluk AL 8.90
+  goreli yuzdelik (gevsek)     x   1.07 (en kotu x  0.81) | dusus %-27 | nakit %12 | islem 27 | gunluk AL 8.93
+  piyasa hacmi olcekli         x   1.09 (en kotu x  0.79) | dusus %-28 | nakit %12 | islem 26 | gunluk AL 9.19
 == 2015-2026
   ESKI (M3 olcekli 5 mn TL)    x  30.81 (en kotu x 19.94) | dusus %-35 | nakit %33 | islem 151 | gunluk AL 2.72
-  YENI (goreli yuzdelik)       x 106.61 (en kotu x 61.40) | dusus %-31 | nakit %27 | islem 175 | gunluk AL 3.54
+  goreli yuzdelik (gevsek)     x 112.32 (en kotu x 84.13) | dusus %-32 | nakit %26 | islem 171 | gunluk AL 3.55
+  piyasa hacmi olcekli         x  67.63 (en kotu x 53.81) | dusus %-31 | nakit %26 | islem 167 | gunluk AL 3.45
