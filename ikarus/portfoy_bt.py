@@ -4102,3 +4102,48 @@ def teshis_bolen():
     txt = "\n".join(L0 + L)
     (R / "teshis_bolen_sonuc.txt").write_text(txt, encoding="utf-8")
     print(txt)
+
+
+def al_hunisi():
+    """15 Ara. Teshis: faz sinyali eski yillarda da bol (teshis_bolen) ama AL 2015-23'te gunde 0,2-0,8. Kayip hangi adimda?
+    Getiriye bakilmaz. Gunluk ortalama hisse sayisi, yillara gore, AL kutusunun sirasiyla:
+      tum -> v3 verisi var (guncel bilanco) -> v3 >= 0,8 ve kotu degil -> sert dusus degil -> P < 80 -> kacmadi -> faz/HA alim -> likit.
+    Ayrica: faz alimdaki hisselerin bilanco durumu dagilimi; v3 iyi / digerlerinde faz alim orani (iliskili mi?)."""
+    global UZUN
+    ham = {}
+    UZUN = True
+    idx, C, S, PC, VR, TK, xu, m3 = panel(ham)
+    UZUN = False
+    m3g = m3.copy(); m3g.index = m3g.index + pd.offsets.MonthBegin(1)
+    m3_ref = float(m3[m3.index <= pd.Timestamp("2021-01-01")].iloc[-1])
+    rows = []
+    for t, (ix, v3r, kotu, guncel, pct, o5, o20x, taban10, fz, ha, vol) in ham.items():
+        esik = 5e6 * np.minimum(1.0, m3g.reindex(ix, method="ffill").values / m3_ref)
+        var = guncel & ~np.isnan(v3r)
+        iyi = var & (np.nan_to_num(v3r) >= 0.8) & ~kotu
+        sert = (o20x < -25) | ((taban10 >= 4) & (o20x < -15))
+        a1 = iyi & ~sert
+        a2 = a1 & (pct < 80)
+        a3 = a2 & ~((o20x > 10) | (o5 > 15))
+        tek = fz | ha
+        a4 = a3 & tek
+        a5 = a4 & (vol > esik)
+        df = pd.DataFrame({"tum": 1.0, "var": var, "iyi": iyi, "a1": a1, "a2": a2, "a3": a3, "a4": a4, "a5": a5,
+                           "faz": tek, "faz_var": tek & var, "faz_iyi": tek & iyi,
+                           "faz_zayif": tek & var & (np.nan_to_num(v3r, nan=1) < 0.6),
+                           "iyi_n": iyi, "digervar": var & ~iyi, "faz_digervar": tek & var & ~iyi}, index=ix).astype(float)
+        rows.append(df[(df.index >= "2014-06-01")])
+    A = pd.concat(rows)
+    gun = A.groupby(A.index).sum()
+    y = gun.groupby(gun.index.year).mean()
+    L = ["AL HUNISI (15 Ara 2026). Gunluk ortalama hisse sayisi. Getiri yok.",
+         "tum | v3 var | v3>=0,8 | sert dusus degil | P<80 | kacmadi | +faz/HA alim | +likit(=AL) || faz alimdaki: toplam / v3 var / v3 iyi / zayif",
+         "      faz orani: v3 iyi hisselerde % | diger v3'lu hisselerde %"]
+    for yy, r in y.iterrows():
+        o1 = 100 * r.faz_iyi / r.iyi_n if r.iyi_n else np.nan
+        o2 = 100 * r.faz_digervar / r.digervar if r.digervar else np.nan
+        L.append(f"{yy}: {r.tum:5.0f} | {r['var']:5.0f} | {r.iyi:5.1f} | {r.a1:5.1f} | {r.a2:5.1f} | {r.a3:5.1f} | {r.a4:5.2f} | {r.a5:5.2f} || "
+                 f"{r.faz:5.1f} / {r.faz_var:5.1f} / {r.faz_iyi:5.2f} / {r.faz_zayif:5.1f} || faz% iyi {o1:4.1f} | diger {o2:4.1f}")
+    txt = "\n".join(L)
+    (R / "al_hunisi_sonuc.txt").write_text(txt, encoding="utf-8")
+    print(txt)

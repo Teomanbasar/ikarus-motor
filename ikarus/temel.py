@@ -1110,6 +1110,9 @@ if __name__ == "__main__":
         from . import bedelsiz
         if bedelsiz.topla():
             bedelsiz.test()
+    elif sys.argv[1] == "al_hunisi":
+        from . import portfoy_bt as P
+        P.al_hunisi()
     elif sys.argv[1] == "teshis_bolen":
         # 15 Ara: faz motoru fiyat boleni (M3/TUFE/BIST100/sabit) yillara gore sinyal sayisi, getiri yok
         from . import portfoy_bt as P
