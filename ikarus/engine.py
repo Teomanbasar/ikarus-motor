@@ -222,6 +222,8 @@ def compute(daily: pd.DataFrame, xu100: pd.Series, m3: pd.Series, tf: str = "D",
     daily = daily[~daily.index.duplicated(keep="last")].dropna(subset=["close"])
     xu100 = xu100.sort_index().dropna()
     m3 = m3_effective(m3, P["m3_gecikme_gun"])
+    # 15 Ara (teshis): fiyat boleni M3 yerine baska aylik seri olabilir (TUFE, BIST100, sabit). Makro M3'te kalir.
+    bolen = m3 if P.get("bolen") is None else m3_effective(P["bolen"], P["m3_gecikme_gun"])
 
     wk_raw = to_weekly(daily)
     wk = heikin_ashi(wk_raw) if ha else wk_raw
@@ -229,7 +231,8 @@ def compute(daily: pd.DataFrame, xu100: pd.Series, m3: pd.Series, tf: str = "D",
 
     # haftalik M3 ve haftalik degerleme (MTF icin, her iki tabloda da kullanilir)
     m3w = align_m3(wk.index, m3)
-    adjW = wk["close"].to_numpy(float) / m3w
+    bw = align_m3(wk.index, bolen)
+    adjW = wk["close"].to_numpy(float) / bw
     # BIST100 haftalik (makro)
     xu_w = to_weekly(pd.DataFrame({"open": xu100, "high": xu100, "low": xu100,
                                    "close": xu100, "volume": 0.0}))["close"]
@@ -238,6 +241,7 @@ def compute(daily: pd.DataFrame, xu100: pd.Series, m3: pd.Series, tf: str = "D",
         bars = wk
         dates = wk.index
         m3b = m3w
+        bb = bw
         xu_b = align_series(dates, xu_w)
         rs_n = P["rs_n_w"]
         stop_n = P["stop_w"]
@@ -245,6 +249,7 @@ def compute(daily: pd.DataFrame, xu100: pd.Series, m3: pd.Series, tf: str = "D",
         bars = dd
         dates = dd.index
         m3b = align_m3(dates, m3)
+        bb = align_m3(dates, bolen)
         xu_b = align_series(dates, xu100)
         rs_n = P["rs_n_d"]
         stop_n = P["pct_n"]
@@ -256,14 +261,14 @@ def compute(daily: pd.DataFrame, xu100: pd.Series, m3: pd.Series, tf: str = "D",
     v = bars["volume"].to_numpy(float)
 
     with np.errstate(invalid="ignore", divide="ignore"):
-        adjC = np.where(m3b > 0, c / m3b, np.nan)
+        adjC = np.where(bb > 0, c / bb, np.nan)
     N = P["pct_n"]
-    dip = lowest(adjC, N) * m3b
-    tepe = highest(adjC, N) * m3b
+    dip = lowest(adjC, N) * bb
+    tepe = highest(adjC, N) * bb
     pct_raw = percentrank(adjC, N)
     pct = np.where(np.isnan(pct_raw), 50.0, pct_raw)  # Pine: nz(pctM3, 50)
     value = (100 - pct) / 10
-    stop = lowest(adjC, P["stop_w"]) * m3b if tf == "W" else dip
+    stop = lowest(adjC, P["stop_w"]) * bb if tf == "W" else dip
 
     mem = 10.0 * pd.Series((pct <= P["ucuz"]).astype(float)).rolling(P["mem_n"], min_periods=P["mem_n"]).sum().to_numpy() / P["mem_n"]
 
@@ -328,7 +333,7 @@ def compute(daily: pd.DataFrame, xu100: pd.Series, m3: pd.Series, tf: str = "D",
         mtf = pct.copy()
     else:
         wk_pos = wk.index.searchsorted(week_start(dates), side="left")
-        cur_adj = c / m3w[np.clip(wk_pos, 0, len(m3w) - 1)]
+        cur_adj = c / bw[np.clip(wk_pos, 0, len(bw) - 1)]
         if ha:
             # HA'da yarim haftanin HA kapanisi ayrica hesaplanmali; haftanin nihai HA kapanisi
             # kullanilir (son bar/canli tablo icin birebir, gecmis hafta ici gunler icin yaklasik)
@@ -436,7 +441,7 @@ def compute(daily: pd.DataFrame, xu100: pd.Series, m3: pd.Series, tf: str = "D",
         "rs": rs, "rs_pct5": rsPct, "rs_ok": rsL.astype(int),
         "mtf": mtf, "hacim": vr, "toplam": total, "kalite": stars,
         "c1": c1, "c2": c2, "c3": c3, "c4": c4, "c5": c5, "c6": c6, "eksik": nMiss,
-        "chg1": chg1, "degisim": 100 * (c / shift(c, 1) - 1), "d_stop": dStop, "prev_stop": prevStp * m3b,
+        "chg1": chg1, "degisim": 100 * (c / shift(c, 1) - 1), "d_stop": dStop, "prev_stop": prevStp * bb,
         "sinyal": sig, "dip": dip, "tepe": tepe, "stop": stop,
     }, index=pd.DatetimeIndex(dates, name="date"))
     if tf == "W":

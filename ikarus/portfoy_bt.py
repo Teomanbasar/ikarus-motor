@@ -4032,3 +4032,73 @@ def dovpoz_portfoy_test():
     txt = "\n".join(L)
     (R / "dovpoz_portfoy_sonuc.txt").write_text(txt, encoding="utf-8")
     print(txt)
+
+
+def teshis_bolen():
+    """15 Ara. Teoman: 'sistem sadece enflasyonist ortamda mi calisiyor? enflasyon 30'lara iniyor'.
+    Faz motorunda fiyat M3'e bolunuyor (Percentile = M3'e gore son 200 barin neresi). Bolen degisirse sinyal sayisi
+    yillara gore nasil degisir? GETIRIYE BAKILMAZ; yalniz sinyal sayisi (veri avi olmasin diye).
+    Bolenler: M3 (canli), TUFE, BIST100 (aylik kapanis), SABIT (nominal). Makro (c6) hepsinde M3'te kalir.
+    Donem 2006-2026 (M3 2005-12'den), bugun listelenen hisseler (batanlar yok; sayim icin onemsiz).
+    ONCEDEN SABIT SECIM: kararlilik = dusuk enflasyon yillari (yillik TUFE < %12) gunluk alim-sinyal payi ortalamasi /
+    yuksek enflasyon yillari (TUFE >= %30) ortalamasi. Aday = |log(kararlilik)| en kucuk olan bolen; sart: yuksek
+    enflasyon yillarinda payi M3'un en az yarisi (bugunku firsatlar kaybolmasin). Secilen aday ayrica portfoy testine girer."""
+    import gzip as _gz, json as _js
+    from . import banka_zaman as BZ
+    L0 = []
+    m3 = D.m3()
+    tf = BZ.tufe_uzun(L0)
+    xu = _xu_duzelt(D.xu100(start="2005-01-01"))
+    xum = xu.resample("MS").last()
+    bolenler = {"M3": None, "TUFE": tf, "BIST100": xum, "SABIT": pd.Series(1.0, index=m3.index)}
+    hs = sorted(_js.loads(_gz.decompress((R / "gecmis.json.gz").read_bytes())).keys())
+    px = D.prices(hs, start="2005-01-01")
+    print(f"teshis_bolen: {len(px)} hisse", flush=True)
+    say = {k: [] for k in bolenler}
+    for i, (t, df) in enumerate(sorted(px.items())):
+        if len(df) < 300:
+            continue
+        for k, b in bolenler.items():
+            try:
+                r = E.compute(df, xu, m3, "D", sig_mod="faz", bolen=b)
+            except Exception:
+                continue
+            r = r[r.index >= "2006-06-01"]
+            say[k].append(pd.DataFrame({"al": r.sinyal.isin(AL).astype(float), "ucuz": (r.percentile <= 35).astype(float)}, index=r.index))
+        if i % 100 == 0:
+            print(f"  {i}/{len(px)}", flush=True)
+    yil_tufe = (tf / tf.shift(12) - 1).groupby(tf.index.year).mean() * 100
+    yil_m3 = (m3 / m3.shift(12) - 1).groupby(m3.index.year).mean() * 100
+    xr = (xum / m3.reindex(xum.index)).dropna()
+    yil_xr = (xr / xr.shift(12) - 1).groupby(xr.index.year).last() * 100
+    T = {}
+    for k, parts in say.items():
+        A = pd.concat(parts)
+        g = A.groupby(A.index.year)
+        T[k] = pd.DataFrame({"al": 100 * g.al.mean(), "ucuz": 100 * g.ucuz.mean(), "n": g.size()})
+    L = ["TESHIS BOLEN (15 Ara 2026). Faz alim sinyali payi (% hisse-gun) ve Percentile <= 35 payi, yillara gore. Getiri YOK.",
+         "Sutunlar: TUFE yillik %, M3 yillik %, BIST100/M3 yillik % | her bolen icin alim% / ucuz%", ""]
+    bas = f"{'yil':5s} {'TUFE':>6s} {'M3':>6s} {'XU/M3':>6s} | " + " | ".join(f"{k:>13s}" for k in bolenler)
+    L.append(bas)
+    for y in range(2006, 2027):
+        satir = f"{y:5d} {yil_tufe.get(y, np.nan):6.1f} {yil_m3.get(y, np.nan):6.1f} {yil_xr.get(y, np.nan):6.1f} | "
+        satir += " | ".join(f"{T[k].al.get(y, np.nan):5.2f} / {T[k].ucuz.get(y, np.nan):5.1f}" for k in bolenler)
+        L.append(satir)
+    L.append("")
+    dus = [y for y in range(2006, 2027) if yil_tufe.get(y, 99) < 12]
+    yuk = [y for y in range(2006, 2027) if yil_tufe.get(y, 0) >= 30]
+    L.append(f"dusuk enflasyon yillari: {dus}")
+    L.append(f"yuksek enflasyon yillari: {yuk}")
+    m3_yuk = T["M3"].al.reindex(yuk).mean()
+    secim = []
+    for k in bolenler:
+        d_, y_ = T[k].al.reindex(dus).mean(), T[k].al.reindex(yuk).mean()
+        kr = d_ / y_ if y_ > 0 else np.nan
+        uygun = y_ >= 0.5 * m3_yuk
+        secim.append((abs(np.log(kr)) if kr and kr > 0 else 9, k, kr, uygun))
+        L.append(f"  {k:8s}: dusuk {d_:.2f} / yuksek {y_:.2f} -> kararlilik {kr:.2f} | yuksekte M3'un yarisi kadar mi: {uygun}")
+    aday = [x for x in sorted(secim) if x[3]]
+    L.append(f"\nSECILEN ADAY (onceden sabit kural): {aday[0][1] if aday else 'yok'}")
+    txt = "\n".join(L0 + L)
+    (R / "teshis_bolen_sonuc.txt").write_text(txt, encoding="utf-8")
+    print(txt)
