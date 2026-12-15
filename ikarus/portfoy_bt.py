@@ -68,7 +68,7 @@ def _xu_duzelt(xu):
 
 TRENDLER = set()   # 12 Ara: 52 haftalik zirve stratejisiyle alinan pozisyonlar (kar al muaf)
 IZLEME = None   # 12 Ara: nakit teshisi icin gunluk (gun, elde, stop sonrasi bos tutulan yer, satis bekleyen)
-LIKIT_MOD = "goreli"   # 15 Ara: "goreli" = 5 mn TL'nin son 1 yildaki kesit yuzdeligi her gun ayni yuzdelikle; "m3" = eski (5e6 x M3 orani)
+LIKIT_MOD = "piyasa"   # 15 Ara (piyasa: 5 mn TL x piyasa hacmi orani): "goreli" = 5 mn TL'nin son 1 yildaki kesit yuzdeligi her gun ayni yuzdelikle; "m3" = eski (5e6 x M3 orani)
 LIKIT_BILGI = {}
 EKSTRA = {}   # 24 Kas: stop testleri icin IKARUS ic durumlari (d_stop, eksik sart sayisi, DAGITIM)
 
@@ -100,6 +100,14 @@ def panel(ham: dict | None = None):
         p_ = float((son <= 5e6).sum(axis=1).div(son.notna().sum(axis=1)).mean())
         ESIK = VV.quantile(p_, axis=1)
         LIKIT_BILGI.update({"p": p_, "esik": ESIK, "esik_yil": ESIK.groupby(ESIK.index.year).median().to_dict()})
+    if UZUN and LIKIT_MOD == "piyasa":
+        # 15 Ara: esik = 5 mn TL x (piyasa toplam islem hacmi / son 1 yilin ortalamasi); hacmi sifir kuyruktan etkilenmez
+        VV = pd.DataFrame({t: (df["close"] * df["volume"]).rolling(20).mean() for t, df in px.items()}).sort_index()
+        VV = VV[VV.index >= "2013-06-01"]
+        Mt = VV.sum(axis=1).rolling(250, min_periods=60).median()
+        ESIK = 5e6 * Mt / float(Mt.iloc[-250:].mean())
+        ESIK = ESIK.clip(upper=5e6 * 1.5)
+        LIKIT_BILGI.update({"esik": ESIK, "esik_yil_piyasa": ESIK.groupby(ESIK.index.year).median().to_dict()})
     for n_, (t, df) in enumerate(sorted(px.items())):
         ev = P[P["t"] == t].sort_values("giris")
         if ev.empty or len(df) < 300:
@@ -4171,19 +4179,20 @@ def likidite_test():
     Iki olcum yan yana: ESKI (m3 olcekli) / YENI (goreli). Kabul sarti yok; yeni olcum testlerin varsayilani olur."""
     global UZUN, LIKIT_MOD
     Pn = {}
-    for mod in ("m3", "goreli"):
+    for mod in ("m3", "goreli", "piyasa"):
         LIKIT_MOD = mod
         UZUN = True
         EKSTRA.clear()
         Pn[mod] = panel()
         UZUN = False
-    LIKIT_MOD = "goreli"
+    LIKIT_MOD = "piyasa"
     L = ["LIKIDITE OLCUM DUZELTMESI (15 Ara 2026). Canli kural, faizsiz, 5 hisse, 15 kosu ortancasi (en kotu).",
          f"goreli esik yuzdeligi p = {LIKIT_BILGI.get('p', float('nan')):.3f}; yillara gore esik (mn TL, ortanca): "
-         + ", ".join(f"{y} {v / 1e6:.2f}" for y, v in sorted(LIKIT_BILGI.get('esik_yil', {}).items())), ""]
+         + ", ".join(f"{y} {v / 1e6:.2f}" for y, v in sorted(LIKIT_BILGI.get('esik_yil', {}).items())),
+         "piyasa hacmi olcekli esik (mn TL, ortanca): " + ", ".join(f"{y} {v / 1e6:.2f}" for y, v in sorted(LIKIT_BILGI.get('esik_yil_piyasa', {}).items())), ""]
     for ad_d, b0, b1 in _DONEMLER:
         L.append(f"== {ad_d}")
-        for mod, ad in (("m3", "ESKI (M3 olcekli 5 mn TL)"), ("goreli", "YENI (goreli yuzdelik)")):
+        for mod, ad in (("m3", "ESKI (M3 olcekli 5 mn TL)"), ("goreli", "goreli yuzdelik (gevsek)"), ("piyasa", "piyasa hacmi olcekli")):
             idx, C, S, PC, VR, TK, xu, m3 = Pn[mod]
             m = (idx >= b0) & (idx <= b1)
             rng = np.random.default_rng(111)
