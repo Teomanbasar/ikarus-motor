@@ -131,7 +131,7 @@
      "karar": "AL ✓✓",
      "getiri": -13.23,
      "fazla": -5.64,
-     "kutu_bugun": "AL ✓"
+     "kutu_bugun": "BEKLE teknik"
     },
     "KCHOL": {
      "t": "KCHOL",
@@ -469,7 +469,7 @@
      "karar": "AL ✓✓",
      "getiri": -13.23,
      "fazla": -5.64,
-     "kutu_bugun": "AL ✓",
+     "kutu_bugun": "BEKLE teknik",
      "stop_aktif": false,
      "stop": 9.53,
      "stop_aktiflesme": 13.22
@@ -704,7 +704,7 @@
      "fazla": 4.36,
      "kutu_bugun": "BEKLE teknik",
      "stop_aktif": false,
-     "stop": 74.8,
+     "stop": 66.0,
      "stop_aktiflesme": 105.6
     },
     "AKSEN": {
@@ -715,7 +715,7 @@
      "fazla": -0.8,
      "kutu_bugun": "ORTA",
      "stop_aktif": false,
-     "stop": 58.31,
+     "stop": 51.45,
      "stop_aktiflesme": 82.32
     },
     "ARSAN": {
@@ -726,7 +726,7 @@
      "fazla": 8.5,
      "kutu_bugun": "BEKLE teknik",
      "stop_aktif": false,
-     "stop": 2.73,
+     "stop": 2.41,
      "stop_aktiflesme": 3.65
     },
     "ASGYO": {
@@ -737,7 +737,7 @@
      "fazla": -1.86,
      "kutu_bugun": "ORTA",
      "stop_aktif": false,
-     "stop": 7.85,
+     "stop": 6.93,
      "stop_aktiflesme": 11.09
     },
     "AYEN": {
@@ -748,7 +748,7 @@
      "fazla": -5.79,
      "kutu_bugun": "BEKLE teknik",
      "stop_aktif": false,
-     "stop": 20.35,
+     "stop": 17.96,
      "stop_aktiflesme": 28.73
     },
     "BERA": {
@@ -759,7 +759,7 @@
      "fazla": -4.43,
      "kutu_bugun": "BEKLE teknik",
      "stop_aktif": false,
-     "stop": 8.89,
+     "stop": 7.85,
      "stop_aktiflesme": 12.55
     },
     "BNTAS": {
@@ -770,7 +770,7 @@
      "fazla": -0.57,
      "kutu_bugun": "AL ✓",
      "stop_aktif": false,
-     "stop": 4.47,
+     "stop": 3.95,
      "stop_aktiflesme": 6.31
     },
     "BRKO": {
@@ -781,7 +781,7 @@
      "fazla": -3.24,
      "kutu_bugun": "BEKLE teknik",
      "stop_aktif": false,
-     "stop": 5.87,
+     "stop": 5.18,
      "stop_aktiflesme": 7.91
     },
     "CONSE": {
@@ -792,7 +792,7 @@
      "fazla": -7.14,
      "kutu_bugun": "BEKLE teknik",
      "stop_aktif": false,
-     "stop": 1.24,
+     "stop": 1.1,
      "stop_aktiflesme": 1.75
     },
     "DOHOL": {
@@ -803,7 +803,7 @@
      "fazla": -4.26,
      "kutu_bugun": "BEKLE teknik",
      "stop_aktif": false,
-     "stop": 14.05,
+     "stop": 12.4,
      "stop_aktiflesme": 19.84
     },
     "DZGYO": {
@@ -814,7 +814,7 @@
      "fazla": 14.86,
      "kutu_bugun": "ORTA",
      "stop_aktif": false,
-     "stop": 6.42,
+     "stop": 5.66,
      "stop_aktiflesme": 8.41
     },
     "FORTE": {
@@ -825,7 +825,7 @@
      "fazla": -6.95,
      "kutu_bugun": "BEKLE teknik",
      "stop_aktif": false,
-     "stop": 75.95,
+     "stop": 67.01,
      "stop_aktiflesme": 106.92
     },
     "GOLTS": {
@@ -836,7 +836,7 @@
      "fazla": -5.56,
      "kutu_bugun": "ORTA",
      "stop_aktif": false,
-     "stop": 197.2,
+     "stop": 174.0,
      "stop_aktiflesme": 278.4
     },
     "GSDHO": {
@@ -847,7 +847,7 @@
      "fazla": 2.81,
      "kutu_bugun": "BEKLE teknik",
      "stop_aktif": false,
-     "stop": 3.48,
+     "stop": 3.07,
      "stop_aktiflesme": 4.91
     },
     "HLGYO": {
@@ -858,7 +858,7 @@
      "fazla": -5.71,
      "kutu_bugun": "BEKLE teknik",
      "stop_aktif": false,
-     "stop": 1.95,
+     "stop": 1.72,
      "stop_aktiflesme": 2.76
     },
     "KBORU": {
@@ -867,9 +867,9 @@
      "karar": "AL ✓✓",
      "getiri": -13.23,
      "fazla": -5.64,
-     "kutu_bugun": "AL ✓",
+     "kutu_bugun": "BEKLE teknik",
      "stop_aktif": false,
-     "stop": 9.53,
+     "stop": 8.41,
      "stop_aktiflesme": 13.22
     },
     "KCHOL": {
@@ -880,7 +880,7 @@
      "fazla": -4.35,
      "kutu_bugun": "BEKLE teknik",
      "stop_aktif": false,
-     "stop": 171.7,
+     "stop": 151.5,
      "stop_aktiflesme": 242.4
     },
     "MARBL": {
@@ -891,7 +891,7 @@
      "fazla": -8.67,
      "kutu_bugun": "BEKLE teknik",
      "stop_aktif": false,
-     "stop": 7.47,
+     "stop": 6.59,
      "stop_aktiflesme": 10.55
     },
     "MHRGY": {
@@ -902,7 +902,7 @@
      "fazla": 18.37,
      "kutu_bugun": "ORTA",
      "stop_aktif": false,
-     "stop": 1.88,
+     "stop": 1.66,
      "stop_aktiflesme": 2.35
     },
     "TOASO": {
@@ -913,7 +913,7 @@
      "fazla": 18.09,
      "kutu_bugun": "ORTA",
      "stop_aktif": false,
-     "stop": 234.6,
+     "stop": 207.0,
      "stop_aktiflesme": 294.48
     },
     "TRGYO": {
@@ -924,7 +924,7 @@
      "fazla": -0.25,
      "kutu_bugun": "BEKLE teknik",
      "stop_aktif": false,
-     "stop": 72.25,
+     "stop": 63.75,
      "stop_aktiflesme": 102.0
     },
     "VBTYZ": {
@@ -935,7 +935,7 @@
      "fazla": -8.48,
      "kutu_bugun": "BEKLE teknik",
      "stop_aktif": false,
-     "stop": 16.91,
+     "stop": 14.92,
      "stop_aktiflesme": 23.87
     },
     "ALBRK": {
@@ -946,7 +946,7 @@
      "fazla": -10.09,
      "kutu_bugun": "BEKLE teknik",
      "stop_aktif": false,
-     "stop": 7.07,
+     "stop": 6.24,
      "stop_aktiflesme": 9.98
     },
     "MOPAS": {
@@ -957,7 +957,7 @@
      "fazla": -10.97,
      "kutu_bugun": "BEKLE teknik",
      "stop_aktif": false,
-     "stop": 13.26,
+     "stop": 11.7,
      "stop_aktiflesme": 18.62
     },
     "SKBNK": {
@@ -968,7 +968,7 @@
      "fazla": -10.0,
      "kutu_bugun": "BEKLE teknik",
      "stop_aktif": false,
-     "stop": 3.02,
+     "stop": 2.66,
      "stop_aktiflesme": 4.26
     },
     "ALARK": {
@@ -979,7 +979,7 @@
      "fazla": 2.56,
      "kutu_bugun": "BEKLE teknik",
      "stop_aktif": false,
-     "stop": 92.99,
+     "stop": 82.05,
      "stop_aktiflesme": 123.72
     },
     "GSDDE": {
@@ -990,7 +990,7 @@
      "fazla": -6.22,
      "kutu_bugun": "BEKLE teknik",
      "stop_aktif": false,
-     "stop": 8.47,
+     "stop": 7.47,
      "stop_aktiflesme": 11.95
     },
     "MERCN": {
@@ -1001,7 +1001,7 @@
      "fazla": -10.09,
      "kutu_bugun": "BEKLE teknik",
      "stop_aktif": false,
-     "stop": 2.85,
+     "stop": 2.51,
      "stop_aktiflesme": 4.02
     },
     "PKENT": {
@@ -1012,7 +1012,7 @@
      "fazla": 0.05,
      "kutu_bugun": "BEKLE teknik",
      "stop_aktif": false,
-     "stop": 103.36,
+     "stop": 91.2,
      "stop_aktiflesme": 138.0
     },
     "AFYON": {
@@ -1023,7 +1023,7 @@
      "fazla": -7.69,
      "kutu_bugun": "BEKLE teknik",
      "stop_aktif": false,
-     "stop": 9.48,
+     "stop": 8.36,
      "stop_aktiflesme": 13.38
     },
     "SAYAS": {
@@ -1034,7 +1034,7 @@
      "fazla": -2.65,
      "kutu_bugun": "AL ✓",
      "stop_aktif": false,
-     "stop": 32.2,
+     "stop": 28.41,
      "stop_aktiflesme": 45.46
     }
    },
