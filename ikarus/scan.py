@@ -136,7 +136,9 @@ def _temel_ekle(stocks):
             k["gyo_kagit_pay"] = round((fk_ - bk) / abs(fk_), 3)
         s["temel"] = k
     _temel_v3(stocks)
-    _temel_v3(stocks, tip="banka")   # 17 Kas: bankalar kendi icinde (finans_bt: ust 1/3 126g +19.9 / alt 1/3 +7.1); sigorta henuz test edilmedi
+    for _ad, _uye in FINANS_GRUPLAR:   # 16 Ara: banka turleri (ve sigorta) kendi icinde (portfoy_bt.grup_test)
+        _temel_v3(stocks, tip="banka", uye=_uye, grup_ad=_ad)
+    # eski: _temel_v3(stocks, tip="banka")   # 17 Kas: bankalar kendi icinde (finans_bt: ust 1/3 126g +19.9 / alt 1/3 +7.1); sigorta henuz test edilmedi
 
 
 # 10 Kas 2026 testi (temel/bt2_sonuc.txt): bilanco yayimlandiktan sonraki 63 gunde BIST100'e gore fazla getiri,
@@ -152,13 +154,22 @@ BANKA_GENIS = ["nim_deg", "maliyet_gelir", "risk_maliyeti", "komisyon_reel"]
 AYRI_SINIF = {"ISBTR": "ISCTR"}   # 12 Ara: ayni sirketin ikinci pay grubu -> deger olculeri ve temel siralama asil koddan
 
 
-def _temel_v3(stocks, tip="sanayi"):
+KALKINMA = {"TSKB", "KLNMA"}
+SIGORTA_SET = {"AGESA", "AKGRT", "ANHYT", "ANSGR", "RAYSG", "TURSG", "GUSGR"}
+KUCUK_N, KUCUK_MOD = 20, None      # grup_test sonucuna gore: None | "gevsek" | "kaldir"
+SIGORTA_GRUP = False                # grup_test sonucuna gore
+FINANS_GRUPLAR = [("mevduat bankalari", lambda t: t not in KALKINMA and t not in SIGORTA_SET),
+                  ("kalkinma/yatirim bankalari", lambda t: t in KALKINMA)] + \
+                 ([("sigorta", lambda t: t in SIGORTA_SET)] if SIGORTA_GRUP else [])
+
+
+def _temel_v3(stocks, tip="sanayi", uye=None, grup_ad=None):
     """Temel puan v3: Hareket (bilanco ivmesi), Kalite, Deger esit agirlik (12 Kas; 10 Kas-12 Kas arasi 50/25/25); hepsi sanayi hisseleri icinde siralama (0-1).
     Bankalar ayri muhasebe yapisinda oldugu icin siralamaya girmez (F-skoru karti kalir)."""
     SIGORTA = {"AGESA", "AKGRT", "ANHYT", "ANSGR", "RAYSG", "TURSG", "GUSGR"}   # 17 Kas: finans_bt yalniz bankalari dogruladi
-    S = [s for s in stocks if s.get("temel") and s["temel"].get("tip") == tip and not (tip == "banka" and s["t"] in SIGORTA)
-         and s["t"] not in AYRI_SINIF]
-    if len(S) < (50 if tip == "sanayi" else 8):
+    S = [s for s in stocks if s.get("temel") and s["temel"].get("tip") == tip and s["t"] not in AYRI_SINIF
+         and (uye(s["t"]) if uye is not None else not (tip == "banka" and s["t"] in SIGORTA))]
+    if len(S) < (50 if tip == "sanayi" else (2 if uye is not None else 8)):
         return
     fin = tip == "banka"
     hcols = ["sue_nk", "satis_reel", "roe_ivme"] if fin else ["sue_nk", "sue_faal", "satis_reel", "roe_ivme"]
@@ -166,7 +177,8 @@ def _temel_v3(stocks, tip="sanayi"):
         k = s["temel"]; i = k.get("isaretler") or {}; o = k.get("oranlar") or {}
         return {"t": s["t"], "F": k.get("puan"), "roe": o.get("roe"), "sue_nk": i.get("sue_nk"), "sue_faal": i.get("sue_faal"),
                 "satis_reel": i.get("satis_reel"), "roe_ivme": i.get("roe_ivme"), "kaz_get": k.get("kaz_get"), "fav_get": k.get("fav_get"), "pddd": k.get("pddd"),
-                "favok_q": i.get("favok_q"), **({c: (k.get("banka") or {}).get(c) for c in BANKA_GENIS} if fin else {})}
+                "favok_q": i.get("favok_q"), **({c: (k.get("banka") or {}).get(c) for c in BANKA_GENIS} if fin else {}),
+                **({"satis_reel": (k.get("banka") or {}).get("gelir_reel")} if fin and uye is not None else {})}
     X = pd.DataFrame([rows(s) for s in S]).set_index("t").astype(float)
     r = X.rank(pct=True)
     r["pddd"] = 1 - r["pddd"]
@@ -192,7 +204,9 @@ def _temel_v3(stocks, tip="sanayi"):
         toplam = (hareket + kalite + deger) / 3
     # 12 Kas: esit agirlik (50/25/25 ile ayni getiri, medyan daha iyi; Teoman: ivmeye fazla agirlik verme)
     sira = toplam.rank(pct=True)
-    dilim = toplam.rank(pct=True).apply(lambda v: None if pd.isna(v) else int(max(1, np.ceil(v * 5))))
+    if fin and uye is not None and KUCUK_MOD and toplam.notna().sum() < KUCUK_N:
+        sira = (sira + 0.2).clip(upper=1.0) if KUCUK_MOD == "gevsek" else sira.where(sira.isna(), 1.0)
+    dilim = sira.apply(lambda v: None if pd.isna(v) else int(max(1, np.ceil(v * 5))))
     for s in S:
         t = s["t"]; k = s["temel"]; i = k.get("isaretler") or {}
         f = lambda v: None if pd.isna(v) else round(float(v), 3)
@@ -236,7 +250,7 @@ def _temel_v3(stocks, tip="sanayi"):
             yorum = None
         k["v3"] = {"toplam": f(toplam[t]), "sira": f(sira[t]), "dilim": None if pd.isna(dilim[t]) else int(dilim[t]), "hareket": f(hareket[t]), "kalite": f(kalite[t]), "deger": f(deger[t]),
                    "siralar": {c: f(r.at[t, c]) for c in r.columns}, "etiketler": et, "yorum": yorum, "n": int(toplam.notna().sum()),
-                   "grup": "finans" if fin else "sanayi"}
+                   "grup": "finans" if fin else "sanayi", **({"alt_grup": grup_ad} if grup_ad else {})}
 
 
 def _fiyat_ivme(stocks, px, xu):
