@@ -70,6 +70,7 @@ TRENDLER = set()   # 12 Ara: 52 haftalik zirve stratejisiyle alinan pozisyonlar 
 IZLEME = None   # 12 Ara: nakit teshisi icin gunluk (gun, elde, stop sonrasi bos tutulan yer, satis bekleyen)
 LIKIT_MOD = "piyasa"   # 15 Ara (piyasa: 5 mn TL x piyasa hacmi orani): "goreli" = 5 mn TL'nin son 1 yildaki kesit yuzdeligi her gun ayni yuzdelikle; "m3" = eski (5e6 x M3 orani)
 LIKIT_BILGI = {}
+MOTOR_ONBELLEK = None   # 16 Ara: dict verilirse panel() motor sonuclarini saklar (yalniz test icinde)
 BANKA = False   # 16 Ara: True ise bankalar da (uygulamadaki banka puaniyla) teste girer
 SPREAD_KAYDET = False   # 16 Ara: panelde tahmini spread matrisi (EKSTRA["SP"])
 EKSTRA = {}   # 24 Kas: stop testleri icin IKARUS ic durumlari (d_stop, eksik sart sayisi, DAGITIM)
@@ -107,6 +108,10 @@ def panel(ham: dict | None = None):
     if BANKA:
         _bk = json.loads((R / "bankalar.json").read_text(encoding="utf-8"))
         _FB.BANKA_TAB = {h: {tuple(map(int, k.split("/"))): v for k, v in tab.items()} for h, tab in _bk.items()}
+        if _FB.BANKA_GRUP:
+            _b = D.bist_list().set_index("ticker")
+            _FB.SERMAYE_YEDEK = {t: float(_b.at[t, "mcap"]) / float(df_["close"].iloc[-1]) for t, df_ in px.items()
+                                 if t in _b.index and _b.at[t, "mcap"] == _b.at[t, "mcap"] and float(df_["close"].iloc[-1]) > 0}
     try:
         P = puanlar(O, px)
     finally:
@@ -137,11 +142,18 @@ def panel(ham: dict | None = None):
         ev = P[P["t"] == t].sort_values("giris")
         if ev.empty or len(df) < 300:
             continue
-        try:
-            rfz = E.compute(df, xu, m3, "D", sig_mod="faz")
-            rha = E.compute(df, xu, m3, "D", ha=True, sig_mod="faz")
-        except Exception:
-            continue
+        _k = (t, len(df), E.DEFAULTS.get("c1_esik"), E.DEFAULTS.get("m3_gecikme_gun"))
+        if MOTOR_ONBELLEK is not None and _k in MOTOR_ONBELLEK:
+            rfz, rha = MOTOR_ONBELLEK[_k]
+        else:
+            try:
+                rfz = E.compute(df, xu, m3, "D", sig_mod="faz")
+                rha = E.compute(df, xu, m3, "D", ha=True, sig_mod="faz")
+            except Exception:
+                continue
+            if MOTOR_ONBELLEK is not None:   # 16 Ara: ayni motor ayarlariyla tekrar kurulan panellerde motor yeniden hesaplanmaz
+                rfz = rfz[["close", "percentile", "sinyal", "d_stop", "eksik"]].copy(); rha = rha[["sinyal"]].copy()
+                MOTOR_ONBELLEK[_k] = (rfz, rha)
         ix = rfz.index
         c = rfz["close"].values.astype(float)
         x = xu.reindex(ix).ffill().values
@@ -4815,4 +4827,87 @@ def banka_teshis():
         L.append(f"  {y}: {int(u.sum())} | P {np.nanmedian(p[u]):.0f} | P>=80 %{100 * np.nanmean(p[u] >= 80):.0f} | o20x {np.nanmedian(o[u]):+.1f} | kacti %{100 * np.mean(k[u] == 'BEKLE KACTI'):.0f} | teknik %{100 * np.mean(k[u] == 'BEKLE TEKNIK'):.0f}")
     txt = "\n".join(L)
     (R / "banka_teshis_sonuc.txt").write_text(txt, encoding="utf-8")
+    print(txt)
+
+
+def grup_test():
+    """16 Ara (Teoman: 'sektorde hisse az ise top 20 sarti gevsetilmeli ya da kaldirilmali; yanlis olculer duzeltilsin; her banka turu
+    kendi sistemiyle kiyaslansin; az sirketli diger sektorlerde de ayni'). VERIYE BAKMADAN sabit.
+    B0  : bugunku bankali taban (bankalar tek havuz, ust %20, donemde >= 8 banka).
+    F1  : olcum duzeltme + turler: bankada satis = toplam faaliyet geliri reel buyume (3CE; net faiz geliri yerine), kotu surpriz de bununla;
+          eksik sermaye (ALBRK) bugunku piyasa degeri / fiyat; mevduat bankalari (ALBRK dahil) ve kalkinma/yatirim (TSKB, KLNMA) ayri siralanir.
+    V1  : F1 + 20'den az sirketli grupta esikler 20 puan gevser (ust %40 al, alt %40'a dusunce 'bilanco bozuldu').
+    V2  : F1 + 20'den az sirketli grupta siralama sarti yok (yalniz kotu surpriz / eski bilanco engeller).
+    S-x : x + sigorta (AGESA, AKGRT, ANHYT, ANSGR, RAYSG, TURSG) kendi grubu olarak (banka bileseni yok).
+    Canli kural (rejimli), 5 hisse, faizsiz, spread dahil, 30 kosu.
+    KARAR: F1 olcum duzeltmesidir: B0'a gore 4 donemin >= 3'unde kotu VE toplamda %10'dan fazla kotu degilse alinir.
+    V1/V2: F1'e gore standart (4 donemin HER BIRINDE >= VE 2015-2026'da >= %10 iyi); ikisi de gecerse toplamda iyi olan.
+    Sigorta: S-x, secilen x'e gore standart kuralla."""
+    global SPREAD_KAYDET, BANKA, MOTOR_ONBELLEK
+    from . import firsat_bt as _FB
+    V = {}
+    ayar = [("B0", False, None, False), ("F1", True, None, False), ("V1", True, "gevsek", False), ("V2", True, "kaldir", False),
+            ("S-F1", True, None, True), ("S-V1", True, "gevsek", True), ("S-V2", True, "kaldir", True)]
+    MOTOR_ONBELLEK = {}
+    bilgi = {}
+    try:
+        for ad, bg, km, sg in ayar:
+            _FB.BANKA_GRUP, _FB.KUCUK_MOD, _FB.SIGORTA_DAHIL = bg, km, sg
+            SPREAD_KAYDET = True; BANKA = True
+            try:
+                P_ = _canli_rejim()
+            finally:
+                SPREAD_KAYDET = False; BANKA = False
+                _FB.BANKA_GRUP, _FB.KUCUK_MOD, _FB.SIGORTA_DAHIL = False, None, False
+            V[ad] = (P_, pd.DataFrame(EKSTRA.get("SP", {})).reindex(index=P_[0], columns=P_[1].columns))
+            bilgi[ad] = dict(_FB.BANKA_BILGI)
+            print("panel", ad, flush=True)
+    finally:
+        MOTOR_ONBELLEK = None
+    bset = (set(json.loads((R / "bankalar.json").read_text(encoding="utf-8"))) - _FB.BANKA_HARIC)
+    fset = bset | _FB.SIGORTA
+    L = ["KUCUK GRUP / BANKA TURU / OLCUM DUZELTME (16 Ara 2026). Canli kural (rejimli), 5 hisse, faizsiz, spread dahil, 30 kosu ortancasi (en kotu).",
+         "B0 bugunku | F1 olcum+turler | V1 kucuk grupta ust %40 | V2 kucuk grupta sira sarti yok | S- sigorta da", ""]
+    for ad in V:
+        Sx = V[ad][0][2].astype(str)
+        al = Sx.apply(lambda c: c.str.startswith("AL") & ~c.str.contains("likit"))
+        fc = [c for c in Sx.columns if c in fset]
+        L.append(f"  {ad}: puanli olay {bilgi[ad].get('olay')}, sirket {bilgi[ad].get('banka')} | finans AL gunu 2015-26 / 2022-26: " +
+                 ", ".join(f"{c} {int(al[c].sum())}/{int(al.loc[al.index.year >= 2022, c].sum())}" for c in fc if al[c].sum() > 0))
+    L.append("")
+    sonuc = {}
+    for ad_d, b0, b1 in _DONEMLER:
+        L.append(f"== {ad_d}")
+        for ad, ((idx, C, S, PC, VR, TK, xu, m3), SP) in V.items():
+            m = (idx >= pd.Timestamp(b0)) & (idx <= pd.Timestamp(b1))
+            rng = np.random.default_rng(31)
+            vv, bi = [], []
+            for _ in range(30):
+                e, T, _x = sim(idx[m], C[m], S[m], PC[m], VR[m], TK[m], N=5, sira=rng.random(C[m].shape), spread=SP[m], **_CANLI2)
+                vv.append(e["deger"].iloc[-1] / e["deger"].iloc[0])
+                tb = T[T.t.isin(fset)] if len(T) else T
+                bi.append((len(tb), float(tb.getiri.mean()) if len(tb) else np.nan))
+            sonuc[(ad_d, ad)] = float(np.median(vv))
+            L.append(f"  {ad:5s} x{np.median(vv):7.2f} (en kotu x{np.min(vv):6.2f}) | finans islemi {np.median([a for a, _ in bi]):.0f}, ort %{np.nanmedian([b for _, b in bi]):+.1f}")
+    D4 = [d for d, *_ in _DONEMLER[:4]]
+    ust = lambda a, b: all(sonuc[(d, a)] >= sonuc[(d, b)] for d in D4) and sonuc[("2015-2026", a)] >= 1.10 * sonuc[("2015-2026", b)]
+    f1_ok = not (sum(sonuc[(d, "F1")] < sonuc[(d, "B0")] for d in D4) >= 3 and sonuc[("2015-2026", "F1")] < 0.90 * sonuc[("2015-2026", "B0")])
+    taban = "F1" if f1_ok else "B0"
+    L.append("")
+    L.append(f"F1 (olcum + turler): {'ALINIR' if f1_ok else 'ALINMAZ'} (toplam oran {sonuc[('2015-2026', 'F1')] / sonuc[('2015-2026', 'B0')]:.2f})")
+    sec = taban
+    if f1_ok:
+        gec = [v for v in ("V1", "V2") if ust(v, "F1")]
+        for v in ("V1", "V2"):
+            L.append(f"{v} vs F1: {'KABUL' if v in gec else 'RET'} (toplam oran {sonuc[('2015-2026', v)] / sonuc[('2015-2026', 'F1')]:.2f})")
+        if gec:
+            sec = max(gec, key=lambda v: sonuc[("2015-2026", v)])
+        s_ = "S-" + sec
+        sk = ust(s_, sec)
+        L.append(f"{s_} vs {sec}: {'KABUL' if sk else 'RET'} (toplam oran {sonuc[('2015-2026', s_)] / sonuc[('2015-2026', sec)]:.2f})")
+        if sk:
+            sec = s_
+    L.append(f"KARAR: yeni taban {sec}")
+    txt = "\n".join(L)
+    (R / "grup_sonuc.txt").write_text(txt, encoding="utf-8")
     print(txt)

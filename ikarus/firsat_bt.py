@@ -43,6 +43,14 @@ GYO_SET = set()
 GYO_TABAN = 0.6
 BANKA_TAB = None   # 16 Ara: {banka: {(yil, ay): kalemler}} (temel/bankalar.json) verilirse bankalar da puanlanir (scan._temel_v3 banka kolu)
 BANKA_HARIC = {"ISBTR"}   # canlida AYRI_SINIF
+# 16 Ara (Teoman: her banka turu kendi icinde, az sirketli grupta ust %20 gevsesin/kalksin; olcum duzeltmeleri)
+BANKA_GRUP = False        # True: gelir_reel (satis_reel yerine), turlere gore siralama, sermaye yedegi
+KUCUK_MOD = None          # None | "gevsek" (v3r + 0.2: ust %40 al, alt %40 sat) | "kaldir" (siralama sarti yok, yalniz kotu surpriz)
+KUCUK_N = 20
+SIGORTA_DAHIL = False
+SIGORTA = {"AGESA", "AKGRT", "ANHYT", "ANSGR", "RAYSG", "TURSG"}
+KALKINMA = {"TSKB", "KLNMA"}
+SERMAYE_YEDEK = {}        # t -> pay sayisi (bugunku piyasa degeri / son fiyat); 2OA yoksa
 DEGERLER.update({"kar_pk": ["kaz_pk", "pddd"], "kar_pk2": ["kaz_pk2", "pddd"], "yok": [], "pddd": ["pddd"], "favok+pk": ["fav_get", "kaz_pk", "pddd"]})
 
 
@@ -140,16 +148,18 @@ def _banka_v3(O, px):
     rows = []
     for _, e in O[O["tip"] == "banka"].iterrows():
         t = e["t"]
-        if t not in BANKA_TAB or t in BANKA_HARIC or px.get(t) is None:
+        sig_ = SIGORTA_DAHIL and t in SIGORTA
+        if (t not in BANKA_TAB and not sig_) or t in BANKA_HARIC or px.get(t) is None:
             continue
         df = px[t]
         j = df.index.searchsorted(e["yayin"], side="right")
         if j >= len(df) or j < 1:
             continue
-        mcap = float(df["close"].iloc[j - 1]) * (e["sermaye_son"] or np.nan)
+        sm_ = e["sermaye_son"] if e.get("sermaye_son") and e["sermaye_son"] == e["sermaye_son"] else (SERMAYE_YEDEK.get(t) if BANKA_GRUP else None)
+        mcap = float(df["close"].iloc[j - 1]) * (sm_ or np.nan)
         y, m = map(int, e["donem"].split("/"))
         try:
-            bo = T_.banka_olculer(BANKA_TAB[t], (y, m)) if (y, m) in BANKA_TAB[t] else {}
+            bo = T_.banka_olculer(BANKA_TAB[t], (y, m)) if t in BANKA_TAB and (y, m) in BANKA_TAB[t] else {}
         except Exception:
             bo = {}
         r = {k: e.get(k) for k in ("t", "donem", "sue_nk", "satis_reel", "roe_ivme", "F", "roe")}
@@ -158,13 +168,18 @@ def _banka_v3(O, px):
         r["kaz_get"] = e["nk_ttm"] / mcap if _ok(e.get("nk_ttm")) and mcap > 0 else np.nan
         for c in cols:
             r[c] = bo.get(c)
+        if BANKA_GRUP:
+            r["satis_reel"] = bo.get("gelir_reel")
+            r["tur"] = "sigorta" if sig_ else ("kalkinma" if t in KALKINMA else "mevduat")
+        else:
+            r["tur"] = "banka"
         rows.append(r)
     if not rows:
         return pd.DataFrame(columns=["t", "donem", "giris", "v3r", "kotu"])
     A = pd.DataFrame(rows)
     for c in ["sue_nk", "satis_reel", "roe_ivme", "F", "roe", "pddd", "kaz_get"] + cols:
         A[c] = pd.to_numeric(A[c], errors="coerce")
-    g = A.groupby("donem")
+    g = A.groupby(["donem", "tur"])
     n = g["t"].transform("count")
     r = {c: g[c].rank(pct=True) for c in ["sue_nk", "satis_reel", "roe_ivme", "F", "roe", "kaz_get"] + cols}
     r["pddd"] = 1 - g["pddd"].rank(pct=True)
@@ -177,8 +192,11 @@ def _banka_v3(O, px):
     bnk = Bk.mean(axis=1).where(Bk.notna().sum(axis=1) >= 2)
     hkd = (har + kal + deg) / 3
     A["v3"] = (hkd * 5 + bnk.fillna(hkd) * 4) / 9
-    A["v3r"] = A["v3"].groupby(A["donem"]).rank(pct=True).where(n >= 8)
+    A["v3r"] = A["v3"].groupby([A["donem"], A["tur"]]).rank(pct=True).where(n >= (2 if BANKA_GRUP else 8))
     A["kotu"] = (r["sue_nk"] <= 0.2) & (r["satis_reel"] <= 0.2)
+    if BANKA_GRUP and KUCUK_MOD:
+        kc = (n < KUCUK_N) & A["v3r"].notna()
+        A.loc[kc, "v3r"] = (A.loc[kc, "v3r"] + 0.2).clip(upper=1.0) if KUCUK_MOD == "gevsek" else 1.0
     BANKA_BILGI.clear(); BANKA_BILGI.update({"olay": len(A), "banka": A.t.nunique(), "donem_banka": float(n.mean()),
                                              "v3_olan": int(A.v3r.notna().sum()), "ilk": str(A.donem.min())})
     A["hareket"], A["kalite"], A["deger"], A["banka"] = har, kal, deg, bnk

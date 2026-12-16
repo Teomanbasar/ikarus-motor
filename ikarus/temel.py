@@ -635,7 +635,9 @@ def banka_olculer(tab, d):
             "risk_maliyeti": abs(kar) / kr if kar is not None and kr and kr > 0 else None,
             "komisyon_reel": (kom / kom1) / enf - 1 if kom and kom1 and kom1 > 0 and enf else None,
             "kredi_mevduat": kr / mv if kr and mv else None,
-            "ozk_aktif": oz / akt if oz and akt else None}
+            "ozk_aktif": oz / akt if oz and akt else None,
+            # 16 Ara: bankada 'satis' = toplam faaliyet geliri (net faiz geliri onceki yil kucukken buyume sisiyordu)
+            "gelir_reel": (fg / tt("3CE", o)) / enf - 1 if fg and fg > 0 and (tt("3CE", o) or 0) > 0 and enf else None}
 
 
 def parasal_kazanc_ttm(tab, d):
@@ -1110,6 +1112,9 @@ if __name__ == "__main__":
         from . import bedelsiz
         if bedelsiz.topla():
             bedelsiz.test()
+    elif sys.argv[1] == "grup":
+        from . import portfoy_bt as P
+        P.grup_test()
     elif sys.argv[1] == "banka_teshis":
         from . import portfoy_bt as P
         P.banka_teshis()
