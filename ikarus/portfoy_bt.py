@@ -4326,3 +4326,89 @@ def rejim_saglam_test():
     txt = "\n".join(L)
     (R / "rejim_saglam_sonuc.txt").write_text(txt, encoding="utf-8")
     print(txt)
+
+
+def _canli_rejim():
+    """16 Ara canli kural paneli: BIST100 200g ustundeyse c1 50, degilse 35 (scan.rejim_c1 ile ayni)."""
+    P35 = _panel_ayar()
+    P50 = _panel_ayar(c1_esik=50)
+    idx, C, S, PC, VR, TK, xu, m3 = P35
+    x = xu.reindex(idx).ffill()
+    yuk = (x > x.rolling(200).mean()).shift(1).fillna(False).values
+    S50 = P50[2].reindex(index=idx, columns=S.columns); TK50 = P50[5].reindex(index=idx, columns=S.columns)
+    S2 = S.copy(); T2 = TK.copy(); S2.loc[yuk] = S50.loc[yuk]; T2.loc[yuk] = TK50.loc[yuk]
+    return idx, C, S2, PC, VR, T2, xu, m3
+
+
+def dayaniklilik_test():
+    """16 Ara (Teoman: 'cok fazla kosu yapip bakalim, iyi denk gelmis olabilir mi'). Canli kural (rejimli), faizsiz, 5 hisse.
+    1) 2015-2026, 200 rastgele secim: dagilim, mevduat/BIST100'u gecen kosu orani.
+    2) Kayan baslangic: 2015-01..2024-10 her ceyrek basi, 2 yil tutma, 30 kosu ortancasi: mevduat/BIST100'u gecen pencere orani, en kotu.
+    3) Plasebo: her hissenin sinyal (S, TK) takvimi 60-600 gun arasi rastgele dairesel kaydirilir (siklik ayni, zamanlama bozuk);
+       30 plasebo x 8 kosu. Sistem plasebo dagiliminin neresinde? (yuzdelik)
+    4) En cok kazandiran 5 hisse (200 kosunun toplam katkisi) disarida: 30 kosu.
+    Bilgi testi; kural degismez."""
+    idx, C, S, PC, VR, TK, xu, m3 = _canli_rejim()
+    rr = faiz_serisi(idx)
+    dt_ = np.r_[0, np.diff(idx.values).astype("timedelta64[D]").astype(float) / 365.0]
+    mev = np.cumprod(1 + rr * 0.85 * dt_)
+    xv = xu.reindex(idx).ffill().values
+    m = (idx >= "2015-01-01")
+    ii = np.flatnonzero(m)
+    L = ["DAYANIKLILIK TESTI (16 Ara 2026). Canli kural (rejimli faz esigi), 5 hisse, faizsiz nakit, yeni likidite.", ""]
+    # 1
+    rng = np.random.default_rng(7)
+    vals, kat = [], {}
+    for k in range(200):
+        e, T, _ = sim(idx[m], C[m], S[m], PC[m], VR[m], TK[m], N=5, sira=rng.random(C[m].shape), **_CANLI2)
+        vals.append(e["deger"].iloc[-1] / e["deger"].iloc[0])
+        for t, g in T.groupby("t"):
+            kat[t] = kat.get(t, 0.0) + float(np.log1p(g.getiri / 100).sum())
+    v = np.array(vals)
+    mv = mev[ii[-1]] / mev[ii[0]]; bx = xv[ii[-1]] / xv[ii[0]]
+    L.append(f"1) 2015-2026, 200 kosu: ortanca x{np.median(v):.1f} | %5 x{np.percentile(v, 5):.1f} | %95 x{np.percentile(v, 95):.1f} | en kotu x{v.min():.1f} | en iyi x{v.max():.1f}")
+    L.append(f"   mevduat (stopajli) x{mv:.1f}, BIST100 x{bx:.1f} | mevduati gecen %{100 * (v > mv).mean():.0f}, BIST100'u gecen %{100 * (v > bx).mean():.0f}")
+    # 2
+    L.append("\n2) Kayan baslangic, 2 yil tutma (30 kosu ortancasi):")
+    bas = pd.date_range("2015-01-01", "2024-10-01", freq="QS")
+    pen = []
+    for b in bas:
+        mm = (idx >= b) & (idx < b + pd.DateOffset(years=2))
+        jj = np.flatnonzero(mm)
+        if len(jj) < 300:
+            continue
+        rng = np.random.default_rng(11)
+        vv = [sim(idx[mm], C[mm], S[mm], PC[mm], VR[mm], TK[mm], N=5, sira=rng.random(C[mm].shape), **_CANLI2)[0]["deger"].pipe(lambda d: d.iloc[-1] / d.iloc[0]) for _ in range(30)]
+        pen.append((b, float(np.median(vv)), mev[jj[-1]] / mev[jj[0]], xv[jj[-1]] / xv[jj[0]]))
+    P_ = pd.DataFrame(pen, columns=["bas", "sistem", "mevduat", "bist"])
+    L.append(f"   pencere {len(P_)} | mevduati gecen %{100 * (P_.sistem > P_.mevduat).mean():.0f} | BIST100'u gecen %{100 * (P_.sistem > P_.bist).mean():.0f} | "
+             f"zarar eden (x<1) %{100 * (P_.sistem < 1).mean():.0f} | ortanca x{P_.sistem.median():.2f}")
+    en = P_.sort_values("sistem").head(5)
+    L.append("   en kotu 5 pencere: " + ", ".join(f"{r.bas:%Y-%m} x{r.sistem:.2f} (mev x{r.mevduat:.2f}, BIST x{r.bist:.2f})" for r in en.itertuples()))
+    L.append("   tum pencereler: " + ", ".join(f"{r.bas:%y-%m} {r.sistem:.2f}" for r in P_.itertuples()))
+    # 3
+    L.append("\n3) Plasebo (sinyal takvimi rastgele kaydirilmis), 30 plasebo x 8 kosu ortancasi, 2015-2026:")
+    rng = np.random.default_rng(99)
+    plas = []
+    Sv, Tv = S.values, TK.values
+    for p in range(30):
+        S2 = Sv.copy(); T2 = Tv.copy()
+        for j in range(Sv.shape[1]):
+            k = int(rng.integers(60, 600))
+            S2[:, j] = np.roll(Sv[:, j], k); T2[:, j] = np.roll(Tv[:, j], k)
+        S2 = pd.DataFrame(S2, index=idx, columns=S.columns); T2 = pd.DataFrame(T2, index=idx, columns=S.columns)
+        r2 = np.random.default_rng(p)
+        vv = [sim(idx[m], C[m], S2[m], PC[m], VR[m], T2[m], N=5, sira=r2.random(C[m].shape), **_CANLI2)[0]["deger"].pipe(lambda d: d.iloc[-1] / d.iloc[0]) for _ in range(8)]
+        plas.append(float(np.median(vv)))
+    pl = np.array(plas)
+    L.append(f"   plasebo ortanca x{np.median(pl):.1f} | %95 x{np.percentile(pl, 95):.1f} | en iyi x{pl.max():.1f} | sistem (200 kosu ortancasi) x{np.median(v):.1f} "
+             f"-> plaseboların %{100 * (pl < np.median(v)).mean():.0f}'inden iyi")
+    # 4
+    top = sorted(kat, key=lambda t: -kat[t])[:5]
+    hset = set(top)
+    rng = np.random.default_rng(13)
+    vv = [sim(idx[m], C[m], S[m], PC[m], VR[m], TK[m], N=5, sira=rng.random(C[m].shape), haric=lambda i, t: t in hset, **_CANLI2)[0]["deger"].pipe(lambda d: d.iloc[-1] / d.iloc[0]) for _ in range(30)]
+    L.append(f"\n4) En cok kazandiran 5 hisse ({', '.join(top)}) disarida, 30 kosu: ortanca x{np.median(vv):.1f} (en kotu x{np.min(vv):.1f}) | mevduat x{mv:.1f}, BIST100 x{bx:.1f}")
+    txt = "\n".join(L)
+    (R / "dayaniklilik_sonuc.txt").write_text(txt, encoding="utf-8")
+    print(txt)
