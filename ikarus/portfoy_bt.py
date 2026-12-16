@@ -4538,3 +4538,71 @@ def baslangic_yili_test():
     txt = "\n".join(L)
     (R / "baslangic_yili_sonuc.txt").write_text(txt, encoding="utf-8")
     print(txt)
+
+
+def borc_test():
+    """16 Ara (Teoman: '2024'ten beri yuksek faizde zayif, duzeltilebilir'). VERIYE BAKMADAN sabit, TEK varyant:
+    Siki para doneminde (reel faiz = politika faizi - yillik TUFE > 0, TUFE 1 ay gecikmeli) Firsatlar listesinden
+    net borc / FAVOK > 3 olan (ya da FAVOK <= 0 iken net borclu) hisseler ALINMAZ. Eldekiler satilmaz.
+    Mantik: yuksek reel faiz borclu sirketin karini faize aktarir, borc cevirmeyi zorlastirir.
+    Bilgi: veride ayri siki bolumler (2015-17'den bu yana) ayrica raporlanir; tek bolume uydurma riski icin bakilir.
+    Canli kural (rejimli), 5 hisse, faizsiz, spread dahil, 30 kosu.
+    KABUL: 2015-17, 2018-20, 2021-24, 2025-26 HER BIRINDE CANLI'dan kotu degil (>=) VE 2015-2026'da en az %10 iyi."""
+    global SPREAD_KAYDET
+    from . import banka_zaman as BZ
+    from . import temel as _T
+    SPREAD_KAYDET = True
+    try:
+        idx, C, S, PC, VR, TK, xu, m3 = _canli_rejim()
+    finally:
+        SPREAD_KAYDET = False
+    SP = pd.DataFrame(EKSTRA.get("SP", {})).reindex(index=idx, columns=C.columns)
+    # reel faiz (uzun TUFE)
+    tf = BZ.tufe_uzun([])
+    ty = (tf / tf.shift(12) - 1) * 100
+    ty.index = ty.index + pd.offsets.MonthBegin(1) + pd.Timedelta(days=3)
+    fz = pd.Series({pd.Timestamp(d): v for d, v in FAIZ}).sort_index()
+    fzg = fz.reindex(fz.index.union(idx)).ffill().reindex(idx)
+    tyg = ty.reindex(ty.index.union(idx)).ffill().reindex(idx)
+    siki = ((fzg - tyg) > 0).fillna(False).values
+    # borcluluk: o gun bilinen son bilanco (yayin gunu, 200 gun icinde)
+    G = _T.gecmis_birlesik()
+    O = B.olaylar(G, D.m3())
+    O = O[O.tip == "sanayi"].copy()
+    nb = pd.to_numeric(O.netborc, errors="coerce"); fv = pd.to_numeric(O.favok_ttm, errors="coerce")
+    O["borclu"] = np.where(nb.isna(), np.nan, np.where(nb <= 0, 0.0, np.where((fv > 0) & (nb / fv <= 3), 0.0, 1.0)))
+    BR = pd.DataFrame(np.nan, index=idx, columns=C.columns)
+    for t, g in O.dropna(subset=["borclu"]).groupby("t"):
+        if t not in BR.columns:
+            continue
+        s_ = pd.Series(g.borclu.values, index=pd.DatetimeIndex(g.yayin)).sort_index()
+        s_ = s_[~s_.index.duplicated(keep="last")]
+        BR[t] = s_.reindex(s_.index.union(idx)).ffill(limit=None).reindex(idx).values
+    Sv = S.astype(str)
+    alim = Sv.apply(lambda c: c.str.startswith("AL") & ~c.str.contains("likit"))
+    engel = alim & (BR == 1.0) & pd.DataFrame(np.repeat(siki[:, None], C.shape[1], 1), index=idx, columns=C.columns)
+    S2 = S.where(~engel, "BEKLE borclu")
+    L = ["BORCLULUK x SIKI PARA (16 Ara 2026). Canli kural (rejimli), 5 hisse, faizsiz, spread dahil, 30 kosu ortancasi (en kotu).",
+         f"siki gun orani %{100 * siki.mean():.0f}; siki gunlerde AL'lerin borclu payi %{100 * engel.values.sum() / max(1, (alim.values & siki[:, None]).sum()):.0f}", ""]
+    # siki bolumler
+    sb = pd.Series(siki, index=idx); kos_ = (sb != sb.shift()).cumsum()
+    bol = [(g.index[0], g.index[-1]) for _, g in sb[sb].groupby(kos_[sb]) if len(g) >= 60]
+    L.append("siki bolumler (>= 60 gun): " + ", ".join(f"{a:%Y-%m}..{b:%Y-%m}" for a, b in bol))
+    donemler = list(_DONEMLER) + [("2024-01 -> bugun", "2024-01-01", "2026-12-31")] + [(f"siki {a:%Y-%m}..{b:%Y-%m}", a, b) for a, b in bol if a >= pd.Timestamp("2015-01-01")]
+    sonuc = {}
+    for ad_d, b0, b1 in donemler:
+        L.append(f"== {ad_d}")
+        m = (idx >= pd.Timestamp(b0)) & (idx <= pd.Timestamp(b1))
+        if m.sum() < 40:
+            L.append("  kisa"); continue
+        for ad, SS in (("CANLI", S), ("SIKIDA BORCLU ALMA", S2)):
+            rng = np.random.default_rng(31)
+            vv = [sim(idx[m], C[m], SS[m], PC[m], VR[m], TK[m], N=5, sira=rng.random(C[m].shape), spread=SP[m], **_CANLI2)[0]["deger"].pipe(lambda d: d.iloc[-1] / d.iloc[0]) for _ in range(30)]
+            sonuc[(ad_d, ad)] = float(np.median(vv))
+            L.append(f"  {ad:20s} x{np.median(vv):7.2f} (en kotu x{np.min(vv):6.2f})")
+    ok = all(sonuc[(d, "SIKIDA BORCLU ALMA")] >= sonuc[(d, "CANLI")] for d, *_ in _DONEMLER[:4]) and \
+        sonuc[("2015-2026", "SIKIDA BORCLU ALMA")] >= 1.10 * sonuc[("2015-2026", "CANLI")]
+    L += ["", f"KARAR: {'KABUL' if ok else 'RET'}"]
+    txt = "\n".join(L)
+    (R / "borc_sonuc.txt").write_text(txt, encoding="utf-8")
+    print(txt)
