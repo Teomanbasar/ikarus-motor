@@ -4773,6 +4773,7 @@ def banka_teshis():
     L = ["BANKA TESHIS (16 Ara 2026)", f"panelde banka: {bc}", f"puanda olmayan: {sorted(set(bset) - set(bc))}", ""]
     Sb = S[bc].astype(str)
     def kat(x):
+        x = str(x)
         for k in ("AL likit", "AL", "VERI YOK", "ZAYIF", "SERT", "ORTA", "PAHALI", "BEKLE KACTI", "BEKLE UCUZ", "BEKLE TEKNIK"):
             if x.startswith(k):
                 return k
