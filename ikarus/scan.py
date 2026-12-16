@@ -254,6 +254,24 @@ def _fiyat_ivme(stocks, px, xu):
                            "tavan10": int((g >= 0.095).sum()), "taban10": int((g <= -0.095).sum())}
 
 
+def _likidite_ekle(stocks, px):
+    """16 Ara (Teoman: sig hisse Firsatlar'dan cikmasin, 'sig' etiketiyle grubunun en altina insin). Testle ayni olcu
+    (portfoy_bt LIKIT_MOD='piyasa'): son 20 gun ortalama gunluk islem tutari; esik = 5 mn TL x (piyasa toplam 20g islem
+    tutarinin 250g medyani / son 250 gunun ortalamasi), en fazla 7.5 mn. Ayar notu: proje claude/likidite_notu_1216.md."""
+    try:
+        VV = pd.DataFrame({t: (df["close"] * df["volume"]).rolling(20).mean() for t, df in px.items() if len(df) > 20}).sort_index()
+        Mt = VV.sum(axis=1).rolling(250, min_periods=60).median()
+        esik = float(min(5e6 * Mt.iloc[-1] / Mt.iloc[-250:].mean(), 7.5e6))
+    except Exception as e:
+        print("[uyari] likidite", e); return None
+    for s in stocks:
+        v = VV[s["t"]].dropna() if s["t"] in VV.columns else None
+        if v is None or not len(v):
+            continue
+        s["likidite"] = {"ort20_tl": round(float(v.iloc[-1])), "esik_tl": round(esik), "likit": bool(v.iloc[-1] > esik)}
+    return esik
+
+
 TAKIP_F = D.DATA / "takip.json"
 TAKIP_GUN = 126   # 12 Kas testi: en fazla ~6 ay tut
 
@@ -518,6 +536,7 @@ def run(tickers: list[str] | None = None) -> dict:
                        "sektor": info.at[t, "sektor"] if t in info.index else "", **r})
 
     _fiyat_ivme(stocks, px, xu)
+    lik_esik = _likidite_ekle(stocks, px)
     _temel_ekle(stocks)
     _nad_ekle(stocks, px)
     _istirak_puani(stocks)
@@ -533,6 +552,7 @@ def run(tickers: list[str] | None = None) -> dict:
         "m3": float(m3e.iloc[-1]), "m3_ay": f"{m3.index[-1]:%Y-%m}",
         "makro": ref["D"]["macro"].replace(" + UCUZ", "") if ref else None,
         "faz_rejim": {"yukselis": yuk, "c1": c1, "xu100_ma200": round(ma200, 2) if ma200 else None},
+        "likidite_esik_tl": round(lik_esik) if lik_esik else None,
     }
 
     def lists(tf):
@@ -559,7 +579,8 @@ def run(tickers: list[str] | None = None) -> dict:
         fz = lambda s: s.get("faz") or {}
         guc = lambda s: int((fz(s).get("normal") or {}).get("alim", False)) + int((fz(s).get("ha") or {}).get("alim", False))
         ga = lambda s: int(bool((s.get("geri_alim") or {}).get("aktif")))
-        firsat.sort(key=lambda s: (-int(guc(s) > 0), -ga(s), -guc(s), -v3(s)["toplam"]))  # 22 Kas: AL icinde geri alim yapan once
+        sig = lambda s: int(not (s.get("likidite") or {}).get("likit", True))   # 16 Ara: sig hisse grubunun (AL / IZLE) en altina
+        firsat.sort(key=lambda s: (-int(guc(s) > 0), sig(s), -ga(s), -guc(s), -v3(s)["toplam"]))  # 22 Kas: AL icinde geri alim yapan once
         geri = sorted([s for s in S if (s.get("geri_alim") or {}).get("aktif")],
                       key=lambda s: (-int((s.get("geri_alim") or {}).get("yeni_dalga", False)), -(v3(s).get("toplam") or 0)))
         return {"sinyal": T(sinyal), "yeni": T(yeni), "ucuz": T(ucuz), "pahali": T(pahali), "stop": T(kiran),
