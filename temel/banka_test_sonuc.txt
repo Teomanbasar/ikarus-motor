@@ -1,0 +1,22 @@
+BANKALAR TESTE (16 Ara 2026). Canli kural (rejimli), 5 hisse, faizsiz, spread dahil, 30 kosu ortancasi (en kotu).
+banka puani: {'olay': 653, 'banka': 13, 'donem_banka': 11.906584992343031, 'v3_olan': 554, 'ilk': '2013/03'}
+banka AL gunu (en az bir banka AL): %14; banka basina AL gunu: AKBNK 29, GARAN 84, HALKB 57, ICBCT 14, ISCTR 78, KLNMA 2, SKBNK 10, TSKB 165, VAKBN 79, YKBNK 16
+
+== 2015-17
+  CANLI (banka yok)          x   2.24 (en kotu x  1.57)
+  BANKALI (uygulama gibi)    x   2.21 (en kotu x  1.77) | banka islemi 3, ort %+10.8
+== 2018-20
+  CANLI (banka yok)          x   2.74 (en kotu x  2.23)
+  BANKALI (uygulama gibi)    x   2.65 (en kotu x  1.76) | banka islemi 3, ort %+3.3
+== 2021-24
+  CANLI (banka yok)          x   9.01 (en kotu x  6.46)
+  BANKALI (uygulama gibi)    x   9.72 (en kotu x  7.04) | banka islemi 2, ort %+17.5
+== 2025-26
+  CANLI (banka yok)          x   1.32 (en kotu x  0.90)
+  BANKALI (uygulama gibi)    x   1.19 (en kotu x  0.92) | banka islemi 0, ort %+12.2
+== 2015-2026
+  CANLI (banka yok)          x  81.85 (en kotu x 34.55)
+  BANKALI (uygulama gibi)    x  75.57 (en kotu x 47.00) | banka islemi 9, ort %+6.8
+
+bankali hal 3/4 donemde kotu; toplam oran 0.92
+KARAR: bankalar KALIR; bankali hal yeni taban
