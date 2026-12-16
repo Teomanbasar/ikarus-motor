@@ -1,0 +1,57 @@
+KUCUK GRUP / BANKA TURU / OLCUM DUZELTME (16 Ara 2026). Canli kural (rejimli), 5 hisse, faizsiz, spread dahil, 30 kosu ortancasi (en kotu).
+B0 bugunku | F1 olcum+turler | V1 kucuk grupta ust %40 | V2 kucuk grupta sira sarti yok | S- sigorta da
+
+  B0: puanli olay 653, sirket 13 | finans AL gunu 2015-26 / 2022-26: AKBNK 29/0, GARAN 84/3, HALKB 57/0, ICBCT 14/14, ISCTR 78/25, KLNMA 2/0, SKBNK 10/10, TSKB 165/41, VAKBN 79/35, YKBNK 16/0
+  F1: puanli olay 653, sirket 13 | finans AL gunu 2015-26 / 2022-26: AKBNK 32/3, ALBRK 69/24, GARAN 44/3, HALKB 61/0, ICBCT 15/14, ISCTR 132/17, KLNMA 2/0, SKBNK 22/22, TSKB 53/0, VAKBN 85/35, YKBNK 50/0
+  V1: puanli olay 653, sirket 13 | finans AL gunu 2015-26 / 2022-26: AKBNK 92/3, ALBRK 81/24, GARAN 89/6, HALKB 93/32, ICBCT 28/27, ISCTR 190/17, KLNMA 2/0, QNBTR 7/0, SKBNK 95/95, TSKB 53/0, VAKBN 162/72, YKBNK 64/0
+  V2: puanli olay 653, sirket 13 | finans AL gunu 2015-26 / 2022-26: AKBNK 185/42, ALBRK 181/75, GARAN 166/64, HALKB 317/92, ICBCT 241/182, ISCTR 278/105, KLNMA 2/0, QNBTR 14/0, SKBNK 211/111, TSKB 221/93, VAKBN 233/85, YKBNK 228/35
+  S-F1: puanli olay 962, sirket 19 | finans AL gunu 2015-26 / 2022-26: AGESA 68/23, AKBNK 32/3, AKGRT 57/57, ALBRK 69/24, ANHYT 58/32, ANSGR 29/14, GARAN 44/3, HALKB 61/0, ICBCT 15/14, ISCTR 132/17, KLNMA 2/0, SKBNK 22/22, TSKB 53/0, TURSG 30/23, VAKBN 85/35, YKBNK 50/0
+  S-V1: puanli olay 962, sirket 19 | finans AL gunu 2015-26 / 2022-26: AGESA 83/38, AKBNK 92/3, AKGRT 65/59, ALBRK 81/24, ANHYT 133/54, ANSGR 73/24, GARAN 89/6, HALKB 93/32, ICBCT 28/27, ISCTR 190/17, KLNMA 2/0, QNBTR 7/0, RAYSG 4/4, SKBNK 95/95, TSKB 53/0, TURSG 45/38, VAKBN 162/72, YKBNK 64/0
+  S-V2: puanli olay 962, sirket 19 | finans AL gunu 2015-26 / 2022-26: AGESA 136/38, AKBNK 185/42, AKGRT 179/133, ALBRK 181/75, ANHYT 186/64, ANSGR 123/56, GARAN 166/64, HALKB 317/92, ICBCT 241/182, ISCTR 278/105, KLNMA 2/0, QNBTR 14/0, RAYSG 88/88, SKBNK 211/111, TSKB 221/93, TURSG 63/38, VAKBN 233/85, YKBNK 228/35
+
+== 2015-17
+  B0    x   2.21 (en kotu x  1.77) | finans islemi 3, ort %+10.8
+  F1    x   2.04 (en kotu x  1.73) | finans islemi 2, ort %+7.2
+  V1    x   1.96 (en kotu x  1.63) | finans islemi 4, ort %+9.8
+  V2    x   1.94 (en kotu x  1.60) | finans islemi 8, ort %+11.9
+  S-F1  x   2.19 (en kotu x  1.59) | finans islemi 2, ort %+6.9
+  S-V1  x   1.97 (en kotu x  1.38) | finans islemi 5, ort %+9.3
+  S-V2  x   1.74 (en kotu x  1.34) | finans islemi 8, ort %+6.7
+== 2018-20
+  B0    x   2.65 (en kotu x  1.76) | finans islemi 3, ort %+3.3
+  F1    x   2.52 (en kotu x  1.90) | finans islemi 4, ort %+3.2
+  V1    x   2.42 (en kotu x  1.85) | finans islemi 4, ort %+14.1
+  V2    x   2.32 (en kotu x  1.56) | finans islemi 9, ort %+14.4
+  S-F1  x   2.67 (en kotu x  2.09) | finans islemi 6, ort %+1.2
+  S-V1  x   2.38 (en kotu x  1.97) | finans islemi 6, ort %+6.3
+  S-V2  x   2.14 (en kotu x  1.72) | finans islemi 11, ort %+10.7
+== 2021-24
+  B0    x   9.72 (en kotu x  7.04) | finans islemi 2, ort %+17.5
+  F1    x  10.60 (en kotu x  7.82) | finans islemi 4, ort %+15.8
+  V1    x  10.45 (en kotu x  7.68) | finans islemi 5, ort %+24.2
+  V2    x  10.14 (en kotu x  6.61) | finans islemi 8, ort %+22.5
+  S-F1  x   9.57 (en kotu x  7.76) | finans islemi 5, ort %+18.3
+  S-V1  x   8.49 (en kotu x  6.68) | finans islemi 8, ort %+22.5
+  S-V2  x   9.26 (en kotu x  6.08) | finans islemi 10, ort %+21.3
+== 2025-26
+  B0    x   1.18 (en kotu x  0.92) | finans islemi 0, ort %+12.2
+  F1    x   1.17 (en kotu x  0.94) | finans islemi 0, ort %-11.6
+  V1    x   1.24 (en kotu x  0.94) | finans islemi 0, ort %+37.4
+  V2    x   1.23 (en kotu x  0.99) | finans islemi 1, ort %+10.9
+  S-F1  x   1.22 (en kotu x  0.77) | finans islemi 0, ort %+10.5
+  S-V1  x   1.23 (en kotu x  0.77) | finans islemi 1, ort %+25.9
+  S-V2  x   1.21 (en kotu x  0.86) | finans islemi 2, ort %+1.8
+== 2015-2026
+  B0    x  75.25 (en kotu x 46.83) | finans islemi 9, ort %+6.8
+  F1    x  71.54 (en kotu x 41.75) | finans islemi 13, ort %+7.6
+  V1    x  64.18 (en kotu x 32.12) | finans islemi 17, ort %+11.7
+  V2    x  64.27 (en kotu x 29.83) | finans islemi 29, ort %+13.3
+  S-F1  x  77.77 (en kotu x 29.67) | finans islemi 15, ort %+7.4
+  S-V1  x  55.30 (en kotu x 25.91) | finans islemi 23, ort %+11.7
+  S-V2  x  55.76 (en kotu x 24.84) | finans islemi 35, ort %+12.0
+
+F1 (olcum + turler): ALINIR (toplam oran 0.95)
+V1 vs F1: RET (toplam oran 0.90)
+V2 vs F1: RET (toplam oran 0.90)
+S-F1 vs F1: RET (toplam oran 1.09)
+KARAR: yeni taban F1
