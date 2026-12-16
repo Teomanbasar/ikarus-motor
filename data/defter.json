@@ -83,7 +83,7 @@
      "karar": "AL ✓",
      "getiri": -11.85,
      "fazla": -4.26,
-     "kutu_bugun": "BEKLE teknik"
+     "kutu_bugun": "BEKLE kacti"
     },
     "DZGYO": {
      "t": "DZGYO",
@@ -403,7 +403,7 @@
      "karar": "AL ✓",
      "getiri": -11.85,
      "fazla": -4.26,
-     "kutu_bugun": "BEKLE teknik",
+     "kutu_bugun": "BEKLE kacti",
      "stop_aktif": false,
      "stop": 14.05,
      "stop_aktiflesme": 19.84
@@ -801,7 +801,7 @@
      "karar": "AL ✓",
      "getiri": -11.85,
      "fazla": -4.26,
-     "kutu_bugun": "BEKLE teknik",
+     "kutu_bugun": "BEKLE kacti",
      "stop_aktif": false,
      "stop": 12.4,
      "stop_aktiflesme": 19.84
