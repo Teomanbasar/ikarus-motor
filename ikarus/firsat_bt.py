@@ -181,10 +181,13 @@ def _banka_v3(O, px):
     A["kotu"] = (r["sue_nk"] <= 0.2) & (r["satis_reel"] <= 0.2)
     BANKA_BILGI.clear(); BANKA_BILGI.update({"olay": len(A), "banka": A.t.nunique(), "donem_banka": float(n.mean()),
                                              "v3_olan": int(A.v3r.notna().sum()), "ilk": str(A.donem.min())})
+    A["hareket"], A["kalite"], A["deger"], A["banka"] = har, kal, deg, bnk
+    BANKA_HAM["A"] = A
     return A[["t", "donem", "giris", "v3r", "kotu"]]
 
 
 BANKA_BILGI = {}
+BANKA_HAM = {}
 
 
 def simule(t, idx, c, x, giris_m, cikis_f, maxb=126):

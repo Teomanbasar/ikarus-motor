@@ -4754,3 +4754,64 @@ def dagit_test():
     txt = "\n".join(L)
     (R / "dagit_sonuc.txt").write_text(txt, encoding="utf-8")
     print(txt)
+
+
+def banka_teshis():
+    """16 Ara (Teoman: '2022'den beri 4 yil banka almamasi normal degil; sart mi yanlis olcum mu, tara'). Bilgi; kural degismez.
+    1) Banka-gunlerinin durum dagilimi yil yil (canli kural, rejimli). 2) Donem basina puanlanan banka, eksik olculer.
+    3) Buyuk bankalarin ham olculeri 2021-2026. 4) v3r >= 0.8 olan banka-gunlerinde Percentile / 20g endekse gore."""
+    global BANKA
+    from . import firsat_bt as _FB
+    BANKA = True
+    try:
+        idx, C, S, PC, VR, TK, xu, m3 = _canli_rejim()
+    finally:
+        BANKA = False
+    A = _FB.BANKA_HAM.get("A")
+    bset = sorted(set(json.loads((R / "bankalar.json").read_text(encoding="utf-8"))) - _FB.BANKA_HARIC)
+    bc = [c for c in S.columns if c in bset]
+    L = ["BANKA TESHIS (16 Ara 2026)", f"panelde banka: {bc}", f"puanda olmayan: {sorted(set(bset) - set(bc))}", ""]
+    Sb = S[bc].astype(str)
+    def kat(x):
+        for k in ("AL likit", "AL", "VERI YOK", "ZAYIF", "SERT", "ORTA", "PAHALI", "BEKLE KACTI", "BEKLE UCUZ", "BEKLE TEKNIK"):
+            if x.startswith(k):
+                return k
+        return "diger" if x != "nan" else "fiyat yok"
+    K = Sb.apply(lambda c: c.map(kat))
+    L.append("1) banka-gunu durum dagilimi (%):")
+    for y in range(2015, 2027):
+        v = K[K.index.year == y].values.ravel()
+        if not len(v):
+            continue
+        vc = pd.Series(v).value_counts(normalize=True)
+        L.append(f"  {y}: " + ", ".join(f"{k} {100 * n:.0f}" for k, n in vc.items()))
+    L.append("  2022-2026 banka basina AL gunu: " + ", ".join(f"{c} {int((K.loc[K.index.year >= 2022, c] == 'AL').sum())}" for c in bc))
+    if A is not None:
+        L.append("\n2) donem basina: olay / v3 olan; eksik olcu sayisi (nim_deg, maliyet_gelir, risk_maliyeti, komisyon_reel, roe_ivme, sue_nk, satis_reel, F, pddd)")
+        cs = ["nim_deg", "maliyet_gelir", "risk_maliyeti", "komisyon_reel", "roe_ivme", "sue_nk", "satis_reel", "F", "pddd"]
+        for d, g in A.groupby("donem"):
+            if d < "2020/01":
+                continue
+            L.append(f"  {d}: {len(g)}/{int(g.v3r.notna().sum())} | eksik " + " ".join(f"{c}:{int(g[c].isna().sum())}" for c in cs)
+                     + " | ust: " + ", ".join(f"{r.t} {r.v3r:.2f}" for r in g.sort_values("v3r", ascending=False).head(3).itertuples() if r.v3r == r.v3r))
+        L.append("\n3) ham olculer (giris gunu): donem pddd kaz_get roe F sue_nk satis_reel roe_ivme nim_deg mal/gel risk kom | h k d b | v3r")
+        for t in ("AKBNK", "GARAN", "YKBNK", "ISCTR", "VAKBN", "HALKB"):
+            for r in A[(A.t == t) & (A.donem >= "2021/12")].sort_values("donem").itertuples():
+                f = lambda v, n=2: "  nan" if v != v or v is None else f"{v:.{n}f}"
+                L.append(f"  {t} {r.donem} {f(r.pddd)} {f(r.kaz_get, 3)} {f(r.roe)} {f(r.F, 0)} {f(r.sue_nk)} {f(r.satis_reel)} {f(r.roe_ivme)} "
+                         f"{f(r.nim_deg, 4)} {f(r.maliyet_gelir)} {f(r.risk_maliyeti, 3)} {f(r.komisyon_reel)} | {f(r.hareket)} {f(r.kalite)} {f(r.deger)} {f(r.banka)} | {f(r.v3r)}")
+    # 4
+    ust = pd.DataFrame(False, index=idx, columns=bc)
+    for t in bc:
+        ust[t] = ~K[t].isin(["VERI YOK", "ZAYIF", "ORTA", "fiyat yok"])
+    L.append("\n4) temel ust %20 banka-gunlerinde (yil): gun, Percentile ortanca, P>=80 %, 20g endekse gore ortanca, kacti %")
+    O20 = C[bc].pct_change(20).sub(xu.reindex(idx).ffill().pct_change(20), axis=0) * 100
+    for y in range(2015, 2027):
+        m = (idx.year == y)
+        u = ust[m].values; p = PC[bc][m].values; o = O20[m].values; k = K[m].values
+        if u.sum() == 0:
+            L.append(f"  {y}: 0"); continue
+        L.append(f"  {y}: {int(u.sum())} | P {np.nanmedian(p[u]):.0f} | P>=80 %{100 * np.nanmean(p[u] >= 80):.0f} | o20x {np.nanmedian(o[u]):+.1f} | kacti %{100 * np.mean(k[u] == 'BEKLE KACTI'):.0f} | teknik %{100 * np.mean(k[u] == 'BEKLE TEKNIK'):.0f}")
+    txt = "\n".join(L)
+    (R / "banka_teshis_sonuc.txt").write_text(txt, encoding="utf-8")
+    print(txt)
