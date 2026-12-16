@@ -4511,3 +4511,30 @@ def gercekci_test():
     txt = "\n".join(L)
     (R / "gercekci_sonuc.txt").write_text(txt, encoding="utf-8")
     print(txt)
+
+
+def baslangic_yili_test():
+    """16 Ara (Teoman: 'ortalama ve en kotu kosuda hangi yil baslasaydin simdi ne kadar'). Canli kural (rejimli), 5 hisse,
+    faizsiz, tahmini spread dahil. Her yilin ilk islem gunu -> bugun, 30 kosu: ortanca ve en kotu; mevduat ve BIST100."""
+    global SPREAD_KAYDET
+    SPREAD_KAYDET = True
+    try:
+        idx, C, S, PC, VR, TK, xu, m3 = _canli_rejim()
+    finally:
+        SPREAD_KAYDET = False
+    SP = pd.DataFrame(EKSTRA.get("SP", {})).reindex(index=idx, columns=C.columns)
+    rr = faiz_serisi(idx)
+    dt_ = np.r_[0, np.diff(idx.values).astype("timedelta64[D]").astype(float) / 365.0]
+    mev = np.cumprod(1 + rr * 0.85 * dt_)
+    xv = xu.reindex(idx).ffill().values
+    L = ["BASLANGIC YILI -> BUGUN (16 Ara 2026). Canli kural (rejimli), 5 hisse, faizsiz, spread dahil, 30 kosu.",
+         "yil | sistem ortanca | sistem en kotu | mevduat | BIST100"]
+    for y in range(2015, 2027):
+        m = idx >= f"{y}-01-01"
+        jj = np.flatnonzero(m)
+        rng = np.random.default_rng(21)
+        vv = [sim(idx[m], C[m], S[m], PC[m], VR[m], TK[m], N=5, sira=rng.random(C[m].shape), spread=SP[m], **_CANLI2)[0]["deger"].pipe(lambda d: d.iloc[-1] / d.iloc[0]) for _ in range(30)]
+        L.append(f"{y} | x{np.median(vv):7.2f} | x{np.min(vv):7.2f} | x{mev[jj[-1]] / mev[jj[0]]:5.2f} | x{xv[jj[-1]] / xv[jj[0]]:5.2f}")
+    txt = "\n".join(L)
+    (R / "baslangic_yili_sonuc.txt").write_text(txt, encoding="utf-8")
+    print(txt)
