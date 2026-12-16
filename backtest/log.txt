@@ -1,8 +1,3 @@
-M3 (EVDS): 2026-11, 2026-12 eklendi
-panel 0 A1CAP
-panel 100 BIZIM
-panel 200 ENDAE
-panel 300 ISGYO
 panel 400 MOPAS
 panel 500 SEYKM
 panel 600 YYLGD
@@ -14,17 +9,52 @@ panel 300 ISGYO
 panel 400 MOPAS
 panel 500 SEYKM
 panel 600 YYLGD
-BASLANGIC YILI -> BUGUN (16 Ara 2026). Canli kural (rejimli), 5 hisse, faizsiz, spread dahil, 30 kosu.
-yil | sistem ortanca | sistem en kotu | mevduat | BIST100
-2015 | x  80.15 | x  45.52 | x 8.61 | x12.71
-2016 | x  63.66 | x  26.11 | x 8.04 | x15.40
-2017 | x  54.28 | x  29.06 | x 7.48 | x13.97
-2018 | x  29.74 | x  16.16 | x 6.79 | x 9.24
-2019 | x  39.61 | x  25.07 | x 5.84 | x12.22
-2020 | x  21.71 | x  14.19 | x 4.91 | x 9.37
-2021 | x  13.09 | x   7.58 | x 4.49 | x 7.26
-2022 | x   7.60 | x   4.40 | x 3.87 | x 5.64
-2023 | x   3.09 | x   1.65 | x 3.47 | x 1.92
-2024 | x   2.22 | x   1.57 | x 2.95 | x 1.42
-2025 | x   1.16 | x   0.86 | x 1.95 | x 1.09
-2026 | x   1.02 | x   0.82 | x 1.35 | x 0.94
+M3 (EVDS): 2026-11, 2026-12 eklendi
+BORCLULUK x SIKI PARA (16 Ara 2026). Canli kural (rejimli), 5 hisse, faizsiz, spread dahil, 30 kosu ortancasi (en kotu).
+siki gun orani %56; siki gunlerde AL'lerin borclu payi %10
+
+siki bolumler (>= 60 gun): 2015-07..2015-12, 2016-03..2016-08, 2016-09..2017-01, 2017-04..2017-12, 2018-01..2018-09, 2018-12..2020-01, 2020-11..2021-09, 2024-10..2026-12
+== 2015-17
+  CANLI                x   2.24 (en kotu x  1.57)
+  SIKIDA BORCLU ALMA   x   2.11 (en kotu x  1.58)
+== 2018-20
+  CANLI                x   2.74 (en kotu x  2.23)
+  SIKIDA BORCLU ALMA   x   3.19 (en kotu x  2.37)
+== 2021-24
+  CANLI                x   9.01 (en kotu x  6.46)
+  SIKIDA BORCLU ALMA   x   9.01 (en kotu x  6.46)
+== 2025-26
+  CANLI                x   1.32 (en kotu x  0.90)
+  SIKIDA BORCLU ALMA   x   1.28 (en kotu x  0.94)
+== 2015-2026
+  CANLI                x  81.86 (en kotu x 34.59)
+  SIKIDA BORCLU ALMA   x  63.84 (en kotu x 34.60)
+== 2024-01 -> bugun
+  CANLI                x   2.22 (en kotu x  1.62)
+  SIKIDA BORCLU ALMA   x   2.32 (en kotu x  1.55)
+== siki 2015-07..2015-12
+  CANLI                x   1.04 (en kotu x  0.95)
+  SIKIDA BORCLU ALMA   x   1.00 (en kotu x  0.92)
+== siki 2016-03..2016-08
+  CANLI                x   0.96 (en kotu x  0.88)
+  SIKIDA BORCLU ALMA   x   1.06 (en kotu x  0.89)
+== siki 2016-09..2017-01
+  CANLI                x   1.09 (en kotu x  1.04)
+  SIKIDA BORCLU ALMA   x   1.13 (en kotu x  1.06)
+== siki 2017-04..2017-12
+  CANLI                x   1.21 (en kotu x  1.21)
+  SIKIDA BORCLU ALMA   x   1.15 (en kotu x  1.15)
+== siki 2018-01..2018-09
+  CANLI                x   0.76 (en kotu x  0.72)
+  SIKIDA BORCLU ALMA   x   0.86 (en kotu x  0.85)
+== siki 2018-12..2020-01
+  CANLI                x   2.11 (en kotu x  1.82)
+  SIKIDA BORCLU ALMA   x   2.01 (en kotu x  1.73)
+== siki 2020-11..2021-09
+  CANLI                x   0.98 (en kotu x  0.98)
+  SIKIDA BORCLU ALMA   x   0.98 (en kotu x  0.98)
+== siki 2024-10..2026-12
+  CANLI                x   1.42 (en kotu x  0.91)
+  SIKIDA BORCLU ALMA   x   1.50 (en kotu x  1.02)
+
+KARAR: RET

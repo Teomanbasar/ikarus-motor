@@ -1,0 +1,48 @@
+BORCLULUK x SIKI PARA (16 Ara 2026). Canli kural (rejimli), 5 hisse, faizsiz, spread dahil, 30 kosu ortancasi (en kotu).
+siki gun orani %56; siki gunlerde AL'lerin borclu payi %10
+
+siki bolumler (>= 60 gun): 2015-07..2015-12, 2016-03..2016-08, 2016-09..2017-01, 2017-04..2017-12, 2018-01..2018-09, 2018-12..2020-01, 2020-11..2021-09, 2024-10..2026-12
+== 2015-17
+  CANLI                x   2.24 (en kotu x  1.57)
+  SIKIDA BORCLU ALMA   x   2.11 (en kotu x  1.58)
+== 2018-20
+  CANLI                x   2.74 (en kotu x  2.23)
+  SIKIDA BORCLU ALMA   x   3.19 (en kotu x  2.37)
+== 2021-24
+  CANLI                x   9.01 (en kotu x  6.46)
+  SIKIDA BORCLU ALMA   x   9.01 (en kotu x  6.46)
+== 2025-26
+  CANLI                x   1.32 (en kotu x  0.90)
+  SIKIDA BORCLU ALMA   x   1.28 (en kotu x  0.94)
+== 2015-2026
+  CANLI                x  81.86 (en kotu x 34.59)
+  SIKIDA BORCLU ALMA   x  63.84 (en kotu x 34.60)
+== 2024-01 -> bugun
+  CANLI                x   2.22 (en kotu x  1.62)
+  SIKIDA BORCLU ALMA   x   2.32 (en kotu x  1.55)
+== siki 2015-07..2015-12
+  CANLI                x   1.04 (en kotu x  0.95)
+  SIKIDA BORCLU ALMA   x   1.00 (en kotu x  0.92)
+== siki 2016-03..2016-08
+  CANLI                x   0.96 (en kotu x  0.88)
+  SIKIDA BORCLU ALMA   x   1.06 (en kotu x  0.89)
+== siki 2016-09..2017-01
+  CANLI                x   1.09 (en kotu x  1.04)
+  SIKIDA BORCLU ALMA   x   1.13 (en kotu x  1.06)
+== siki 2017-04..2017-12
+  CANLI                x   1.21 (en kotu x  1.21)
+  SIKIDA BORCLU ALMA   x   1.15 (en kotu x  1.15)
+== siki 2018-01..2018-09
+  CANLI                x   0.76 (en kotu x  0.72)
+  SIKIDA BORCLU ALMA   x   0.86 (en kotu x  0.85)
+== siki 2018-12..2020-01
+  CANLI                x   2.11 (en kotu x  1.82)
+  SIKIDA BORCLU ALMA   x   2.01 (en kotu x  1.73)
+== siki 2020-11..2021-09
+  CANLI                x   0.98 (en kotu x  0.98)
+  SIKIDA BORCLU ALMA   x   0.98 (en kotu x  0.98)
+== siki 2024-10..2026-12
+  CANLI                x   1.42 (en kotu x  0.91)
+  SIKIDA BORCLU ALMA   x   1.50 (en kotu x  1.02)
+
+KARAR: RET
