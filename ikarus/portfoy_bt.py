@@ -158,8 +158,9 @@ def panel(ham: dict | None = None):
 
 def sim(idx, C, S, PC, VR, TK, N=10, faizli=True, sadece_cift=False, iz=None, karal=80, iz_vol=None, agirlik=None, sert=False, sira=None, al_set=None,
         ek_stop=None, alim_kontrol=False, p5_oncelik=False, haric=None, geri_gir=None, slot_tut=False, bekle_max=120,
-        iz_geri=False, boyut=None, grup=None, grup_max=None, taban_kilit=False, max_gun=None, doldur_son=False, nakit_endeks=None, trend_muaf=False):
-    """geri_gir(i, j, p, cikis_fiyat, cikis_gun, gun) -> True: ek_stop ile satilan hisse 'duzeltince' yeniden alinir (oncelikli).
+        iz_geri=False, boyut=None, grup=None, grup_max=None, taban_kilit=False, max_gun=None, doldur_son=False, nakit_endeks=None, trend_muaf=False, yer_ac=False):
+    """yer_ac=True (16 Ara): gercek AL var ama yer yoksa en az kazandiran trend pozisyonu satilip yer acilir.
+    geri_gir(i, j, p, cikis_fiyat, cikis_gun, gun) -> True: ek_stop ile satilan hisse 'duzeltince' yeniden alinir (oncelikli).
     slot_tut=True: stoplanan hissenin yeri en fazla bekle_max gun nakitte bekler (yerine baska hisse alinmaz)."""
     """iz=(aktif, geri): fiyat girisin aktif kadar ustune ciktiktan sonra, girişten beri gorulen en yuksek
     kapanisin 'geri' kadar altina inerse sat (takip eden stop). karal: kar al Percentile esigi."""
@@ -291,11 +292,19 @@ def sim(idx, C, S, PC, VR, TK, N=10, faizli=True, sadece_cift=False, iz=None, ka
                     if sira is not None:
                         k_ = sira[i, j]
                         on = (0 if PCv[i, j] <= 5 else 1) if p5_oncelik else 0
-                        if doldur_son:   # 12 Ara: "AL doldur" yalniz gercek AL'ler yetmezse
-                            on = 1 if s_ == "AL doldur" else 0
+                        if doldur_son:   # 12 Ara: "AL doldur" yalniz gercek AL'ler yetmezse; 16 Ara duzeltme: "AL trend" de ikinci oncelik
+                            on = 1 if s_ in ("AL doldur", "AL trend") else 0
                         ad.append((on, -(k_ if not np.isnan(k_) else -1e18), t))
                     else:
                         ad.append((-TKv[i, j], -VRv[i, j], t))
+            if yer_ac and trend_muaf:
+                gercek = sum(1 for o_, *_ in ad if o_ == 0)
+                eksik_ = gercek - max(bos, 0)
+                if eksik_ > 0:
+                    satilacak = {x for x, _ in bek_sat}
+                    tr_ = sorted((Cv[i, col[t]] / poz[t][1], t) for t in poz if t in TRENDLER and t not in satilacak and not np.isnan(Cv[i, col[t]]))
+                    for _, t in tr_[:eksik_]:
+                        bek_sat.append((t, "yer ac")); bos += 1
             if grup is not None and grup_max:
                 say = {}
                 for t in list(poz) + list(bekleyen) + geri:
@@ -4207,4 +4216,74 @@ def likidite_test():
             L.append(f"  {ad:28s} x{np.median(vals):7.2f} (en kotu x{np.min(vals):6.2f}) | dusus %{100 * np.median(dd):.0f} | nakit %{100 * np.median(nak):.0f} | islem {int(np.median(nis))} | gunluk AL {alg:.2f}")
     txt = "\n".join(L)
     (R / "likidite_sonuc.txt").write_text(txt, encoding="utf-8")
+    print(txt)
+
+
+
+def yeniden_test():
+    """16 Ara. Yeni likidite olcumu (LIKIT_MOD='piyasa') ile eski yillari karari belirlemis fikirlerin yeniden testi.
+    Bu fikirler daha once GORULDU; kabul sarti gevsetilmez. KABUL: 2015-17, 2018-20, 2021-24, 2025-26 HER BIRINDE CANLI'dan iyi
+    VE 2015-2026'da en az %10 iyi. Kabul eden once kagit portfoyde ikinci kural olarak izlenir (canliya Teoman onayi).
+      V1 faz c1 = 50 (canli 35)                 V2 rejim: BIST100 200g ustundeyse c1 = 50, altindaysa 35
+      (V3 bos yer doldurma cikarildi: ucuzluk sarti 12 Ara'da kalkinca bu adaylar zaten AL oluyor.)
+      V4 trend + yer acma: 52h zirvenin %95'i, iyi bilanco, likit, AL degil; gercek AL oncelikli (12 Ara kodundaki oncelik hatasi
+         duzeltildi); gercek AL gelip yer yoksa en az kazandiran trend pozisyonu satilir. Trendde kar al yok.
+    Saglama (karar degil): S1 takip stop tepeden %15 (eski) / S2 ucuzluk sarti P<=20 (eski kutu)."""
+    global TRENDLER
+    from . import karar_bt as KB
+    P35 = _panel_ayar()
+    P50 = _panel_ayar(c1_esik=50)
+    KB.UCUZ = 20
+    try:
+        P20 = _panel_ayar()
+    finally:
+        KB.UCUZ = 80
+    idx, C, S, PC, VR, TK, xu, m3 = P35
+    x = xu.reindex(idx).ffill()
+    yuk = (x > x.rolling(200).mean()).shift(1).fillna(False).values
+    S50 = P50[2].reindex(index=idx, columns=S.columns); TK50 = P50[5].reindex(index=idx, columns=S.columns)
+    S_r = S.copy(); TK_r = TK.copy()
+    S_r.loc[yuk] = S50.loc[yuk]; TK_r.loc[yuk] = TK50.loc[yuk]
+    LK = pd.DataFrame(EKSTRA.get("LK", {})).reindex(index=idx, columns=C.columns).fillna(0) > 0
+    Sv = S.astype(str)
+    S_d = S.where(~((Sv == "BEKLE UCUZ DEGIL") & (TK >= 1) & LK & (VR >= 0.8) & (PC <= 40)), "AL doldur")
+    zirve = C.ffill().rolling(252, min_periods=200).max()
+    aday = (C >= 0.95 * zirve) & C.notna() & LK & (VR >= 0.8) & Sv.isin(["BEKLE TEKNIK", "BEKLE KACTI", "PAHALI (kar al)"])
+    S_t = S.where(~aday, "AL trend")
+    ALS = {"AL cift tik", "AL tek tik", "AL doldur", "AL trend"}
+    V = {"CANLI": (P35, S, TK, {}),
+         "V1 faz c1 50": (P50, None, None, {}),
+         "V2 rejim (yukseliste c1 50)": (P35, S_r, TK_r, {}),
+         "V4 trend + yer acma": (P35, S_t, TK, dict(al_set=ALS, doldur_son=True, trend_muaf=True, yer_ac=True)),
+         "S1 saglama: takip stop %15": (P35, S, TK, dict(iz=(0.20, 0.15))),
+         "S2 saglama: ucuzluk P<=20": (P20, None, None, {})}
+    L = ["YENIDEN TEST (16 Ara 2026), yeni likidite olcumu. 5 hisse, 15 kosu ortancasi (en kotu), faizsiz.",
+         f"yukselis gunu orani %{100 * yuk.mean():.0f}; gunluk trend adayi {aday.sum(axis=1).mean():.1f}; doldur adayi {(S_d.astype(str) == 'AL doldur').sum(axis=1).mean():.1f}", ""]
+    sonuc = {}
+    for ad_d, b0, b1 in _DONEMLER:
+        L.append(f"== {ad_d}")
+        for ad, (Pn, SS, TT, kw) in V.items():
+            ix_, C_, S_, PC_, VR_, TK_, _, _ = Pn
+            if SS is not None:
+                S_, TK_ = SS, TT
+            m = (ix_ >= b0) & (ix_ <= b1)
+            rng = np.random.default_rng(111)
+            vals, nak, dd, tr = [], [], [], []
+            for _ in range(15):
+                TRENDLER = set()
+                e, T, _x = sim(ix_[m], C_[m], S_[m], PC_[m], VR_[m], TK_[m], N=5, sira=rng.random(C_[m].shape), **{**_CANLI2, **kw})
+                d_ = e["deger"]
+                vals.append(d_.iloc[-1] / d_.iloc[0]); nak.append(float((e["nakit"] / d_).mean())); dd.append(float((d_ / d_.cummax() - 1).min()))
+                t_ = T[T["neden"].str.contains("trend|yer ac", na=False)] if len(T) else T
+                tr.append((len(t_), float(t_["getiri"].mean()) if len(t_) else float("nan")))
+            sonuc[(ad_d, ad)] = float(np.median(vals))
+            ek = f" | trend islem {int(np.median([a for a, _ in tr]))}, ort %{np.nanmedian([b for _, b in tr]):.1f}" if "trend" in ad else ""
+            L.append(f"  {ad:30s} x{np.median(vals):7.2f} (en kotu x{np.min(vals):6.2f}) | dusus %{100 * np.median(dd):.0f} | nakit %{100 * np.median(nak):.0f}{ek}")
+    TRENDLER = set()
+    L.append("")
+    for ad in list(V)[1:]:
+        ok = all(sonuc[(d, ad)] > sonuc[(d, "CANLI")] for d, *_ in _DONEMLER[:4]) and sonuc[("2015-2026", ad)] >= 1.10 * sonuc[("2015-2026", "CANLI")]
+        L.append(f"KARAR {ad}: {'KABUL' if ok else 'RET'}" + (" (saglama: RET = canli karar dogru)" if ad.startswith("S") else ""))
+    txt = "\n".join(L)
+    (R / "yeniden_sonuc.txt").write_text(txt, encoding="utf-8")
     print(txt)
