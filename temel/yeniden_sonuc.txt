@@ -1,0 +1,44 @@
+YENIDEN TEST (16 Ara 2026), yeni likidite olcumu. 5 hisse, 15 kosu ortancasi (en kotu), faizsiz.
+yukselis gunu orani %67; gunluk trend adayi 14.8; doldur adayi 0.0
+
+== 2015-17
+  CANLI                          x   2.36 (en kotu x  1.76) | dusus %-20 | nakit %29
+  V1 faz c1 50                   x   2.27 (en kotu x  1.94) | dusus %-24 | nakit %21
+  V2 rejim (yukseliste c1 50)    x   2.52 (en kotu x  1.96) | dusus %-20 | nakit %24
+  V4 trend + yer acma            x   2.22 (en kotu x  1.70) | dusus %-21 | nakit %12 | trend islem 17, ort %7.2
+  S1 saglama: takip stop %15     x   2.14 (en kotu x  1.76) | dusus %-22 | nakit %29
+  S2 saglama: ucuzluk P<=20      x   2.14 (en kotu x  1.89) | dusus %-19 | nakit %33
+== 2018-20
+  CANLI                          x   2.47 (en kotu x  2.14) | dusus %-29 | nakit %24
+  V1 faz c1 50                   x   2.88 (en kotu x  2.03) | dusus %-37 | nakit %19
+  V2 rejim (yukseliste c1 50)    x   3.03 (en kotu x  2.63) | dusus %-37 | nakit %19
+  V4 trend + yer acma            x   2.89 (en kotu x  2.13) | dusus %-34 | nakit %9 | trend islem 19, ort %12.0
+  S1 saglama: takip stop %15     x   2.54 (en kotu x  2.21) | dusus %-27 | nakit %25
+  S2 saglama: ucuzluk P<=20      x   2.05 (en kotu x  1.77) | dusus %-29 | nakit %27
+== 2021-24
+  CANLI                          x  11.21 (en kotu x  9.20) | dusus %-20 | nakit %35
+  V1 faz c1 50                   x  11.88 (en kotu x  9.10) | dusus %-21 | nakit %27
+  V2 rejim (yukseliste c1 50)    x  11.94 (en kotu x  9.25) | dusus %-21 | nakit %27
+  V4 trend + yer acma            x  10.92 (en kotu x  5.67) | dusus %-33 | nakit %8 | trend islem 31, ort %14.1
+  S1 saglama: takip stop %15     x  10.24 (en kotu x  9.03) | dusus %-16 | nakit %37
+  S2 saglama: ucuzluk P<=20      x  11.49 (en kotu x  8.55) | dusus %-20 | nakit %36
+== 2025-26
+  CANLI                          x   1.09 (en kotu x  0.79) | dusus %-28 | nakit %12
+  V1 faz c1 50                   x   1.24 (en kotu x  0.83) | dusus %-30 | nakit %13
+  V2 rejim (yukseliste c1 50)    x   1.20 (en kotu x  0.83) | dusus %-26 | nakit %12
+  V4 trend + yer acma            x   1.09 (en kotu x  0.79) | dusus %-28 | nakit %12 | trend islem 2, ort %-2.9
+  S1 saglama: takip stop %15     x   1.10 (en kotu x  0.82) | dusus %-27 | nakit %13
+  S2 saglama: ucuzluk P<=20      x   1.10 (en kotu x  0.85) | dusus %-30 | nakit %11
+== 2015-2026
+  CANLI                          x  67.63 (en kotu x 53.81) | dusus %-31 | nakit %26
+  V1 faz c1 50                   x  98.42 (en kotu x 56.93) | dusus %-32 | nakit %20
+  V2 rejim (yukseliste c1 50)    x 119.75 (en kotu x 72.98) | dusus %-32 | nakit %21
+  V4 trend + yer acma            x  90.41 (en kotu x 44.09) | dusus %-36 | nakit %10 | trend islem 70, ort %13.5
+  S1 saglama: takip stop %15     x  82.75 (en kotu x 56.74) | dusus %-25 | nakit %27
+  S2 saglama: ucuzluk P<=20      x  72.47 (en kotu x 43.20) | dusus %-30 | nakit %29
+
+KARAR V1 faz c1 50: RET
+KARAR V2 rejim (yukseliste c1 50): KABUL
+KARAR V4 trend + yer acma: RET
+KARAR S1 saglama: takip stop %15: RET (saglama: RET = canli karar dogru)
+KARAR S2 saglama: ucuzluk P<=20: RET (saglama: RET = canli karar dogru)

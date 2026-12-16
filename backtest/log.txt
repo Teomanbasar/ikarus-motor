@@ -14,35 +14,47 @@ panel 300 ISGYO
 panel 400 MOPAS
 panel 500 SEYKM
 panel 600 YYLGD
-M3 (EVDS): 2026-11, 2026-12 eklendi
-panel 0 A1CAP
-panel 100 BIZIM
-panel 200 ENDAE
-panel 300 ISGYO
-panel 400 MOPAS
-panel 500 SEYKM
-panel 600 YYLGD
-LIKIDITE OLCUM DUZELTMESI (15 Ara 2026). Canli kural, faizsiz, 5 hisse, 15 kosu ortancasi (en kotu).
-goreli esik yuzdeligi p = 0.075; yillara gore esik (mn TL, ortanca): 2013 0.01, 2014 0.01, 2015 0.00, 2016 0.00, 2017 0.01, 2018 0.02, 2019 0.03, 2020 0.48, 2021 0.67, 2022 0.88, 2023 4.13, 2024 7.83, 2025 5.67, 2026 6.33
-piyasa hacmi olcekli esik (mn TL, ortanca): 2013 0.04, 2014 0.04, 2015 0.04, 2016 0.07, 2017 0.08, 2018 0.15, 2019 0.16, 2020 0.26, 2021 0.69, 2022 0.86, 2023 2.15, 2024 3.20, 2025 3.11, 2026 4.93
+YENIDEN TEST (16 Ara 2026), yeni likidite olcumu. 5 hisse, 15 kosu ortancasi (en kotu), faizsiz.
+yukselis gunu orani %67; gunluk trend adayi 14.8; doldur adayi 0.0
 
 == 2015-17
-  ESKI (M3 olcekli 5 mn TL)    x   1.36 (en kotu x  1.35) | dusus %-33 | nakit %48 | islem 35 | gunluk AL 0.69
-  goreli yuzdelik (gevsek)     x   2.94 (en kotu x  2.62) | dusus %-20 | nakit %28 | islem 50 | gunluk AL 3.18
-  piyasa hacmi olcekli         x   2.36 (en kotu x  1.76) | dusus %-20 | nakit %29 | islem 45 | gunluk AL 2.63
+  CANLI                          x   2.36 (en kotu x  1.76) | dusus %-20 | nakit %29
+  V1 faz c1 50                   x   2.27 (en kotu x  1.94) | dusus %-24 | nakit %21
+  V2 rejim (yukseliste c1 50)    x   2.52 (en kotu x  1.96) | dusus %-20 | nakit %24
+  V4 trend + yer acma            x   2.22 (en kotu x  1.70) | dusus %-21 | nakit %12 | trend islem 17, ort %7.2
+  S1 saglama: takip stop %15     x   2.14 (en kotu x  1.76) | dusus %-22 | nakit %29
+  S2 saglama: ucuzluk P<=20      x   2.14 (en kotu x  1.89) | dusus %-19 | nakit %33
 == 2018-20
-  ESKI (M3 olcekli 5 mn TL)    x   1.95 (en kotu x  1.79) | dusus %-32 | nakit %31 | islem 37 | gunluk AL 0.99
-  goreli yuzdelik (gevsek)     x   2.57 (en kotu x  1.88) | dusus %-31 | nakit %24 | islem 45 | gunluk AL 1.69
-  piyasa hacmi olcekli         x   2.47 (en kotu x  2.14) | dusus %-29 | nakit %24 | islem 45 | gunluk AL 1.59
+  CANLI                          x   2.47 (en kotu x  2.14) | dusus %-29 | nakit %24
+  V1 faz c1 50                   x   2.88 (en kotu x  2.03) | dusus %-37 | nakit %19
+  V2 rejim (yukseliste c1 50)    x   3.03 (en kotu x  2.63) | dusus %-37 | nakit %19
+  V4 trend + yer acma            x   2.89 (en kotu x  2.13) | dusus %-34 | nakit %9 | trend islem 19, ort %12.0
+  S1 saglama: takip stop %15     x   2.54 (en kotu x  2.21) | dusus %-27 | nakit %25
+  S2 saglama: ucuzluk P<=20      x   2.05 (en kotu x  1.77) | dusus %-29 | nakit %27
 == 2021-24
-  ESKI (M3 olcekli 5 mn TL)    x  10.81 (en kotu x  8.88) | dusus %-22 | nakit %35 | islem 48 | gunluk AL 2.52
-  goreli yuzdelik (gevsek)     x  12.62 (en kotu x  9.00) | dusus %-20 | nakit %35 | islem 49 | gunluk AL 2.60
-  piyasa hacmi olcekli         x  11.21 (en kotu x  9.20) | dusus %-20 | nakit %35 | islem 50 | gunluk AL 2.65
+  CANLI                          x  11.21 (en kotu x  9.20) | dusus %-20 | nakit %35
+  V1 faz c1 50                   x  11.88 (en kotu x  9.10) | dusus %-21 | nakit %27
+  V2 rejim (yukseliste c1 50)    x  11.94 (en kotu x  9.25) | dusus %-21 | nakit %27
+  V4 trend + yer acma            x  10.92 (en kotu x  5.67) | dusus %-33 | nakit %8 | trend islem 31, ort %14.1
+  S1 saglama: takip stop %15     x  10.24 (en kotu x  9.03) | dusus %-16 | nakit %37
+  S2 saglama: ucuzluk P<=20      x  11.49 (en kotu x  8.55) | dusus %-20 | nakit %36
 == 2025-26
-  ESKI (M3 olcekli 5 mn TL)    x   1.15 (en kotu x  0.90) | dusus %-29 | nakit %11 | islem 26 | gunluk AL 8.91
-  goreli yuzdelik (gevsek)     x   1.07 (en kotu x  0.81) | dusus %-27 | nakit %12 | islem 27 | gunluk AL 8.93
-  piyasa hacmi olcekli         x   1.09 (en kotu x  0.79) | dusus %-28 | nakit %12 | islem 26 | gunluk AL 9.19
+  CANLI                          x   1.09 (en kotu x  0.79) | dusus %-28 | nakit %12
+  V1 faz c1 50                   x   1.24 (en kotu x  0.83) | dusus %-30 | nakit %13
+  V2 rejim (yukseliste c1 50)    x   1.20 (en kotu x  0.83) | dusus %-26 | nakit %12
+  V4 trend + yer acma            x   1.09 (en kotu x  0.79) | dusus %-28 | nakit %12 | trend islem 2, ort %-2.9
+  S1 saglama: takip stop %15     x   1.10 (en kotu x  0.82) | dusus %-27 | nakit %13
+  S2 saglama: ucuzluk P<=20      x   1.10 (en kotu x  0.85) | dusus %-30 | nakit %11
 == 2015-2026
-  ESKI (M3 olcekli 5 mn TL)    x  30.81 (en kotu x 19.94) | dusus %-35 | nakit %33 | islem 151 | gunluk AL 2.72
-  goreli yuzdelik (gevsek)     x 112.32 (en kotu x 84.13) | dusus %-32 | nakit %26 | islem 171 | gunluk AL 3.55
-  piyasa hacmi olcekli         x  67.63 (en kotu x 53.81) | dusus %-31 | nakit %26 | islem 167 | gunluk AL 3.45
+  CANLI                          x  67.63 (en kotu x 53.81) | dusus %-31 | nakit %26
+  V1 faz c1 50                   x  98.42 (en kotu x 56.93) | dusus %-32 | nakit %20
+  V2 rejim (yukseliste c1 50)    x 119.75 (en kotu x 72.98) | dusus %-32 | nakit %21
+  V4 trend + yer acma            x  90.41 (en kotu x 44.09) | dusus %-36 | nakit %10 | trend islem 70, ort %13.5
+  S1 saglama: takip stop %15     x  82.75 (en kotu x 56.74) | dusus %-25 | nakit %27
+  S2 saglama: ucuzluk P<=20      x  72.47 (en kotu x 43.20) | dusus %-30 | nakit %29
+
+KARAR V1 faz c1 50: RET
+KARAR V2 rejim (yukseliste c1 50): KABUL
+KARAR V4 trend + yer acma: RET
+KARAR S1 saglama: takip stop %15: RET (saglama: RET = canli karar dogru)
+KARAR S2 saglama: ucuzluk P<=20: RET (saglama: RET = canli karar dogru)
