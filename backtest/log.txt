@@ -1,3 +1,43 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/runner/work/ikarus-motor/ikarus-motor/ikarus/temel.py", line 1115, in <module>
+    P.banka_teshis()
+  File "/home/runner/work/ikarus-motor/ikarus-motor/ikarus/portfoy_bt.py", line 4780, in banka_teshis
+    K = Sb.apply(lambda c: c.map(kat))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/frame.py", line 15427, in apply
+    return op.apply().__finalize__(self, method="apply")
+           ^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/apply.py", line 1106, in apply
+    return self.apply_standard()
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/apply.py", line 1334, in apply_standard
+    results, res_index = self.apply_series_generator()
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/apply.py", line 1350, in apply_series_generator
+    results[i] = self.func(v, *self.args, **self.kwargs)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/ikarus-motor/ikarus-motor/ikarus/portfoy_bt.py", line 4780, in <lambda>
+    K = Sb.apply(lambda c: c.map(kat))
+                           ^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/series.py", line 5190, in map
+    new_values = self._map_values(func, na_action=na_action)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/base.py", line 1076, in _map_values
+    return arr.map(mapper, na_action=na_action)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/arrays/base.py", line 3006, in map
+    result = map_array(self, mapper, na_action=na_action)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/algorithms.py", line 2007, in map_array
+    return lib.map_infer(values, mapper)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "pandas/_libs/lib.pyx", line 3390, in pandas._libs.lib.map_infer
+  File "/home/runner/work/ikarus-motor/ikarus-motor/ikarus/portfoy_bt.py", line 4777, in kat
+    if x.startswith(k):
+       ^^^^^^^^^^^^
+AttributeError: 'float' object has no attribute 'startswith'
 M3 (EVDS): 2026-11, 2026-12 eklendi
 panel 0 A1CAP
 panel 100 BIZIM
@@ -14,28 +54,3 @@ panel 300 ISGYO
 panel 400 MOPAS
 panel 500 SEYKM
 panel 600 YYLGD
-DAGITMA TESTI (16 Ara 2026). Taban: canli kural (rejimli) + bankalar. 5 hisse, faizsiz, spread dahil, 30 kosu ortancasi (en kotu).
-
-== 2015-17
-  TABAN (bos yer nakitte)  x   2.21 (en kotu x  1.77) | ort nakit %23 | en buyuk dusus %-23
-  DAGIT (en fazla 1/3)     x   2.47 (en kotu x  1.86) | ort nakit %10 | en buyuk dusus %-24
-== 2018-20
-  TABAN (bos yer nakitte)  x   2.65 (en kotu x  1.76) | ort nakit %18 | en buyuk dusus %-38
-  DAGIT (en fazla 1/3)     x   2.64 (en kotu x  1.81) | ort nakit %15 | en buyuk dusus %-40
-== 2021-24
-  TABAN (bos yer nakitte)  x   9.72 (en kotu x  7.04) | ort nakit %25 | en buyuk dusus %-25
-  DAGIT (en fazla 1/3)     x  10.45 (en kotu x  7.64) | ort nakit %17 | en buyuk dusus %-30
-== 2025-26
-  TABAN (bos yer nakitte)  x   1.19 (en kotu x  0.92) | ort nakit %11 | en buyuk dusus %-33
-  DAGIT (en fazla 1/3)     x   1.16 (en kotu x  0.94) | ort nakit %10 | en buyuk dusus %-31
-== 2015-2026
-  TABAN (bos yer nakitte)  x  75.51 (en kotu x 46.87) | ort nakit %20 | en buyuk dusus %-34
-  DAGIT (en fazla 1/3)     x  87.70 (en kotu x 53.92) | ort nakit %12 | en buyuk dusus %-34
-
-KARAR: RET
-
-BANKA ISLEMLERI (taban, 2015-2026, 30 kosu ortancasi):
-  yil: tum islem / banka islemi -> 2015 17/2 | 2016 19/0 | 2017 16/2 | 2018 11/1 | 2019 19/1 | 2020 15/3 | 2021 11/1 | 2022 14/0 | 2023 18/0 | 2024 20/0 | 2025 13/0 | 2026 14/0
-  toplam: 186 islem, banka 9 (%5); evrende banka payi ~%2
-  banka AL gunu orani yil yil: 2014 %0 | 2015 %27 | 2016 %14 | 2017 %15 | 2018 %8 | 2019 %8 | 2020 %33 | 2021 %16 | 2022 %7 | 2023 %3 | 2024 %0 | 2025 %30 | 2026 %11
-  bir bankanin AL oldugu gunlerde ortalama toplam AL sayisi 9.4
