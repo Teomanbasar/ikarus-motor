@@ -1110,6 +1110,9 @@ if __name__ == "__main__":
         from . import bedelsiz
         if bedelsiz.topla():
             bedelsiz.test()
+    elif sys.argv[1] == "gercekci":
+        from . import portfoy_bt as P
+        P.gercekci_test()
     elif sys.argv[1] == "dayaniklilik":
         from . import portfoy_bt as P
         P.dayaniklilik_test()

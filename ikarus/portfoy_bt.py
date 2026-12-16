@@ -70,7 +70,23 @@ TRENDLER = set()   # 12 Ara: 52 haftalik zirve stratejisiyle alinan pozisyonlar 
 IZLEME = None   # 12 Ara: nakit teshisi icin gunluk (gun, elde, stop sonrasi bos tutulan yer, satis bekleyen)
 LIKIT_MOD = "piyasa"   # 15 Ara (piyasa: 5 mn TL x piyasa hacmi orani): "goreli" = 5 mn TL'nin son 1 yildaki kesit yuzdeligi her gun ayni yuzdelikle; "m3" = eski (5e6 x M3 orani)
 LIKIT_BILGI = {}
+SPREAD_KAYDET = False   # 16 Ara: panelde tahmini spread matrisi (EKSTRA["SP"])
 EKSTRA = {}   # 24 Kas: stop testleri icin IKARUS ic durumlari (d_stop, eksik sart sayisi, DAGITIM)
+
+
+def cs_spread(df):
+    """16 Ara. Corwin-Schultz (2012) yuksek-dusuk fiyattan tahmini alis-satis farki (oran). Negatifler 0, 20 gun ortalama, en cok %10."""
+    h, l = df["high"].astype(float), df["low"].astype(float)
+    ok = (h > 0) & (l > 0) & (h >= l)
+    h, l = h.where(ok), l.where(ok)
+    b = np.log(h / l) ** 2
+    beta = b + b.shift(1)
+    h2 = pd.concat([h, h.shift(1)], axis=1).max(axis=1); l2 = pd.concat([l, l.shift(1)], axis=1).min(axis=1)
+    gam = np.log(h2 / l2) ** 2
+    k = 3 - 2 * np.sqrt(2)
+    alfa = (np.sqrt(2 * beta) - np.sqrt(beta)) / k - np.sqrt(gam / k)
+    sp = 2 * (np.exp(alfa) - 1) / (1 + np.exp(alfa))
+    return sp.clip(lower=0).rolling(20, min_periods=10).mean().clip(upper=0.10)
 
 
 def panel(ham: dict | None = None):
@@ -149,6 +165,8 @@ def panel(ham: dict | None = None):
         EKSTRA.setdefault("EK", {})[t] = f(rfz["eksik"].values.astype(float))
         EKSTRA.setdefault("DG", {})[t] = f((rfz["sinyal"].values == "DAGITIM").astype(float))
         EKSTRA.setdefault("LK", {})[t] = f((vol > esik).astype(float))   # 12 Ara: likidite (bos yer doldurma testi)
+        if SPREAD_KAYDET:
+            EKSTRA.setdefault("SP", {})[t] = f(cs_spread(df).reindex(ix).values)
         VR[t] = f(np.where(boz, -1.0, np.nan_to_num(v3r, nan=-1.0)))
         TK[t] = f(fz.astype(int) + ha.astype(int))
         if n_ % 100 == 0:
@@ -158,7 +176,7 @@ def panel(ham: dict | None = None):
 
 def sim(idx, C, S, PC, VR, TK, N=10, faizli=True, sadece_cift=False, iz=None, karal=80, iz_vol=None, agirlik=None, sert=False, sira=None, al_set=None,
         ek_stop=None, alim_kontrol=False, p5_oncelik=False, haric=None, geri_gir=None, slot_tut=False, bekle_max=120,
-        iz_geri=False, boyut=None, grup=None, grup_max=None, taban_kilit=False, max_gun=None, doldur_son=False, nakit_endeks=None, trend_muaf=False, yer_ac=False):
+        iz_geri=False, boyut=None, grup=None, grup_max=None, taban_kilit=False, max_gun=None, doldur_son=False, nakit_endeks=None, trend_muaf=False, yer_ac=False, spread=None, batma=None):
     """yer_ac=True (16 Ara): gercek AL var ama yer yoksa en az kazandiran trend pozisyonu satilip yer acilir.
     geri_gir(i, j, p, cikis_fiyat, cikis_gun, gun) -> True: ek_stop ile satilan hisse 'duzeltince' yeniden alinir (oncelikli).
     slot_tut=True: stoplanan hissenin yeri en fazla bekle_max gun nakitte bekler (yerine baska hisse alinmaz)."""
@@ -170,6 +188,8 @@ def sim(idx, C, S, PC, VR, TK, N=10, faizli=True, sadece_cift=False, iz=None, ka
     bek_al, bek_sat = [], []
     egri, isl = [], []
     Cv = C.values; Sv = S.values; PCv = PC.values; VRv = VR.values; TKv = TK.values
+    SPv = None if spread is None else np.nan_to_num(spread.values, nan=0.0)   # 16 Ara: islem basina ek maliyet = spread / 2
+    hs_ = (lambda i, j: 0.0) if SPv is None else (lambda i, j: 0.5 * SPv[i, j])
     kv = np.broadcast_to(np.asarray(karal, dtype=float), (len(idx),))   # 24 Kas: kar al esigi gun gun olabilir
     # iz_vol=(aktif, k): geri payi = k x (60 gunluk gunluk getiri oynakligi x kok 20), %8-%35 arasi
     if iz_vol:
@@ -196,8 +216,9 @@ def sim(idx, C, S, PC, VR, TK, N=10, faizli=True, sadece_cift=False, iz=None, ka
                 a, gf, gt = poz.pop(t); tepe.pop(t, None)
                 if trend_muaf and t in TRENDLER:
                     TRENDLER.discard(t); neden = neden + " [trend]"
-                cash += a * p * (1 - MAL)
-                isl.append((t, gt, gun, gf, p, 100 * (p * (1 - MAL) / (gf * (1 + MAL)) - 1), neden))
+                hsv = hs_(i, col[t])
+                cash += a * p * (1 - MAL - hsv)
+                isl.append((t, gt, gun, gf, p, 100 * (p * (1 - MAL - hsv) / (gf * (1 + MAL)) - 1), neden))
                 if geri_gir is not None and (neden.startswith("STOP") or (iz_geri and neden == "takip eden stop")):
                     bekleyen[t] = (p, gun)
                 KILIT["satis"] += 1
@@ -219,8 +240,9 @@ def sim(idx, C, S, PC, VR, TK, N=10, faizli=True, sadece_cift=False, iz=None, ka
             tutar = min(eq0 / N * kat, cash)
             if tutar < 1000:
                 break
-            a = tutar / (p * (1 + MAL))
-            cash -= a * p * (1 + MAL)
+            hsv = hs_(i, col[t])
+            a = tutar / (p * (1 + MAL + hsv))
+            cash -= a * p * (1 + MAL + hsv)
             poz[t] = (a, p, gun); tepe[t] = p
             if trend_muaf and i > 0 and Sv[i - 1, col[t]] == "AL trend":
                 TRENDLER.add(t)
@@ -233,6 +255,14 @@ def sim(idx, C, S, PC, VR, TK, N=10, faizli=True, sadece_cift=False, iz=None, ka
         egri.append((gun, eq, len(poz), cash))
         if IZLEME is not None:
             IZLEME.append((gun, len(poz), len(bekleyen), len(bek_sat)))
+        if batma is not None:   # 16 Ara senaryo: elde tutulan hisseye gunluk olasilikla ani kayip (islem durdurma/batma)
+            oran_, kayip_, brng = batma
+            for t in list(poz):
+                if brng.random() < oran_ / 252.0:
+                    a, gf, gt = poz.pop(t); tepe.pop(t, None)
+                    p0 = son_fiyat.get(t, gf) * (1 - kayip_)
+                    cash += a * p0 * (1 - MAL)
+                    isl.append((t, gt, gun, gf, p0, 100 * (p0 * (1 - MAL) / (gf * (1 + MAL)) - 1), "batma senaryosu"))
         # bugunun kapanisina gore yarin icin karar
         for t in list(poz):
             j = col[t]
@@ -4411,4 +4441,73 @@ def dayaniklilik_test():
     L.append(f"\n4) En cok kazandiran 5 hisse ({', '.join(top)}) disarida, 30 kosu: ortanca x{np.median(vv):.1f} (en kotu x{np.min(vv):.1f}) | mevduat x{mv:.1f}, BIST100 x{bx:.1f}")
     txt = "\n".join(L)
     (R / "dayaniklilik_sonuc.txt").write_text(txt, encoding="utf-8")
+    print(txt)
+
+
+
+def gercekci_test():
+    """16 Ara (Teoman: 'ne kadar altinda olur hesaplayabilir miyiz'). Canli kural (rejimli), 5 hisse, faizsiz, 2015-2026, 40 kosu.
+    A) TABAN (komisyon %0,2)  B) + tahmini spread (Corwin-Schultz, islem basina yarim spread)
+    C) B + batma senaryosu: elde tutulan hisseye yilda %1 olasilikla ani -%50 (veride batan sirket yok; kaba senaryo)
+    D) Coklu deneme duzeltmesi (Bailey-Lopez de Prado 'deflated Sharpe'): bos hipotez = 40 plasebo (sinyal takvimi kaydirilmis)
+       Sharpe dagilimi; N = 100 deneme icin beklenen en iyi plasebo Sharpe'i esik; sistemin bunu gecme olasiligi."""
+    global SPREAD_KAYDET
+    from scipy.stats import norm, skew, kurtosis
+    SPREAD_KAYDET = True
+    try:
+        idx, C, S, PC, VR, TK, xu, m3 = _canli_rejim()
+    finally:
+        SPREAD_KAYDET = False
+    SP = pd.DataFrame(EKSTRA.get("SP", {})).reindex(index=idx, columns=C.columns)
+    m = idx >= "2015-01-01"
+    ys = (idx[m][-1] - idx[m][0]).days / 365.25
+    L = ["GERCEKCI BEKLENTI (16 Ara 2026). Canli kural (rejimli), 5 hisse, faizsiz, 2015-2026, 40 kosu ortancasi.", ""]
+    def kos(kw, n=40, tohum=5):
+        rng = np.random.default_rng(tohum); out = []; egri = None; isl = []
+        for k in range(n):
+            e, T, _ = sim(idx[m], C[m], S[m], PC[m], VR[m], TK[m], N=5, sira=rng.random(C[m].shape), **{**_CANLI2, **kw})
+            out.append(e["deger"].iloc[-1] / e["deger"].iloc[0]); isl.append(T)
+            if k == 0:
+                egri = e["deger"]
+        return np.array(out), egri, isl
+    A, eA, iA = kos({})
+    B, eB, iB = kos({"spread": SP[m]})
+    Cc, _, _ = kos({"spread": SP[m], "batma": (0.01, 0.50, np.random.default_rng(3))})
+    # islem basina ortalama tahmini spread (alim gunu)
+    try:
+        T0 = iA[0]
+        sp_al = [SP.at[r.giris, r.t] for r in T0.itertuples() if r.t in SP.columns and r.giris in SP.index]
+        sp_ort = 100 * np.nanmedian(sp_al)
+    except Exception:
+        sp_ort = float("nan")
+    for ad, v in (("A taban (komisyon %0,2)", A), ("B + tahmini spread", B), ("C + spread + batma senaryosu", Cc)):
+        L.append(f"  {ad:30s} ortanca x{np.median(v):6.1f} (yillik %{100 * (np.median(v) ** (1 / ys) - 1):.0f}) | %10 x{np.percentile(v, 10):.1f} | en kotu x{v.min():.1f}")
+    L.append(f"  alim gunu tahmini spread ortancasi %{sp_ort:.2f} (islem basina maliyet bunun yarisi, alista ve satista)")
+    # D) deflated Sharpe
+    def sharpe(eq):
+        r = eq.pct_change().dropna().values
+        return r.mean() / r.std(), r
+    srA, rA = sharpe(eA)
+    Sv, Tv = S.values, TK.values
+    rng = np.random.default_rng(42); null = []
+    for p_ in range(40):
+        S2 = Sv.copy(); T2 = Tv.copy()
+        for j in range(Sv.shape[1]):
+            k = int(rng.integers(60, 600)); S2[:, j] = np.roll(Sv[:, j], k); T2[:, j] = np.roll(Tv[:, j], k)
+        S2 = pd.DataFrame(S2, index=idx, columns=S.columns); T2 = pd.DataFrame(T2, index=idx, columns=S.columns)
+        e, _, _ = sim(idx[m], C[m], S2[m], PC[m], VR[m], T2[m], N=5, sira=np.random.default_rng(p_).random(C[m].shape), **_CANLI2)
+        null.append(sharpe(e["deger"])[0])
+    null = np.array(null)
+    N = 100; ge = 0.5772156649
+    sr0 = null.mean() + null.std() * ((1 - ge) * norm.ppf(1 - 1 / N) + ge * norm.ppf(1 - 1 / (N * np.e)))
+    T_ = len(rA); g3 = skew(rA); g4 = kurtosis(rA, fisher=False)
+    dsr = norm.cdf((srA - sr0) * np.sqrt(T_ - 1) / np.sqrt(1 - g3 * srA + (g4 - 1) / 4 * srA ** 2))
+    an = np.sqrt(252)
+    L += ["", f"D) Coklu deneme duzeltmesi: sistem yillik Sharpe {an * srA:.2f} | plasebo ort {an * null.mean():.2f}, sd {an * null.std():.2f} | "
+          f"100 denemede beklenen en iyi plasebo {an * sr0:.2f} | DEFLATED SHARPE olasiligi %{100 * dsr:.1f} (sistemin ustunlugunun sanstan gelmeme olasiligi)"]
+    xv = xu.reindex(idx).ffill()[m]
+    rx = xv.pct_change().dropna().values
+    L.append(f"   karsilastirma: BIST100 yillik Sharpe {an * rx.mean() / rx.std():.2f}")
+    txt = "\n".join(L)
+    (R / "gercekci_sonuc.txt").write_text(txt, encoding="utf-8")
     print(txt)
