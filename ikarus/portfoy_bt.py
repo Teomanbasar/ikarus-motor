@@ -185,7 +185,7 @@ def panel(ham: dict | None = None):
 
 def sim(idx, C, S, PC, VR, TK, N=10, faizli=True, sadece_cift=False, iz=None, karal=80, iz_vol=None, agirlik=None, sert=False, sira=None, al_set=None,
         ek_stop=None, alim_kontrol=False, p5_oncelik=False, haric=None, geri_gir=None, slot_tut=False, bekle_max=120,
-        iz_geri=False, boyut=None, grup=None, grup_max=None, taban_kilit=False, max_gun=None, doldur_son=False, nakit_endeks=None, trend_muaf=False, yer_ac=False, spread=None, batma=None):
+        iz_geri=False, boyut=None, grup=None, grup_max=None, taban_kilit=False, max_gun=None, doldur_son=False, nakit_endeks=None, trend_muaf=False, yer_ac=False, spread=None, batma=None, dagit=None):
     """yer_ac=True (16 Ara): gercek AL var ama yer yoksa en az kazandiran trend pozisyonu satilip yer acilir.
     geri_gir(i, j, p, cikis_fiyat, cikis_gun, gun) -> True: ek_stop ile satilan hisse 'duzeltince' yeniden alinir (oncelikli).
     slot_tut=True: stoplanan hissenin yeri en fazla bekle_max gun nakitte bekler (yerine baska hisse alinmaz)."""
@@ -217,6 +217,7 @@ def sim(idx, C, S, PC, VR, TK, N=10, faizli=True, sadece_cift=False, iz=None, ka
             cash *= fz_
         # dunku kararlari bugun kapanistan uygula
         kalan_sat = []
+        satildi = False
         for t, neden in bek_sat:
             p = Cv[i, col[t]]
             if taban_kilit and t in poz and i > 0 and not np.isnan(p) and Cv[i - 1, col[t]] > 0 and p / Cv[i - 1, col[t]] - 1 <= -0.095:
@@ -231,8 +232,44 @@ def sim(idx, C, S, PC, VR, TK, N=10, faizli=True, sadece_cift=False, iz=None, ka
                 if geri_gir is not None and (neden.startswith("STOP") or (iz_geri and neden == "takip eden stop")):
                     bekleyen[t] = (p, gun)
                 KILIT["satis"] += 1
+                satildi = True
         bek_sat = kalan_sat
         eq0 = cash + sum(a * son_fiyat.get(t, gf) for t, (a, gf, _) in poz.items())
+        if dagit and (satildi or bek_al):
+            # 16 Ara (Teoman): para nakitte durmasin. Elde/alinacak hisse sayisi degisince hepsi esit agirliga cekilir:
+            # hedef = deger / max(k, dagit), k = elde + yeni alim (+ stop sonrasi bekleyen yer). Fazla kirpilir, eksik tamamlanir.
+            yeni = []
+            for t in bek_al:
+                if t in poz or t in yeni or len(poz) + len(yeni) >= N:
+                    continue
+                p = Cv[i, col[t]]
+                if not np.isnan(p) and p > 0:
+                    yeni.append(t)
+            k = len(poz) + len(yeni) + (len(bekleyen) if slot_tut else 0)
+            if len(poz) + len(yeni) > 0:
+                hedef = eq0 / max(k, dagit)
+                for t in list(poz):
+                    a, gf, gt = poz[t]; p = Cv[i, col[t]]
+                    if np.isnan(p) or a * p <= hedef * 1.05:
+                        continue
+                    sat = (a * p - hedef) / p
+                    cash += sat * p * (1 - MAL - hs_(i, col[t])); poz[t] = (a - sat, gf, gt)
+                for t in yeni:
+                    p = Cv[i, col[t]]; tutar = min(hedef, cash)
+                    if tutar < 1000:
+                        break
+                    hsv = hs_(i, col[t]); a = tutar / (p * (1 + MAL + hsv)); cash -= a * p * (1 + MAL + hsv)
+                    poz[t] = (a, p, gun); tepe[t] = p
+                for t in list(poz):
+                    if t in yeni:
+                        continue
+                    a, gf, gt = poz[t]; p = Cv[i, col[t]]
+                    if np.isnan(p) or a * p >= hedef * 0.95 or cash < 1000:
+                        continue
+                    tutar = min(hedef - a * p, cash); hsv = hs_(i, col[t])
+                    a2 = tutar / (p * (1 + MAL + hsv)); cash -= a2 * p * (1 + MAL + hsv)
+                    poz[t] = (a + a2, (a * gf + a2 * p) / (a + a2), gt)
+            bek_al = []
         for t in bek_al:
             if len(poz) >= N or t in poz:
                 continue
@@ -4664,4 +4701,56 @@ def banka_test():
           f"KARAR: {'bankalari Firsatlardan CIKAR onerisi' if cikar else 'bankalar KALIR; bankali hal yeni taban'}"]
     txt = "\n".join(L)
     (R / "banka_test_sonuc.txt").write_text(txt, encoding="utf-8")
+    print(txt)
+
+
+def dagit_test():
+    """16 Ara (Teoman: 'Firsatlar 5'ten azsa nakitte beklemesin, eldekilere dagitilsin'). VERIYE BAKMADAN sabit, TEK varyant:
+    DAGIT: elde/alinacak hisse sayisi degistigi gun hepsi esit agirliga cekilir; tek hisseye en fazla 1/3 (k < 3 ise 1/3 hedef,
+    kalan nakit). Stop sonrasi geri giris yeri (slot_tut) ayni kalir. Kirpma/tamamlama islemleri maliyet + spread oder.
+    Taban: canli kural (rejimli) + bankalar (16 Ara uyum), 5 hisse, faizsiz, spread dahil, 30 kosu.
+    KABUL: 2015-17, 2018-20, 2021-24, 2025-26 HER BIRINDE tabandan kotu degil (>=) VE 2015-2026'da en az %10 iyi.
+    Bilgi: banka islemlerinin yillara dagilimi ve tum islemlerdeki payi (taban)."""
+    global SPREAD_KAYDET, BANKA
+    from . import firsat_bt as _FB
+    SPREAD_KAYDET = True; BANKA = True
+    try:
+        idx, C, S, PC, VR, TK, xu, m3 = _canli_rejim()
+    finally:
+        SPREAD_KAYDET = False; BANKA = False
+    SP = pd.DataFrame(EKSTRA.get("SP", {})).reindex(index=idx, columns=C.columns)
+    bset = set(json.loads((R / "bankalar.json").read_text(encoding="utf-8"))) - _FB.BANKA_HARIC
+    L = ["DAGITMA TESTI (16 Ara 2026). Taban: canli kural (rejimli) + bankalar. 5 hisse, faizsiz, spread dahil, 30 kosu ortancasi (en kotu).", ""]
+    sonuc = {}; TT = []
+    for ad_d, b0, b1 in _DONEMLER:
+        L.append(f"== {ad_d}")
+        m = (idx >= pd.Timestamp(b0)) & (idx <= pd.Timestamp(b1))
+        for ad, kw in (("TABAN (bos yer nakitte)", {}), ("DAGIT (en fazla 1/3)", {"dagit": 3})):
+            rng = np.random.default_rng(31)
+            vv, nk, dd = [], [], []
+            for _ in range(30):
+                e, T, _x = sim(idx[m], C[m], S[m], PC[m], VR[m], TK[m], N=5, sira=rng.random(C[m].shape), spread=SP[m], **_CANLI2, **kw)
+                d_ = e["deger"]; vv.append(d_.iloc[-1] / d_.iloc[0]); nk.append(float((e["nakit"] / d_).mean())); dd.append(float((d_ / d_.cummax() - 1).min()))
+                if ad_d == "2015-2026" and not kw:
+                    TT.append(T)
+            sonuc[(ad_d, ad)] = float(np.median(vv))
+            L.append(f"  {ad:24s} x{np.median(vv):7.2f} (en kotu x{np.min(vv):6.2f}) | ort nakit %{100 * np.median(nk):.0f} | en buyuk dusus %{100 * np.median(dd):.0f}")
+    a_, b_ = "TABAN (bos yer nakitte)", "DAGIT (en fazla 1/3)"
+    ok = all(sonuc[(d, b_)] >= sonuc[(d, a_)] for d, *_ in _DONEMLER[:4]) and sonuc[("2015-2026", b_)] >= 1.10 * sonuc[("2015-2026", a_)]
+    L += ["", f"KARAR: {'KABUL' if ok else 'RET'}", "", "BANKA ISLEMLERI (taban, 2015-2026, 30 kosu ortancasi):"]
+    yil = {}
+    for T in TT:
+        T = T.copy(); T["y"] = pd.to_datetime(T.giris).dt.year; T["b"] = T.t.isin(bset)
+        for y, g in T.groupby("y"):
+            yil.setdefault(y, []).append((len(g), int(g.b.sum())))
+    L.append("  yil: tum islem / banka islemi -> " + " | ".join(f"{y} {np.median([a for a, _ in v]):.0f}/{np.median([b for _, b in v]):.0f}" for y, v in sorted(yil.items())))
+    tum = [len(T) for T in TT]; bk = [int(T.t.isin(bset).sum()) for T in TT]
+    L.append(f"  toplam: {np.median(tum):.0f} islem, banka {np.median(bk):.0f} (%{100 * np.median(bk) / max(1, np.median(tum)):.0f}); evrende banka payi ~%{100 * len(bset & set(C.columns)) / C.shape[1]:.0f}")
+    Sb = S.astype(str); bc = [c for c in Sb.columns if c in bset]
+    alg = Sb[bc].apply(lambda c: c.str.startswith("AL") & ~c.str.contains("likit"))
+    tum_al = Sb.apply(lambda c: c.str.startswith("AL") & ~c.str.contains("likit")).sum(axis=1)
+    L.append("  banka AL gunu orani yil yil: " + " | ".join(f"{y} %{100 * g.mean():.0f}" for y, g in alg.any(axis=1).groupby(idx.year)))
+    L.append(f"  bir bankanin AL oldugu gunlerde ortalama toplam AL sayisi {tum_al[alg.any(axis=1)].mean():.1f}")
+    txt = "\n".join(L)
+    (R / "dagit_sonuc.txt").write_text(txt, encoding="utf-8")
     print(txt)
