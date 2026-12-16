@@ -1,60 +1,60 @@
-M3 (EVDS): 2026-11, 2026-12 eklendi
-panel 0 A1CAP
-panel 100 BIZIM
-panel 200 ENDAE
-panel 300 ISGYO
-panel 400 MOPAS
-panel 500 SEYKM
-panel 600 YYLGD
-M3 (EVDS): 2026-11, 2026-12 eklendi
-panel 0 A1CAP
-panel 100 BIZIM
-panel 200 ENDAE
-panel 300 ISGYO
-panel 400 MOPAS
-panel 500 SEYKM
-panel 600 YYLGD
-YENIDEN TEST (16 Ara 2026), yeni likidite olcumu. 5 hisse, 15 kosu ortancasi (en kotu), faizsiz.
-yukselis gunu orani %67; gunluk trend adayi 14.8; doldur adayi 0.0
 
 == 2015-17
-  CANLI                          x   2.36 (en kotu x  1.76) | dusus %-20 | nakit %29
-  V1 faz c1 50                   x   2.27 (en kotu x  1.94) | dusus %-24 | nakit %21
-  V2 rejim (yukseliste c1 50)    x   2.52 (en kotu x  1.96) | dusus %-20 | nakit %24
-  V4 trend + yer acma            x   2.22 (en kotu x  1.70) | dusus %-21 | nakit %12 | trend islem 17, ort %7.2
-  S1 saglama: takip stop %15     x   2.14 (en kotu x  1.76) | dusus %-22 | nakit %29
-  S2 saglama: ucuzluk P<=20      x   2.14 (en kotu x  1.89) | dusus %-19 | nakit %33
+  CANLI            x   2.22 (en kotu x  1.64)
+  150g / c1 45     x   2.51 (en kotu x  1.79)
+  150g / c1 50     x   2.41 (en kotu x  1.70)
+  150g / c1 55     x   2.16 (en kotu x  1.47)
+  200g / c1 45     x   2.42 (en kotu x  1.74)
+  200g / c1 50     x   2.38 (en kotu x  1.74)
+  200g / c1 55     x   2.47 (en kotu x  1.61)
+  250g / c1 45     x   2.41 (en kotu x  1.72)
+  250g / c1 50     x   2.40 (en kotu x  1.70)
+  250g / c1 55     x   2.44 (en kotu x  1.64)
 == 2018-20
-  CANLI                          x   2.47 (en kotu x  2.14) | dusus %-29 | nakit %24
-  V1 faz c1 50                   x   2.88 (en kotu x  2.03) | dusus %-37 | nakit %19
-  V2 rejim (yukseliste c1 50)    x   3.03 (en kotu x  2.63) | dusus %-37 | nakit %19
-  V4 trend + yer acma            x   2.89 (en kotu x  2.13) | dusus %-34 | nakit %9 | trend islem 19, ort %12.0
-  S1 saglama: takip stop %15     x   2.54 (en kotu x  2.21) | dusus %-27 | nakit %25
-  S2 saglama: ucuzluk P<=20      x   2.05 (en kotu x  1.77) | dusus %-29 | nakit %27
+  CANLI            x   2.50 (en kotu x  2.12)
+  150g / c1 45     x   2.15 (en kotu x  1.80)
+  150g / c1 50     x   2.86 (en kotu x  2.19)
+  150g / c1 55     x   2.70 (en kotu x  2.14)
+  200g / c1 45     x   2.12 (en kotu x  1.80)
+  200g / c1 50     x   2.95 (en kotu x  2.29)
+  200g / c1 55     x   2.81 (en kotu x  2.25)
+  250g / c1 45     x   2.12 (en kotu x  1.80)
+  250g / c1 50     x   2.95 (en kotu x  2.29)
+  250g / c1 55     x   2.81 (en kotu x  2.25)
 == 2021-24
-  CANLI                          x  11.21 (en kotu x  9.20) | dusus %-20 | nakit %35
-  V1 faz c1 50                   x  11.88 (en kotu x  9.10) | dusus %-21 | nakit %27
-  V2 rejim (yukseliste c1 50)    x  11.94 (en kotu x  9.25) | dusus %-21 | nakit %27
-  V4 trend + yer acma            x  10.92 (en kotu x  5.67) | dusus %-33 | nakit %8 | trend islem 31, ort %14.1
-  S1 saglama: takip stop %15     x  10.24 (en kotu x  9.03) | dusus %-16 | nakit %37
-  S2 saglama: ucuzluk P<=20      x  11.49 (en kotu x  8.55) | dusus %-20 | nakit %36
+  CANLI            x  11.67 (en kotu x  8.53)
+  150g / c1 45     x  11.26 (en kotu x  7.87)
+  150g / c1 50     x  12.31 (en kotu x  8.78)
+  150g / c1 55     x   9.97 (en kotu x  6.74)
+  200g / c1 45     x  11.65 (en kotu x  9.12)
+  200g / c1 50     x  12.17 (en kotu x  9.71)
+  200g / c1 55     x  10.35 (en kotu x  7.81)
+  250g / c1 45     x  10.71 (en kotu x  8.11)
+  250g / c1 50     x  12.08 (en kotu x  9.55)
+  250g / c1 55     x  10.27 (en kotu x  7.89)
 == 2025-26
-  CANLI                          x   1.09 (en kotu x  0.79) | dusus %-28 | nakit %12
-  V1 faz c1 50                   x   1.24 (en kotu x  0.83) | dusus %-30 | nakit %13
-  V2 rejim (yukseliste c1 50)    x   1.20 (en kotu x  0.83) | dusus %-26 | nakit %12
-  V4 trend + yer acma            x   1.09 (en kotu x  0.79) | dusus %-28 | nakit %12 | trend islem 2, ort %-2.9
-  S1 saglama: takip stop %15     x   1.10 (en kotu x  0.82) | dusus %-27 | nakit %13
-  S2 saglama: ucuzluk P<=20      x   1.10 (en kotu x  0.85) | dusus %-30 | nakit %11
+  CANLI            x   1.17 (en kotu x  0.85)
+  150g / c1 45     x   1.26 (en kotu x  0.88)
+  150g / c1 50     x   1.31 (en kotu x  0.81)
+  150g / c1 55     x   1.25 (en kotu x  0.83)
+  200g / c1 45     x   1.26 (en kotu x  0.88)
+  200g / c1 50     x   1.31 (en kotu x  0.81)
+  200g / c1 55     x   1.25 (en kotu x  0.83)
+  250g / c1 45     x   1.26 (en kotu x  0.92)
+  250g / c1 50     x   1.40 (en kotu x  0.83)
+  250g / c1 55     x   1.35 (en kotu x  0.83)
 == 2015-2026
-  CANLI                          x  67.63 (en kotu x 53.81) | dusus %-31 | nakit %26
-  V1 faz c1 50                   x  98.42 (en kotu x 56.93) | dusus %-32 | nakit %20
-  V2 rejim (yukseliste c1 50)    x 119.75 (en kotu x 72.98) | dusus %-32 | nakit %21
-  V4 trend + yer acma            x  90.41 (en kotu x 44.09) | dusus %-36 | nakit %10 | trend islem 70, ort %13.5
-  S1 saglama: takip stop %15     x  82.75 (en kotu x 56.74) | dusus %-25 | nakit %27
-  S2 saglama: ucuzluk P<=20      x  72.47 (en kotu x 43.20) | dusus %-30 | nakit %29
+  CANLI            x  69.56 (en kotu x 44.34)
+  150g / c1 45     x  83.29 (en kotu x 47.26)
+  150g / c1 50     x 122.45 (en kotu x 74.97)
+  150g / c1 55     x  84.86 (en kotu x 45.56)
+  200g / c1 45     x  78.33 (en kotu x 45.53)
+  200g / c1 50     x 120.55 (en kotu x 75.16)
+  200g / c1 55     x 100.23 (en kotu x 50.50)
+  250g / c1 45     x  79.12 (en kotu x 44.32)
+  250g / c1 50     x 121.50 (en kotu x 79.11)
+  250g / c1 55     x  92.54 (en kotu x 52.24)
 
-KARAR V1 faz c1 50: RET
-KARAR V2 rejim (yukseliste c1 50): KABUL
-KARAR V4 trend + yer acma: RET
-KARAR S1 saglama: takip stop %15: RET (saglama: RET = canli karar dogru)
-KARAR S2 saglama: ucuzluk P<=20: RET (saglama: RET = canli karar dogru)
+Toplamda CANLI'dan iyi komsu ayar: 9/9 -> ['150g / c1 45', '150g / c1 50', '150g / c1 55', '200g / c1 45', '200g / c1 50', '200g / c1 55', '250g / c1 45', '250g / c1 50', '250g / c1 55']
+200g / c1 50 her donemde iyi (40 kosu): True
+KARAR: SAGLAM -> canliya alinabilir
