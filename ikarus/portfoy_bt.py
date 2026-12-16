@@ -4287,3 +4287,42 @@ def yeniden_test():
     txt = "\n".join(L)
     (R / "yeniden_sonuc.txt").write_text(txt, encoding="utf-8")
     print(txt)
+
+
+def rejim_saglam_test():
+    """16 Ara. V2 (BIST100 200g ustundeyse c1 50) KABUL aldi; canliya almadan saglamlik (Teoman: 'emin ol').
+    Secim DEGISMEZ (200g / 50 kalir). Komsu ayarlar: ortalama 150/200/250 gun x esik 45/50/55; 40 rastgele kosu.
+    ONCEDEN SABIT: komsu 9 ayarin en az 7'sinde 2015-2026 sonucu CANLI'dan iyi VE 200/50 her donemde CANLI'dan iyi (40 kosu)
+    -> 'saglam'. Degilse canliya alinmaz, kagit portfoyde izlenir."""
+    global UZUN
+    Pc = {35: _panel_ayar()}
+    for c in (45, 50, 55):
+        Pc[c] = _panel_ayar(c1_esik=c)
+    idx, C, S, PC, VR, TK, xu, m3 = Pc[35]
+    x = xu.reindex(idx).ffill()
+    L = ["REJIM SAGLAMLIK (16 Ara 2026). 5 hisse, 40 kosu ortancasi (en kotu), faizsiz, yeni likidite.", ""]
+    V = {"CANLI": (S, TK)}
+    for n in (150, 200, 250):
+        yuk = (x > x.rolling(n).mean()).shift(1).fillna(False).values
+        for c in (45, 50, 55):
+            Sx = Pc[c][2].reindex(index=idx, columns=S.columns); Tx = Pc[c][5].reindex(index=idx, columns=S.columns)
+            S2 = S.copy(); T2 = TK.copy(); S2.loc[yuk] = Sx.loc[yuk]; T2.loc[yuk] = Tx.loc[yuk]
+            V[f"{n}g / c1 {c}"] = (S2, T2)
+    sonuc = {}
+    for ad_d, b0, b1 in _DONEMLER:
+        L.append(f"== {ad_d}")
+        m = (idx >= b0) & (idx <= b1)
+        rng = np.random.default_rng(222)
+        U = [rng.random(C[m].shape) for _ in range(40)]
+        for ad, (SS, TT) in V.items():
+            vals = [sim(idx[m], C[m], SS[m], PC[m], VR[m], TT[m], N=5, sira=u, **_CANLI2)[0]["deger"].pipe(lambda d: d.iloc[-1] / d.iloc[0]) for u in U]
+            sonuc[(ad_d, ad)] = (float(np.median(vals)), float(np.min(vals)), float(np.mean(np.array(vals) > 0)))
+            L.append(f"  {ad:16s} x{np.median(vals):7.2f} (en kotu x{np.min(vals):6.2f})")
+    iyi = [ad for ad in V if ad != "CANLI" and sonuc[("2015-2026", ad)][0] > sonuc[("2015-2026", "CANLI")][0]]
+    ana = all(sonuc[(d, "200g / c1 50")][0] > sonuc[(d, "CANLI")][0] for d, *_ in _DONEMLER[:4])
+    L += ["", f"Toplamda CANLI'dan iyi komsu ayar: {len(iyi)}/9 -> {iyi}",
+          f"200g / c1 50 her donemde iyi (40 kosu): {ana}",
+          f"KARAR: {'SAGLAM -> canliya alinabilir' if (len(iyi) >= 7 and ana) else 'SAGLAM DEGIL -> kagit portfoyde izle'}"]
+    txt = "\n".join(L)
+    (R / "rejim_saglam_sonuc.txt").write_text(txt, encoding="utf-8")
+    print(txt)

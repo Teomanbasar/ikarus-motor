@@ -1110,6 +1110,9 @@ if __name__ == "__main__":
         from . import bedelsiz
         if bedelsiz.topla():
             bedelsiz.test()
+    elif sys.argv[1] == "rejim_saglam":
+        from . import portfoy_bt as P
+        P.rejim_saglam_test()
     elif sys.argv[1] == "yeniden":
         from . import portfoy_bt as P
         P.yeniden_test()
