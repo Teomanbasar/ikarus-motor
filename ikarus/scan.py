@@ -38,7 +38,16 @@ def _temiz(x):
     return x
 
 
-def scan_one(df: pd.DataFrame, xu: pd.Series, m3: pd.Series) -> dict | None:
+def rejim_c1(xu: pd.Series):
+    """16 Ara (Teoman onayi, yeniden_test_1216 + rejim_saglam): BIST100 dunku kapanisi 200 gunluk ortalamasinin
+    ustundeyse (yukselis) faz motorunun ucuzluk esigi c1 = 50, degilse 35. Testteki gibi bir gun gecikmeli."""
+    x = xu.dropna().iloc[:-1]
+    ma = x.rolling(200).mean()
+    yuk = bool(len(ma.dropna()) and x.iloc[-1] > ma.iloc[-1])
+    return (50 if yuk else 35), yuk, (float(ma.iloc[-1]) if len(ma.dropna()) else None)
+
+
+def scan_one(df: pd.DataFrame, xu: pd.Series, m3: pd.Series, c1: int = 35) -> dict | None:
     res = {}
     for tf in ("D", "W"):
         r = E.compute(df, xu, m3, tf)
@@ -58,7 +67,7 @@ def scan_one(df: pd.DataFrame, xu: pd.Series, m3: pd.Series) -> dict | None:
     try:
         fz = {}
         for ad, kw in (("normal", {}), ("ha", {"ha": True})):
-            r = E.compute(df, xu, m3, "D", sig_mod="faz", **kw)
+            r = E.compute(df, xu, m3, "D", sig_mod="faz", c1_esik=c1, **kw)
             sg = r["sinyal"].values
             k = len(sg) - 1
             while k > 0 and sg[k - 1] == sg[-1]:
@@ -493,11 +502,13 @@ def run(tickers: list[str] | None = None) -> dict:
     m3 = D.m3()
     print(f"{len(px)} hissenin verisi geldi ({time.time() - t0:.0f} sn). Hesaplaniyor...")
 
+    c1, yuk, ma200 = rejim_c1(xu)
+    print(f"faz rejimi: BIST100 200g ortalamanin {'USTUNDE' if yuk else 'ALTINDA'} -> c1 = {c1}")
     info = lst.set_index("ticker")
     stocks = []
     for i, (t, df) in enumerate(sorted(px.items())):
         try:
-            r = scan_one(df, xu, m3)
+            r = scan_one(df, xu, m3, c1)
         except Exception as e:
             print(f"  [atlandi] {t}: {e}")
             continue
@@ -521,6 +532,7 @@ def run(tickers: list[str] | None = None) -> dict:
         "xu100_degisim": round(float(100 * (xu.iloc[-1] / xu.iloc[-2] - 1)), 2),
         "m3": float(m3e.iloc[-1]), "m3_ay": f"{m3.index[-1]:%Y-%m}",
         "makro": ref["D"]["macro"].replace(" + UCUZ", "") if ref else None,
+        "faz_rejim": {"yukselis": yuk, "c1": c1, "xu100_ma200": round(ma200, 2) if ma200 else None},
     }
 
     def lists(tf):
