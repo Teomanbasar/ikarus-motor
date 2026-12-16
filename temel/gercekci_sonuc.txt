@@ -1,0 +1,9 @@
+GERCEKCI BEKLENTI (16 Ara 2026). Canli kural (rejimli), 5 hisse, faizsiz, 2015-2026, 40 kosu ortancasi.
+
+  A taban (komisyon %0,2)        ortanca x 115.9 (yillik %49) | %10 x78.6 | en kotu x46.1
+  B + tahmini spread             ortanca x  85.3 (yillik %45) | %10 x58.2 | en kotu x33.8
+  C + spread + batma senaryosu   ortanca x  81.5 (yillik %45) | %10 x54.2 | en kotu x33.8
+  alim gunu tahmini spread ortancasi %0.70 (islem basina maliyet bunun yarisi, alista ve satista)
+
+D) Coklu deneme duzeltmesi: sistem yillik Sharpe 1.88 | plasebo ort 0.99, sd 0.18 | 100 denemede beklenen en iyi plasebo 1.45 | DEFLATED SHARPE olasiligi %92.8 (sistemin ustunlugunun sanstan gelmeme olasiligi)
+   karsilastirma: BIST100 yillik Sharpe 0.98

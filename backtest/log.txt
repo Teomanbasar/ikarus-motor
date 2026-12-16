@@ -1,4 +1,4 @@
-[uyari] EVDS'ten M3 alinamadi, son bilinen deger kullaniliyor: HTTPSConnectionPool(host='evds3.tcmb.gov.tr', port=443): Read timed out. (read timeout=30)
+M3 (EVDS): 2026-11, 2026-12 eklendi
 panel 0 A1CAP
 panel 100 BIZIM
 panel 200 ENDAE
@@ -6,7 +6,7 @@ panel 300 ISGYO
 panel 400 MOPAS
 panel 500 SEYKM
 panel 600 YYLGD
-[uyari] EVDS'ten M3 alinamadi, son bilinen deger kullaniliyor: HTTPSConnectionPool(host='evds3.tcmb.gov.tr', port=443): Read timed out. (read timeout=30)
+M3 (EVDS): 2026-11, 2026-12 eklendi
 panel 0 A1CAP
 panel 100 BIZIM
 panel 200 ENDAE
@@ -14,17 +14,12 @@ panel 300 ISGYO
 panel 400 MOPAS
 panel 500 SEYKM
 panel 600 YYLGD
-DAYANIKLILIK TESTI (16 Ara 2026). Canli kural (rejimli faz esigi), 5 hisse, faizsiz nakit, yeni likidite.
+GERCEKCI BEKLENTI (16 Ara 2026). Canli kural (rejimli), 5 hisse, faizsiz, 2015-2026, 40 kosu ortancasi.
 
-1) 2015-2026, 200 kosu: ortanca x113.3 | %5 x63.0 | %95 x186.1 | en kotu x42.2 | en iyi x212.5
-   mevduat (stopajli) x8.6, BIST100 x12.7 | mevduati gecen %100, BIST100'u gecen %100
+  A taban (komisyon %0,2)        ortanca x 115.9 (yillik %49) | %10 x78.6 | en kotu x46.1
+  B + tahmini spread             ortanca x  85.3 (yillik %45) | %10 x58.2 | en kotu x33.8
+  C + spread + batma senaryosu   ortanca x  81.5 (yillik %45) | %10 x54.2 | en kotu x33.8
+  alim gunu tahmini spread ortancasi %0.70 (islem basina maliyet bunun yarisi, alista ve satista)
 
-2) Kayan baslangic, 2 yil tutma (30 kosu ortancasi):
-   pencere 40 | mevduati gecen %80 | BIST100'u gecen %95 | zarar eden (x<1) %0 | ortanca x2.26
-   en kotu 5 pencere: 2017-07 x1.13 (mev x1.35, BIST x0.96), 2017-04 x1.17 (mev x1.32, BIST x1.06), 2017-01 x1.28 (mev x1.28, BIST x1.17), 2017-10 x1.36 (mev x1.38, BIST x1.01), 2018-01 x1.41 (mev x1.38, BIST x0.97)
-   tum pencereler: 15-01 1.63, 15-04 1.54, 15-07 1.75, 15-10 1.72, 16-01 2.00, 16-04 1.54, 16-07 1.57, 16-10 1.53, 17-01 1.28, 17-04 1.17, 17-07 1.13, 17-10 1.36, 18-01 1.41, 18-04 1.44, 18-07 2.25, 18-10 3.20, 19-01 3.90, 19-04 3.59, 19-07 3.10, 19-10 2.60, 20-01 2.44, 20-04 2.71, 20-07 2.26, 20-10 3.27, 21-01 4.30, 21-04 3.94, 21-07 4.07, 21-10 7.40, 22-01 3.76, 22-04 5.17, 22-07 4.91, 22-10 3.46, 23-01 2.55, 23-04 3.15, 23-07 2.32, 23-10 1.98, 24-01 2.27, 24-04 1.69, 24-07 1.74, 24-10 1.49
-
-3) Plasebo (sinyal takvimi rastgele kaydirilmis), 30 plasebo x 8 kosu ortancasi, 2015-2026:
-   plasebo ortanca x11.1 | %95 x21.1 | en iyi x42.4 | sistem (200 kosu ortancasi) x113.3 -> plaseboların %100'inden iyi
-
-4) En cok kazandiran 5 hisse (NATEN, TRALT, DZGYO, GOZDE, MEGAP) disarida, 30 kosu: ortanca x66.2 (en kotu x31.4) | mevduat x8.6, BIST100 x12.7
+D) Coklu deneme duzeltmesi: sistem yillik Sharpe 1.88 | plasebo ort 0.99, sd 0.18 | 100 denemede beklenen en iyi plasebo 1.45 | DEFLATED SHARPE olasiligi %92.8 (sistemin ustunlugunun sanstan gelmeme olasiligi)
+   karsilastirma: BIST100 yillik Sharpe 0.98
