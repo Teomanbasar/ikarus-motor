@@ -14,12 +14,17 @@ panel 300 ISGYO
 panel 400 MOPAS
 panel 500 SEYKM
 panel 600 YYLGD
-GERCEKCI BEKLENTI (16 Ara 2026). Canli kural (rejimli), 5 hisse, faizsiz, 2015-2026, 40 kosu ortancasi.
-
-  A taban (komisyon %0,2)        ortanca x 115.9 (yillik %49) | %10 x78.6 | en kotu x46.1
-  B + tahmini spread             ortanca x  85.3 (yillik %45) | %10 x58.2 | en kotu x33.8
-  C + spread + batma senaryosu   ortanca x  81.5 (yillik %45) | %10 x54.2 | en kotu x33.8
-  alim gunu tahmini spread ortancasi %0.70 (islem basina maliyet bunun yarisi, alista ve satista)
-
-D) Coklu deneme duzeltmesi: sistem yillik Sharpe 1.88 | plasebo ort 0.99, sd 0.18 | 100 denemede beklenen en iyi plasebo 1.45 | DEFLATED SHARPE olasiligi %92.8 (sistemin ustunlugunun sanstan gelmeme olasiligi)
-   karsilastirma: BIST100 yillik Sharpe 0.98
+BASLANGIC YILI -> BUGUN (16 Ara 2026). Canli kural (rejimli), 5 hisse, faizsiz, spread dahil, 30 kosu.
+yil | sistem ortanca | sistem en kotu | mevduat | BIST100
+2015 | x  80.15 | x  45.52 | x 8.61 | x12.71
+2016 | x  63.66 | x  26.11 | x 8.04 | x15.40
+2017 | x  54.28 | x  29.06 | x 7.48 | x13.97
+2018 | x  29.74 | x  16.16 | x 6.79 | x 9.24
+2019 | x  39.61 | x  25.07 | x 5.84 | x12.22
+2020 | x  21.71 | x  14.19 | x 4.91 | x 9.37
+2021 | x  13.09 | x   7.58 | x 4.49 | x 7.26
+2022 | x   7.60 | x   4.40 | x 3.87 | x 5.64
+2023 | x   3.09 | x   1.65 | x 3.47 | x 1.92
+2024 | x   2.22 | x   1.57 | x 2.95 | x 1.42
+2025 | x   1.16 | x   0.86 | x 1.95 | x 1.09
+2026 | x   1.02 | x   0.82 | x 1.35 | x 0.94
