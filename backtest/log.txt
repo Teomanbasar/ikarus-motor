@@ -1,56 +1,60 @@
-Traceback (most recent call last):
-  File "<frozen runpy>", line 198, in _run_module_as_main
-  File "<frozen runpy>", line 88, in _run_code
-  File "/home/runner/work/ikarus-motor/ikarus-motor/ikarus/temel.py", line 1115, in <module>
-    P.banka_teshis()
-  File "/home/runner/work/ikarus-motor/ikarus-motor/ikarus/portfoy_bt.py", line 4780, in banka_teshis
-    K = Sb.apply(lambda c: c.map(kat))
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/frame.py", line 15427, in apply
-    return op.apply().__finalize__(self, method="apply")
-           ^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/apply.py", line 1106, in apply
-    return self.apply_standard()
-           ^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/apply.py", line 1334, in apply_standard
-    results, res_index = self.apply_series_generator()
-                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/apply.py", line 1350, in apply_series_generator
-    results[i] = self.func(v, *self.args, **self.kwargs)
-                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/ikarus-motor/ikarus-motor/ikarus/portfoy_bt.py", line 4780, in <lambda>
-    K = Sb.apply(lambda c: c.map(kat))
-                           ^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/series.py", line 5190, in map
-    new_values = self._map_values(func, na_action=na_action)
-                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/base.py", line 1076, in _map_values
-    return arr.map(mapper, na_action=na_action)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/arrays/base.py", line 3006, in map
-    result = map_array(self, mapper, na_action=na_action)
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/algorithms.py", line 2007, in map_array
-    return lib.map_infer(values, mapper)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "pandas/_libs/lib.pyx", line 3390, in pandas._libs.lib.map_infer
-  File "/home/runner/work/ikarus-motor/ikarus-motor/ikarus/portfoy_bt.py", line 4777, in kat
-    if x.startswith(k):
-       ^^^^^^^^^^^^
-AttributeError: 'float' object has no attribute 'startswith'
-M3 (EVDS): 2026-11, 2026-12 eklendi
-panel 0 A1CAP
-panel 100 BIZIM
-panel 200 ENDAE
-panel 300 ISGYO
-panel 400 MOPAS
-panel 500 SEYKM
-panel 600 YYLGD
-M3 (EVDS): 2026-11, 2026-12 eklendi
-panel 0 A1CAP
-panel 100 BIZIM
-panel 200 ENDAE
-panel 300 ISGYO
-panel 400 MOPAS
-panel 500 SEYKM
-panel 600 YYLGD
+  ISCTR 2024/09 1.10 0.149 0.16 3 -0.71 -0.92 -0.03 -0.0275 0.47 0.016 0.77 | 0.24 0.39 0.77 0.36 | 0.36
+  ISCTR 2024/12 1.12 0.128 0.14 1 -1.34 -0.72 -0.02 -0.0228 0.50 0.014 0.49 | 0.24 0.25 0.73 0.39 | 0.27
+  ISCTR 2025/03 0.83 0.125 0.10 1 -0.31 -0.19 -0.04 -0.0184 0.49 0.018 0.29 | 0.40 0.21 0.73 0.34 | 0.27
+  ISCTR 2025/06 0.93 0.107 0.10 1 -0.20 0.17 -0.01 -0.0110 0.47 0.019 0.17 | 0.63 0.25 0.73 0.34 | 0.36
+  ISCTR 2025/09 0.88 0.158 0.14 2 0.93 22.33 0.04 0.0022 0.44 0.021 0.11 | 0.97 0.43 0.82 0.34 | 0.82
+  ISCTR 2025/12 1.01 0.156 0.16 4 0.06 1.43 0.02 0.0125 0.39 0.024 0.12 | 0.55 0.62 0.82 0.41 | 0.82
+  ISCTR 2026/03 0.85 0.190 0.16 4 0.69 1.40 0.00 0.0167 0.39 0.025 0.12 | 0.70 0.49 0.88 0.41 | 0.83
+  ISCTR 2026/06 0.77 0.186 0.14 3 -0.56 1.33 -0.02 0.0184 0.42 0.027 0.08 | 0.30 0.21 0.83 0.40 | 0.33
+  VAKBN 2021/12 0.76 0.106 0.08 1 0.87 0.47 0.02 -0.0127 0.20 0.021 -0.03 | 0.72 0.25 0.50 0.34 | 0.18
+  VAKBN 2022/03 0.54 0.158 0.09 2 1.29 1.09 0.01 -0.0013 0.17 0.024 0.02 | 0.41 0.29 0.50 0.43 | 0.09
+  VAKBN 2022/06 1.75 0.091 0.16 3 3.81 1.62 0.07 0.0129 0.13 0.029 0.05 | 0.72 0.31 0.45 0.55 | 0.45
+  VAKBN 2022/09 1.16 0.167 0.19 4 1.53 0.79 0.04 0.0240 0.12 0.035 0.22 | 0.49 0.44 0.45 0.50 | 0.36
+  VAKBN 2022/12 0.99 0.139 0.14 4 -2.51 -1.07 -0.06 0.0319 0.11 0.046 0.46 | 0.89 0.56 0.55 0.55 | 0.82
+  VAKBN 2023/03 0.70 0.123 0.09 3 -0.51 -0.74 -0.05 0.0200 0.21 0.046 0.63 | 0.39 0.52 0.59 0.43 | 0.36
+  VAKBN 2023/06 1.01 0.040 0.04 2 -2.59 -0.97 -0.05 -0.0036 0.24 0.040 0.72 | 0.14 0.38 0.36 0.34 | 0.09
+  VAKBN 2023/09 0.88 0.038 0.03 2 -0.68 -0.68 -0.01 -0.0148 0.25 0.039 0.43 | 0.71 0.48 0.64 0.36 | 0.64
+  VAKBN 2023/12 1.43 0.102 0.15 2 2.42   nan 0.11 -0.0316 0.28 0.036 0.45 | 0.25 0.25 0.64 0.30 | 0.18
+  VAKBN 2024/03 1.27 0.100 0.13 2 0.54 1.14 -0.02 -0.0225 0.21 0.036 0.46 | 0.97 0.27 0.59 0.39 | 0.64
+  VAKBN 2024/06 1.09 0.136 0.15 3 0.57 11.14 0.02 -0.0040 0.22 0.034 0.38 | 1.00 0.35 0.59 0.41 | 0.64
+  VAKBN 2024/09 1.12 0.131 0.15 3 -0.14 0.29 -0.00 -0.0019 0.24 0.029 0.44 | 0.58 0.34 0.59 0.43 | 0.45
+  VAKBN 2024/12 1.31 0.141 0.18 4 -0.26 0.05 0.04 0.0058 0.24 0.026 0.25 | 0.91 0.69 0.73 0.50 | 0.82
+  VAKBN 2025/03 1.00 0.160 0.16 3 0.34 -0.13 -0.02 0.0023 0.24 0.028 0.15 | 0.74 0.75 0.77 0.52 | 0.91
+  VAKBN 2025/06 1.07 0.149 0.16 3 -0.05 0.04 -0.00 -0.0009 0.23 0.029 0.14 | 0.77 0.77 0.77 0.48 | 0.91
+  VAKBN 2025/09 1.10 0.181 0.20 3 1.57 1.32 0.04 0.0020 0.24 0.030 0.17 | 0.88 0.75 0.82 0.46 | 1.00
+  VAKBN 2025/12 1.27 0.172 0.22 4 0.43 -0.08 0.02 0.0034 0.25 0.027 0.20 | 0.39 0.75 0.82 0.48 | 0.91
+  VAKBN 2026/03 0.98 0.183 0.18 4 -0.85 1.60 -0.04 0.0097 0.27 0.024 0.14 | 0.41 0.53 0.79 0.49 | 0.75
+  VAKBN 2026/06 1.07 0.177 0.19 4 0.88 0.84 0.01 0.0113 0.29 0.023 0.07 | 0.68 0.50 0.71 0.40 | 0.67
+  HALKB 2021/12 0.89 0.039 0.03 1 0.65 3.12 0.02 -0.0079 0.23 0.022 0.15 | 0.69 0.17 0.32 0.48 | 0.27
+  HALKB 2022/03 0.65 0.084 0.05 3 2.06   nan 0.02 0.0127 0.20 0.023 0.14 | 0.33 0.48 0.36 0.64 | 0.45
+  HALKB 2022/06 1.46 0.061 0.09 3 1.95 11.52 0.03 0.0324 0.16 0.032 0.04 | 0.47 0.23 0.36 0.59 | 0.36
+  HALKB 2022/09 1.13 0.120 0.14 3 2.56 2.03 0.05 0.0517 0.13 0.047 0.09 | 0.72 0.21 0.41 0.52 | 0.45
+  HALKB 2022/12 1.07 0.099 0.11 4 -1.74 -1.37 -0.03 0.0344 0.13 0.044 0.26 | 0.94 0.52 0.36 0.48 | 0.73
+  HALKB 2023/03 0.77 0.091 0.07 3 -0.27 -0.36 -0.04 0.0230 0.22 0.035 0.39 | 0.80 0.48 0.32 0.45 | 0.45
+  HALKB 2023/06 0.96 0.054 0.05 2 -1.45 -0.89 -0.02 -0.0009 0.27 0.023 0.58 | 0.45 0.42 0.55 0.43 | 0.36
+  HALKB 2023/09 0.73 0.039 0.03 1 -1.72 -0.87 -0.02 -0.0305 0.36 0.012 0.32 | 0.34 0.19 0.73 0.27 | 0.18
+  HALKB 2023/12 1.34 0.059 0.08 1 1.16   nan 0.05 -0.0364 0.50 0.002 0.36 | 0.12 0.10 0.59 0.39 | 0.09
+  HALKB 2024/03 1.05 0.057 0.06 1 -0.11 -0.35 -0.02 -0.0389 0.48 0.006 0.42 | 0.51 0.08 0.64 0.34 | 0.18
+  HALKB 2024/06 0.86 0.089 0.08 2 0.54 1.28 0.02 -0.0253 0.49 0.003 0.38 | 0.85 0.15 0.64 0.39 | 0.36
+  HALKB 2024/09 0.87 0.116 0.10 3 0.68 -0.29 0.02 -0.0153 0.44 0.004 0.59 | 0.82 0.30 0.64 0.50 | 0.55
+  HALKB 2024/12 1.10 0.120 0.13 3 0.51 -0.58 0.03 -0.0084 0.40 0.005 0.44 | 0.67 0.38 0.73 0.50 | 0.55
+  HALKB 2025/03 0.91 0.127 0.12 2 -0.03 -0.10 -0.02 -0.0045 0.37 0.005 0.33 | 0.77 0.46 0.68 0.57 | 0.73
+  HALKB 2025/06 1.03 0.117 0.12 2 0.23 0.61 0.01 -0.0017 0.36 0.011 0.23 | 0.97 0.56 0.73 0.57 | 1.00
+  HALKB 2025/09 1.32 0.099 0.13 4 0.92 3.39 0.01 0.0042 0.35 0.014 0.14 | 0.67 0.59 0.50 0.49 | 0.73
+  HALKB 2025/12 1.55 0.080 0.12 3 -2.00 0.49 -0.01 0.0098 0.35 0.018 0.17 | 0.27 0.35 0.55 0.57 | 0.36
+  HALKB 2026/03 1.45 0.084 0.12 4 0.88 1.17 -0.00 0.0136 0.35 0.018 0.12 | 0.65 0.41 0.42 0.40 | 0.25
+  HALKB 2026/06 1.53 0.087 0.13 4 0.59 0.77 0.01 0.0123 0.36 0.018 0.07 | 0.51 0.35 0.29 0.40 | 0.17
+
+4) temel ust %20 banka-gunlerinde (yil): gun, Percentile ortanca, P>=80 %, 20g endekse gore ortanca, kacti %
+  2015: 759 | P 12 | P>=80 %10 | o20x -1.0 | kacti %0 | teknik %74
+  2016: 753 | P 40 | P>=80 %11 | o20x +1.2 | kacti %0 | teknik %82
+  2017: 756 | P 77 | P>=80 %48 | o20x -1.1 | kacti %0 | teknik %46
+  2018: 750 | P 13 | P>=80 %5 | o20x -1.6 | kacti %9 | teknik %84
+  2019: 750 | P 53 | P>=80 %18 | o20x +0.8 | kacti %5 | teknik %75
+  2020: 701 | P 22 | P>=80 %16 | o20x -3.9 | kacti %2 | teknik %65
+  2021: 744 | P 26 | P>=80 %8 | o20x -4.0 | kacti %4 | teknik %82
+  2022: 758 | P 80 | P>=80 %50 | o20x -1.6 | kacti %3 | teknik %45
+  2023: 746 | P 76 | P>=80 %44 | o20x +2.0 | kacti %11 | teknik %42
+  2024: 755 | P 56 | P>=80 %26 | o20x +0.2 | kacti %12 | teknik %56
+  2025: 756 | P 20 | P>=80 %7 | o20x +0.0 | kacti %9 | teknik %65
+  2026: 591 | P 28 | P>=80 %17 | o20x -5.6 | kacti %1 | teknik %75
