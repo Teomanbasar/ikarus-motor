@@ -41,6 +41,8 @@ SEKTOR_MAP = {}
 GYO_GRUP = False
 GYO_SET = set()
 GYO_TABAN = 0.6
+BANKA_TAB = None   # 16 Ara: {banka: {(yil, ay): kalemler}} (temel/bankalar.json) verilirse bankalar da puanlanir (scan._temel_v3 banka kolu)
+BANKA_HARIC = {"ISBTR"}   # canlida AYRI_SINIF
 DEGERLER.update({"kar_pk": ["kaz_pk", "pddd"], "kar_pk2": ["kaz_pk2", "pddd"], "yok": [], "pddd": ["pddd"], "favok+pk": ["fav_get", "kaz_pk", "pddd"]})
 
 
@@ -122,7 +124,67 @@ def puanlar(O, px):
     A["kotu"] = (q["sue_nk"] <= 0.2) & (q["sue_faal"] <= 0.2)
     if HAM_DONDUR:
         return A
+    out = A[["t", "donem", "giris", "v3r", "kotu"]]
+    if BANKA_TAB:
+        out = pd.concat([out, _banka_v3(O, px)], ignore_index=True)
+    return out
+
+
+def _banka_v3(O, px):
+    """16 Ara: canli scan._temel_v3(tip='banka') ile ayni formul, gecmis bilanco olaylarinda. Bankalar kendi icinde siralanir
+    (donemde en az 8 banka). hareket (sue_nk, satis_reel, roe_ivme; >=2), kalite (F, roe), deger (net kar/PD, PD/DD);
+    banka = NIM degisimi, maliyet/gelir (dusuk iyi), risk maliyeti (dusuk iyi), komisyon reel buyume (>=2);
+    toplam = (h+k+d)/3 x 5/9 + banka x 4/9; v3r = toplamin donem ici sirasi; kotu = sue_nk ve satis_reel alt %20."""
+    from . import temel as T_
+    cols = ["nim_deg", "maliyet_gelir", "risk_maliyeti", "komisyon_reel"]
+    rows = []
+    for _, e in O[O["tip"] == "banka"].iterrows():
+        t = e["t"]
+        if t not in BANKA_TAB or t in BANKA_HARIC or px.get(t) is None:
+            continue
+        df = px[t]
+        j = df.index.searchsorted(e["yayin"], side="right")
+        if j >= len(df) or j < 1:
+            continue
+        mcap = float(df["close"].iloc[j - 1]) * (e["sermaye_son"] or np.nan)
+        y, m = map(int, e["donem"].split("/"))
+        try:
+            bo = T_.banka_olculer(BANKA_TAB[t], (y, m)) if (y, m) in BANKA_TAB[t] else {}
+        except Exception:
+            bo = {}
+        r = {k: e.get(k) for k in ("t", "donem", "sue_nk", "satis_reel", "roe_ivme", "F", "roe")}
+        r["giris"] = df.index[j]
+        r["pddd"] = mcap / e["oz"] if e.get("oz") and e["oz"] > 0 and mcap > 0 else np.nan
+        r["kaz_get"] = e["nk_ttm"] / mcap if _ok(e.get("nk_ttm")) and mcap > 0 else np.nan
+        for c in cols:
+            r[c] = bo.get(c)
+        rows.append(r)
+    if not rows:
+        return pd.DataFrame(columns=["t", "donem", "giris", "v3r", "kotu"])
+    A = pd.DataFrame(rows)
+    for c in ["sue_nk", "satis_reel", "roe_ivme", "F", "roe", "pddd", "kaz_get"] + cols:
+        A[c] = pd.to_numeric(A[c], errors="coerce")
+    g = A.groupby("donem")
+    n = g["t"].transform("count")
+    r = {c: g[c].rank(pct=True) for c in ["sue_nk", "satis_reel", "roe_ivme", "F", "roe", "kaz_get"] + cols}
+    r["pddd"] = 1 - g["pddd"].rank(pct=True)
+    r["maliyet_gelir"] = 1 - r["maliyet_gelir"]; r["risk_maliyeti"] = 1 - r["risk_maliyeti"]
+    H = pd.concat([r["sue_nk"], r["satis_reel"], r["roe_ivme"]], axis=1)
+    har = H.mean(axis=1).where(H.notna().sum(axis=1) >= 2)
+    kal = pd.concat([r["F"], r["roe"]], axis=1).mean(axis=1)
+    deg = pd.concat([r["kaz_get"], r["pddd"]], axis=1).mean(axis=1)
+    Bk = pd.concat([r[c] for c in cols], axis=1)
+    bnk = Bk.mean(axis=1).where(Bk.notna().sum(axis=1) >= 2)
+    hkd = (har + kal + deg) / 3
+    A["v3"] = (hkd * 5 + bnk.fillna(hkd) * 4) / 9
+    A["v3r"] = A["v3"].groupby(A["donem"]).rank(pct=True).where(n >= 8)
+    A["kotu"] = (r["sue_nk"] <= 0.2) & (r["satis_reel"] <= 0.2)
+    BANKA_BILGI.clear(); BANKA_BILGI.update({"olay": len(A), "banka": A.t.nunique(), "donem_banka": float(n.mean()),
+                                             "v3_olan": int(A.v3r.notna().sum()), "ilk": str(A.donem.min())})
     return A[["t", "donem", "giris", "v3r", "kotu"]]
+
+
+BANKA_BILGI = {}
 
 
 def simule(t, idx, c, x, giris_m, cikis_f, maxb=126):

@@ -1110,6 +1110,9 @@ if __name__ == "__main__":
         from . import bedelsiz
         if bedelsiz.topla():
             bedelsiz.test()
+    elif sys.argv[1] == "banka_test":
+        from . import portfoy_bt as P
+        P.banka_test()
     elif sys.argv[1] == "borc":
         from . import portfoy_bt as P
         P.borc_test()

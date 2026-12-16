@@ -70,6 +70,7 @@ TRENDLER = set()   # 12 Ara: 52 haftalik zirve stratejisiyle alinan pozisyonlar 
 IZLEME = None   # 12 Ara: nakit teshisi icin gunluk (gun, elde, stop sonrasi bos tutulan yer, satis bekleyen)
 LIKIT_MOD = "piyasa"   # 15 Ara (piyasa: 5 mn TL x piyasa hacmi orani): "goreli" = 5 mn TL'nin son 1 yildaki kesit yuzdeligi her gun ayni yuzdelikle; "m3" = eski (5e6 x M3 orani)
 LIKIT_BILGI = {}
+BANKA = False   # 16 Ara: True ise bankalar da (uygulamadaki banka puaniyla) teste girer
 SPREAD_KAYDET = False   # 16 Ara: panelde tahmini spread matrisi (EKSTRA["SP"])
 EKSTRA = {}   # 24 Kas: stop testleri icin IKARUS ic durumlari (d_stop, eksik sart sayisi, DAGITIM)
 
@@ -101,7 +102,15 @@ def panel(ham: dict | None = None):
         O = OLAY_EK(O, G)
     px = D.prices(sorted(O["t"].unique()), start="2013-01-01" if UZUN else D.START)
     xu = _xu_duzelt(D.xu100(start="2013-01-01" if UZUN else D.START))
-    P = puanlar(O, px)
+    from . import firsat_bt as _FB
+    _FB.BANKA_TAB = None
+    if BANKA:
+        _bk = json.loads((R / "bankalar.json").read_text(encoding="utf-8"))
+        _FB.BANKA_TAB = {h: {tuple(map(int, k.split("/"))): v for k, v in tab.items()} for h, tab in _bk.items()}
+    try:
+        P = puanlar(O, px)
+    finally:
+        _FB.BANKA_TAB = None
     idx = xu.index[xu.index >= pd.Timestamp("2014-06-01" if UZUN else "2020-09-01")]
     m3g = m3.copy(); m3g.index = m3g.index + pd.offsets.MonthBegin(1)
     m3_ref = float(m3[m3.index <= pd.Timestamp("2021-01-01")].iloc[-1])
@@ -4605,4 +4614,54 @@ def borc_test():
     L += ["", f"KARAR: {'KABUL' if ok else 'RET'}"]
     txt = "\n".join(L)
     (R / "borc_sonuc.txt").write_text(txt, encoding="utf-8")
+    print(txt)
+
+
+def banka_test():
+    """16 Ara (Teoman: test ile uygulama uyumlu olmali). Bankalar uygulamadaki gibi Firsatlar'a girer: banka puani
+    (scan._temel_v3 banka kolu, bankalar kendi icinde; ust %20 + P<80 + kacmamis + faz/HA alim). Canli kural (rejimli),
+    5 hisse, faizsiz, spread dahil, 30 kosu. VERIYE BAKMADAN sabit karar:
+    Bu bir UYUM testi: bankali hal yeni taban cizgisi olur. ANCAK bankali hal 4 donemin (2015-17, 2018-20, 2021-24, 2025-26)
+    en az 3'unde CANLI'dan kotu VE 2015-2026'da %10'dan fazla kotuyse -> bankalarin Firsatlar'dan cikarilmasi onerilir."""
+    global SPREAD_KAYDET, BANKA
+    from . import firsat_bt as _FB
+    V = {}
+    for ad, bk in (("CANLI (banka yok)", False), ("BANKALI (uygulama gibi)", True)):
+        SPREAD_KAYDET = True; BANKA = bk
+        try:
+            P_ = _canli_rejim()
+        finally:
+            SPREAD_KAYDET = False; BANKA = False
+        V[ad] = (P_, pd.DataFrame(EKSTRA.get("SP", {})).reindex(index=P_[0], columns=P_[1].columns))
+    bset = set(json.loads((R / "bankalar.json").read_text(encoding="utf-8"))) - _FB.BANKA_HARIC
+    L = ["BANKALAR TESTE (16 Ara 2026). Canli kural (rejimli), 5 hisse, faizsiz, spread dahil, 30 kosu ortancasi (en kotu).",
+         f"banka puani: {_FB.BANKA_BILGI}"]
+    Sb = V["BANKALI (uygulama gibi)"][0][2].astype(str)
+    bc = [c for c in Sb.columns if c in bset]
+    alg = Sb[bc].apply(lambda c: c.str.startswith("AL") & ~c.str.contains("likit"))
+    L.append(f"banka AL gunu (en az bir banka AL): %{100 * alg.any(axis=1).mean():.0f}; banka basina AL gunu: " +
+             ", ".join(f"{c} {int(alg[c].sum())}" for c in bc if alg[c].sum() > 0))
+    L.append("")
+    sonuc = {}
+    for ad_d, b0, b1 in _DONEMLER:
+        L.append(f"== {ad_d}")
+        for ad, ((idx, C, S, PC, VR, TK, xu, m3), SP) in V.items():
+            m = (idx >= pd.Timestamp(b0)) & (idx <= pd.Timestamp(b1))
+            rng = np.random.default_rng(31)
+            vv, bi = [], []
+            for _ in range(30):
+                e, T, _x = sim(idx[m], C[m], S[m], PC[m], VR[m], TK[m], N=5, sira=rng.random(C[m].shape), spread=SP[m], **_CANLI2)
+                vv.append(e["deger"].iloc[-1] / e["deger"].iloc[0])
+                tb = T[T.t.isin(bset)] if len(T) else T
+                bi.append((len(tb), float(tb.getiri.mean()) if len(tb) else np.nan))
+            sonuc[(ad_d, ad)] = float(np.median(vv))
+            ek = f" | banka islemi {np.median([a for a, _ in bi]):.0f}, ort %{np.nanmedian([b for _, b in bi]):+.1f}" if "BANKALI" in ad else ""
+            L.append(f"  {ad:26s} x{np.median(vv):7.2f} (en kotu x{np.min(vv):6.2f}){ek}")
+    a_, b_ = "CANLI (banka yok)", "BANKALI (uygulama gibi)"
+    kotu_n = sum(sonuc[(d, b_)] < sonuc[(d, a_)] for d, *_ in _DONEMLER[:4])
+    cikar = kotu_n >= 3 and sonuc[("2015-2026", b_)] < 0.90 * sonuc[("2015-2026", a_)]
+    L += ["", f"bankali hal {kotu_n}/4 donemde kotu; toplam oran {sonuc[('2015-2026', b_)] / sonuc[('2015-2026', a_)]:.2f}",
+          f"KARAR: {'bankalari Firsatlardan CIKAR onerisi' if cikar else 'bankalar KALIR; bankali hal yeni taban'}"]
+    txt = "\n".join(L)
+    (R / "banka_test_sonuc.txt").write_text(txt, encoding="utf-8")
     print(txt)
