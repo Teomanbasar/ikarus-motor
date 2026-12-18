@@ -46,7 +46,10 @@ def geri_alim_topla(bas: str = "2021-01-01", gun: int = 7, butce_dk: float = 100
     t0 = time.time()
     s = requests.Session()
     s.get("https://www.kap.org.tr/tr/", headers={"User-Agent": BASLIK["User-Agent"]}, timeout=60)
-    a = pd.Timestamp(bas) if eski.empty else pd.Timestamp(eski["tarih"].max()[:10]) - pd.Timedelta(days=3)
+    # 18 Ara duzeltme: tarih 'gg.aa.yyyy' metni; eskiden metin olarak max aliniyordu ('31.12.2025' > '18.12.2026') ve
+    # her tarama Aralik 2025'ten baslayip 4 dk butcede ancak Kasim 2026'ya varabiliyordu -> 21 Kas'tan sonrasi hic gelmedi.
+    _t = pd.to_datetime(eski["tarih"].str[:10], format="%d.%m.%Y", errors="coerce") if not eski.empty else None
+    a = pd.Timestamp(bas) if eski.empty or _t.isna().all() else _t.max() - pd.Timedelta(days=3)
     son = pd.Timestamp.today().normalize()
     satir, ornek_konu, n_top = [], {}, 0
     while a <= son and time.time() - t0 < butce_dk * 60:
