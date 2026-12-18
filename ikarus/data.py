@@ -239,9 +239,23 @@ def m3(update: bool = True) -> pd.Series:
     f = DATA / "m3.csv"
     s = pd.read_csv(f, comment="#", parse_dates=["tarih"]).set_index("tarih")["m3"].astype(float)
     key = ayar("evds_key")
+    yedek = DATA / "m3_evds_yedek.csv"   # 18 Ara: EVDS gecici cevap vermezse son basarili EVDS serisi kullanilir
     if update and key:
         try:
-            s2 = _evds_m3(key)
+            s2 = None
+            for _d in range(3):
+                try:
+                    s2 = _evds_m3(key); break
+                except Exception as _e:
+                    print(f"[uyari] EVDS M3 deneme {_d + 1}: {_e}"); time.sleep(5 * (_d + 1))
+            if s2 is None or s2.empty:
+                if yedek.exists():
+                    s2 = pd.read_csv(yedek, parse_dates=["tarih"]).set_index("tarih")["m3"].astype(float)
+                    print(f"[uyari] EVDS cevap vermedi; son basarili EVDS kaydi kullaniliyor (son ay {s2.index.max():%Y-%m})")
+                else:
+                    raise RuntimeError("EVDS cevap vermedi, yedek yok")
+            else:
+                s2.rename("m3").rename_axis("tarih").to_csv(yedek)
             # Son 3 ayi EVDS'in guncel degeriyle yenile (csv'deki son ay eksik haftayla kaydedilmis olabilir:
             # Eylul 2026 csv 32.6136 trilyon, TradingView 32.6320 = 25 Eylul haftasi)
             son3 = s2[s2.index >= s.index.max() - pd.DateOffset(months=2)]

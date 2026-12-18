@@ -94,6 +94,7 @@ jobs:
           git config user.email "ikarus-bot@users.noreply.github.com"
           git add data/son_bildirim.log
           [ -f data/m3_kayit.csv ] && git add data/m3_kayit.csv
+          [ -f data/m3_evds_yedek.csv ] && git add data/m3_evds_yedek.csv
           [ -f data/defter.json ] && git add data/defter.json
           [ -f data/bist_liste.csv ] && git add data/bist_liste.csv
           [ -f data/takip.json ] && git add data/takip.json
