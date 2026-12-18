@@ -531,6 +531,19 @@ def run(tickers: list[str] | None = None) -> dict:
     px, xu, _ = D.tv_tamamla(px, xu)
     # TradingView'den eklenen son gun bolunmeli olabilir (or. DUNYH 13 Kas: %512 bedelsiz + %68 bedelli); tekrar duzelt
     px = {t: D.fix_splits(df) for t, df in px.items()}
+    # 18 Ara (Teoman: gun ici elle tarama EGEGY'yi Firsatlar'dan dusurdu). Test sinyali kapanisla uretir, ertesi gun kapanista alir.
+    # Seans icinde (hafta ici 09:30-18:30 TR) bugunun yarim mumu kullanilmaz: sinyaller dunku kapanisla kalir; KAP/temel yine guncellenir.
+    _simdi = pd.Timestamp.now(tz="Europe/Istanbul")
+    if _simdi.weekday() < 5 and (9, 30) <= (_simdi.hour, _simdi.minute) < (18, 30):
+        _bugun = _simdi.tz_localize(None).normalize()
+        def _once(o):
+            ix = o.index
+            if getattr(ix, "tz", None) is not None:
+                ix = ix.tz_convert("Europe/Istanbul").tz_localize(None)
+            return o[ix.normalize() < _bugun] if len(o) else o
+        px = {t: _once(df) for t, df in px.items()}
+        xu = _once(xu)
+        print("seans ici tarama: bugunun yarim mumu atildi, sinyaller dunku kapanisla")
     m3 = D.m3()
     print(f"{len(px)} hissenin verisi geldi ({time.time() - t0:.0f} sn). Hesaplaniyor...")
 
