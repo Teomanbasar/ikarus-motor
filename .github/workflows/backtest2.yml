@@ -12,7 +12,7 @@ permissions:
 jobs:
   bt:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 330
     env:
       TZ: Europe/Istanbul
       IKARUS_EVDS_KEY: ${{ secrets.EVDS_KEY }}

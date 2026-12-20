@@ -41,6 +41,8 @@ SEKTOR_MAP = {}
 GYO_GRUP = False
 GYO_SET = set()
 GYO_TABAN = 0.6
+HAREKET_AGIRLIK = 1.0   # 20 Ara: v3 bilesen agirliklari (canli esit)
+KALITE_AGIRLIK = 1.0
 BANKA_TAB = None   # 16 Ara: {banka: {(yil, ay): kalemler}} (temel/bankalar.json) verilirse bankalar da puanlanir (scan._temel_v3 banka kolu)
 BANKA_HARIC = {"ISBTR"}   # canlida AYRI_SINIF
 # 16 Ara (Teoman: her banka turu kendi icinde, az sirketli grupta ust %20 gevsesin/kalksin; olcum duzeltmeleri)
@@ -114,7 +116,8 @@ def puanlar(O, px):
     h = H4.mean(axis=1).where(H4.notna().sum(axis=1) >= 2)
     k = pd.concat([q[x] for x in KALITELER[KALITE]], axis=1).mean(axis=1)
     d = pd.concat([q[k] for k in DEGERLER[DEGER]], axis=1).mean(axis=1) if DEGERLER[DEGER] else None
-    A["v3"] = (h + k) / 2 if d is None or DEGER_AGIRLIK == 0 else (h + k + DEGER_AGIRLIK * d) / (2 + DEGER_AGIRLIK)
+    wh, wk = HAREKET_AGIRLIK, KALITE_AGIRLIK   # 20 Ara: agirlik testi (canli 1 / 1 / 1)
+    A["v3"] = (wh * h + wk * k) / (wh + wk) if d is None or DEGER_AGIRLIK == 0 else (wh * h + wk * k + DEGER_AGIRLIK * d) / (wh + wk + DEGER_AGIRLIK)
     if POTANSIYEL:
         p = pd.concat([q["buyume3"], q["marj_deg"], q["capex_amort"]], axis=1).mean(axis=1)
         A["v3"] = (A["v3"] * 3 + p.fillna(0.5)) / 4
@@ -190,7 +193,7 @@ def _banka_v3(O, px):
     deg = pd.concat([r["kaz_get"], r["pddd"]], axis=1).mean(axis=1)
     Bk = pd.concat([r[c] for c in cols], axis=1)
     bnk = Bk.mean(axis=1).where(Bk.notna().sum(axis=1) >= 2)
-    hkd = (har + kal + deg) / 3
+    hkd = (HAREKET_AGIRLIK * har + KALITE_AGIRLIK * kal + DEGER_AGIRLIK * deg) / (HAREKET_AGIRLIK + KALITE_AGIRLIK + DEGER_AGIRLIK)
     A["v3"] = (hkd * 5 + bnk.fillna(hkd) * 4) / 9
     A["v3r"] = A["v3"].groupby([A["donem"], A["tur"]]).rank(pct=True).where(n >= (2 if BANKA_GRUP else 8))
     A["kotu"] = (r["sue_nk"] <= 0.2) & (r["satis_reel"] <= 0.2)

@@ -142,7 +142,7 @@ def panel(ham: dict | None = None):
         ev = P[P["t"] == t].sort_values("giris")
         if ev.empty or len(df) < 300:
             continue
-        _k = (t, len(df), E.DEFAULTS.get("c1_esik"), E.DEFAULTS.get("m3_gecikme_gun"))
+        _k = (t, len(df), E.DEFAULTS.get("c1_esik"), E.DEFAULTS.get("m3_gecikme_gun"), str(E.DEFAULTS.get("faz_yok")), E.DEFAULTS.get("faz_grup"))
         if MOTOR_ONBELLEK is not None and _k in MOTOR_ONBELLEK:
             rfz, rha = MOTOR_ONBELLEK[_k]
         else:
@@ -197,7 +197,8 @@ def panel(ham: dict | None = None):
 
 def sim(idx, C, S, PC, VR, TK, N=10, faizli=True, sadece_cift=False, iz=None, karal=80, iz_vol=None, agirlik=None, sert=False, sira=None, al_set=None,
         ek_stop=None, alim_kontrol=False, p5_oncelik=False, haric=None, geri_gir=None, slot_tut=False, bekle_max=120,
-        iz_geri=False, boyut=None, grup=None, grup_max=None, taban_kilit=False, max_gun=None, doldur_son=False, nakit_endeks=None, trend_muaf=False, yer_ac=False, spread=None, batma=None, dagit=None):
+        iz_geri=False, boyut=None, grup=None, grup_max=None, taban_kilit=False, max_gun=None, doldur_son=False, nakit_endeks=None, trend_muaf=False, yer_ac=False, spread=None, batma=None, dagit=None,
+        cikis_ek=None, cift_oncelik=False):
     """yer_ac=True (16 Ara): gercek AL var ama yer yoksa en az kazandiran trend pozisyonu satilip yer acilir.
     geri_gir(i, j, p, cikis_fiyat, cikis_gun, gun) -> True: ek_stop ile satilan hisse 'duzeltince' yeniden alinir (oncelikli).
     slot_tut=True: stoplanan hissenin yeri en fazla bekle_max gun nakitte bekler (yerine baska hisse alinmaz)."""
@@ -339,6 +340,8 @@ def sim(idx, C, S, PC, VR, TK, N=10, faizli=True, sadece_cift=False, iz=None, ka
             elif iz_vol and not np.isnan(p) and not np.isnan(sig[i, j]) and tepe[t] >= gf * (1 + iz_vol[0]) \
                     and p <= tepe[t] * (1 - min(0.35, max(0.08, iz_vol[1] * sig[i, j]))):
                 bek_sat.append((t, "takip eden stop"))
+            elif cikis_ek is not None and not np.isnan(p) and cikis_ek(i, j, p, gf, poz[t][2], gun):
+                bek_sat.append((t, "ek cikis"))   # 20 Ara: DAGITIM n gun / yatay kalma (yeniden_test2)
             elif ek_stop is not None and not np.isnan(p):
                 nd = ek_stop(i, j, p, gf, poz[t][2], gun)
                 if nd:
@@ -380,6 +383,8 @@ def sim(idx, C, S, PC, VR, TK, N=10, faizli=True, sadece_cift=False, iz=None, ka
                     if sira is not None:
                         k_ = sira[i, j]
                         on = (0 if PCv[i, j] <= 5 else 1) if p5_oncelik else 0
+                        if cift_oncelik:   # 20 Ara: ayni gun birden cok AL varsa once iki faz da alimda olanlar
+                            on = 0 if TKv[i, j] >= 2 else 1
                         if doldur_son:   # 12 Ara: "AL doldur" yalniz gercek AL'ler yetmezse; 16 Ara duzeltme: "AL trend" de ikinci oncelik
                             on = 1 if s_ in ("AL doldur", "AL trend") else 0
                         ad.append((on, -(k_ if not np.isnan(k_) else -1e18), t))
@@ -4416,15 +4421,22 @@ def rejim_saglam_test():
     print(txt)
 
 
-def _canli_rejim():
-    """16 Ara canli kural paneli: BIST100 200g ustundeyse c1 50, degilse 35 (scan.rejim_c1 ile ayni)."""
-    P35 = _panel_ayar()
-    P50 = _panel_ayar(c1_esik=50)
+def _canli_rejim(**ayar):
+    """16 Ara canli kural paneli: BIST100 200g ustundeyse c1 50, degilse 35 (scan.rejim_c1 ile ayni).
+    20 Ara: ayar (faz_yok, faz_grup ...) iki panele de gecer; gunluk DAGITIM (EKSTRA['DG']) iki panelden rejime gore karistirilir."""
+    P35 = _panel_ayar(**ayar)
+    DG35 = dict(EKSTRA.get("DG", {}))
+    P50 = _panel_ayar(c1_esik=50, **ayar)
     idx, C, S, PC, VR, TK, xu, m3 = P35
     x = xu.reindex(idx).ffill()
     yuk = (x > x.rolling(200).mean()).shift(1).fillna(False).values
     S50 = P50[2].reindex(index=idx, columns=S.columns); TK50 = P50[5].reindex(index=idx, columns=S.columns)
     S2 = S.copy(); T2 = TK.copy(); S2.loc[yuk] = S50.loc[yuk]; T2.loc[yuk] = TK50.loc[yuk]
+    if DG35 and "DG" in EKSTRA:
+        a_ = pd.DataFrame(DG35).reindex(index=idx, columns=S.columns)
+        b_ = pd.DataFrame(EKSTRA["DG"]).reindex(index=idx, columns=S.columns)
+        a_.loc[yuk] = b_.loc[yuk]
+        EKSTRA["DG_REJIM"] = a_
     return idx, C, S2, PC, VR, T2, xu, m3
 
 
@@ -4911,3 +4923,115 @@ def grup_test():
     txt = "\n".join(L)
     (R / "grup_sonuc.txt").write_text(txt, encoding="utf-8")
     print(txt)
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# 20 Ara: ESKI (hatali veriyle) REDDEDILEN fikirlerin + 3 yeni fikrin duzeltilmis tabanla yeniden testi.
+# Taban (YENI CANLI): rejimli faz (c1 35/50), piyasa olcekli likidite, bankalar (tur ayrimli, F1), spread dahil, bos nakit faizsiz.
+# KABUL (her varyant icin, veriye bakmadan): 2015-17, 2018-20, 2021-24, 2025-26 HER BIRINDE tabandan kotu degil (>=)
+# VE 2015-2026'da en az %10 iyi. Kabul eden canliya alinmadan once 200 kosu + komsu ayar saglamlik kontrolu yapilir.
+
+def _yt_panel(**ayar):
+    global SPREAD_KAYDET, BANKA
+    from . import firsat_bt as _FB
+    SPREAD_KAYDET = True; BANKA = True; _FB.BANKA_GRUP = True
+    try:
+        P_ = _canli_rejim(**ayar)
+    finally:
+        SPREAD_KAYDET = False; BANKA = False; _FB.BANKA_GRUP = False
+    SP = pd.DataFrame(EKSTRA.get("SP", {})).reindex(index=P_[0], columns=P_[1].columns)
+    DG = EKSTRA.get("DG_REJIM")
+    return P_, SP, DG
+
+
+def _yt_kos(V, baslik, dosya, kosu=30):
+    """V: {ad: (panel, SP, sim_kw)}; ilk anahtar taban."""
+    L = [baslik, "Taban: rejimli canli kural + likidite + bankalar (tur ayrimli) + spread, 5 hisse, faizsiz, %d kosu ortancasi (en kotu)." % kosu, ""]
+    sonuc = {}
+    for ad_d, b0, b1 in _DONEMLER:
+        L.append(f"== {ad_d}")
+        for ad, ((idx, C, S, PC, VR, TK, xu, m3), SP, kw) in V.items():
+            m = (idx >= pd.Timestamp(b0)) & (idx <= pd.Timestamp(b1))
+            mi = np.where(m)[0]
+            rng = np.random.default_rng(31)
+            vv, nk, dd, ni, ek = [], [], [], [], []
+            for _ in range(kosu):
+                kw2 = {k: (v(mi) if callable(v) and k == "cikis_ek" else v) for k, v in kw.items()}
+                e, T, _x = sim(idx[m], C[m], S[m], PC[m], VR[m], TK[m], N=5, sira=rng.random(C[m].shape), spread=SP[m], **_CANLI2, **kw2)
+                d_ = e["deger"]; vv.append(d_.iloc[-1] / d_.iloc[0]); nk.append(float((e["nakit"] / d_).mean()))
+                dd.append(float((d_ / d_.cummax() - 1).min())); ni.append(len(T))
+                ek.append(int((T.neden == "ek cikis").sum()) if len(T) else 0)
+            sonuc[(ad_d, ad)] = float(np.median(vv))
+            L.append(f"  {ad:34s} x{np.median(vv):7.2f} (en kotu x{np.min(vv):6.2f}) | nakit %{100 * np.median(nk):.0f} | dusus %{100 * np.median(dd):.0f} | islem {np.median(ni):.0f}"
+                     + (f" | ek cikis {np.median(ek):.0f}" if "cikis_ek" in kw or "max_gun" in kw else ""))
+    taban = next(iter(V))
+    D4 = [d for d, *_ in _DONEMLER[:4]]
+    L += ["", "KARARLAR (her donemde >= taban VE toplamda >= %10 iyi):"]
+    for ad in list(V)[1:]:
+        ok = all(sonuc[(d, ad)] >= sonuc[(d, taban)] for d in D4) and sonuc[("2015-2026", ad)] >= 1.10 * sonuc[("2015-2026", taban)]
+        kotu = [d for d in D4 if sonuc[(d, ad)] < sonuc[(d, taban)]]
+        L.append(f"  {ad:34s} {'KABUL' if ok else 'RET'} | toplam oran {sonuc[('2015-2026', ad)] / sonuc[('2015-2026', taban)]:.2f}"
+                 + (f" | geride: {', '.join(kotu)}" if kotu else ""))
+    txt = "\n".join(L)
+    (R / dosya).write_text(txt, encoding="utf-8")
+    print(txt, flush=True)
+    return sonuc
+
+
+def yeniden2_ab():
+    """20 Ara (Teoman: 'eski testler hataliydi'). A) CIKIS ve B) AGIRLIK / SECIM, duzeltilmis taban. VERIYE BAKMADAN sabit:
+    A1 faz (normal mum) 10 gun ust uste DAGITIM -> sat (15 Kas T3)      A2 ayni, 20 gun (15 Kas T5)
+    A3 en fazla 90 takvim gunu tut (5 Ara)                             A4 en fazla 60 takvim gunu tut (5 Ara)
+    A5 YENI 'yatay kalma': alistan >= 175 takvim gunu (~120 islem gunu), fiyat alis fiyatinin +-%10 icinde ve faz (normal ve HA) alimda degil -> sat
+    B1 temel puan hareket agirlikli (2:1:1)   B2 kalite agirlikli (1:2:1)   B3 deger %40 (1,5:1,5:2)   B4 deger 2 kat (1:1:2, 22 Kas)
+    B5 YENI: ayni gun birden cok AL varsa once iki tik (normal + HA faz alimda) alinir, sonra rastgele.
+    KABUL: her donemde tabandan kotu degil ve 2015-2026'da en az %10 iyi (her varyant tek tek tabana karsi)."""
+    global MOTOR_ONBELLEK
+    from . import firsat_bt as _FB
+    MOTOR_ONBELLEK = {}
+    try:
+        P0, SP0, DG = _yt_panel()
+        idx, C, S, PC, VR, TK = P0[:6]
+        dgv = DG.reindex(index=idx, columns=C.columns).fillna(0).values > 0
+        run = np.zeros(dgv.shape, dtype=np.int32)
+        for i_ in range(1, len(idx)):
+            run[i_] = np.where(dgv[i_], run[i_ - 1] + 1, 0)
+        run[0] = dgv[0]
+        TKv = TK.values
+        def dag(n):
+            return lambda mi: (lambda i, j, p, gf, gt, gun: run[mi[i], j] >= n)
+        def yatay(mi):
+            return lambda i, j, p, gf, gt, gun: (gun - gt).days >= 175 and abs(p / gf - 1) <= 0.10 and TKv[mi[i], j] < 1
+        V = {"TABAN (yeni canli)": (P0, SP0, {}),
+             "A1 DAGITIM 10 gun sat": (P0, SP0, {"cikis_ek": dag(10)}),
+             "A2 DAGITIM 20 gun sat": (P0, SP0, {"cikis_ek": dag(20)}),
+             "A3 en fazla 90 gun tut": (P0, SP0, {"max_gun": 90}),
+             "A4 en fazla 60 gun tut": (P0, SP0, {"max_gun": 60}),
+             "A5 yatay kalma cikisi": (P0, SP0, {"cikis_ek": yatay}),
+             "B5 iki tik oncelikli": (P0, SP0, {"cift_oncelik": True})}
+        for ad, (wh, wk, wd) in (("B1 hareket agirlikli 2:1:1", (2, 1, 1)), ("B2 kalite agirlikli 1:2:1", (1, 2, 1)),
+                                 ("B3 deger %40 1,5:1,5:2", (1.5, 1.5, 2)), ("B4 deger 2 kat 1:1:2", (1, 1, 2))):
+            _FB.HAREKET_AGIRLIK, _FB.KALITE_AGIRLIK, _FB.DEGER_AGIRLIK = wh, wk, wd
+            try:
+                Pw, SPw, _ = _yt_panel()
+            finally:
+                _FB.HAREKET_AGIRLIK, _FB.KALITE_AGIRLIK, _FB.DEGER_AGIRLIK = 1.0, 1.0, 1.0
+            V[ad] = (Pw, SPw, {})
+            print("panel", ad, flush=True)
+    finally:
+        MOTOR_ONBELLEK = None
+    _yt_kos(V, "YENIDEN TEST A (cikis) + B (agirlik/secim) — 20 Ara 2026", "yeniden2_ab_sonuc.txt")
+
+
+def yeniden2_c():
+    """20 Ara. C) FAZ MOTORU, duzeltilmis taban (12 Ara faz_ic ve 17 Kas faz_grup likidite/banka/rejim hatasi oncesiydi). VERIYE BAKMADAN sabit:
+    C2..C6: faz ic sartlarindan biri devre disi (c2 toparlanma, c3 IKARUS toplam, c4 haftalik, c5 hacim, c6 makro); rejimli c1 korunur.
+    C7: 3 bar kalicilik kurali etiket yerine GRUBA (alim: ALINABILIR/TOPLANIYOR/YAKIN) uygulanir (17 Kas faz_grup).
+    KABUL: her donemde tabandan kotu degil ve 2015-2026'da en az %10 iyi (her varyant tek tek tabana karsi)."""
+    V = {}
+    P0, SP0, _ = _yt_panel(); V["TABAN (yeni canli)"] = (P0, SP0, {})
+    for k, ad in (("c2", "toparlanma"), ("c3", "IKARUS toplam"), ("c4", "haftalik"), ("c5", "hacim"), ("c6", "makro")):
+        P_, SP_, _ = _yt_panel(faz_yok=(k,)); V[f"C{k[1]} {ad} sarti yok"] = (P_, SP_, {})
+        print("panel", k, flush=True)
+    P_, SP_, _ = _yt_panel(faz_grup=True); V["C7 grup kaliciligi"] = (P_, SP_, {})
+    _yt_kos(V, "YENIDEN TEST C (faz motoru) — 20 Ara 2026", "yeniden2_c_sonuc.txt")

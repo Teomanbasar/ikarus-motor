@@ -1112,6 +1112,12 @@ if __name__ == "__main__":
         from . import bedelsiz
         if bedelsiz.topla():
             bedelsiz.test()
+    elif sys.argv[1] == "yeniden2_ab":
+        from . import portfoy_bt as P
+        P.yeniden2_ab()
+    elif sys.argv[1] == "yeniden2_c":
+        from . import portfoy_bt as P
+        P.yeniden2_c()
     elif sys.argv[1] == "grup":
         from . import portfoy_bt as P
         P.grup_test()
