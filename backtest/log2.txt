@@ -1,60 +1,27 @@
-panel 600 YYLGD
-M3 (EVDS): 2026-11, 2026-12 eklendi
-panel 0 A1CAP
-panel 100 BIZIM
-panel 200 ENDAE
-panel 300 ISGYO
-panel 400 MOPAS
-panel 500 SEYKM
-panel 600 YYLGD
-YENIDEN TEST C (faz motoru) — 20 Ara 2026
-Taban: rejimli canli kural + likidite + bankalar (tur ayrimli) + spread, 5 hisse, faizsiz, 30 kosu ortancasi (en kotu).
-
-== 2015-17
-  TABAN (yeni canli)                 x   2.04 (en kotu x  1.73) | nakit %23 | dusus %-23 | islem 46
-  C2 toparlanma sarti yok            x   2.38 (en kotu x  1.71) | nakit %14 | dusus %-24 | islem 52
-  C3 IKARUS toplam sarti yok         x   2.47 (en kotu x  1.80) | nakit %12 | dusus %-26 | islem 53
-  C4 haftalik sarti yok              x   1.85 (en kotu x  1.57) | nakit %21 | dusus %-23 | islem 47
-  C5 hacim sarti yok                 x   2.43 (en kotu x  1.79) | nakit %14 | dusus %-24 | islem 56
-  C6 makro sarti yok                 x   1.95 (en kotu x  1.51) | nakit %18 | dusus %-24 | islem 48
-  C7 grup kaliciligi                 x   2.41 (en kotu x  1.83) | nakit %19 | dusus %-24 | islem 50
-== 2018-20
-  TABAN (yeni canli)                 x   2.61 (en kotu x  2.03) | nakit %17 | dusus %-38 | islem 49
-  C2 toparlanma sarti yok            x   2.74 (en kotu x  1.92) | nakit %13 | dusus %-27 | islem 46
-  C3 IKARUS toplam sarti yok         x   3.03 (en kotu x  2.05) | nakit %14 | dusus %-27 | islem 47
-  C4 haftalik sarti yok              x   2.49 (en kotu x  1.66) | nakit %17 | dusus %-37 | islem 47
-  C5 hacim sarti yok                 x   2.32 (en kotu x  1.38) | nakit %14 | dusus %-28 | islem 50
-  C6 makro sarti yok                 x   3.63 (en kotu x  2.37) | nakit %17 | dusus %-34 | islem 49
-  C7 grup kaliciligi                 x   2.46 (en kotu x  1.89) | nakit %16 | dusus %-42 | islem 49
-== 2021-24
-  TABAN (yeni canli)                 x  11.74 (en kotu x  8.23) | nakit %24 | dusus %-22 | islem 59
-  C2 toparlanma sarti yok            x   7.61 (en kotu x  3.39) | nakit %15 | dusus %-34 | islem 62
-  C3 IKARUS toplam sarti yok         x   8.00 (en kotu x  4.38) | nakit %13 | dusus %-38 | islem 68
-  C4 haftalik sarti yok              x   9.20 (en kotu x  6.00) | nakit %21 | dusus %-27 | islem 58
-  C5 hacim sarti yok                 x   5.86 (en kotu x  3.11) | nakit %14 | dusus %-38 | islem 67
-  C6 makro sarti yok                 x  10.40 (en kotu x  6.50) | nakit %18 | dusus %-32 | islem 64
-  C7 grup kaliciligi                 x   9.92 (en kotu x  6.51) | nakit %19 | dusus %-25 | islem 62
-== 2025-26
-  TABAN (yeni canli)                 x   1.14 (en kotu x  0.87) | nakit %12 | dusus %-30 | islem 28
-  C2 toparlanma sarti yok            x   1.06 (en kotu x  0.83) | nakit %13 | dusus %-30 | islem 29
-  C3 IKARUS toplam sarti yok         x   1.11 (en kotu x  0.85) | nakit %12 | dusus %-31 | islem 28
-  C4 haftalik sarti yok              x   1.11 (en kotu x  0.83) | nakit %11 | dusus %-30 | islem 28
-  C5 hacim sarti yok                 x   1.16 (en kotu x  0.91) | nakit %13 | dusus %-30 | islem 28
-  C6 makro sarti yok                 x   1.14 (en kotu x  0.87) | nakit %11 | dusus %-30 | islem 27
-  C7 grup kaliciligi                 x   1.08 (en kotu x  0.86) | nakit %11 | dusus %-31 | islem 28
-== 2015-2026
-  TABAN (yeni canli)                 x  79.30 (en kotu x 45.71) | nakit %20 | dusus %-35 | islem 187
-  C2 toparlanma sarti yok            x  47.17 (en kotu x 20.10) | nakit %14 | dusus %-37 | islem 192
-  C3 IKARUS toplam sarti yok         x  63.65 (en kotu x 24.28) | nakit %13 | dusus %-39 | islem 200
-  C4 haftalik sarti yok              x  57.65 (en kotu x 27.54) | nakit %18 | dusus %-33 | islem 185
-  C5 hacim sarti yok                 x  40.86 (en kotu x 13.01) | nakit %14 | dusus %-39 | islem 204
-  C6 makro sarti yok                 x  92.06 (en kotu x 51.04) | nakit %17 | dusus %-37 | islem 193
-  C7 grup kaliciligi                 x  72.99 (en kotu x 23.82) | nakit %17 | dusus %-37 | islem 198
-
-KARARLAR (her donemde >= taban VE toplamda >= %10 iyi):
-  C2 toparlanma sarti yok            RET | toplam oran 0.59 | geride: 2021-24, 2025-26
-  C3 IKARUS toplam sarti yok         RET | toplam oran 0.80 | geride: 2021-24, 2025-26
-  C4 haftalik sarti yok              RET | toplam oran 0.73 | geride: 2015-17, 2018-20, 2021-24, 2025-26
-  C5 hacim sarti yok                 RET | toplam oran 0.52 | geride: 2018-20, 2021-24
-  C6 makro sarti yok                 RET | toplam oran 1.16 | geride: 2015-17, 2021-24
-  C7 grup kaliciligi                 RET | toplam oran 0.92 | geride: 2018-20, 2021-24, 2025-26
+== RALYH: ham max 387.75 (2026-05-11), son 4.34 | duzeltilmis max 387.75, son 4.34
+   |gunluk|>%11 olan gunler: 
+   ay sonu ham: 2512:228.70 2601:187.70 2602:156.50 2603:201.60 2604:336.50 2605:250.00 2606:191.60 2607:241.50 2608:271.25 2609:85.35 2610:10.44 2611:4.31 2612:4.34
+== HEDEF: ham max 366.00 (2026-08-04), son 5.31 | duzeltilmis max 366.00, son 5.31
+   |gunluk|>%11 olan gunler: 
+   ay sonu ham: 2512:26.06 2601:33.21 2602:67.97 2603:79.73 2604:96.82 2605:92.66 2606:154.20 2607:304.25 2608:84.25 2609:8.35 2610:8.58 2611:4.19 2612:5.31
+== ODINE: ham max 3310.00 (2026-08-12), son 52.90 | duzeltilmis max 3310.00, son 52.90
+   |gunluk|>%11 olan gunler: 
+   ay sonu ham: 2512:304.50 2601:351.00 2602:572.00 2603:870.00 2604:1139.00 2605:1264.00 2606:1919.00 2607:2500.00 2608:2013.00 2609:199.50 2610:63.00 2611:62.80 2612:52.90
+== GUNDG: ham max 2630.00 (2026-07-27), son 45.18 | duzeltilmis max 2630.00, son 45.18
+   |gunluk|>%11 olan gunler: 
+   ay sonu ham: 2512:252.25 2601:218.50 2602:484.00 2603:850.00 2604:923.50 2605:1067.00 2606:1660.00 2607:1727.00 2608:1666.00 2609:231.10 2610:71.40 2611:110.30 2612:45.18
+== OZATD: ham max 4980.00 (2026-09-15), son 107.30 | duzeltilmis max 4980.00, son 107.30
+   |gunluk|>%11 olan gunler: 
+   ay sonu ham: 2512:159.40 2601:159.40 2602:198.80 2603:212.70 2604:373.25 2605:1368.00 2606:1604.00 2607:3880.00 2608:4835.00 2609:1568.00 2610:172.70 2611:83.30 2612:107.30
+== UFUK: ham max 2028.00 (2025-12-25), son 80.25 | duzeltilmis max 2028.00, son 80.25
+   |gunluk|>%11 olan gunler: 
+   ay sonu ham: 2512:1768.00 2601:1503.00 2602:1502.00 2603:1630.00 2604:1551.00 2605:1385.00 2606:1756.00 2607:1776.00 2608:1618.00 2609:438.75 2610:113.30 2611:103.50 2612:80.25
+== LYDHO: ham max 210.70 (2026-03-10), son 10.63 | duzeltilmis max 210.70, son 10.63
+   |gunluk|>%11 olan gunler: 
+   ay sonu ham: 2512:168.00 2601:178.70 2602:200.00 2603:183.00 2604:196.30 2605:200.20 2606:182.00 2607:186.50 2608:148.00 2609:40.56 2610:18.54 2611:13.16 2612:10.63
+== SKBNK: ham max 19.63 (2026-07-17), son 2.88 | duzeltilmis max 19.63, son 2.88
+   |gunluk|>%11 olan gunler: 2026-10-19 -25% (acilis/onceki -23%)
+   ay sonu ham: 2512:7.75 2601:9.10 2602:12.15 2603:10.58 2604:12.22 2605:13.12 2606:15.55 2607:6.97 2608:6.24 2609:4.97 2610:2.88 2611:3.17 2612:2.88
+== THYAO: ham max 348.25 (2026-07-07), son 337.75 | duzeltilmis max 348.25, son 337.75
+   |gunluk|>%11 olan gunler: 
+   ay sonu ham: 2512:268.50 2601:304.00 2602:307.50 2603:294.25 2604:308.25 2605:296.75 2606:326.00 2607:314.00 2608:302.25 2609:283.25 2610:242.20 2611:315.50 2612:337.75
