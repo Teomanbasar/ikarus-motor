@@ -1,60 +1,60 @@
-2013     14.0   17.6      21.4
-2014     13.3   17.9      22.3
-2015     10.0   15.5      21.2
-2016     10.5   13.9      16.3
-2017     11.5   16.0      28.5
-2018     15.6   17.4      31.6
-2019     13.9   20.6      30.6
-2020     12.7   18.3      25.5
-2021     22.4   25.3      29.3
-2022     21.1   33.5      31.0
-2023     14.9   30.6      35.0
-2024     16.1   30.8      37.2
-2025     16.5   31.9      41.5
-2026     15.7   31.8      38.6
-eksik/sorunlu: ['2016-4']
-SEKTOR ONCU GOSTERGE (TIM IHRACAT IVMESI) HAVUZ TESTI (14 Ara 2026).
-KABUL: d = ust 1/3 - alt 1/3 sektor 126g fazla getirisi; Newey-West t >= 2 ve 4 donemin her birinde ort d > 0.
-veri: 2670 satir, eksik/sorunlu: ['2016-4']
-yillik toplam kontrol (milyar $):
-sektor  celik  kimya  otomotiv
-yil                           
-2012     15.5   17.5      19.1
-2013     14.0   17.6      21.4
-2014     13.3   17.9      22.3
-2015     10.0   15.5      21.2
-2016     10.5   13.9      16.3
-2017     11.5   16.0      28.5
-2018     15.6   17.4      31.6
-2019     13.9   20.6      30.6
-2020     12.7   18.3      25.5
-2021     22.4   25.3      29.3
-2022     21.1   33.5      31.0
-2023     14.9   30.6      35.0
-2024     16.1   30.8      37.2
-2025     16.5   31.9      41.5
-2026     15.7   31.8      38.6
+panel 600 YYLGD
+M3 (EVDS): 2026-11, 2026-12 eklendi
+panel 0 A1CAP
+panel 100 BIZIM
+panel 200 ENDAE
+panel 300 ISGYO
+panel 400 MOPAS
+panel 500 SEYKM
+panel 600 YYLGD
+YENIDEN TEST C (faz motoru) — 20 Ara 2026
+Taban: rejimli canli kural + likidite + bankalar (tur ayrimli) + spread, 5 hisse, faizsiz, 30 kosu ortancasi (en kotu).
 
-hisse kapsami: otomotiv 11/11, celik 7/7, elektrik 4/4, savunma 2/2, cimento 6/6, kimya 7/7, tekstil 4/4, mobilya 2/3, iklim 1/1, makine 1/1
+== 2015-17
+  TABAN (yeni canli)                 x   2.04 (en kotu x  1.73) | nakit %23 | dusus %-23 | islem 46
+  C2 toparlanma sarti yok            x   2.38 (en kotu x  1.71) | nakit %14 | dusus %-24 | islem 52
+  C3 IKARUS toplam sarti yok         x   2.47 (en kotu x  1.80) | nakit %12 | dusus %-26 | islem 53
+  C4 haftalik sarti yok              x   1.85 (en kotu x  1.57) | nakit %21 | dusus %-23 | islem 47
+  C5 hacim sarti yok                 x   2.43 (en kotu x  1.79) | nakit %14 | dusus %-24 | islem 56
+  C6 makro sarti yok                 x   1.95 (en kotu x  1.51) | nakit %18 | dusus %-24 | islem 48
+  C7 grup kaliciligi                 x   2.41 (en kotu x  1.83) | nakit %19 | dusus %-24 | islem 50
+== 2018-20
+  TABAN (yeni canli)                 x   2.61 (en kotu x  2.03) | nakit %17 | dusus %-38 | islem 49
+  C2 toparlanma sarti yok            x   2.74 (en kotu x  1.92) | nakit %13 | dusus %-27 | islem 46
+  C3 IKARUS toplam sarti yok         x   3.03 (en kotu x  2.05) | nakit %14 | dusus %-27 | islem 47
+  C4 haftalik sarti yok              x   2.49 (en kotu x  1.66) | nakit %17 | dusus %-37 | islem 47
+  C5 hacim sarti yok                 x   2.32 (en kotu x  1.38) | nakit %14 | dusus %-28 | islem 50
+  C6 makro sarti yok                 x   3.63 (en kotu x  2.37) | nakit %17 | dusus %-34 | islem 49
+  C7 grup kaliciligi                 x   2.46 (en kotu x  1.89) | nakit %16 | dusus %-42 | islem 49
+== 2021-24
+  TABAN (yeni canli)                 x  11.74 (en kotu x  8.23) | nakit %24 | dusus %-22 | islem 59
+  C2 toparlanma sarti yok            x   7.61 (en kotu x  3.39) | nakit %15 | dusus %-34 | islem 62
+  C3 IKARUS toplam sarti yok         x   8.00 (en kotu x  4.38) | nakit %13 | dusus %-38 | islem 68
+  C4 haftalik sarti yok              x   9.20 (en kotu x  6.00) | nakit %21 | dusus %-27 | islem 58
+  C5 hacim sarti yok                 x   5.86 (en kotu x  3.11) | nakit %14 | dusus %-38 | islem 67
+  C6 makro sarti yok                 x  10.40 (en kotu x  6.50) | nakit %18 | dusus %-32 | islem 64
+  C7 grup kaliciligi                 x   9.92 (en kotu x  6.51) | nakit %19 | dusus %-25 | islem 62
+== 2025-26
+  TABAN (yeni canli)                 x   1.14 (en kotu x  0.87) | nakit %12 | dusus %-30 | islem 28
+  C2 toparlanma sarti yok            x   1.06 (en kotu x  0.83) | nakit %13 | dusus %-30 | islem 29
+  C3 IKARUS toplam sarti yok         x   1.11 (en kotu x  0.85) | nakit %12 | dusus %-31 | islem 28
+  C4 haftalik sarti yok              x   1.11 (en kotu x  0.83) | nakit %11 | dusus %-30 | islem 28
+  C5 hacim sarti yok                 x   1.16 (en kotu x  0.91) | nakit %13 | dusus %-30 | islem 28
+  C6 makro sarti yok                 x   1.14 (en kotu x  0.87) | nakit %11 | dusus %-30 | islem 27
+  C7 grup kaliciligi                 x   1.08 (en kotu x  0.86) | nakit %11 | dusus %-31 | islem 28
+== 2015-2026
+  TABAN (yeni canli)                 x  79.30 (en kotu x 45.71) | nakit %20 | dusus %-35 | islem 187
+  C2 toparlanma sarti yok            x  47.17 (en kotu x 20.10) | nakit %14 | dusus %-37 | islem 192
+  C3 IKARUS toplam sarti yok         x  63.65 (en kotu x 24.28) | nakit %13 | dusus %-39 | islem 200
+  C4 haftalik sarti yok              x  57.65 (en kotu x 27.54) | nakit %18 | dusus %-33 | islem 185
+  C5 hacim sarti yok                 x  40.86 (en kotu x 13.01) | nakit %14 | dusus %-39 | islem 204
+  C6 makro sarti yok                 x  92.06 (en kotu x 51.04) | nakit %17 | dusus %-37 | islem 193
+  C7 grup kaliciligi                 x  72.99 (en kotu x 23.82) | nakit %17 | dusus %-37 | islem 198
 
-== Ust 1/3 - alt 1/3 (aylik, 144 ay): ort -0.3 puan, ortanca +1.1, pozitif ay %54, NW t -0.14
-   2014-17: n= 36 ort  -2.1 (NW t -0.5)
-   2018-20: n= 36 ort  +0.2 (NW t +0.1)
-   2021-24: n= 48 ort  +4.7 (NW t +1.2)
-   2025+: n= 18 ort -12.0 (NW t -4.2)
-   KARAR: RET
-
-Bilgi (karara girmez):
-  ivme > 0: ort +11.4 (n 656) | ivme < 0: ort +9.1 (n 784)
-  celik      ivme>0  +13.4 (n  66) | ivme<0  +12.5 (n  78)
-  cimento    ivme>0   +8.3 (n  66) | ivme<0  +10.9 (n  78)
-  elektrik   ivme>0   +7.6 (n  64) | ivme<0   +2.6 (n  80)
-  iklim      ivme>0  +20.9 (n  63) | ivme<0   +6.4 (n  81)
-  kimya      ivme>0  +15.9 (n  74) | ivme<0   +8.5 (n  70)
-  makine     ivme>0   +1.3 (n  66) | ivme<0   +7.1 (n  78)
-  mobilya    ivme>0  +10.2 (n  63) | ivme<0   +7.5 (n  81)
-  otomotiv   ivme>0  +11.4 (n  63) | ivme<0  +10.6 (n  81)
-  savunma    ivme>0  +13.6 (n  67) | ivme<0  +15.0 (n  77)
-  tekstil    ivme>0  +10.9 (n  64) | ivme<0   +9.8 (n  80)
-
-SON AY (2026-11) ivme (puan): savunma +44.8, kimya +14.9, elektrik +4.3, otomotiv -1.2, celik -2.1, iklim -5.4, hali -6.6, cimento -6.7, tekstil -8.0, makine -9.2, demir_dd -10.6, mobilya -11.4, hazirgiyim -13.4, deri -15.4, gemi -51.9
+KARARLAR (her donemde >= taban VE toplamda >= %10 iyi):
+  C2 toparlanma sarti yok            RET | toplam oran 0.59 | geride: 2021-24, 2025-26
+  C3 IKARUS toplam sarti yok         RET | toplam oran 0.80 | geride: 2021-24, 2025-26
+  C4 haftalik sarti yok              RET | toplam oran 0.73 | geride: 2015-17, 2018-20, 2021-24, 2025-26
+  C5 hacim sarti yok                 RET | toplam oran 0.52 | geride: 2018-20, 2021-24
+  C6 makro sarti yok                 RET | toplam oran 1.16 | geride: 2015-17, 2021-24
+  C7 grup kaliciligi                 RET | toplam oran 0.92 | geride: 2018-20, 2021-24, 2025-26

@@ -1,0 +1,51 @@
+YENIDEN TEST C (faz motoru) — 20 Ara 2026
+Taban: rejimli canli kural + likidite + bankalar (tur ayrimli) + spread, 5 hisse, faizsiz, 30 kosu ortancasi (en kotu).
+
+== 2015-17
+  TABAN (yeni canli)                 x   2.04 (en kotu x  1.73) | nakit %23 | dusus %-23 | islem 46
+  C2 toparlanma sarti yok            x   2.38 (en kotu x  1.71) | nakit %14 | dusus %-24 | islem 52
+  C3 IKARUS toplam sarti yok         x   2.47 (en kotu x  1.80) | nakit %12 | dusus %-26 | islem 53
+  C4 haftalik sarti yok              x   1.85 (en kotu x  1.57) | nakit %21 | dusus %-23 | islem 47
+  C5 hacim sarti yok                 x   2.43 (en kotu x  1.79) | nakit %14 | dusus %-24 | islem 56
+  C6 makro sarti yok                 x   1.95 (en kotu x  1.51) | nakit %18 | dusus %-24 | islem 48
+  C7 grup kaliciligi                 x   2.41 (en kotu x  1.83) | nakit %19 | dusus %-24 | islem 50
+== 2018-20
+  TABAN (yeni canli)                 x   2.61 (en kotu x  2.03) | nakit %17 | dusus %-38 | islem 49
+  C2 toparlanma sarti yok            x   2.74 (en kotu x  1.92) | nakit %13 | dusus %-27 | islem 46
+  C3 IKARUS toplam sarti yok         x   3.03 (en kotu x  2.05) | nakit %14 | dusus %-27 | islem 47
+  C4 haftalik sarti yok              x   2.49 (en kotu x  1.66) | nakit %17 | dusus %-37 | islem 47
+  C5 hacim sarti yok                 x   2.32 (en kotu x  1.38) | nakit %14 | dusus %-28 | islem 50
+  C6 makro sarti yok                 x   3.63 (en kotu x  2.37) | nakit %17 | dusus %-34 | islem 49
+  C7 grup kaliciligi                 x   2.46 (en kotu x  1.89) | nakit %16 | dusus %-42 | islem 49
+== 2021-24
+  TABAN (yeni canli)                 x  11.74 (en kotu x  8.23) | nakit %24 | dusus %-22 | islem 59
+  C2 toparlanma sarti yok            x   7.61 (en kotu x  3.39) | nakit %15 | dusus %-34 | islem 62
+  C3 IKARUS toplam sarti yok         x   8.00 (en kotu x  4.38) | nakit %13 | dusus %-38 | islem 68
+  C4 haftalik sarti yok              x   9.20 (en kotu x  6.00) | nakit %21 | dusus %-27 | islem 58
+  C5 hacim sarti yok                 x   5.86 (en kotu x  3.11) | nakit %14 | dusus %-38 | islem 67
+  C6 makro sarti yok                 x  10.40 (en kotu x  6.50) | nakit %18 | dusus %-32 | islem 64
+  C7 grup kaliciligi                 x   9.92 (en kotu x  6.51) | nakit %19 | dusus %-25 | islem 62
+== 2025-26
+  TABAN (yeni canli)                 x   1.14 (en kotu x  0.87) | nakit %12 | dusus %-30 | islem 28
+  C2 toparlanma sarti yok            x   1.06 (en kotu x  0.83) | nakit %13 | dusus %-30 | islem 29
+  C3 IKARUS toplam sarti yok         x   1.11 (en kotu x  0.85) | nakit %12 | dusus %-31 | islem 28
+  C4 haftalik sarti yok              x   1.11 (en kotu x  0.83) | nakit %11 | dusus %-30 | islem 28
+  C5 hacim sarti yok                 x   1.16 (en kotu x  0.91) | nakit %13 | dusus %-30 | islem 28
+  C6 makro sarti yok                 x   1.14 (en kotu x  0.87) | nakit %11 | dusus %-30 | islem 27
+  C7 grup kaliciligi                 x   1.08 (en kotu x  0.86) | nakit %11 | dusus %-31 | islem 28
+== 2015-2026
+  TABAN (yeni canli)                 x  79.30 (en kotu x 45.71) | nakit %20 | dusus %-35 | islem 187
+  C2 toparlanma sarti yok            x  47.17 (en kotu x 20.10) | nakit %14 | dusus %-37 | islem 192
+  C3 IKARUS toplam sarti yok         x  63.65 (en kotu x 24.28) | nakit %13 | dusus %-39 | islem 200
+  C4 haftalik sarti yok              x  57.65 (en kotu x 27.54) | nakit %18 | dusus %-33 | islem 185
+  C5 hacim sarti yok                 x  40.86 (en kotu x 13.01) | nakit %14 | dusus %-39 | islem 204
+  C6 makro sarti yok                 x  92.06 (en kotu x 51.04) | nakit %17 | dusus %-37 | islem 193
+  C7 grup kaliciligi                 x  72.99 (en kotu x 23.82) | nakit %17 | dusus %-37 | islem 198
+
+KARARLAR (her donemde >= taban VE toplamda >= %10 iyi):
+  C2 toparlanma sarti yok            RET | toplam oran 0.59 | geride: 2021-24, 2025-26
+  C3 IKARUS toplam sarti yok         RET | toplam oran 0.80 | geride: 2021-24, 2025-26
+  C4 haftalik sarti yok              RET | toplam oran 0.73 | geride: 2015-17, 2018-20, 2021-24, 2025-26
+  C5 hacim sarti yok                 RET | toplam oran 0.52 | geride: 2018-20, 2021-24
+  C6 makro sarti yok                 RET | toplam oran 1.16 | geride: 2015-17, 2021-24
+  C7 grup kaliciligi                 RET | toplam oran 0.92 | geride: 2018-20, 2021-24, 2025-26
