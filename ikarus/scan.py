@@ -158,8 +158,8 @@ KALKINMA = {"TSKB", "KLNMA"}
 SIGORTA_SET = {"AGESA", "AKGRT", "ANHYT", "ANSGR", "RAYSG", "TURSG", "GUSGR"}
 KUCUK_N, KUCUK_MOD = 20, None      # grup_test sonucuna gore: None | "gevsek" | "kaldir"
 SIGORTA_GRUP = False                # grup_test sonucuna gore
-FINANS_GRUPLAR = [("mevduat bankalari", lambda t: t not in KALKINMA and t not in SIGORTA_SET),
-                  ("kalkinma/yatirim bankalari", lambda t: t in KALKINMA)] + \
+FINANS_GRUPLAR = [("mevduat bankaları", lambda t: t not in KALKINMA and t not in SIGORTA_SET),
+                  ("kalkınma/yatırım bankaları", lambda t: t in KALKINMA)] + \
                  ([("sigorta", lambda t: t in SIGORTA_SET)] if SIGORTA_GRUP else [])
 
 
