@@ -1112,6 +1112,20 @@ if __name__ == "__main__":
         from . import bedelsiz
         if bedelsiz.topla():
             bedelsiz.test()
+    elif sys.argv[1] == "fiyat_kontrol":
+        # 20 Ara: tepe/fiyat > 4 olan hisselerde fiyat gecmisi gercek mi, duzeltilmemis bedelsiz mi?
+        import yfinance as yf, numpy as np
+        from . import data as D_
+        L = []
+        for t in ["RALYH", "HEDEF", "ODINE", "GUNDG", "OZATD", "UFUK", "LYDHO", "SKBNK", "THYAO"]:
+            raw = D_._norm(yf.download(t + ".IS", start="2025-12-01", auto_adjust=True, progress=False))
+            fx = D_.fix_splits(raw)
+            r = raw["close"].pct_change()
+            L.append(f"== {t}: ham max {raw.close.max():.2f} ({raw.close.idxmax():%Y-%m-%d}), son {raw.close.iloc[-1]:.2f} | duzeltilmis max {fx.close.max():.2f}, son {fx.close.iloc[-1]:.2f}")
+            L.append("   |gunluk|>%11 olan gunler: " + ", ".join(f"{d:%Y-%m-%d} {100 * v:+.0f}% (acilis/onceki {100 * (raw.open[d] / raw.close.shift(1)[d] - 1):+.0f}%)" for d, v in r[r.abs() > 0.11].items()))
+            w = raw["close"].resample("ME").last()
+            L.append("   ay sonu ham: " + " ".join(f"{d:%y%m}:{v:.2f}" for d, v in w.items()))
+        txt = "\n".join(L); (D_.ROOT / "temel" / "fiyat_kontrol.txt").write_text(txt, encoding="utf-8"); print(txt)
     elif sys.argv[1] == "yeniden2_ab":
         from . import portfoy_bt as P
         P.yeniden2_ab()

@@ -75,7 +75,7 @@ jobs:
           git add data/sonuclar.json
           [ -f data/elde.json ] && git add data/elde.json
           git commit -m "Tarama $(date +%Y-%m-%d)" || echo "degisiklik yok"
-          git push
+          for d in 1 2 3; do git push && break; echo "push denemesi $d basarisiz"; sleep $((d * 15)); git pull --rebase -q || true; done
 
       - name: Telegram bildirimi
         if: always() && steps.kontrol.outputs.atla != '1'
@@ -104,5 +104,4 @@ jobs:
           [ -f data/kap_pas.csv ] && git add data/kap_pas.csv
           [ -f data/kap_pas_detay.csv ] && git add data/kap_pas_detay.csv
           git commit -m "Bildirim kaydi" || exit 0
-          git pull --rebase -q || true
-          git push
+          for d in 1 2 3; do git pull --rebase -q || { git rebase --abort 2>/dev/null; git pull --rebase -X theirs -q || true; }; git push && break; echo "push denemesi $d basarisiz"; sleep $((d * 15)); done

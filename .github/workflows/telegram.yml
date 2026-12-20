@@ -46,7 +46,8 @@ jobs:
           cd app
           git config user.name "ikarus-bot"
           git config user.email "ikarus-bot@users.noreply.github.com"
-          git add data/elde.json && git commit -qm "Eldekiler" && git push || true
+          git add data/elde.json && git commit -qm "Eldekiler" || exit 0
+          for d in 1 2 3; do git push && break; sleep $((d * 10)); git pull --rebase -q || true; done
       - name: Offset kaydet
         run: |
           git config user.name "ikarus-bot"
@@ -54,5 +55,5 @@ jobs:
           [ -f data/elde.json ] && git add data/elde.json
           git add data/telegram_offset.txt 2>/dev/null || exit 0
           git commit -qm "Telegram offset / eldekiler" || exit 0
-          git pull --rebase -q || true
-          git push || true
+          # 20 Ara: elde.json motor deposuna yazilamazsa sonraki tarama eski elde.json'i uygulamaya kopyalayip eklemeyi siler -> 3 deneme
+          for d in 1 2 3; do git pull --rebase -X theirs -q || git rebase --abort 2>/dev/null; git push && break; sleep $((d * 10)); done
