@@ -1,1 +1,1 @@
-temel yeniden2_c
+temel fiyat_kontrol
