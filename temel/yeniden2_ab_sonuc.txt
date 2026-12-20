@@ -1,0 +1,75 @@
+YENIDEN TEST A (cikis) + B (agirlik/secim) — 20 Ara 2026
+Taban: rejimli canli kural + likidite + bankalar (tur ayrimli) + spread, 5 hisse, faizsiz, 30 kosu ortancasi (en kotu).
+
+== 2015-17
+  TABAN (yeni canli)                 x   2.04 (en kotu x  1.73) | nakit %23 | dusus %-23 | islem 46
+  A1 DAGITIM 10 gun sat              x   1.95 (en kotu x  1.49) | nakit %23 | dusus %-25 | islem 67 | ek cikis 25
+  A2 DAGITIM 20 gun sat              x   2.12 (en kotu x  1.43) | nakit %22 | dusus %-24 | islem 52 | ek cikis 8
+  A3 en fazla 90 gun tut             x   2.11 (en kotu x  1.85) | nakit %29 | dusus %-22 | islem 62 | ek cikis 0
+  A4 en fazla 60 gun tut             x   2.11 (en kotu x  1.61) | nakit %28 | dusus %-23 | islem 80 | ek cikis 0
+  A5 yatay kalma cikisi              x   2.17 (en kotu x  1.57) | nakit %24 | dusus %-21 | islem 49 | ek cikis 5
+  B5 iki tik oncelikli               x   1.94 (en kotu x  1.60) | nakit %23 | dusus %-24 | islem 44
+  B1 hareket agirlikli 2:1:1         x   1.77 (en kotu x  1.42) | nakit %28 | dusus %-25 | islem 49
+  B2 kalite agirlikli 1:2:1          x   1.84 (en kotu x  1.26) | nakit %22 | dusus %-26 | islem 43
+  B3 deger %40 1,5:1,5:2             x   1.82 (en kotu x  1.35) | nakit %22 | dusus %-21 | islem 40
+  B4 deger 2 kat 1:1:2               x   1.41 (en kotu x  1.16) | nakit %15 | dusus %-21 | islem 36
+== 2018-20
+  TABAN (yeni canli)                 x   2.61 (en kotu x  2.03) | nakit %17 | dusus %-38 | islem 49
+  A1 DAGITIM 10 gun sat              x   2.07 (en kotu x  1.59) | nakit %21 | dusus %-37 | islem 80 | ek cikis 38
+  A2 DAGITIM 20 gun sat              x   2.37 (en kotu x  1.73) | nakit %17 | dusus %-36 | islem 55 | ek cikis 8
+  A3 en fazla 90 gun tut             x   1.94 (en kotu x  1.62) | nakit %18 | dusus %-43 | islem 65 | ek cikis 0
+  A4 en fazla 60 gun tut             x   2.48 (en kotu x  1.80) | nakit %23 | dusus %-35 | islem 84 | ek cikis 0
+  A5 yatay kalma cikisi              x   2.59 (en kotu x  2.02) | nakit %18 | dusus %-40 | islem 51 | ek cikis 4
+  B5 iki tik oncelikli               x   2.83 (en kotu x  2.47) | nakit %19 | dusus %-37 | islem 48
+  B1 hareket agirlikli 2:1:1         x   3.06 (en kotu x  2.59) | nakit %18 | dusus %-37 | islem 53
+  B2 kalite agirlikli 1:2:1          x   3.05 (en kotu x  2.52) | nakit %19 | dusus %-24 | islem 44
+  B3 deger %40 1,5:1,5:2             x   2.13 (en kotu x  1.68) | nakit %19 | dusus %-42 | islem 47
+  B4 deger 2 kat 1:1:2               x   2.40 (en kotu x  1.78) | nakit %18 | dusus %-38 | islem 43
+== 2021-24
+  TABAN (yeni canli)                 x  11.74 (en kotu x  8.23) | nakit %24 | dusus %-22 | islem 59
+  A1 DAGITIM 10 gun sat              x   5.36 (en kotu x  3.87) | nakit %25 | dusus %-24 | islem 105 | ek cikis 56
+  A2 DAGITIM 20 gun sat              x   8.29 (en kotu x  5.91) | nakit %25 | dusus %-21 | islem 78 | ek cikis 21
+  A3 en fazla 90 gun tut             x   7.22 (en kotu x  5.05) | nakit %26 | dusus %-23 | islem 82 | ek cikis 0
+  A4 en fazla 60 gun tut             x   8.42 (en kotu x  5.00) | nakit %27 | dusus %-24 | islem 106 | ek cikis 0
+  A5 yatay kalma cikisi              x  12.08 (en kotu x  8.85) | nakit %23 | dusus %-22 | islem 62 | ek cikis 3
+  B5 iki tik oncelikli               x  10.78 (en kotu x  7.86) | nakit %24 | dusus %-22 | islem 60
+  B1 hareket agirlikli 2:1:1         x   9.79 (en kotu x  6.58) | nakit %29 | dusus %-28 | islem 67
+  B2 kalite agirlikli 1:2:1          x   7.75 (en kotu x  5.75) | nakit %22 | dusus %-41 | islem 63
+  B3 deger %40 1,5:1,5:2             x  13.17 (en kotu x 10.58) | nakit %24 | dusus %-22 | islem 58
+  B4 deger 2 kat 1:1:2               x   9.16 (en kotu x  5.84) | nakit %26 | dusus %-22 | islem 50
+== 2025-26
+  TABAN (yeni canli)                 x   1.14 (en kotu x  0.87) | nakit %12 | dusus %-30 | islem 28
+  A1 DAGITIM 10 gun sat              x   1.14 (en kotu x  0.81) | nakit %12 | dusus %-35 | islem 66 | ek cikis 36
+  A2 DAGITIM 20 gun sat              x   1.16 (en kotu x  0.82) | nakit %11 | dusus %-33 | islem 47 | ek cikis 16
+  A3 en fazla 90 gun tut             x   1.25 (en kotu x  0.87) | nakit %10 | dusus %-34 | islem 48 | ek cikis 0
+  A4 en fazla 60 gun tut             x   1.18 (en kotu x  0.81) | nakit %10 | dusus %-38 | islem 63 | ek cikis 0
+  A5 yatay kalma cikisi              x   1.15 (en kotu x  0.87) | nakit %11 | dusus %-34 | islem 35 | ek cikis 4
+  B5 iki tik oncelikli               x   1.40 (en kotu x  1.10) | nakit %13 | dusus %-28 | islem 34
+  B1 hareket agirlikli 2:1:1         x   1.23 (en kotu x  0.77) | nakit %12 | dusus %-34 | islem 35
+  B2 kalite agirlikli 1:2:1          x   1.08 (en kotu x  0.87) | nakit %12 | dusus %-30 | islem 26
+  B3 deger %40 1,5:1,5:2             x   1.21 (en kotu x  0.83) | nakit %12 | dusus %-28 | islem 28
+  B4 deger 2 kat 1:1:2               x   1.05 (en kotu x  0.85) | nakit %13 | dusus %-31 | islem 24
+== 2015-2026
+  TABAN (yeni canli)                 x  79.30 (en kotu x 45.71) | nakit %20 | dusus %-35 | islem 187
+  A1 DAGITIM 10 gun sat              x  25.86 (en kotu x 14.73) | nakit %20 | dusus %-39 | islem 326 | ek cikis 158
+  A2 DAGITIM 20 gun sat              x  60.59 (en kotu x 34.38) | nakit %19 | dusus %-35 | islem 236 | ek cikis 52
+  A3 en fazla 90 gun tut             x  44.66 (en kotu x 23.67) | nakit %22 | dusus %-42 | islem 266 | ek cikis 0
+  A4 en fazla 60 gun tut             x  53.26 (en kotu x 24.46) | nakit %23 | dusus %-39 | islem 336 | ek cikis 0
+  A5 yatay kalma cikisi              x  82.79 (en kotu x 54.83) | nakit %20 | dusus %-36 | islem 199 | ek cikis 18
+  B5 iki tik oncelikli               x  91.74 (en kotu x 56.11) | nakit %20 | dusus %-34 | islem 188
+  B1 hareket agirlikli 2:1:1         x  83.23 (en kotu x 43.38) | nakit %22 | dusus %-35 | islem 210
+  B2 kalite agirlikli 1:2:1          x  43.38 (en kotu x 20.84) | nakit %19 | dusus %-42 | islem 184
+  B3 deger %40 1,5:1,5:2             x  80.54 (en kotu x 46.98) | nakit %20 | dusus %-34 | islem 178
+  B4 deger 2 kat 1:1:2               x  43.59 (en kotu x 15.28) | nakit %18 | dusus %-33 | islem 158
+
+KARARLAR (her donemde >= taban VE toplamda >= %10 iyi):
+  A1 DAGITIM 10 gun sat              RET | toplam oran 0.33 | geride: 2015-17, 2018-20, 2021-24
+  A2 DAGITIM 20 gun sat              RET | toplam oran 0.76 | geride: 2018-20, 2021-24
+  A3 en fazla 90 gun tut             RET | toplam oran 0.56 | geride: 2018-20, 2021-24
+  A4 en fazla 60 gun tut             RET | toplam oran 0.67 | geride: 2018-20, 2021-24
+  A5 yatay kalma cikisi              RET | toplam oran 1.04 | geride: 2018-20
+  B5 iki tik oncelikli               RET | toplam oran 1.16 | geride: 2015-17, 2021-24
+  B1 hareket agirlikli 2:1:1         RET | toplam oran 1.05 | geride: 2015-17, 2021-24
+  B2 kalite agirlikli 1:2:1          RET | toplam oran 0.55 | geride: 2015-17, 2021-24, 2025-26
+  B3 deger %40 1,5:1,5:2             RET | toplam oran 1.02 | geride: 2015-17, 2018-20
+  B4 deger 2 kat 1:1:2               RET | toplam oran 0.55 | geride: 2015-17, 2018-20, 2021-24, 2025-26
