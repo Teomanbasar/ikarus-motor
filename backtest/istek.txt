@@ -1,1 +1,1 @@
-temel yeniden2_ab
+temel ortalama_filtre

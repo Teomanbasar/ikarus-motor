@@ -5035,3 +5035,139 @@ def yeniden2_c():
         print("panel", k, flush=True)
     P_, SP_, _ = _yt_panel(faz_grup=True); V["C7 grup kaliciligi"] = (P_, SP_, {})
     _yt_kos(V, "YENIDEN TEST C (faz motoru) — 20 Ara 2026", "yeniden2_c_sonuc.txt")
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# 22 Ara (Teoman: 'endeks duserken iceride kaliyoruz; endeks ve hisse ortalamanin altindayken girmeyelim')
+_OF = {}   # fork ile alt sureclere gecen veri
+
+def _ort(x, tur, n):
+    if tur == "SMA":
+        return x.rolling(n, min_periods=n).mean()
+    if tur == "EMA":
+        return x.ewm(span=n, adjust=False, min_periods=n).mean()
+    w = np.arange(1, n + 1, dtype=float)   # WMA; agirlikli toplam iki kumulatif toplamla (NaN'siz seri varsayimi)
+    if isinstance(x, pd.DataFrame):
+        return x.apply(lambda c: _ort(c.dropna(), tur, n).reindex(x.index) if c.notna().sum() >= n else c * np.nan)
+    v = x.values.astype(float)
+    if len(v) < n:
+        return x * np.nan
+    return pd.Series(np.r_[np.full(n - 1, np.nan), np.convolve(v, w[::-1], "valid") / w.sum()], index=x.index)
+
+
+def _altta(x, tf, tur, n, idx):
+    """True = kapanis ortalamanin ALTINDA (o gun kapanista bilinen bilgi). Haftalik: son TAMAMLANMIS cuma haftasi. Ortalama yoksa False."""
+    if tf == "H":
+        y = x.resample("W-FRI").last()
+        y = y.dropna(how="all") if isinstance(y, pd.DataFrame) else y.dropna()
+        y = y[y.index <= x.index[-1]]
+    else:
+        y = x
+    o = _ort(y, tur, n)
+    alt = (y < o).astype(float)
+    return alt.reindex(idx.union(alt.index)).ffill().reindex(idx).fillna(0.0) > 0
+
+
+def _of_is(a):
+    """(varyant adi, donem no, kosu no) -> carpan, dusus, nakit payi, islem sayisi."""
+    ad, dn, k = a
+    idx, C, S, PC, VR, TK, xu, m3 = _OF["P"]; SP = _OF["SP"]
+    hedef, eylem, blok = _OF["V"][ad]
+    _, b0, b1 = _DONEMLER[dn]
+    m = (idx >= pd.Timestamp(b0)) & (idx <= pd.Timestamp(b1))
+    rng = np.random.default_rng(31)
+    for _ in range(k + 1):
+        sr = rng.random(C[m].shape)
+    kw = dict(_CANLI2)
+    S_ = S[m]
+    if blok is not None:
+        b = blok[m]                       # gun x hisse
+        S_ = S_.where(~b, "BEKLE ortalama alti")
+        gg = kw["geri_gir"]
+        kw["geri_gir"] = lambda i, j, p, cp, cg, gun: (not b[i, j]) and gg(i, j, p, cp, cg, gun)
+        if eylem == "CIK":
+            kw["cikis_ek"] = lambda i, j, p, gf, gt, gun: bool(b[i, j])
+    e, T, _x = sim(idx[m], C[m], S_, PC[m], VR[m], TK[m], N=5, sira=sr, spread=SP[m], **kw)
+    d = e["deger"]
+    return ad, dn, float(d.iloc[-1] / d.iloc[0]), float((d / d.cummax() - 1).min()), float((e["nakit"] / d).mean()), len(T), (T if ad == "TABAN" and dn == 4 else None)
+
+
+def ortalama_filtre(kosu=30):
+    """22 Ara. BIST100 ya da hisse kendi hareketli ortalamasinin altindayken disarida kalma. VERIYE BAKMADAN sabit.
+    Dort aile x 18 ortalama = 72 varyant:
+      E-GIRME: BIST100 ortalamanin altindaysa yeni alim ve geri giris yok (eldekiler normal kuralla durur)
+      E-CIK  : E-GIRME + altindayken eldekilerin hepsi satilir
+      H-GIRME: hissenin kendisi ortalamanin altindaysa o hisseye girilmez
+      H-CIK  : H-GIRME + eldeki hisse ortalamanin altina inince satilir
+    Ortalamalar: SMA / EMA / WMA x gunluk 50, 100, 200 x haftalik 50, 100, 200 (haftalik: son tamamlanmis hafta).
+    Taban: yeniden2 tabani. 5 hisse, bos nakit faizsiz, spread dahil, 30 kosu.
+    KABUL yollari (ikisinde de AILE SARTI: ailedeki 18 varyantin en az 9'u toplamda tabandan iyi (GETIRI) / koruma sartini saglar (KORUMA)):
+      GETIRI: 4 donemin her birinde >= taban VE 2015-2026'da >= %10 iyi.
+      KORUMA: 2015-2026'da en buyuk dusus tabanin en fazla 3/4'u VE toplam getiri >= tabanin %95'i VE hicbir donem tabanin %90'inin altinda degil.
+    Tek basina iyi cikip ailesi kotu olan varyant tesaduf sayilir, RET."""
+    import multiprocessing as mp, os
+    global MOTOR_ONBELLEK
+    P0, SP0, _ = _yt_panel()
+    idx, C = P0[0], P0[1]
+    xu = _xu_duzelt(D.xu100(start="2008-01-01"))
+    px = D.prices([], refresh=False)
+    HC = pd.DataFrame({t: px[t]["close"] for t in C.columns if t in px}).sort_index().ffill(limit=10)
+    HC = HC.reindex(columns=C.columns)
+    V = {"TABAN": (None, None, None)}
+    durum = {}
+    for tf in ("G", "H"):
+        for n in (50, 100, 200):
+            for tur in ("SMA", "EMA", "WMA"):
+                k = f"{tf}{n} {tur}"
+                e_ = _altta(xu, tf, tur, n, idx).values
+                h_ = _altta(HC, tf, tur, n, idx).values
+                eb = np.repeat(e_[:, None], C.shape[1], axis=1)
+                durum[k] = (e_, h_)
+                for ey in ("GIRME", "CIK"):
+                    V[f"E-{ey} {k}"] = ("E", ey, eb)
+                    V[f"H-{ey} {k}"] = ("H", ey, h_)
+    _OF.update({"P": P0, "SP": SP0, "V": V})
+    isler = [(ad, dn, k) for ad in V for dn in range(len(_DONEMLER)) for k in range(kosu)]
+    res = {}; TT = []
+    with mp.get_context("fork").Pool(os.cpu_count()) as pool:
+        for s_, (ad, dn, x, dd, nk, ni, T) in enumerate(pool.imap_unordered(_of_is, isler, chunksize=8)):
+            res.setdefault((ad, dn), []).append((x, dd, nk, ni))
+            if T is not None:
+                TT.append(T)
+            if s_ % 1000 == 0:
+                print(s_, "/", len(isler), flush=True)
+    M = {k: np.median(np.array(v), axis=0) for k, v in res.items()}
+    enk = {k: min(a[0] for a in v) for k, v in res.items()}
+    tb = [M[("TABAN", d)] for d in range(5)]
+    def getiri_ok(ad):
+        return all(M[(ad, d)][0] >= tb[d][0] for d in range(4)) and M[(ad, 4)][0] >= 1.10 * tb[4][0]
+    def koruma_ok(ad):
+        return (M[(ad, 4)][1] >= 0.75 * tb[4][1] and M[(ad, 4)][0] >= 0.95 * tb[4][0] and all(M[(ad, d)][0] >= 0.90 * tb[d][0] for d in range(4)))
+    L = ["ORTALAMA FILTRESI (22 Ara 2026). E = BIST100, H = hissenin kendisi; G gunluk, H haftalik. 5 hisse, faizsiz, spread dahil, %d kosu ortancasi." % kosu,
+         "sutunlar: 2015-17 | 2018-20 | 2021-24 | 2025-26 | 2015-2026 (en kotu kosu) | en buyuk dusus toplam / 2025-26 | nakit | islem", ""]
+    def sat(ad):
+        r = [M[(ad, d)] for d in range(5)]
+        return (f"  {ad:20s} {r[0][0]:5.2f} | {r[1][0]:5.2f} | {r[2][0]:6.2f} | {r[3][0]:5.2f} | x{r[4][0]:6.1f} ({enk[(ad, 4)]:5.1f}) | %{100 * r[4][1]:.0f} / %{100 * r[3][1]:.0f} | nakit %{100 * r[4][2]:.0f} | {r[4][3]:.0f}")
+    L.append(sat("TABAN"))
+    kar = []
+    for h in ("E", "H"):
+        for ey in ("GIRME", "CIK"):
+            aile = [a for a in V if a.startswith(f"{h}-{ey} ")]
+            L += ["", f"== {h}-{ey}"] + [sat(a) for a in aile]
+            iyi = sum(M[(a, 4)][0] > tb[4][0] for a in aile); kor = sum(koruma_ok(a) for a in aile)
+            g = [a for a in aile if getiri_ok(a)]; q = [a for a in aile if koruma_ok(a)]
+            kar.append(f"  {h}-{ey}: toplamda tabandan iyi {iyi}/18 | GETIRI sartini gecen {g or '-'} -> {'KABUL' if g and iyi >= 9 else 'RET'}"
+                       f" | KORUMA sartini gecen {q or '-'} -> {'KABUL' if q and kor >= 9 else 'RET'}")
+    L += ["", "KARARLAR:"] + kar
+    # bilgi: taban islemleri, alim karari gunu ortalamanin altinda/ustunde miydi
+    T = pd.concat(TT); pos = idx.searchsorted(T.giris) - 1; jj = [C.columns.get_loc(t) for t in T.t]
+    L += ["", "BILGI: tabanin islemleri, alim karari gunundeki duruma gore (adet payi, ortalama / ortanca getiri):"]
+    for k in ("G50 SMA", "G100 SMA", "G200 SMA", "H50 SMA", "H100 SMA", "H200 SMA"):
+        for ad, a in (("BIST100", durum[k][0][pos]), ("hisse", durum[k][1][pos, jj])):
+            gt = T.getiri.values
+            L.append(f"  {k:9s} {ad:8s} altinda: %{100 * a.mean():.0f}, ort {gt[a].mean() if a.any() else np.nan:+.1f} / {np.median(gt[a]) if a.any() else np.nan:+.1f}"
+                     f" | ustunde: ort {gt[~a].mean() if (~a).any() else np.nan:+.1f} / {np.median(gt[~a]) if (~a).any() else np.nan:+.1f}")
+    L.append("  bugun BIST100: " + ", ".join(f"{k} {'ALTINDA' if v[0][-1] else 'ustunde'}" for k, v in durum.items() if "SMA" in k))
+    txt = "\n".join(L)
+    (R / "ortalama_filtre_sonuc.txt").write_text(txt, encoding="utf-8")
+    print(txt, flush=True)
