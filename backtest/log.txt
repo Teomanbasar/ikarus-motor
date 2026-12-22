@@ -1,60 +1,60 @@
-== 2018-20
-  TABAN (yeni canli)                 x   2.61 (en kotu x  2.03) | nakit %17 | dusus %-38 | islem 49
-  A1 DAGITIM 10 gun sat              x   2.07 (en kotu x  1.59) | nakit %21 | dusus %-37 | islem 80 | ek cikis 38
-  A2 DAGITIM 20 gun sat              x   2.37 (en kotu x  1.73) | nakit %17 | dusus %-36 | islem 55 | ek cikis 8
-  A3 en fazla 90 gun tut             x   1.94 (en kotu x  1.62) | nakit %18 | dusus %-43 | islem 65 | ek cikis 0
-  A4 en fazla 60 gun tut             x   2.48 (en kotu x  1.80) | nakit %23 | dusus %-35 | islem 84 | ek cikis 0
-  A5 yatay kalma cikisi              x   2.59 (en kotu x  2.02) | nakit %18 | dusus %-40 | islem 51 | ek cikis 4
-  B5 iki tik oncelikli               x   2.83 (en kotu x  2.47) | nakit %19 | dusus %-37 | islem 48
-  B1 hareket agirlikli 2:1:1         x   3.06 (en kotu x  2.59) | nakit %18 | dusus %-37 | islem 53
-  B2 kalite agirlikli 1:2:1          x   3.05 (en kotu x  2.52) | nakit %19 | dusus %-24 | islem 44
-  B3 deger %40 1,5:1,5:2             x   2.13 (en kotu x  1.68) | nakit %19 | dusus %-42 | islem 47
-  B4 deger 2 kat 1:1:2               x   2.40 (en kotu x  1.78) | nakit %18 | dusus %-38 | islem 43
-== 2021-24
-  TABAN (yeni canli)                 x  11.74 (en kotu x  8.23) | nakit %24 | dusus %-22 | islem 59
-  A1 DAGITIM 10 gun sat              x   5.36 (en kotu x  3.87) | nakit %25 | dusus %-24 | islem 105 | ek cikis 56
-  A2 DAGITIM 20 gun sat              x   8.29 (en kotu x  5.91) | nakit %25 | dusus %-21 | islem 78 | ek cikis 21
-  A3 en fazla 90 gun tut             x   7.22 (en kotu x  5.05) | nakit %26 | dusus %-23 | islem 82 | ek cikis 0
-  A4 en fazla 60 gun tut             x   8.42 (en kotu x  5.00) | nakit %27 | dusus %-24 | islem 106 | ek cikis 0
-  A5 yatay kalma cikisi              x  12.08 (en kotu x  8.85) | nakit %23 | dusus %-22 | islem 62 | ek cikis 3
-  B5 iki tik oncelikli               x  10.78 (en kotu x  7.86) | nakit %24 | dusus %-22 | islem 60
-  B1 hareket agirlikli 2:1:1         x   9.79 (en kotu x  6.58) | nakit %29 | dusus %-28 | islem 67
-  B2 kalite agirlikli 1:2:1          x   7.75 (en kotu x  5.75) | nakit %22 | dusus %-41 | islem 63
-  B3 deger %40 1,5:1,5:2             x  13.17 (en kotu x 10.58) | nakit %24 | dusus %-22 | islem 58
-  B4 deger 2 kat 1:1:2               x   9.16 (en kotu x  5.84) | nakit %26 | dusus %-22 | islem 50
-== 2025-26
-  TABAN (yeni canli)                 x   1.14 (en kotu x  0.87) | nakit %12 | dusus %-30 | islem 28
-  A1 DAGITIM 10 gun sat              x   1.14 (en kotu x  0.81) | nakit %12 | dusus %-35 | islem 66 | ek cikis 36
-  A2 DAGITIM 20 gun sat              x   1.16 (en kotu x  0.82) | nakit %11 | dusus %-33 | islem 47 | ek cikis 16
-  A3 en fazla 90 gun tut             x   1.25 (en kotu x  0.87) | nakit %10 | dusus %-34 | islem 48 | ek cikis 0
-  A4 en fazla 60 gun tut             x   1.18 (en kotu x  0.81) | nakit %10 | dusus %-38 | islem 63 | ek cikis 0
-  A5 yatay kalma cikisi              x   1.15 (en kotu x  0.87) | nakit %11 | dusus %-34 | islem 35 | ek cikis 4
-  B5 iki tik oncelikli               x   1.40 (en kotu x  1.10) | nakit %13 | dusus %-28 | islem 34
-  B1 hareket agirlikli 2:1:1         x   1.23 (en kotu x  0.77) | nakit %12 | dusus %-34 | islem 35
-  B2 kalite agirlikli 1:2:1          x   1.08 (en kotu x  0.87) | nakit %12 | dusus %-30 | islem 26
-  B3 deger %40 1,5:1,5:2             x   1.21 (en kotu x  0.83) | nakit %12 | dusus %-28 | islem 28
-  B4 deger 2 kat 1:1:2               x   1.05 (en kotu x  0.85) | nakit %13 | dusus %-31 | islem 24
-== 2015-2026
-  TABAN (yeni canli)                 x  79.30 (en kotu x 45.71) | nakit %20 | dusus %-35 | islem 187
-  A1 DAGITIM 10 gun sat              x  25.86 (en kotu x 14.73) | nakit %20 | dusus %-39 | islem 326 | ek cikis 158
-  A2 DAGITIM 20 gun sat              x  60.59 (en kotu x 34.38) | nakit %19 | dusus %-35 | islem 236 | ek cikis 52
-  A3 en fazla 90 gun tut             x  44.66 (en kotu x 23.67) | nakit %22 | dusus %-42 | islem 266 | ek cikis 0
-  A4 en fazla 60 gun tut             x  53.26 (en kotu x 24.46) | nakit %23 | dusus %-39 | islem 336 | ek cikis 0
-  A5 yatay kalma cikisi              x  82.79 (en kotu x 54.83) | nakit %20 | dusus %-36 | islem 199 | ek cikis 18
-  B5 iki tik oncelikli               x  91.74 (en kotu x 56.11) | nakit %20 | dusus %-34 | islem 188
-  B1 hareket agirlikli 2:1:1         x  83.23 (en kotu x 43.38) | nakit %22 | dusus %-35 | islem 210
-  B2 kalite agirlikli 1:2:1          x  43.38 (en kotu x 20.84) | nakit %19 | dusus %-42 | islem 184
-  B3 deger %40 1,5:1,5:2             x  80.54 (en kotu x 46.98) | nakit %20 | dusus %-34 | islem 178
-  B4 deger 2 kat 1:1:2               x  43.59 (en kotu x 15.28) | nakit %18 | dusus %-33 | islem 158
+== H-GIRME
+  H-GIRME G50 SMA       2.38 |  2.40 |  10.01 |  1.13 | x  69.3 ( 44.9) | %-28 / %-27 | nakit %24 | 189
+  H-GIRME G50 EMA       2.16 |  2.28 |   8.43 |  1.08 | x  52.4 ( 29.4) | %-31 / %-26 | nakit %24 | 184
+  H-GIRME G50 WMA       1.98 |  2.35 |   8.50 |  1.09 | x  43.2 ( 25.6) | %-32 / %-28 | nakit %23 | 190
+  H-GIRME G100 SMA      2.27 |  2.13 |   6.75 |  1.13 | x  44.3 ( 26.0) | %-26 / %-22 | nakit %26 | 186
+  H-GIRME G100 EMA      2.00 |  2.13 |   6.41 |  1.25 | x  51.0 ( 26.9) | %-25 / %-23 | nakit %26 | 187
+  H-GIRME G100 WMA      2.47 |  2.22 |   7.68 |  1.15 | x  62.3 ( 35.2) | %-26 / %-24 | nakit %25 | 184
+  H-GIRME G200 SMA      1.43 |  2.43 |   9.57 |  1.21 | x  48.1 ( 29.5) | %-24 / %-23 | nakit %29 | 181
+  H-GIRME G200 EMA      1.58 |  2.22 |   7.83 |  1.26 | x  39.4 ( 22.9) | %-25 / %-22 | nakit %26 | 180
+  H-GIRME G200 WMA      1.62 |  2.05 |   8.28 |  1.36 | x  42.2 ( 23.4) | %-25 / %-22 | nakit %29 | 191
+  H-GIRME H50 SMA       1.59 |  2.02 |  10.73 |  1.31 | x  41.5 ( 31.0) | %-26 / %-25 | nakit %30 | 164
+  H-GIRME H50 EMA       1.70 |  2.24 |   8.47 |  1.17 | x  44.9 ( 31.0) | %-26 / %-24 | nakit %27 | 173
+  H-GIRME H50 WMA       1.35 |  2.16 |  11.15 |  1.25 | x  48.2 ( 30.9) | %-26 / %-22 | nakit %29 | 178
+  H-GIRME H100 SMA      2.22 |  2.36 |  11.68 |  1.24 | x  97.6 ( 51.5) | %-29 / %-28 | nakit %25 | 176
+  H-GIRME H100 EMA      1.95 |  1.98 |  11.35 |  1.15 | x  68.6 ( 32.9) | %-28 / %-26 | nakit %24 | 176
+  H-GIRME H100 WMA      2.28 |  2.22 |  11.27 |  1.32 | x  99.0 ( 61.1) | %-28 / %-26 | nakit %26 | 178
+  H-GIRME H200 SMA      1.98 |  2.75 |   9.81 |  1.15 | x  58.2 ( 37.5) | %-29 / %-29 | nakit %21 | 180
+  H-GIRME H200 EMA      1.87 |  3.05 |   9.74 |  1.15 | x  67.1 ( 42.1) | %-29 / %-30 | nakit %22 | 176
+  H-GIRME H200 WMA      2.14 |  2.45 |   9.77 |  1.16 | x  56.1 ( 40.1) | %-29 / %-28 | nakit %22 | 176
 
-KARARLAR (her donemde >= taban VE toplamda >= %10 iyi):
-  A1 DAGITIM 10 gun sat              RET | toplam oran 0.33 | geride: 2015-17, 2018-20, 2021-24
-  A2 DAGITIM 20 gun sat              RET | toplam oran 0.76 | geride: 2018-20, 2021-24
-  A3 en fazla 90 gun tut             RET | toplam oran 0.56 | geride: 2018-20, 2021-24
-  A4 en fazla 60 gun tut             RET | toplam oran 0.67 | geride: 2018-20, 2021-24
-  A5 yatay kalma cikisi              RET | toplam oran 1.04 | geride: 2018-20
-  B5 iki tik oncelikli               RET | toplam oran 1.16 | geride: 2015-17, 2021-24
-  B1 hareket agirlikli 2:1:1         RET | toplam oran 1.05 | geride: 2015-17, 2021-24
-  B2 kalite agirlikli 1:2:1          RET | toplam oran 0.55 | geride: 2015-17, 2021-24, 2025-26
-  B3 deger %40 1,5:1,5:2             RET | toplam oran 1.02 | geride: 2015-17, 2018-20
-  B4 deger 2 kat 1:1:2               RET | toplam oran 0.55 | geride: 2015-17, 2018-20, 2021-24, 2025-26
+== H-CIK
+  H-CIK G50 SMA         1.62 |  1.38 |   5.03 |  0.70 | x   8.1 (  4.3) | %-46 / %-41 | nakit %38 | 590
+  H-CIK G50 EMA         1.57 |  1.54 |   4.03 |  0.79 | x   7.8 (  5.3) | %-42 / %-36 | nakit %40 | 650
+  H-CIK G50 WMA         1.78 |  1.47 |   4.81 |  0.57 | x   7.3 (  5.0) | %-55 / %-46 | nakit %41 | 675
+  H-CIK G100 SMA        1.69 |  1.25 |   5.58 |  1.04 | x  14.8 ( 11.1) | %-43 / %-23 | nakit %41 | 482
+  H-CIK G100 EMA        1.52 |  1.72 |   6.90 |  1.06 | x  19.8 ( 11.5) | %-30 / %-26 | nakit %43 | 541
+  H-CIK G100 WMA        1.71 |  1.19 |   4.93 |  0.92 | x  10.2 (  6.7) | %-37 / %-28 | nakit %39 | 570
+  H-CIK G200 SMA        1.27 |  2.00 |   6.43 |  0.85 | x  15.4 ( 11.5) | %-28 / %-29 | nakit %45 | 428
+  H-CIK G200 EMA        1.43 |  1.78 |   7.63 |  1.02 | x  20.3 ( 11.8) | %-35 / %-27 | nakit %40 | 443
+  H-CIK G200 WMA        1.29 |  1.48 |   7.32 |  1.12 | x  17.0 ( 11.5) | %-34 / %-25 | nakit %44 | 462
+  H-CIK H50 SMA         1.39 |  1.74 |   8.24 |  1.04 | x  21.4 ( 13.9) | %-29 / %-22 | nakit %43 | 288
+  H-CIK H50 EMA         1.47 |  2.01 |   7.14 |  1.09 | x  23.6 ( 16.1) | %-28 / %-28 | nakit %36 | 318
+  H-CIK H50 WMA         1.27 |  1.80 |   7.24 |  1.08 | x  20.2 ( 13.3) | %-29 / %-24 | nakit %44 | 331
+  H-CIK H100 SMA        1.87 |  2.20 |   9.18 |  1.07 | x  46.1 ( 25.5) | %-38 / %-37 | nakit %27 | 239
+  H-CIK H100 EMA        1.96 |  1.97 |   9.77 |  1.01 | x  40.4 ( 21.7) | %-39 / %-38 | nakit %24 | 244
+  H-CIK H100 WMA        1.45 |  1.94 |   8.67 |  1.16 | x  28.7 ( 19.5) | %-37 / %-34 | nakit %31 | 280
+  H-CIK H200 SMA        2.07 |  2.23 |   9.68 |  1.10 | x  44.0 ( 26.5) | %-34 / %-32 | nakit %21 | 192
+  H-CIK H200 EMA        1.90 |  2.23 |   9.44 |  1.11 | x  43.0 ( 29.2) | %-43 / %-30 | nakit %22 | 202
+  H-CIK H200 WMA        2.21 |  2.19 |  10.84 |  1.06 | x  47.2 ( 22.2) | %-40 / %-37 | nakit %22 | 212
+
+KARARLAR:
+  E-GIRME: toplamda tabandan iyi 0/18 | GETIRI sartini gecen - -> RET | KORUMA sartini gecen - -> RET
+  E-CIK: toplamda tabandan iyi 0/18 | GETIRI sartini gecen - -> RET | KORUMA sartini gecen - -> RET
+  H-GIRME: toplamda tabandan iyi 2/18 | GETIRI sartini gecen - -> RET | KORUMA sartini gecen - -> RET
+  H-CIK: toplamda tabandan iyi 0/18 | GETIRI sartini gecen - -> RET | KORUMA sartini gecen - -> RET
+
+BILGI: tabanin islemleri, alim karari gunundeki duruma gore (adet payi, ortalama / ortanca getiri):
+  G50 SMA   BIST100  altinda: %37, ort +16.1 / +13.9 | ustunde: ort +14.8 / +12.3
+  G50 SMA   hisse    altinda: %38, ort +14.6 / +11.7 | ustunde: ort +15.7 / +13.6
+  G100 SMA  BIST100  altinda: %37, ort +14.7 / +13.1 | ustunde: ort +15.6 / +12.8
+  G100 SMA  hisse    altinda: %51, ort +15.7 / +11.7 | ustunde: ort +14.8 / +13.1
+  G200 SMA  BIST100  altinda: %28, ort +13.8 / +13.1 | ustunde: ort +15.9 / +12.3
+  G200 SMA  hisse    altinda: %57, ort +12.6 / +11.1 | ustunde: ort +18.8 / +15.6
+  H50 SMA   BIST100  altinda: %25, ort +14.3 / +13.1 | ustunde: ort +15.6 / +12.5
+  H50 SMA   hisse    altinda: %57, ort +11.6 / +10.5 | ustunde: ort +20.1 / +17.9
+  H100 SMA  BIST100  altinda: %24, ort +15.1 / +13.2 | ustunde: ort +15.3 / +11.7
+  H100 SMA  hisse    altinda: %39, ort +12.7 / +11.2 | ustunde: ort +16.9 / +13.4
+  H200 SMA  BIST100  altinda: %13, ort +20.7 / +16.9 | ustunde: ort +14.5 / +11.3
+  H200 SMA  hisse    altinda: %17, ort +12.5 / +12.7 | ustunde: ort +15.8 / +13.0
+  bugun BIST100: G50 SMA ALTINDA, G100 SMA ALTINDA, G200 SMA ALTINDA, H50 SMA ALTINDA, H100 SMA ALTINDA, H200 SMA ustunde
