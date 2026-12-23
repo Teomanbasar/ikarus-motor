@@ -5220,7 +5220,7 @@ def _ts_is(a):
     rng = np.random.default_rng(31)
     for _ in range(k + 1):
         sr = rng.random(C[m].shape)
-    e, T, _x = sim(idx[m], C[m], S[m], PC[m], VR[m], TK[m], N=5, sira=sr, spread=SP[m], **_CANLI2, **kw)
+    e, T, _x = sim(idx[m], C[m], S[m], PC[m], VR[m], TK[m], N=5, sira=sr, spread=SP[m], **{**_CANLI2, **kw})
     d = e["deger"]
     ilk = []
     if len(T):
@@ -5231,7 +5231,9 @@ def _ts_is(a):
     stop = float(T.neden.str.startswith("STOP").mean()) if len(T) else np.nan
     return (ad, dn, float(d.iloc[-1] / d.iloc[0]), float((d / d.cummax() - 1).min()), float((e["nakit"] / d).mean()), len(T), stop,
             float(np.mean(ilk)) if ilk else np.nan, float(np.mean(np.array(ilk) < 0)) if ilk else np.nan,
-            float((T.getiri > 0).mean()) if len(T) else np.nan)
+            float((T.getiri > 0).mean()) if len(T) else np.nan,
+            float((pd.DatetimeIndex(T.cikis) - pd.DatetimeIndex(T.giris)).days.values.mean()) if len(T) else np.nan,
+            float(T.getiri.mean()) if len(T) else np.nan)
 
 
 def _nw_t(x, lag=3):
@@ -5356,4 +5358,69 @@ def donus_test(kosu=30):
         import traceback; L += ["OLCUM HATASI: " + traceback.format_exc()]
     txt = "\n".join(L)
     (R / "donus_test_sonuc.txt").write_text(txt, encoding="utf-8")
+    print(txt, flush=True)
+
+
+def ayristir(kosu=30):
+    """23 Ara (Teoman: 'dogru hisseyi seciyor, ne zaman aldigi sattigi yanlis; sirket iyi olunca yine kar ediyor. Katiliyor musun?').
+    Kazancin kaynagi 2 x 2 ayristirma, VERIYE BAKMADAN sabit. Taban = yeniden2 tabani.
+      TABAN : giris faz AL | cikis canli (zarar stopu + geri giris, takip stop, kar al P >= 90, bilanco)
+      G0    : giris FAZSIZ (kutu AL ya da BEKLE TEKNIK, likit) | cikis canli
+      C0    : giris faz AL | cikis YALNIZ bilanco bozulunca
+      GC0   : giris fazsiz | cikis yalniz bilanco bozulunca (saf temel, hissede dur)
+    KABUL (donus_test ile ayni): GETIRI: 4 donemin her birinde >= taban ve toplamda >= %10 iyi; KORUMA: dusus <= 3/4, toplam >= %95, hicbir donem < %90.
+    Bilgi: portfoy kurali olmadan, 21 islem gununde bir esit agirlikli sepet (maliyetsiz): iyi bilanco (sira >= 0,8), zayif (< 0,6), butun likit hisseler."""
+    import multiprocessing as mp, os
+    P0, SP0, _ = _yt_panel()
+    idx, C, S, PC, VR, TK, xu, m3 = P0
+    LK = pd.DataFrame(EKSTRA["LK"]).reindex(index=idx, columns=C.columns).fillna(0).values > 0
+    Sv = S.values.astype(object).copy()
+    Sv[(Sv.astype(str) == "BEKLE TEKNIK") & LK] = "AL tek tik"
+    PF = (idx, C, pd.DataFrame(Sv, index=S.index, columns=S.columns), PC, VR, TK, xu, m3)
+    dur = {"ek_stop": None, "geri_gir": None, "slot_tut": False, "iz": None, "karal": 1000}
+    V = {"TABAN faz + canli cikis": (P0, SP0, {}), "G0 fazsiz + canli cikis": (PF, SP0, {}),
+         "C0 faz + yalniz bilanco": (P0, SP0, dur), "GC0 saf temel, dur": (PF, SP0, dur)}
+    Cf = C.ffill(limit=10).values
+    _TS.clear(); _TS.update({"V": V, "Cf": Cf})
+    isler = [(ad, dn, k) for ad in V for dn in range(len(_DONEMLER)) for k in range(kosu)]
+    res = {}
+    with mp.get_context("fork").Pool(os.cpu_count()) as pool:
+        for r in pool.imap_unordered(_ts_is, isler, chunksize=4):
+            res.setdefault((r[0], r[1]), []).append(r[2:])
+    M = {k: np.nanmedian(np.array(v, float), axis=0) for k, v in res.items()}
+    x_ = xu.values.astype(float)
+    # sepetler
+    n = len(idx); v3 = VR.values; gun_ = list(range(0, n - 1, 21))
+    sep = {"iyi bilanco": (v3 >= 0.8) & LK, "zayif bilanco": (v3 < 0.6) & LK, "butun likit": LK}
+    sr = {k: {} for k in sep}
+    for a in gun_:
+        b = min(a + 22, n - 1); a1 = a + 1   # karar a kapanisi, islem a+1 kapanisi
+        if b <= a1:
+            continue
+        g = Cf[b] / Cf[a1]
+        for k, m_ in sep.items():
+            z = m_[a] & np.isfinite(g)
+            sr[k][idx[a1]] = float(g[z].mean()) if z.sum() >= 5 else 1.0
+    L = ["KAZANCIN KAYNAGI (23 Ara 2026): giris x cikis ayristirma. 5 hisse, faizsiz, spread dahil, %d kosu ortancasi." % kosu,
+         "getiri (en kotu kosu) | en buyuk dusus | nakit | islem | kazanan | ort. islem | ort. tutma gun", ""]
+    for dn, (dad, b0, b1) in enumerate(_DONEMLER):
+        L.append(f"== {dad}")
+        for ad in V:
+            q = M[(ad, dn)]
+            L.append(f"  {ad:26s} x{q[0]:6.2f} (x{min(a[0] for a in res[(ad, dn)]):5.2f}) | %{100 * q[1]:.0f} | %{100 * q[2]:.0f} | {q[3]:.0f} | %{100 * q[7]:.0f} | {q[9]:+.1f} | {q[8]:.0f}")
+        m = (idx >= pd.Timestamp(b0)) & (idx <= pd.Timestamp(b1)); xx = x_[m]
+        sp_ = []
+        for k in sep:
+            z = pd.Series(sr[k]); z = z[(z.index >= pd.Timestamp(b0)) & (z.index <= pd.Timestamp(b1))]
+            sp_.append(f"{k} x{z.prod():.2f}")
+        L.append("  sepet (maliyetsiz, esit agirlik): " + " | ".join(sp_) + f" | BIST100 x{xx[-1] / xx[0]:.2f}")
+    L += ["", "KARARLAR:"]
+    ta = next(iter(V)); tb = [M[(ta, d)] for d in range(5)]
+    for ad in list(V)[1:]:
+        x = [M[(ad, d)] for d in range(5)]
+        g = all(x[d][0] >= tb[d][0] for d in range(4)) and x[4][0] >= 1.10 * tb[4][0]
+        q = x[4][1] >= 0.75 * tb[4][1] and x[4][0] >= 0.95 * tb[4][0] and all(x[d][0] >= 0.90 * tb[d][0] for d in range(4))
+        L.append(f"  {ad:26s} {'KABUL' if g or q else 'RET'} | toplam oran {x[4][0] / tb[4][0]:.2f}")
+    txt = "\n".join(L)
+    (R / "ayristir_sonuc.txt").write_text(txt, encoding="utf-8")
     print(txt, flush=True)
