@@ -5424,3 +5424,141 @@ def ayristir(kosu=30):
     txt = "\n".join(L)
     (R / "ayristir_sonuc.txt").write_text(txt, encoding="utf-8")
     print(txt, flush=True)
+
+
+def _gecerli(M, n=5):
+    """Sinyal n islem gunu gecerli."""
+    Y = M.copy()
+    for k in range(1, n):
+        Y[k:] |= M[:-k]
+    return Y
+
+
+def _yapi_kirilim(Cf, w=5):
+    """Y1. Kapanisla dip/tepe: iki yaninda w bar, w bar sonra kesinlesir. Son kesin dip oncekinden yuksek VE kapanis son kesin tepeyi ilk kez asiyor."""
+    n, k = Cf.shape; Y = np.zeros((n, k), bool)
+    for j in range(k):
+        x = Cf[:, j]; d1 = d2 = t1 = np.nan; asildi = True
+        for i in range(2 * w, n):
+            p = x[i - 2 * w:i + 1]
+            if np.isnan(p).any():
+                continue
+            o = p[w]
+            if o == p.min() and p.max() > o:
+                d2, d1 = d1, o
+            if o == p.max() and p.min() < o:
+                t1, asildi = o, bool(x[i] > o)
+            if not asildi and x[i] > t1:
+                asildi = True
+                Y[i, j] = d1 > d2   # nan ise False
+    return Y
+
+
+def _sepet_sim(P0, LK, SP, SIG, N, ters_vol, b0, b1, ofs):
+    """Aylik (21 islem gunu) sepet. Cikis: temel sirasi < 0,6 / bilanco bozuk. Bos yer: evrendeki (AL ya da BEKLE TEKNIK, likit) en yuksek temel sira.
+    Agirlik esit ya da 1 / 60 gunluk oynaklik. Karar kapanista, islem ertesi gun kapanista; komisyon + yarim spread her alim satimda."""
+    idx, C, S, PC, VR, TK, xu, m3 = P0
+    Cf = C.ffill().values; v = VR.values; sv = S.values.astype(str)   # islem durduran hisse son fiyatla degerlenir
+    ev = ((sv == "AL cift tik") | (sv == "AL tek tik") | (sv == "BEKLE TEKNIK")) & LK
+    g = np.where((idx >= pd.Timestamp(b0)) & (idx <= pd.Timestamp(b1)))[0]
+    cash, ad, deg, isl, nk = 1.0, {}, [], 0, []
+    hedef = None; elde = []
+    for s_, i in enumerate(g):
+        px = Cf[i]
+        if hedef is not None:
+            eq = cash + sum(a * px[j] for j, a in ad.items() if px[j] == px[j])
+            yeni = {j: w * eq * 0.99 / px[j] for j, w in hedef.items() if px[j] == px[j] and px[j] > 0}
+            for j in set(ad) | set(yeni):
+                if px[j] != px[j]:
+                    continue
+                f = yeni.get(j, 0.0) - ad.get(j, 0.0); tut = abs(f) * px[j]
+                if tut <= 0:
+                    continue
+                isl += (j not in ad) + (j not in yeni)
+                cash -= f * px[j] + tut * (MAL + 0.5 * SP[i, j])
+            ad = {**{j: a for j, a in ad.items() if px[j] != px[j]}, **yeni}
+            hedef = None
+        son = {j: a for j, a in ad.items()}
+        eq = cash + sum(a * (px[j] if px[j] == px[j] else 0.0) for j, a in son.items())
+        deg.append(eq); nk.append(cash / eq)
+        if s_ % 21 == ofs or s_ == 0:
+            elde = [j for j in ad if v[i, j] >= 0.6]
+            if len(elde) < N:
+                a_ = [j for j in np.where(ev[i])[0] if j not in elde]
+                a_.sort(key=lambda j: (-v[i, j], j)); elde += a_[:N - len(elde)]
+            w = {j: (1.0 / max(SIG[i, j], 0.005) if ters_vol and SIG[i, j] == SIG[i, j] else 1.0) for j in elde}
+            if ters_vol and any(SIG[i, j] != SIG[i, j] for j in elde):
+                w = {j: 1.0 for j in elde}
+            tp = sum(w.values()); hedef = {j: x / tp * len(elde) / N for j, x in w.items()} if elde else {}
+    d = np.array(deg)
+    return float(d[-1] / d[0]), float((d / np.maximum.accumulate(d) - 1).min()), float(np.mean(nk)), isl / 2
+
+
+def zamanlama_test(kosu=30):
+    """23 Ara gece (Teoman: 'bizim sartlarin olmamasindan iyi olmasi iyi oldugu anlamina gelmiyor, daha iyisi olabilir; istedigin testi yap').
+    VERIYE BAKMADAN sabit 7 varyant. Z grubu: faz motorunun YERINE baska giris; evren (iyi bilanco, likit, kacmamis, P < 80), cikislar ve 5 hisse ayni.
+      Y1 price action: yukselen dip + son tepenin kirilmasi (kapanis, 5'er bar), 5 gun gecerli
+      Z1 asiri satim: 20 gunluk BIST100'e gore getiri, kendi son 250 gununun ortalamasinin 1,5 standart sapma altinda (kisa vadeli geri donus)
+      Z2 egim donusu: M3'e bolunmus log fiyatin 60 gunluk dogrusal egiminin t degeri eksiden artiya geciyor, 5 gun gecerli
+      Z3 sakin hisse: evren icinde 60 gunluk oynakligi en dusuk ucte bir
+    S grubu: teknik yok; ayda bir en yuksek temel sirali N hisse, sira < 0,6 olunca cikar (21 baslangic gunu, ortanca):
+      S5 5 hisse 1/oynaklik | S10 10 hisse 1/oynaklik | S10E 10 hisse esit
+    Kiyas (varyant degil): RASTGELE GIRIS = ayni evren, teknik sart yok.
+    KABUL: GETIRI: 4 donemin her birinde >= taban VE toplamda >= %10 iyi; KORUMA: dusus <= 3/4, toplam >= %95, hicbir donem < %90.
+    7 varyant oldugu icin kabul eden once 200 kosu + komsu ayar kontrolunden gecer; canli icin Teoman onayi."""
+    import multiprocessing as mp, os
+    P0, SP0, _ = _yt_panel()
+    idx, C, S, PC, VR, TK, xu, m3 = P0
+    LK = pd.DataFrame(EKSTRA["LK"]).reindex(index=idx, columns=C.columns).fillna(0).values > 0
+    Cf = C.ffill(limit=10).values; CF = pd.DataFrame(Cf, index=idx, columns=C.columns)
+    sv = S.values.astype(str); al = (sv == "AL cift tik") | (sv == "AL tek tik")
+    ev = (al | (sv == "BEKLE TEKNIK")) & LK
+    lg = np.log(CF); xl = np.log(xu.reindex(idx).ffill())
+    SIG = CF.pct_change(fill_method=None).rolling(60, min_periods=40).std().values
+    r20 = (lg - lg.shift(20)).sub(xl - xl.shift(20), axis=0)
+    z = ((r20 - r20.rolling(250, min_periods=120).mean()) / r20.rolling(250, min_periods=120).std()).values
+    y = lg.sub(np.log(E.align_m3(idx, E.m3_effective(m3, E.DEFAULTS["m3_gecikme_gun"]))), axis=0)
+    n60 = 60; tt = pd.Series(np.arange(len(idx), dtype=float), index=idx)
+    # egim isareti = zamanla kovaryans isareti; t'nin isareti egimin isaretidir
+    ty = y.mul(tt, axis=0).rolling(n60).mean() - y.rolling(n60).mean().mul(tt.rolling(n60).mean(), axis=0)
+    ty = ty.values; don = np.zeros(ty.shape, bool); don[1:] = (ty[1:] > 0) & (ty[:-1] <= 0)
+    vq = pd.DataFrame(np.where(ev, SIG, np.nan)).rank(axis=1, pct=True).values
+    giris = {"Y1 price action": _gecerli(_yapi_kirilim(Cf)), "Z1 asiri satim": z <= -1.5, "Z2 egim donusu": _gecerli(don),
+             "Z3 sakin hisse": vq <= 1 / 3, "RASTGELE GIRIS": np.ones(ev.shape, bool)}
+    V = {"TABAN faz": (P0, SP0, {})}; sik = {"TABAN faz": (al & ev).sum(axis=1)}
+    for ad, g in giris.items():
+        Y = np.where(al | (sv == "BEKLE TEKNIK"), "BEKLE TEKNIK", sv).astype(object); Y[ev & g] = "AL tek tik"
+        V[ad] = ((idx, C, pd.DataFrame(Y, index=idx, columns=C.columns), PC, VR, TK, xu, m3), SP0, {}); sik[ad] = (ev & g).sum(axis=1)
+    _TS.clear(); _TS.update({"V": V, "Cf": Cf})
+    res = {}
+    isler = [(ad, dn, k) for ad in V for dn in range(len(_DONEMLER)) for k in range(kosu)]
+    with mp.get_context("fork").Pool(os.cpu_count()) as pool:
+        for r in pool.imap_unordered(_ts_is, isler, chunksize=4):
+            res.setdefault((r[0], r[1]), []).append((r[2], r[3], r[4], r[5], r[6], r[7], r[9]))
+    spv = np.nan_to_num(SP0.values.astype(float), nan=0.0)
+    for ad, N, tv in (("S5 sepet 1/oynaklik", 5, True), ("S10 sepet 1/oynaklik", 10, True), ("S10E sepet esit", 10, False)):
+        for dn, (_, b0, b1) in enumerate(_DONEMLER):
+            res[(ad, dn)] = [_sepet_sim(P0, LK, spv, SIG, N, tv, b0, b1, o) + (np.nan, np.nan, np.nan) for o in range(21)]
+    adlar = list(V) + ["S5 sepet 1/oynaklik", "S10 sepet 1/oynaklik", "S10E sepet esit"]
+    with np.errstate(all="ignore"):
+        import warnings; warnings.simplefilter("ignore")
+        M = {k: np.nanmedian(np.array(v, float), axis=0) for k, v in res.items()}
+    L = ["ZAMANLAMA ALTERNATIFLERI (23 Ara 2026). faizsiz, spread dahil; Z/Y %d kosu, S 21 baslangic gunu ortancasi." % kosu,
+         "getiri (en kotu) | en buyuk dusus | nakit | islem | stopla biten | ilk 20 gun ort. | kazanan | gunluk aday", ""]
+    for dn, (dad, b0, b1) in enumerate(_DONEMLER):
+        L.append(f"== {dad}"); m = (idx >= pd.Timestamp(b0)) & (idx <= pd.Timestamp(b1))
+        for ad in adlar:
+            q = M[(ad, dn)]
+            L.append(f"  {ad:22s} x{q[0]:6.2f} (x{min(a[0] for a in res[(ad, dn)]):5.2f}) | %{100 * q[1]:.0f} | %{100 * q[2]:.0f} | {q[3]:.0f}"
+                     + (f" | %{100 * q[4]:.0f} | {q[5]:+.1f} | %{100 * q[6]:.0f} | {sik[ad][m].mean():.1f}" if ad in sik else ""))
+    L += ["", "KARARLAR (tabana gore):"]
+    tb = [M[("TABAN faz", d)] for d in range(5)]
+    for ad in adlar[1:]:
+        x = [M[(ad, d)] for d in range(5)]
+        g = all(x[d][0] >= tb[d][0] for d in range(4)) and x[4][0] >= 1.10 * tb[4][0]
+        q = x[4][1] >= 0.75 * tb[4][1] and x[4][0] >= 0.95 * tb[4][0] and all(x[d][0] >= 0.90 * tb[d][0] for d in range(4))
+        ger = [_DONEMLER[d][0] for d in range(4) if x[d][0] < tb[d][0]]
+        L.append(f"  {ad:22s} {'KABUL' if g or q else 'RET'} (getiri {'gecti' if g else '-'}, koruma {'gecti' if q else '-'}) | toplam oran {x[4][0] / tb[4][0]:.2f} | geride: {', '.join(ger) or '-'}")
+    txt = "\n".join(L)
+    (R / "zamanlama_sonuc.txt").write_text(txt, encoding="utf-8")
+    print(txt, flush=True)
