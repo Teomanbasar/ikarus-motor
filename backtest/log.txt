@@ -1,60 +1,60 @@
-== H-GIRME
-  H-GIRME G50 SMA       2.38 |  2.40 |  10.01 |  1.13 | x  69.3 ( 44.9) | %-28 / %-27 | nakit %24 | 189
-  H-GIRME G50 EMA       2.16 |  2.28 |   8.43 |  1.08 | x  52.4 ( 29.4) | %-31 / %-26 | nakit %24 | 184
-  H-GIRME G50 WMA       1.98 |  2.35 |   8.50 |  1.09 | x  43.2 ( 25.6) | %-32 / %-28 | nakit %23 | 190
-  H-GIRME G100 SMA      2.27 |  2.13 |   6.75 |  1.13 | x  44.3 ( 26.0) | %-26 / %-22 | nakit %26 | 186
-  H-GIRME G100 EMA      2.00 |  2.13 |   6.41 |  1.25 | x  51.0 ( 26.9) | %-25 / %-23 | nakit %26 | 187
-  H-GIRME G100 WMA      2.47 |  2.22 |   7.68 |  1.15 | x  62.3 ( 35.2) | %-26 / %-24 | nakit %25 | 184
-  H-GIRME G200 SMA      1.43 |  2.43 |   9.57 |  1.21 | x  48.1 ( 29.5) | %-24 / %-23 | nakit %29 | 181
-  H-GIRME G200 EMA      1.58 |  2.22 |   7.83 |  1.26 | x  39.4 ( 22.9) | %-25 / %-22 | nakit %26 | 180
-  H-GIRME G200 WMA      1.62 |  2.05 |   8.28 |  1.36 | x  42.2 ( 23.4) | %-25 / %-22 | nakit %29 | 191
-  H-GIRME H50 SMA       1.59 |  2.02 |  10.73 |  1.31 | x  41.5 ( 31.0) | %-26 / %-25 | nakit %30 | 164
-  H-GIRME H50 EMA       1.70 |  2.24 |   8.47 |  1.17 | x  44.9 ( 31.0) | %-26 / %-24 | nakit %27 | 173
-  H-GIRME H50 WMA       1.35 |  2.16 |  11.15 |  1.25 | x  48.2 ( 30.9) | %-26 / %-22 | nakit %29 | 178
-  H-GIRME H100 SMA      2.22 |  2.36 |  11.68 |  1.24 | x  97.6 ( 51.5) | %-29 / %-28 | nakit %25 | 176
-  H-GIRME H100 EMA      1.95 |  1.98 |  11.35 |  1.15 | x  68.6 ( 32.9) | %-28 / %-26 | nakit %24 | 176
-  H-GIRME H100 WMA      2.28 |  2.22 |  11.27 |  1.32 | x  99.0 ( 61.1) | %-28 / %-26 | nakit %26 | 178
-  H-GIRME H200 SMA      1.98 |  2.75 |   9.81 |  1.15 | x  58.2 ( 37.5) | %-29 / %-29 | nakit %21 | 180
-  H-GIRME H200 EMA      1.87 |  3.05 |   9.74 |  1.15 | x  67.1 ( 42.1) | %-29 / %-30 | nakit %22 | 176
-  H-GIRME H200 WMA      2.14 |  2.45 |   9.77 |  1.16 | x  56.1 ( 40.1) | %-29 / %-28 | nakit %22 | 176
-
-== H-CIK
-  H-CIK G50 SMA         1.62 |  1.38 |   5.03 |  0.70 | x   8.1 (  4.3) | %-46 / %-41 | nakit %38 | 590
-  H-CIK G50 EMA         1.57 |  1.54 |   4.03 |  0.79 | x   7.8 (  5.3) | %-42 / %-36 | nakit %40 | 650
-  H-CIK G50 WMA         1.78 |  1.47 |   4.81 |  0.57 | x   7.3 (  5.0) | %-55 / %-46 | nakit %41 | 675
-  H-CIK G100 SMA        1.69 |  1.25 |   5.58 |  1.04 | x  14.8 ( 11.1) | %-43 / %-23 | nakit %41 | 482
-  H-CIK G100 EMA        1.52 |  1.72 |   6.90 |  1.06 | x  19.8 ( 11.5) | %-30 / %-26 | nakit %43 | 541
-  H-CIK G100 WMA        1.71 |  1.19 |   4.93 |  0.92 | x  10.2 (  6.7) | %-37 / %-28 | nakit %39 | 570
-  H-CIK G200 SMA        1.27 |  2.00 |   6.43 |  0.85 | x  15.4 ( 11.5) | %-28 / %-29 | nakit %45 | 428
-  H-CIK G200 EMA        1.43 |  1.78 |   7.63 |  1.02 | x  20.3 ( 11.8) | %-35 / %-27 | nakit %40 | 443
-  H-CIK G200 WMA        1.29 |  1.48 |   7.32 |  1.12 | x  17.0 ( 11.5) | %-34 / %-25 | nakit %44 | 462
-  H-CIK H50 SMA         1.39 |  1.74 |   8.24 |  1.04 | x  21.4 ( 13.9) | %-29 / %-22 | nakit %43 | 288
-  H-CIK H50 EMA         1.47 |  2.01 |   7.14 |  1.09 | x  23.6 ( 16.1) | %-28 / %-28 | nakit %36 | 318
-  H-CIK H50 WMA         1.27 |  1.80 |   7.24 |  1.08 | x  20.2 ( 13.3) | %-29 / %-24 | nakit %44 | 331
-  H-CIK H100 SMA        1.87 |  2.20 |   9.18 |  1.07 | x  46.1 ( 25.5) | %-38 / %-37 | nakit %27 | 239
-  H-CIK H100 EMA        1.96 |  1.97 |   9.77 |  1.01 | x  40.4 ( 21.7) | %-39 / %-38 | nakit %24 | 244
-  H-CIK H100 WMA        1.45 |  1.94 |   8.67 |  1.16 | x  28.7 ( 19.5) | %-37 / %-34 | nakit %31 | 280
-  H-CIK H200 SMA        2.07 |  2.23 |   9.68 |  1.10 | x  44.0 ( 26.5) | %-34 / %-32 | nakit %21 | 192
-  H-CIK H200 EMA        1.90 |  2.23 |   9.44 |  1.11 | x  43.0 ( 29.2) | %-43 / %-30 | nakit %22 | 202
-  H-CIK H200 WMA        2.21 |  2.19 |  10.84 |  1.06 | x  47.2 ( 22.2) | %-40 / %-37 | nakit %22 | 212
+== 2018-20
+  TABAN                    x  2.58 (x 2.03) | %-38 | %17 | 49 | %17 | +5.4 | %33 | %71
+  D1 toparlanma zorunlu    x  1.91 (x 1.58) | %-33 | %28 | 42 | %17 | +3.1 | %37 | %65
+  D2 +%5 fiyat teyidi      x  2.74 (x 2.49) | %-28 | %25 | 48 | %15 | +7.1 | %29 | %73
+  D3 haftada 1 yeni alim   x  2.08 (x 1.45) | %-35 | %23 | 45 | %18 | +3.9 | %39 | %68
+== 2021-24
+  TABAN                    x 10.60 (x 7.82) | %-25 | %25 | 58 | %17 | +6.3 | %39 | %67
+  D1 toparlanma zorunlu    x 10.84 (x 6.55) | %-21 | %32 | 56 | %14 | +6.9 | %34 | %74
+  D2 +%5 fiyat teyidi      x  8.63 (x 5.03) | %-19 | %31 | 66 | %15 | +8.2 | %38 | %72
+  D3 haftada 1 yeni alim   x 11.87 (x 6.87) | %-22 | %25 | 58 | %13 | +6.8 | %36 | %70
+== 2025-26
+  TABAN                    x  1.14 (x 0.84) | %-31 | %12 | 30 | %33 | +1.9 | %55 | %50
+  D1 toparlanma zorunlu    x  1.26 (x 1.09) | %-26 | %14 | 34 | %28 | +3.4 | %51 | %54
+  D2 +%5 fiyat teyidi      x  0.98 (x 0.73) | %-32 | %17 | 38 | %30 | +1.5 | %51 | %53
+  D3 haftada 1 yeni alim   x  1.12 (x 0.73) | %-32 | %15 | 28 | %30 | +1.4 | %52 | %51
+== 2015-2026
+  TABAN                    x 72.73 (x43.06) | %-34 | %20 | 186 | %17 | +6.0 | %34 | %67
+  D1 toparlanma zorunlu    x 58.69 (x31.72) | %-28 | %27 | 185 | %18 | +5.4 | %39 | %67
+  D2 +%5 fiyat teyidi      x 41.82 (x29.00) | %-30 | %29 | 199 | %18 | +6.3 | %40 | %67
+  D3 haftada 1 yeni alim   x 72.15 (x32.34) | %-34 | %22 | 180 | %16 | +5.5 | %34 | %67
 
 KARARLAR:
-  E-GIRME: toplamda tabandan iyi 0/18 | GETIRI sartini gecen - -> RET | KORUMA sartini gecen - -> RET
-  E-CIK: toplamda tabandan iyi 0/18 | GETIRI sartini gecen - -> RET | KORUMA sartini gecen - -> RET
-  H-GIRME: toplamda tabandan iyi 2/18 | GETIRI sartini gecen - -> RET | KORUMA sartini gecen - -> RET
-  H-CIK: toplamda tabandan iyi 0/18 | GETIRI sartini gecen - -> RET | KORUMA sartini gecen - -> RET
+  D1 toparlanma zorunlu    RET (getiri yolu gecmedi, koruma yolu gecmedi) | toplam oran 0.81
+  D2 +%5 fiyat teyidi      RET (getiri yolu gecmedi, koruma yolu gecmedi) | toplam oran 0.58
+  D3 haftada 1 yeni alim   RET (getiri yolu gecmedi, koruma yolu gecmedi) | toplam oran 0.99
 
-BILGI: tabanin islemleri, alim karari gunundeki duruma gore (adet payi, ortalama / ortanca getiri):
-  G50 SMA   BIST100  altinda: %37, ort +16.1 / +13.9 | ustunde: ort +14.8 / +12.3
-  G50 SMA   hisse    altinda: %38, ort +14.6 / +11.7 | ustunde: ort +15.7 / +13.6
-  G100 SMA  BIST100  altinda: %37, ort +14.7 / +13.1 | ustunde: ort +15.6 / +12.8
-  G100 SMA  hisse    altinda: %51, ort +15.7 / +11.7 | ustunde: ort +14.8 / +13.1
-  G200 SMA  BIST100  altinda: %28, ort +13.8 / +13.1 | ustunde: ort +15.9 / +12.3
-  G200 SMA  hisse    altinda: %57, ort +12.6 / +11.1 | ustunde: ort +18.8 / +15.6
-  H50 SMA   BIST100  altinda: %25, ort +14.3 / +13.1 | ustunde: ort +15.6 / +12.5
-  H50 SMA   hisse    altinda: %57, ort +11.6 / +10.5 | ustunde: ort +20.1 / +17.9
-  H100 SMA  BIST100  altinda: %24, ort +15.1 / +13.2 | ustunde: ort +15.3 / +11.7
-  H100 SMA  hisse    altinda: %39, ort +12.7 / +11.2 | ustunde: ort +16.9 / +13.4
-  H200 SMA  BIST100  altinda: %13, ort +20.7 / +16.9 | ustunde: ort +14.5 / +11.3
-  H200 SMA  hisse    altinda: %17, ort +12.5 / +12.7 | ustunde: ort +15.8 / +13.0
-  bugun BIST100: G50 SMA ALTINDA, G100 SMA ALTINDA, G200 SMA ALTINDA, H50 SMA ALTINDA, H100 SMA ALTINDA, H200 SMA ustunde
+== TEKNIK SART OLCUMU (bilgi; karar kurali degil)
+BILGI (karar degil). Evren: bilancosu iyi, likit, kacmamis, pahali olmayan hisse gunleri (kutu AL ya da BEKLE TEKNIK). 21 islem gununde bir gozlem. Getiri: ertesi gun kapanistan 63 islem gunu, o gun evrendeki hisselerin ortalamasina gore. Sart saglayan - saglamayan farki gun gun alinir, ortalamasi ve Newey-West t (gecikme 3).
+sutunlar: saglayan orani | fark 2015-17 | 2018-20 | 2021-24 | 2025-26 | tum donem (t)
+  c1 ucuzluk (P <= 35)       % 50 |   -1.2 (n 36) |   -8.7 (n 36) |   -2.4 (n 46) |   +1.5 (n 20) |   -3.2 (t -1.9)
+  c2 toparlanma >= 6         % 19 |   +6.2 (n 33) |   +1.1 (n 28) |   +2.8 (n 39) |   +0.7 (n 16) |   +3.1 (t +1.4)
+  c3 IKARUS toplam >= 36     % 12 |   -1.7 (n 23) |   -6.5 (n 24) |   +1.1 (n 29) |   +1.5 (n 19) |   -1.4 (t -0.7)
+  c4 haftalik <= 50          % 64 |   +0.1 (n 14) |   -5.8 (n 36) |   +7.4 (n 47) |   -1.5 (n 20) |   +0.9 (t +0.5)
+  c5 hacim >= 1,2            % 24 |   +2.8 (n 36) |   -0.2 (n 35) |   -0.0 (n 46) |   -1.4 (n 20) |   +0.5 (t +0.3)
+  faz ALIM (tamami)          %  8 |   +5.5 (n 23) |  -11.9 (n 28) |   +6.0 (n 36) |   +3.0 (n 20) |   +0.6 (t +0.2)
+  ALIM + toparlanma var      %  4 |   +7.7 (n 14) |  -11.4 (n 19) |  +13.6 (n 17) |   -3.0 (n 11) |   +1.5 (t +0.3)
+  ALIM + toparlanma yok      %  5 |   +5.3 (n 18) |  -13.4 (n 21) |   +1.8 (n 31) |   +2.5 (n 20) |   -0.9 (t -0.3)
+
+c6 makro o gun butun hisselerde ayni; hisse farki olculemez. Piyasa zamanlamasi: evren ortalama 63 gun ham getirisi:
+  makro uygun        n  96, ort +9.5, ortanca +6.7
+  makro uygun degil  n  44, ort +17.7, ortanca +13.2
+
+SINYALIN ILK GUNU (oncesindeki gun AL degil): ham getiri 20 / 63 / 126 gun ortalama, 20 gun sonra zararda olan, 63 gun icinde -%20 goren:
+  hepsi           2015-17    n    310 | +3.8 / +8.5 / +17.6 | %36 | %9
+  hepsi           2018-20    n    245 | +3.1 / +9.0 / +23.8 | %48 | %18
+  hepsi           2021-24    n    657 | +9.1 / +24.1 / +40.3 | %35 | %12
+  hepsi           2025-26    n    776 | +1.8 / +8.2 / +22.5 | %49 | %18
+  hepsi           2015-2026  n   1988 | +4.8 / +13.9 / +28.3 | %42 | %14
+  toparlanma var  2015-17    n    153 | +3.7 / +11.6 / +21.0 | %36 | %9
+  toparlanma var  2018-20    n    113 | +2.8 / +8.7 / +18.5 | %50 | %13
+  toparlanma var  2021-24    n    309 | +11.1 / +28.5 / +47.1 | %36 | %11
+  toparlanma var  2025-26    n    231 | +2.2 / +5.3 / +17.4 | %48 | %18
+  toparlanma var  2015-2026  n    806 | +6.0 / +15.9 / +29.9 | %41 | %13
+  toparlanma yok  2015-17    n    157 | +3.9 / +5.4 / +14.3 | %36 | %10
+  toparlanma yok  2018-20    n    132 | +3.2 / +9.3 / +28.2 | %45 | %23
+  toparlanma yok  2021-24    n    348 | +7.4 / +20.1 / +34.4 | %34 | %12
+  toparlanma yok  2025-26    n    545 | +1.7 / +9.7 / +25.3 | %50 | %18
+  toparlanma yok  2015-2026  n   1182 | +3.9 / +12.4 / +27.1 | %43 | %15
+
+BUGUN (23.12.2026): evren 98 hisse, faz alim 18, toparlanma sarti tutan 4
