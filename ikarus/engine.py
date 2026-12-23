@@ -192,6 +192,7 @@ DEFAULTS = dict(
     m3_gecikme_gun=0,
     c1_esik=35,
     faz_yok=(),
+    faz_zorunlu=(),   # 23 Ara (test): bu sartlar eksikse faz alim vermez, or. ("c2",). Canli bos = degisiklik yok
     macro_mod="m3",  # v4.7: taban etiket M3'un son macro_k bardaki degisiminden (eski: "xu100")
     macro_k=15, macro_ok=False,  # macro_ok: ok kurali (RISK-ON 10 / ucuz+RS yukari 10 / TOPARLANMA 6)  # backtest icin: M3'u TCMB'nin gercek yayim tarihinden sonra kullan (or. 25 gun)
 )
@@ -388,6 +389,9 @@ def compute(daily: pd.DataFrame, xu100: pd.Series, m3: pd.Series, tf: str = "D",
         # Ucuz bolgeden cikis, stop kirilmasi ve ALINABILIR hemen gecerli.
         kr = P["faz_kr"]
         rsd = rs - shift(rs, kr)
+        zor = np.ones(len(c), dtype=bool)
+        for k_ in P["faz_zorunlu"]:
+            zor &= np.asarray({"c1": c1, "c2": c2, "c3": c3, "c4": c4, "c5": c5, "c6": c6}[k_], dtype=bool)
         base = np.empty(len(c), dtype=object)
         for i in range(len(c)):
             if not c1[i]:
@@ -398,7 +402,7 @@ def compute(daily: pd.DataFrame, xu100: pd.Series, m3: pd.Series, tf: str = "D",
                 base[i] = "ALINABILIR"
             elif chgk[i] < -P["sig_thr"]:
                 base[i] = "DAGITIM"
-            elif nMiss[i] <= 2:
+            elif nMiss[i] <= 2 and zor[i]:
                 base[i] = "TOPLANIYOR" if rsd[i] > 0 else "YAKIN"
             else:
                 base[i] = "BEKLE"

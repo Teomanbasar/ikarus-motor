@@ -1,1 +1,1 @@
-temel ortalama_filtre
+temel donus_test
