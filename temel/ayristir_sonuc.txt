@@ -1,0 +1,38 @@
+KAZANCIN KAYNAGI (23 Ara 2026): giris x cikis ayristirma. 5 hisse, faizsiz, spread dahil, 30 kosu ortancasi.
+getiri (en kotu kosu) | en buyuk dusus | nakit | islem | kazanan | ort. islem | ort. tutma gun
+
+== 2015-17
+  TABAN faz + canli cikis    x  2.12 (x 1.59) | %-24 | %23 | 45 | %67 | +9.4 | 94
+  G0 fazsiz + canli cikis    x  1.71 (x 1.06) | %-24 | %7 | 57 | %65 | +5.6 | 86
+  C0 faz + yalniz bilanco    x  1.95 (x 1.48) | %-20 | %7 | 13 | %57 | +19.1 | 278
+  GC0 saf temel, dur         x  1.97 (x 1.21) | %-24 | %2 | 13 | %46 | +11.8 | 243
+  sepet (maliyetsiz, esit agirlik): iyi bilanco x2.35 | zayif bilanco x1.62 | butun likit x1.89 | BIST100 x1.35
+== 2018-20
+  TABAN faz + canli cikis    x  2.58 (x 2.03) | %-38 | %17 | 49 | %71 | +12.2 | 93
+  G0 fazsiz + canli cikis    x  1.75 (x 0.91) | %-37 | %14 | 68 | %63 | +5.6 | 69
+  C0 faz + yalniz bilanco    x  2.18 (x 1.51) | %-36 | %3 | 14 | %58 | +20.4 | 301
+  GC0 saf temel, dur         x  2.80 (x 1.87) | %-39 | %2 | 12 | %53 | +38.0 | 312
+  sepet (maliyetsiz, esit agirlik): iyi bilanco x5.25 | zayif bilanco x6.26 | butun likit x5.84 | BIST100 x1.26
+== 2021-24
+  TABAN faz + canli cikis    x 10.60 (x 7.82) | %-25 | %25 | 58 | %67 | +25.4 | 86
+  G0 fazsiz + canli cikis    x  5.20 (x 2.97) | %-45 | %12 | 90 | %63 | +12.8 | 69
+  C0 faz + yalniz bilanco    x 16.13 (x 9.14) | %-38 | %11 | 17 | %72 | +230.7 | 335
+  GC0 saf temel, dur         x  9.17 (x 3.85) | %-37 | %2 | 20 | %67 | +78.7 | 277
+  sepet (maliyetsiz, esit agirlik): iyi bilanco x12.60 | zayif bilanco x5.71 | butun likit x7.29 | BIST100 x6.57
+== 2025-26
+  TABAN faz + canli cikis    x  1.14 (x 0.84) | %-31 | %12 | 30 | %50 | +4.8 | 99
+  G0 fazsiz + canli cikis    x  1.05 (x 0.79) | %-32 | %14 | 33 | %51 | +2.4 | 91
+  C0 faz + yalniz bilanco    x  0.96 (x 0.55) | %-41 | %2 | 8 | %45 | +13.3 | 212
+  GC0 saf temel, dur         x  0.88 (x 0.53) | %-45 | %2 | 8 | %41 | +11.4 | 206
+  sepet (maliyetsiz, esit agirlik): iyi bilanco x1.02 | zayif bilanco x0.83 | butun likit x0.91 | BIST100 x1.10
+== 2015-2026
+  TABAN faz + canli cikis    x 72.73 (x43.06) | %-34 | %20 | 186 | %67 | +15.3 | 97
+  G0 fazsiz + canli cikis    x 16.78 (x 5.02) | %-47 | %11 | 250 | %63 | +7.9 | 79
+  C0 faz + yalniz bilanco    x107.00 (x26.76) | %-48 | %6 | 56 | %69 | +107.1 | 355
+  GC0 saf temel, dur         x 60.02 (x15.59) | %-47 | %3 | 54 | %67 | +85.1 | 365
+  sepet (maliyetsiz, esit agirlik): iyi bilanco x157.55 | zayif bilanco x48.34 | butun likit x72.97 | BIST100 x12.81
+
+KARARLAR:
+  G0 fazsiz + canli cikis    RET | toplam oran 0.23
+  C0 faz + yalniz bilanco    RET | toplam oran 1.47
+  GC0 saf temel, dur         RET | toplam oran 0.83
