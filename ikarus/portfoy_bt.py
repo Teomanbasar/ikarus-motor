@@ -5562,3 +5562,54 @@ def zamanlama_test(kosu=30):
     txt = "\n".join(L)
     (R / "zamanlama_sonuc.txt").write_text(txt, encoding="utf-8")
     print(txt, flush=True)
+
+
+def egim_test(kosu=40):
+    """24 Ara. zamanlama_test sonrasi TAKIP: Z2 egim donusu tek basina RET, ama 2015-17 ve 2025-26'da iyiydi. SONUC GORULDUKTEN SONRA secildigi icin
+    iyimser okunmali; bu yuzden komsu ayar sarti eklendi. Sabit tek fikir: iki sinyal BIRLIKTE (faz AL ya da egim donusu -> AL). 5 hisse, cikislar canli.
+      B60: birlesik, 60 gun egim (asil varyant). Komsular: B40, B50, B70, B80. Bilgi: yalniz egim E40, E50, E70, E80.
+    KABUL: B60 GETIRI ya da KORUMA sartini gecer VE 4 komsunun en az 3'u hem 2015-2026 toplaminda hem 2025-26'da tabandan kotu degil.
+    Kabul edilirse 200 kosu, sonra kagit portfoyde izleme; canli icin Teoman onayi."""
+    import multiprocessing as mp, os
+    P0, SP0, _ = _yt_panel()
+    idx, C, S, PC, VR, TK, xu, m3 = P0
+    LK = pd.DataFrame(EKSTRA["LK"]).reindex(index=idx, columns=C.columns).fillna(0).values > 0
+    Cf = C.ffill(limit=10).values; CF = pd.DataFrame(Cf, index=idx, columns=C.columns)
+    sv = S.values.astype(str); al = (sv == "AL cift tik") | (sv == "AL tek tik"); ev = (al | (sv == "BEKLE TEKNIK")) & LK
+    y = np.log(CF).sub(np.log(E.align_m3(idx, E.m3_effective(m3, E.DEFAULTS["m3_gecikme_gun"]))), axis=0)
+    tt = pd.Series(np.arange(len(idx), dtype=float), index=idx)
+    V = {"TABAN faz": (P0, SP0, {})}; sig = {}
+    for n in (60, 40, 50, 70, 80):
+        ty = (y.mul(tt, axis=0).rolling(n).mean() - y.rolling(n).mean().mul(tt.rolling(n).mean(), axis=0)).values
+        don = np.zeros(ty.shape, bool); don[1:] = (ty[1:] > 0) & (ty[:-1] <= 0)
+        g = _gecerli(don) & ev; sig[n] = g
+        for ad, M_ in ((f"B{n} faz + egim", g | al), (f"E{n} yalniz egim", g)):
+            if ad.startswith("E60"):
+                continue
+            Y = np.where(al, "BEKLE TEKNIK", sv).astype(object); Y[M_] = "AL tek tik"
+            V[ad] = ((idx, C, pd.DataFrame(Y, index=idx, columns=C.columns), PC, VR, TK, xu, m3), SP0, {})
+    _TS.clear(); _TS.update({"V": V, "Cf": Cf}); res = {}
+    isler = [(ad, dn, k) for ad in V for dn in range(len(_DONEMLER)) for k in range(kosu)]
+    with mp.get_context("fork").Pool(os.cpu_count()) as pool:
+        for r in pool.imap_unordered(_ts_is, isler, chunksize=4):
+            res.setdefault((r[0], r[1]), []).append((r[2], r[3], r[4], r[5], r[6], r[7], r[9]))
+    M = {k: np.nanmedian(np.array(v, float), axis=0) for k, v in res.items()}
+    ta = "TABAN faz"; tb = [M[(ta, d)] for d in range(5)]
+    L = ["EGIM DONUSU + FAZ (24 Ara 2026). 5 hisse, faizsiz, spread dahil, %d kosu ortancasi." % kosu,
+         "getiri (en kotu) | en buyuk dusus | nakit | islem | stopla biten | ilk 20 gun ort. | kazanan", ""]
+    for dn, (dad, *_x) in enumerate(_DONEMLER):
+        L.append(f"== {dad}")
+        for ad in V:
+            q = M[(ad, dn)]
+            L.append(f"  {ad:18s} x{q[0]:6.2f} (x{min(a[0] for a in res[(ad, dn)]):5.2f}) | %{100 * q[1]:.0f} | %{100 * q[2]:.0f} | {q[3]:.0f} | %{100 * q[4]:.0f} | {q[5]:+.1f} | %{100 * q[6]:.0f}")
+    x = [M[("B60 faz + egim", d)] for d in range(5)]
+    g_ = all(x[d][0] >= tb[d][0] for d in range(4)) and x[4][0] >= 1.10 * tb[4][0]
+    q_ = x[4][1] >= 0.75 * tb[4][1] and x[4][0] >= 0.95 * tb[4][0] and all(x[d][0] >= 0.90 * tb[d][0] for d in range(4))
+    ko = [n for n in (40, 50, 70, 80) if M[(f"B{n} faz + egim", 4)][0] >= tb[4][0] and M[(f"B{n} faz + egim", 3)][0] >= tb[3][0]]
+    ort = (sig[60] & al).sum() / max(1, sig[60].sum())
+    L += ["", f"Egim sinyali gunlerinin %{100 * ort:.0f}'inde faz da AL.",
+          f"B60: getiri {'gecti' if g_ else 'gecmedi'}, koruma {'gecti' if q_ else 'gecmedi'}, toplam oran {x[4][0] / tb[4][0]:.2f} | iyi komsu {ko} ({len(ko)}/4)",
+          f"KARAR: {'KABUL (200 kosuya gecer)' if (g_ or q_) and len(ko) >= 3 else 'RET'}"]
+    txt = "\n".join(L)
+    (R / "egim_sonuc.txt").write_text(txt, encoding="utf-8")
+    print(txt, flush=True)
