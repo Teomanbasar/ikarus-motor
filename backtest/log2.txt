@@ -1,60 +1,60 @@
-kap 2023-12-19 2023-12-19 429 
-kap 2023-12-19 2023-12-19 429 
-kap 2023-12-20 2023-12-20 429 
-kap 2023-12-20 2023-12-20 429 
-kap 2023-12-20 2023-12-20 429 
-kap 2023-12-20 2023-12-20 429 
-kap 2023-12-21 2023-12-21 429 
-kap 2023-12-21 2023-12-21 429 
-kap 2023-12-21 2023-12-21 429 
-kap 2023-12-21 2023-12-21 429 
-kap 2023-12-22 2023-12-22 429 
-kap 2023-12-22 2023-12-22 429 
-kap 2023-12-22 2023-12-22 429 
-kap 2023-12-22 2023-12-22 429 
-kap 2023-12-23 2023-12-23 429 
-kap 2023-12-23 2023-12-23 429 
-kap 2023-12-23 2023-12-23 429 
-kap 2023-12-23 2023-12-23 429 
-kap 2023-12-24 2023-12-24 429 
-kap 2023-12-24 2023-12-24 429 
-kap 2023-12-24 2023-12-24 429 
-kap 2023-12-24 2023-12-24 429 
-kap 2023-12-25 2023-12-25 429 
-kap 2023-12-25 2023-12-25 429 
-kap 2023-12-25 2023-12-25 429 
-kap 2023-12-25 2023-12-25 429 
-kap 2023-12-26 2023-12-26 429 
-kap 2023-12-26 2023-12-26 429 
-kap 2023-12-26 2023-12-26 429 
-kap 2023-12-26 2023-12-26 429 
-kap 2023-12-27 2023-12-27 429 
-kap 2023-12-27 2023-12-27 429 
-kap 2023-12-27 2023-12-27 429 
-kap 2023-12-27 2023-12-27 429 
-kap 2023-12-28 2023-12-28 429 
-kap 2023-12-28 2023-12-28 429 
-kap 2023-12-28 2023-12-28 429 
-kap 2023-12-28 2023-12-28 429 
-kap 2023-12-29 2023-12-29 429 
-kap 2023-12-29 2023-12-29 429 
-kap 2023-12-29 2023-12-29 429 
-kap 2023-12-29 2023-12-29 429 
-kap 2023-12-30 2023-12-30 429 
-kap 2023-12-30 2023-12-30 429 
-kap 2023-12-30 2023-12-30 429 
-dizin: 2410 rapor, 782 hisse, hata 49, 1813 sn
-yil   per
-2021  4        2
-2022  1        1
-      2        7
-      3        8
-      4      736
-2023  1       73
-      2      666
-      3      666
-KCHOL 2022 4 1 ['1112769']
-EREGL 2023 2 1 ['1182232']
-KONYA 2023 3 1 ['1216386']
-DARDL 2023 1 0 []
-EKGYO 2023 2 2 ['1186238', '1186237']
+kap 1150118 429, 180 sn bekleniyor
+kap 1150118 429, 240 sn bekleniyor
+400 3211 sn
+kap 1190064 429, 60 sn bekleniyor
+kap 1190064 429, 120 sn bekleniyor
+kap 1190064 429, 180 sn bekleniyor
+kap 1190064 429, 240 sn bekleniyor
+500 4007 sn
+kap 1224228 429, 60 sn bekleniyor
+kap 1224228 429, 120 sn bekleniyor
+kap 1224228 429, 180 sn bekleniyor
+kap 1224228 429, 240 sn bekleniyor
+600 4819 sn
+kap 1118451 429, 60 sn bekleniyor
+kap 1118451 429, 120 sn bekleniyor
+kap 1118451 429, 180 sn bekleniyor
+kap 1118451 429, 240 sn bekleniyor
+700 5624 sn
+kap 1187360 429, 60 sn bekleniyor
+kap 1187360 429, 120 sn bekleniyor
+kap 1187360 429, 180 sn bekleniyor
+kap 1187360 429, 240 sn bekleniyor
+800 6417 sn
+kap 1122576 429, 60 sn bekleniyor
+kap 1122576 429, 120 sn bekleniyor
+kap 1122576 429, 180 sn bekleniyor
+kap 1122576 429, 240 sn bekleniyor
+900 7214 sn
+kap 1227194 429, 60 sn bekleniyor
+kap 1227194 429, 120 sn bekleniyor
+kap 1227194 429, 180 sn bekleniyor
+kap 1227194 429, 240 sn bekleniyor
+1000 8012 sn
+kap 1185341 429, 60 sn bekleniyor
+kap 1185341 429, 120 sn bekleniyor
+kap 1185341 429, 180 sn bekleniyor
+kap 1185341 429, 240 sn bekleniyor
+1100 8813 sn
+kap 1115295 429, 60 sn bekleniyor
+kap 1115295 429, 120 sn bekleniyor
+kap 1115295 429, 180 sn bekleniyor
+kap 1115295 429, 240 sn bekleniyor
+1200 9605 sn
+MNDTR 2023 3 {'310003': ' Dipnot Referansı Footnote Reference Cari Dönem 01.01.2023 - 30.09.2023 Current Period 01.01.2023 - 30.09.2023 Önceki Dönem 01.01.2022 - 30.09.2022 Previous Period 01.01.2022 - 30.09.2022 Cari Dönem 3 Aylık 01.07.2023 - 30.09.2023 Current Period 3 Months 01.07.2023 - 30.09.2023 Önceki Dönem 3 Aylık '}
+kap 1216454 429, 60 sn bekleniyor
+kap 1216454 429, 120 sn bekleniyor
+kap 1216454 429, 180 sn bekleniyor
+kap 1216454 429, 240 sn bekleniyor
+1300 10403 sn
+kap 1214603 429, 60 sn bekleniyor
+kap 1214603 429, 120 sn bekleniyor
+kap 1214603 429, 180 sn bekleniyor
+kap 1214603 429, 240 sn bekleniyor
+1400 11205 sn
+kap 1119392 429, 60 sn bekleniyor
+kap 1119392 429, 120 sn bekleniyor
+kap 1119392 429, 180 sn bekleniyor
+kap 1119392 429, 240 sn bekleniyor
+toplam 1486, bu kosuda 1486, sorun 2: [('AVHOL', '2023', '1', 'tablo yok', 1), ('DGGYO', '2023', '3', 'tablo yok', 1)]
+KALAN 378
