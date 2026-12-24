@@ -1,0 +1,294 @@
+KAP KAYIP SIRKETLER: 292 kod bugunku listede yok (tahvil ihraccisi / araci kurumlar dahil)
+yil: rapor veren: {'2014': 525, '2015': 528, '2016': 518, '2017': 507, '2018': 503, '2019': 503, '2020': 494, '2021': 536, '2022': 593}
+ABO | None | 2019-2022 | fiyat yok
+ACA | None | 2014-2022 | fiyat yok
+ACM | None | 2014-2015 | fiyat yok
+ADANA, ADBGR, ADNAC | None | 2014-2019 | fiyat yok
+ADB, ADBNK | None | 2014-2022 | fiyat yok
+ADY | None | 2014-2022 | fiyat yok
+AFB, AKTIF | None | 2014-2022 | fiyat yok
+AHP | None | 2014-2018 | fiyat yok
+AKFEN | None | 2014-2017 | fiyat yok
+AKM, AKMEN | None | 2014-2022 | fiyat yok
+AKP | None | 2014-2022 | fiyat yok
+AKPAZ | None | 2014-2017 | fiyat yok
+AKSEL | None | 2014-2016 | fiyat yok
+ALA | None | 2014-2022 | fiyat yok
+ALBMD, ALM | None | 2014-2022 | fiyat yok
+ALEGS | None | 2014-2016 | fiyat yok
+ALFIN | None | 2017-2017 | fiyat yok
+ALN | None | 2014-2022 | fiyat yok
+ALNTF, ANF | None | 2014-2022 | fiyat yok
+ALNUS, ANC | None | 2014-2022 | fiyat yok
+ALQ, ALROS | None | 2014-2022 | fiyat yok
+AMK | None | 2014-2022 | fiyat yok
+ANACM | None | 2014-2019 | fiyat yok
+ANELT | None | 2014-2018 | fiyat yok
+AOL | None | 2014-2016 | fiyat yok
+APY | None | 2014-2022 | fiyat yok
+ARA | None | 2014-2016 | fiyat yok
+ARBUL | None | 2014-2015 | fiyat yok
+ARTI | None | 2014-2020 | fiyat yok
+ARTOG | None | 2016-2016 | fiyat yok
+ASLAN | None | 2014-2019 | fiyat yok
+ASY | None | 2014-2016 | fiyat yok
+ASYAB | None | 2014-2014 | fiyat yok
+ASYGS | None | 2014-2015 | fiyat yok
+ASYVK | None | 2014-2015 | fiyat yok
+ATA, ATAYM | None | 2014-2022 | fiyat yok
+ATI | None | 2014-2016 | fiyat yok
+ATPET | None | 2014-2017 | fiyat yok
+AVTUR | None | 2016-2022 | fiyat 2013-01..2026-12, 1.12 -> 7.34
+AXG | None | 2018-2020 | fiyat yok
+AYX | None | 2016-2022 | fiyat yok
+BAKAN | None | 2016-2016 | fiyat yok
+BHP | None | 2015-2022 | fiyat yok
+BLKOM | None | 2022-2022 | fiyat yok
+BLS, BLSMD | None | 2014-2022 | fiyat yok
+BMEKS | None | 2014-2018 | fiyat yok
+BMK | None | 2014-2022 | fiyat yok
+BMP | None | 2015-2019 | fiyat yok
+BOLUC | None | 2014-2019 | fiyat yok
+BOYNR | None | 2014-2015 | fiyat yok
+BOYP | None | 2014-2019 | fiyat yok
+BPOZ, POZ | None | 2014-2022 | fiyat yok
+BPY | None | 2014-2017 | fiyat yok
+BRGAN, BUR | None | 2014-2022 | fiyat yok
+BSK | None | 2015-2022 | fiyat yok
+BVP | None | 2022-2022 | fiyat yok
+BYR | None | 2014-2022 | fiyat yok
+CIM | None | 2014-2022 | fiyat yok
+CIT | None | 2014-2022 | fiyat yok
+CLKHO | None | 2015-2015 | fiyat yok
+COL | None | 2022-2022 | fiyat yok
+CRM | None | 2014-2014 | fiyat yok
+CSM | None | 2014-2022 | fiyat yok
+DBI | None | 2014-2022 | fiyat yok
+DENCM | None | 2014-2019 | fiyat yok
+DENIZ, DNZ | None | 2014-2022 | fiyat yok
+DET | None | 2014-2022 | fiyat yok
+DGZTE | None | 2014-2018 | fiyat yok
+DLR | None | 2016-2022 | fiyat yok
+DMISH | None | 2014-2017 | fiyat yok
+DMK | None | 2014-2022 | fiyat yok
+DSI | None | 2014-2019 | fiyat yok
+DST | None | 2014-2017 | fiyat yok
+DTBMK | None | 2022-2022 | fiyat yok
+DTYGD | None | 2021-2021 | fiyat yok
+DUN | None | 2014-2014 | fiyat yok
+DYBNK | None | 2021-2022 | fiyat yok
+DZY, DZYMK | None | 2014-2022 | fiyat yok
+ECP | None | 2014-2016 | fiyat yok
+ECYAP | None | 2014-2014 | fiyat yok
+ECZ | None | 2014-2014 | fiyat yok
+EFG | None | 2014-2022 | fiyat yok
+EFP | None | 2014-2016 | fiyat yok
+EGCEY | None | 2014-2020 | fiyat yok
+EGCYH | None | 2014-2020 | fiyat yok
+EGCYO | None | 2014-2020 | fiyat yok
+EKM | None | 2016-2016 | fiyat yok
+EKP | None | 2014-2015 | fiyat yok
+EKSPO | None | 2014-2019 | fiyat yok
+EKT | None | 2019-2022 | fiyat yok
+EPY | None | 2014-2022 | fiyat yok
+ERM | None | 2014-2016 | fiyat yok
+EROGL | None | 2020-2020 | fiyat yok
+ESEMS | None | 2014-2017 | fiyat yok
+ESI | None | 2014-2016 | fiyat yok
+EUP | None | 2014-2022 | fiyat yok
+EUY | None | 2014-2014 | fiyat yok
+EXIMB, THR | None | 2016-2022 | fiyat yok
+FBB, FBBNK | None | 2014-2022 | fiyat yok
+FENIS | None | 2014-2016 | fiyat yok
+FIP | None | 2014-2022 | fiyat yok
+FKT | None | 2014-2022 | fiyat yok
+FNY, QNBIN | None | 2014-2022 | fiyat yok
+FPO | None | 2014-2019 | fiyat yok
+FPY | None | 2014-2022 | fiyat yok
+FVORI | None | 2014-2014 | fiyat yok
+GCM | None | 2014-2022 | fiyat yok
+GEDIZ | None | 2014-2016 | fiyat yok
+GENYH | None | 2015-2016 | fiyat yok
+GEP | None | 2014-2022 | fiyat yok
+GGI | None | 2020-2022 | fiyat yok
+GIN, INGBN | None | 2014-2022 | fiyat yok
+GLT | None | 2014-2022 | fiyat yok
+GNI | None | 2014-2022 | fiyat yok
+GNPWR | None | 2015-2016 | fiyat yok
+GPO | None | 2014-2022 | fiyat yok
+GPY | None | 2014-2022 | fiyat yok
+GRFIN | None | 2014-2014 | fiyat yok
+GRM, GRYAT | None | 2014-2022 | fiyat yok
+GRP | None | 2022-2022 | fiyat yok
+GSB | None | 2014-2022 | fiyat yok
+GVN | None | 2014-2015 | fiyat yok
+HALKF | None | 2014-2015 | fiyat yok
+HALKI, HLY | None | 2014-2022 | fiyat yok
+HAO | None | 2022-2022 | fiyat yok
+HAP | None | 2014-2018 | fiyat yok
+HFP | None | 2014-2022 | fiyat yok
+HPY | None | 2014-2022 | fiyat yok
+HSB, HSBCB | None | 2014-2022 | fiyat yok
+HSY | None | 2014-2022 | fiyat yok
+HZNDR | None | 2014-2016 | fiyat yok
+IAZ, INVAZ | None | 2014-2022 | fiyat yok
+ICP | None | 2015-2022 | fiyat yok
+ICT | None | 2014-2022 | fiyat yok
+IEP | None | 2014-2022 | fiyat yok
+IGR | None | 2022-2022 | fiyat yok
+IKN | None | 2014-2020 | fiyat yok
+INM | None | 2014-2022 | fiyat yok
+INP | None | 2014-2018 | fiyat yok
+ISGSY | None | 2014-2022 | fiyat 2013-01..2026-12, 0.34 -> 10.29
+ISP | None | 2014-2022 | fiyat yok
+ISY | None | 2014-2022 | fiyat yok
+ISYAT | None | 2014-2022 | fiyat 2013-01..2026-12, 1.15 -> 5.42
+IVT | None | 2018-2022 | fiyat yok
+IZOCM | None | 2014-2018 | fiyat yok
+JPM | None | 2014-2014 | fiyat yok
+KCP | None | 2014-2022 | fiyat yok
+KGP | None | 2017-2019 | fiyat yok
+KGY | None | 2021-2022 | fiyat yok
+KIG | None | 2022-2022 | fiyat yok
+KILER | None | 2014-2015 | fiyat yok
+KIPA | None | 2017-2017 | fiyat yok
+KOBGS | None | 2014-2016 | fiyat yok
+KPHOL | None | 2014-2019 | fiyat yok
+KPO | None | 2019-2022 | fiyat yok
+KPT | None | 2014-2014 | fiyat yok
+KRATL | None | 2014-2015 | fiyat yok
+KRP | None | 2015-2022 | fiyat yok
+KSFIN | None | 2014-2014 | fiyat yok
+KTK | None | 2014-2022 | fiyat yok
+KTKVK | None | 2014-2021 | fiyat yok
+KTP | None | 2016-2022 | fiyat yok
+KTSVK | None | 2017-2021 | fiyat yok
+LATEK | None | 2014-2014 | fiyat yok
+LCP | None | 2021-2022 | fiyat yok
+LPO | None | 2015-2022 | fiyat yok
+MANGO | None | 2014-2014 | fiyat yok
+MAP | None | 2018-2022 | fiyat yok
+MDASM, MDS | None | 2021-2022 | fiyat yok
+MEKMD, MSA | None | 2014-2022 | fiyat yok
+MEMSA | None | 2014-2019 | fiyat yok
+MEP | None | 2017-2022 | fiyat yok
+METAL | None | 2014-2019 | fiyat yok
+MGY | None | 2018-2022 | fiyat yok
+MLB | None | 2014-2022 | fiyat yok
+MLM | None | 2014-2016 | fiyat yok
+MPY | None | 2016-2022 | fiyat yok
+MRBAS, MRS | None | 2014-2021 | fiyat yok
+MRTGG | None | 2014-2015 | fiyat yok
+MSI | None | 2014-2022 | fiyat yok
+MSP | None | 2016-2022 | fiyat yok
+MTY | None | 2014-2022 | fiyat yok
+MUF | None | 2017-2022 | fiyat yok
+MUP | None | 2017-2022 | fiyat yok
+MUTLU | None | 2014-2014 | fiyat yok
+MYZ | None | 2014-2014 | fiyat yok
+NOR | None | 2014-2022 | fiyat yok
+NPY | None | 2014-2015 | fiyat yok
+NRBNK, NYB | None | 2014-2022 | fiyat yok
+NRL | None | 2021-2022 | fiyat yok
+NTA | None | 2014-2018 | fiyat yok
+NTTUR | None | 2014-2016 | fiyat yok
+ODB, ODEA | None | 2014-2022 | fiyat yok
+OGP | None | 2015-2022 | fiyat yok
+OLMK | None | 2014-2021 | fiyat yok
+OMP | None | 2015-2020 | fiyat yok
+ONC | None | 2014-2015 | fiyat yok
+OPO | None | 2014-2022 | fiyat yok
+ORA | None | 2019-2022 | fiyat yok
+OSP | None | 2014-2015 | fiyat yok
+OZBAL | None | 2014-2021 | fiyat yok
+PA1 | None | 2022-2022 | fiyat yok
+PAKPN | None | 2014-2014 | fiyat yok
+PAY | None | 2014-2022 | fiyat yok
+PBT, PBTR | None | 2014-2022 | fiyat yok
+PER | None | 2014-2022 | fiyat yok
+PGA | None | 2016-2022 | fiyat yok
+PHC, PHLLP | None | 2014-2022 | fiyat yok
+PHP | None | 2021-2022 | fiyat yok
+PIE | None | 2015-2022 | fiyat yok
+PIMAS | None | 2014-2017 | fiyat yok
+PIT | None | 2014-2022 | fiyat yok
+PMC | None | 2017-2021 | fiyat yok
+PMK | None | 2014-2022 | fiyat yok
+PPR | None | 2014-2022 | fiyat yok
+PPY | None | 2015-2019 | fiyat yok
+PTOFS | None | 2014-2014 | fiyat yok
+RBS | None | 2014-2016 | fiyat yok
+REF | None | 2014-2016 | fiyat yok
+ROP | None | 2022-2022 | fiyat yok
+ROYAL | None | 2014-2022 | fiyat yok
+RPY | None | 2014-2014 | fiyat yok
+SAFGY | None | 2014-2016 | fiyat yok
+SALIX | None | 2014-2019 | fiyat yok
+SARAY | None | 2014-2015 | fiyat yok
+SAX | None | 2014-2017 | fiyat yok
+SEKFA | None | 2016-2019 | fiyat yok
+SKP | None | 2016-2022 | fiyat yok
+SKPLC | None | 2014-2014 | fiyat yok
+SODA | None | 2014-2019 | fiyat yok
+SOG | None | 2014-2022 | fiyat yok
+STD | None | 2014-2015 | fiyat yok
+STE | None | 2022-2022 | fiyat yok
+STJ | None | 2014-2022 | fiyat yok
+STP | None | 2015-2022 | fiyat yok
+SZUKI | None | 2018-2018 | fiyat yok
+TAC, TCRYT | None | 2014-2022 | fiyat yok
+TAMFA | None | 2017-2017 | fiyat yok
+TARAF | None | 2015-2015 | fiyat yok
+TBA, TRKSH | None | 2014-2022 | fiyat yok
+TBN | None | 2014-2022 | fiyat yok
+TBY, TEBYT | None | 2014-2022 | fiyat yok
+TCM | None | 2014-2022 | fiyat yok
+TCR | None | 2015-2022 | fiyat yok
+TCZ, TCZB | None | 2014-2022 | fiyat yok
+TEB, TEBNK | None | 2014-2022 | fiyat yok
+TERA, TRA | None | 2014-2022 | fiyat 2022-12..2026-12, 1.00 -> 10.64
+TEY | None | 2014-2022 | fiyat yok
+TFG | None | 2014-2022 | fiyat yok
+TFNVK | None | 2014-2022 | fiyat yok
+TKBIR | None | 2022-2022 | fiyat yok
+TKS | None | 2014-2014 | fiyat yok
+TKY, TKYAT | None | 2014-2022 | fiyat yok
+TLR | None | 2014-2022 | fiyat yok
+TNGYO | None | 2014-2014 | fiyat yok
+TOR | None | 2014-2015 | fiyat yok
+TRHOL | None | 2014-2021 | fiyat 2013-01..2026-12, 0.53 -> 65.65
+TRKCM | None | 2014-2019 | fiyat yok
+TRMEN, TVM | None | 2014-2022 | fiyat yok
+TRNSK | None | 2014-2017 | fiyat yok
+TRP | None | 2015-2019 | fiyat yok
+TRYKI | None | 2017-2018 | fiyat yok
+TUDDF | None | 2014-2014 | fiyat yok
+UBS | None | 2014-2017 | fiyat yok
+UNICO | None | 2014-2015 | fiyat yok
+UNLUS, UNS | None | 2014-2022 | fiyat yok
+UNP | None | 2014-2022 | fiyat yok
+UNYEC | None | 2014-2019 | fiyat yok
+USAS | None | 2014-2015 | fiyat yok
+UYUM | None | 2014-2015 | fiyat yok
+VAKVK | None | 2022-2022 | fiyat yok
+VERTU | None | 2014-2022 | fiyat 2015-11..2026-12, 2.58 -> 25.30
+VKF | None | 2017-2022 | fiyat yok
+VKP | None | 2014-2018 | fiyat yok
+VKY | None | 2014-2022 | fiyat yok
+VMD | None | 2014-2019 | fiyat yok
+VNB | None | 2015-2022 | fiyat yok
+VST | None | 2014-2022 | fiyat yok
+VVP | None | 2018-2022 | fiyat yok
+XTB | None | 2014-2017 | fiyat yok
+XX | None | 2016-2016 | fiyat yok
+YAT, YFMEN | None | 2014-2022 | fiyat yok
+YGP | None | 2015-2022 | fiyat yok
+YGYO | None | 2014-2022 | fiyat yok
+YKR, YKYAT | None | 2014-2022 | fiyat yok
+YYY | None | 2016-2016 | fiyat yok
+ZKBVK | None | 2022-2022 | fiyat yok
+ZOROE | None | 2017-2017 | fiyat yok
+ZPY | None | 2014-2022 | fiyat yok
+ZRA | None | 2016-2022 | fiyat yok
+ZRY | None | 2014-2022 | fiyat yok
+ZTB | None | 2016-2022 | fiyat yok
