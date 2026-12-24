@@ -70,3 +70,13 @@ def sekil():
         d.high[d.index >= "2025-12-20"].nlargest(5).round(2).to_string(), d.low[d.index >= "2025-12-20"].nsmallest(5).round(2).to_string()]
     d.round(4).to_csv(R / "zippo_pro_hisse.csv")
     txt = "\n".join(L); (R / "zippo_pro_sonuc.txt").write_text(txt, encoding="utf-8"); print(txt)
+
+
+def veri():
+    import yfinance as yf
+    a = D.prices(["ASTOR", "KRDMB"], start="2022-12-01")["ASTOR"]
+    h = yf.download("ASTOR.IS", start="2022-12-01", auto_adjust=False, actions=True, progress=False)
+    if isinstance(h.columns, pd.MultiIndex): h = h.droplevel(1, axis=1)
+    h.index = pd.DatetimeIndex(h.index).tz_localize(None); h = h[["Open", "High", "Low", "Close", "Dividends", "Stock Splits"]].add_prefix("ham_")
+    k = a.join(h, how="outer"); m3 = D.m3(); k["m3_x"] = m3.reindex(m3.index.union(k.index)).ffill().reindex(k.index)
+    (R / "zippo_veri_sonuc.txt").write_text(k.round(5).to_csv(), encoding="utf-8"); (R / "zippo_m3_sonuc.txt").write_text(m3[m3.index >= "2022-06-01"].to_csv(), encoding="utf-8"); print(len(k))
