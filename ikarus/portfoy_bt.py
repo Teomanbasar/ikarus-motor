@@ -4946,6 +4946,7 @@ def grup_test():
 # KABUL (her varyant icin, veriye bakmadan): 2015-17, 2018-20, 2021-24, 2025-26 HER BIRINDE tabandan kotu degil (>=)
 # VE 2015-2026'da en az %10 iyi. Kabul eden canliya alinmadan once 200 kosu + komsu ayar saglamlik kontrolu yapilir.
 
+GERCEK_PAY = True   # 24 Ara (temel/sizinti2_sonuc.txt): piyasa degeri o gunku odenmis sermayeyle (bedelli dahil) = test tabani
 SIZINTISIZ = True   # 24 Ara (temel/sizinti_sonuc.txt): piyasa degeri temettu dusulmemis fiyatla + TMS 29 gec bilanco tarihleri = test tabani
 _HAMC = {}
 TMS29_GEC = {(2023, 12): 150, (2024, 3): 95, (2024, 6): 105}
@@ -4964,11 +4965,21 @@ def _yt_panel(**ayar):
                 raise RuntimeError(f"Temettu dusulmemis fiyat eksik: {len(h_)}/{len(tk_)}")
             _HAMC["px"] = h_
         _FB.HAM_FIYAT, B.EK_GECIKME = _HAMC["px"], TMS29_GEC
+    bol_ = _FB.HAM_BOL
+    if GERCEK_PAY and bol_ is None:
+        if "bol" not in _HAMC:
+            from . import temel as _T
+            tk_ = sorted(_T.gecmis_birlesik()); h_ = D.ham_bolunme(tk_, start="2012-12-01")
+            if len(h_) < 0.8 * len(tk_):
+                raise RuntimeError(f"Bolunme verisi eksik: {len(h_)}/{len(tk_)}")
+            _HAMC["bol"] = h_
+        _FB.HAM_BOL = _HAMC["bol"]
     try:
         P_ = _canli_rejim(**ayar)
     finally:
         SPREAD_KAYDET = False; BANKA = False; _FB.BANKA_GRUP = False
         _FB.HAM_FIYAT, B.EK_GECIKME = eski_
+        _FB.HAM_BOL = bol_
     SP = pd.DataFrame(EKSTRA.get("SP", {})).reindex(index=P_[0], columns=P_[1].columns)
     DG = EKSTRA.get("DG_REJIM")
     return P_, SP, DG
@@ -5704,7 +5715,8 @@ def sizinti_test(kosu=30):
     Ayrica iyi / zayif bilanco sepetleri (21 gunde bir, esit agirlik, maliyetsiz) T1 ve HY icin."""
     import multiprocessing as mp, os
     from . import firsat_bt as _FB
-    global MOTOR_ONBELLEK, SIZINTISIZ
+    global MOTOR_ONBELLEK, SIZINTISIZ, GERCEK_PAY
+    GERCEK_PAY = False   # bu test duzeltmeyi kendisi acip kapatir
     SIZINTISIZ = False   # bu test duzeltmeleri kendisi acip kapatir
     V, PN, blg = {}, {}, []
     MOTOR_ONBELLEK = {}
@@ -5836,7 +5848,8 @@ def sizinti2_test(kosu=30):
       ZB-FAZSIZ kiyas. Ayrica AL ile BEKLE TEKNIK'in ayni gun kiyasi 63 / 126 / 252 gunde (dis gorusun ufuk uyumsuzlugu aciklamasi)."""
     import multiprocessing as mp, os
     from . import firsat_bt as _FB, temel as _T
-    global MOTOR_ONBELLEK
+    global MOTOR_ONBELLEK, GERCEK_PAY
+    GERCEK_PAY = False   # bu test duzeltmeyi kendisi acip kapatir
     V, LKs, blg = {}, {}, []; MOTOR_ONBELLEK = {}
     hb = D.ham_bolunme(sorted(_T.gecmis_birlesik()), start="2012-12-01")
     if len(hb) < 0.8 * 600 and kosu >= 10:
