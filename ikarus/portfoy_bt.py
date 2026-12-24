@@ -5915,3 +5915,66 @@ def sizinti2_test(kosu=30):
     txt = "\n".join(L)
     (R / "sizinti2_sonuc.txt").write_text(txt, encoding="utf-8")
     print(txt, flush=True)
+
+
+def ilk_rakam_test(kosu=30):
+    """24 Ara. 2022/12 - 2023/09 bilancolari KAP'ta ilk aciklanan rakamlarla. OLCUM DUZELTMESI: sonuc ne olursa olsun O yeni taban
+    (sart: kap_ilk_saglama'da bilanco ve gelir kalemlerinin cogu Is Yatirim'in bozulmamis donemleriyle tutmali).
+      T : onceki taban (rakamlar TUFE'ye bolunmus).  O : ilk aciklanan rakamlar.  O-FAZSIZ: teknik sart yok.
+      D : O'da bu dort donem hic kullanilmaz, 2022/09 siralamasi tasinir (sizinti2'deki alt sinir).  OM: O + makro etkisiz (M0; olcut ayni)."""
+    import multiprocessing as mp, os
+    from . import firsat_bt as _FB
+    V, LKs, blg, sep = {}, {}, [], {}
+    try:
+        for ad, o, dn_, ay in (("T onceki taban", False, None, {}), ("O ilk aciklanan", True, None, {}),
+                               ("D donemler kapali", True, ({"2022/12", "2023/03", "2023/06", "2023/09"}, "2022/09"), {}), ("OM makro etkisiz", True, None, {"macro_mod": "sabit"})):
+            B.KAP_ILK = o; _FB.DONUK = dn_
+            P_, SP, _ = _yt_panel(**ay); V[ad] = (P_, SP, {})
+            LKs[ad] = pd.DataFrame(EKSTRA["LK"]).reindex(index=P_[0], columns=P_[1].columns).fillna(0).values > 0
+            if ad.startswith("O "):
+                blg.append(f"KAP'tan ilk rakami olan sirket-donem {B.KAP_BILGI.get('var')}, bulunamayan (bos birakilan) {B.KAP_BILGI.get('yok')}")
+            print("panel", ad, flush=True)
+    finally:
+        B.KAP_ILK = True; _FB.DONUK = None
+    (idx, C, S, PC, VR, TK, xu, m3), SP, _k = V["O ilk aciklanan"]; LK = LKs["O ilk aciklanan"]
+    Y = S.values.astype(object).copy(); Y[(Y.astype(str) == "BEKLE TEKNIK") & LK] = "AL tek tik"
+    V["O-FAZSIZ"] = ((idx, C, pd.DataFrame(Y, index=idx, columns=C.columns), PC, VR, TK, xu, m3), SP, {})
+    Cf = C.ffill(limit=10).values; n = len(idx)
+    assert all(list(V[a][0][1].columns) == list(C.columns) for a in V)
+    for ad in ("T onceki taban", "O ilk aciklanan"):
+        v3 = V[ad][0][4].values
+        for nm, m_ in (("iyi", (v3 >= 0.8) & LKs[ad]), ("zayif", (v3 < 0.6) & LKs[ad])):
+            sr = {}
+            for a in range(0, n - 1, 21):
+                b = min(a + 22, n - 1)
+                if b > a + 1:
+                    g = Cf[b] / Cf[a + 1]; z = m_[a] & np.isfinite(g); sr[idx[a + 1]] = float(g[z].mean()) if z.sum() >= 5 else 1.0
+            sep[(ad[:1], nm)] = pd.Series(sr)
+    m = (idx >= pd.Timestamp("2023-04-10")) & (idx <= pd.Timestamp("2024-05-29"))
+    a_, b_ = V["T onceki taban"][0][4].values[m] >= 0.8, V["O ilk aciklanan"][0][4].values[m] >= 0.8
+    blg.append(f"Sizinti penceresinde ust %20 gunlerinin ortusmesi: T'nin %{100 * (a_ & b_).sum() / max(1, a_.sum()):.0f}'i O'da da var; T {a_.sum(axis=1).mean():.0f}, O {b_.sum(axis=1).mean():.0f} hisse/gun")
+    _TS.clear(); _TS.update({"V": V, "Cf": Cf}); res = {}; n0 = len(_DONEMLER)
+    _DONEMLER.append(("Nis 2023 - May 2024", "2023-04-10", "2024-05-29"))
+    try:
+        isler = [(ad, dn, k) for ad in V for dn in range(len(_DONEMLER)) for k in range(kosu)]
+        with mp.get_context("fork").Pool(os.cpu_count()) as pool:
+            for r in pool.imap_unordered(_ts_is, isler, chunksize=4):
+                res.setdefault((r[0], r[1]), []).append((r[2], r[3], r[4], r[5], r[6], r[7], r[9]))
+        donem = list(_DONEMLER)
+    finally:
+        del _DONEMLER[n0:]
+    M = {k: np.nanmedian(np.array(v, float), axis=0) for k, v in res.items()}; xv = xu.values.astype(float)
+    L = ["ILK ACIKLANAN RAKAMLARLA (24 Ara 2026). 5 hisse, faizsiz, spread dahil, %d kosu ortancasi." % kosu] + blg + [
+         "getiri (en kotu) | en buyuk dusus | nakit | islem | stopla biten | ilk 20 gun ort. | kazanan", ""]
+    for dn, (dad, b0, b1) in enumerate(donem):
+        L.append(f"== {dad}")
+        for ad in V:
+            q = M[(ad, dn)]
+            L.append(f"  {ad:18s} x{q[0]:6.2f} (x{min(a[0] for a in res[(ad, dn)]):5.2f}) | %{100 * q[1]:.0f} | %{100 * q[2]:.0f} | {q[3]:.0f} | %{100 * q[4]:.0f} | {q[5]:+.1f} | %{100 * q[6]:.0f}")
+        mm = np.where((idx >= pd.Timestamp(b0)) & (idx <= pd.Timestamp(b1)))[0]
+        L.append(f"  BIST100 x{xv[mm[-1]] / xv[mm[0]]:.2f} | sepet: " + " | ".join(f"{a} {k} x{z[(z.index >= pd.Timestamp(b0)) & (z.index <= pd.Timestamp(b1))].prod():.2f}" for (a, k), z in sep.items()))
+    t = [M[("O ilk aciklanan", d)][0] for d in range(5)]; z = [M[("OM makro etkisiz", d)][0] for d in range(5)]; ger = sum(z[d] < t[d] for d in range(4))
+    L += ["", f"O / T {t[4] / M[('T onceki taban', 4)][0]:.2f}", f"M0 makro etkisiz (O tabaninda): {'KABUL' if z[4] >= 0.9 * t[4] and ger <= 2 else 'RET'} | oran {z[4] / t[4]:.2f}, geride {ger}/4"]
+    txt = "\n".join(L)
+    (R / "ilk_rakam_sonuc.txt").write_text(txt, encoding="utf-8")
+    print(txt, flush=True)

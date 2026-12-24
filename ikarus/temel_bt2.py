@@ -78,9 +78,46 @@ VERI_BOSLUGU = True  # 5 Ara: nakit akis verisi bos donemlerde ROE ve olceklenmi
 ILK_BIRIM = True  # 5 Ara: gecmis veriyi ilk aciklanan TL birimine cevir (TMS 29, temel.ilk_birim). False = eski davranis.
 
 
+KAP_ILK = True    # 24 Ara: 2022/12 - 2023/09 olaylari KAP'ta ILK ACIKLANAN rakamlarla (data/kap_ilk.csv). False = eski (TUFE'ye bolunmus) hal
+SIZDIRAN = {(2022, 12), (2023, 3), (2023, 6), (2023, 9)}
+KAP_BILGI = {}
+
+
+def kap_ilk_uygula(G):
+    """Dort donemin gelir/nakit kalemleri ve 2022/12 bilancosu ilk aciklanan rakamla degisir. KAP'ta bulunamayan kalem / sirket BOS birakilir
+    (sizinti kalmasin). 2023 ara donem bilancolari Is Yatirim'da zaten ilk haliyle duruyor; bosluk varsa KAP'tan dolar.
+    Yalniz bu dort donemin OLAYLARINDA kullanilir: 2023/12 ve sonrasinda yeniden duzenlenmis karsilastirma rakamlari zaten aciklanmisti."""
+    f = D.DATA / "kap_ilk.csv"
+    if not f.exists():
+        raise RuntimeError("data/kap_ilk.csv yok (temel kap_ilk_topla)")
+    V = pd.read_csv(f, dtype={"t": str, "yil": int, "per": int})
+    K_ = {(r["t"], (r["yil"], 3 * r["per"])): r for r in V.to_dict("records")}
+    out, var, yok = {}, 0, 0
+    for h, g in G.items():
+        if g["grup"] == "UFRS":
+            out[h] = g; continue
+        yeni = {}
+        for k, v in g["tab"].items():
+            d = tuple(map(int, k.split("/")))
+            if d not in SIZDIRAN:
+                yeni[k] = v; continue
+            r = K_.get((h, d)); var += r is not None; yok += r is None
+            nv = {kod: x for kod, x in v.items() if kod[0] in "12" and d != (2022, 12) or kod == "2OA"}
+            for c, x in (r or {}).items():
+                if c.endswith("_c") and x == x and x is not None:
+                    kod = c[:-2]
+                    if kod[0] in "34" or d == (2022, 12) or nv.get(kod) is None:
+                        nv[kod] = float(x)
+            yeni[k] = nv
+        out[h] = dict(g, tab=yeni)
+    KAP_BILGI.update({"var": var, "yok": yok})
+    return out
+
+
 def olaylar(G, m3):
     if ILK_BIRIM:
         G = T.ilk_birim(G)
+    GO = kap_ilk_uygula(G) if KAP_ILK and ILK_BIRIM else None
     rows = []
     for h, g in G.items():
         tab = {tuple(map(int, k.split("/"))): v for k, v in g["tab"].items()}
@@ -92,7 +129,10 @@ def olaylar(G, m3):
             s = tab[d].get("2OA")
             if s and s > 0:
                 sermaye_son = s; break
+        tab_g = tab
+        tab_o = {tuple(map(int, k.split("/"))): v for k, v in GO[h]["tab"].items()} if GO is not None else None
         for d in donem:
+            tab = tab_o if tab_o is not None and d in SIZDIRAN else tab_g
             alt = {k: v for k, v in tab.items() if k <= d}
             try:
                 s = T.skor(g["grup"], alt, m3, d=d)
