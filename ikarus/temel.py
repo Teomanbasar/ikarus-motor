@@ -1126,6 +1126,9 @@ if __name__ == "__main__":
             w = raw["close"].resample("ME").last()
             L.append("   ay sonu ham: " + " ".join(f"{d:%y%m}:{v:.2f}" for d, v in w.items()))
         txt = "\n".join(L); (D_.ROOT / "temel" / "fiyat_kontrol.txt").write_text(txt, encoding="utf-8"); print(txt)
+    elif sys.argv[1] == "duzeltme":
+        from . import portfoy_bt as P
+        P.duzeltme_test()
     elif sys.argv[1] == "egim_test":
         from . import portfoy_bt as P
         P.egim_test()

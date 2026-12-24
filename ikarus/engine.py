@@ -317,6 +317,12 @@ def compute(daily: pd.DataFrame, xu100: pd.Series, m3: pd.Series, tf: str = "D",
         dm = m3b / shift(m3b, k) - 1
         macro = np.where(dm > 1e-9, "GENISLEME", np.where(dm < -1e-9, "DARALMA", "NOTR")).astype(object)
         macro[np.isnan(dm)] = "NOTR"
+    elif P["macro_mod"] == "sabit":   # 24 Ara (test): makro sarti etkisiz (hep GENISLEME, 7 puan)
+        macro = np.array(["GENISLEME"] * len(c), dtype=object)
+    elif P["macro_mod"] == "ivme":    # 24 Ara (test): M3'un 3 aylik yilliklandirilmis buyumesi 12 aylik buyumeden yuksekse GENISLEME
+        iv_ = ((m3 / m3.shift(3)) ** 4 > m3 / m3.shift(12)).astype(float).where(m3.shift(12).notna())
+        z_ = align_m3(dates, iv_.dropna())
+        macro = np.where(z_ > 0.5, "GENISLEME", "NOTR").astype(object)
     macroSc = np.array([MACRO_SC[m] for m in macro])
     if P["macro_ok"]:
         _ucz = pct <= P["ucuz"]

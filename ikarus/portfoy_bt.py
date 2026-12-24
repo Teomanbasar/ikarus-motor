@@ -143,7 +143,7 @@ def panel(ham: dict | None = None):
         ev = P[P["t"] == t].sort_values("giris")
         if ev.empty or len(df) < 300:
             continue
-        _k = (t, len(df), E.DEFAULTS.get("c1_esik"), E.DEFAULTS.get("m3_gecikme_gun"), str(E.DEFAULTS.get("faz_yok")), str(E.DEFAULTS.get("faz_zorunlu")), E.DEFAULTS.get("faz_grup"))
+        _k = (t, len(df), E.DEFAULTS.get("c1_esik"), E.DEFAULTS.get("m3_gecikme_gun"), str(E.DEFAULTS.get("faz_yok")), str(E.DEFAULTS.get("faz_zorunlu")), E.DEFAULTS.get("faz_grup"), E.DEFAULTS.get("comp_from"), E.DEFAULTS.get("macro_mod"))
         if MOTOR_ONBELLEK is not None and _k in MOTOR_ONBELLEK:
             rfz, rha = MOTOR_ONBELLEK[_k]
         else:
@@ -4432,6 +4432,9 @@ def rejim_saglam_test():
     print(txt)
 
 
+HAM35 = {}
+
+
 def _canli_rejim(**ayar):
     """16 Ara canli kural paneli: BIST100 200g ustundeyse c1 50, degilse 35 (scan.rejim_c1 ile ayni).
     20 Ara: ayar (faz_yok, faz_grup ...) iki panele de gecer; gunluk DAGITIM (EKSTRA['DG']) iki panelden rejime gore karistirilir."""
@@ -4441,6 +4444,7 @@ def _canli_rejim(**ayar):
     idx, C, S, PC, VR, TK, xu, m3 = P35
     x = xu.reindex(idx).ffill()
     yuk = (x > x.rolling(200).mean()).shift(1).fillna(False).values
+    HAM35["P"] = (S, TK)   # 24 Ara: rejimsiz (hep c1 35) hali de sakla
     S50 = P50[2].reindex(index=idx, columns=S.columns); TK50 = P50[5].reindex(index=idx, columns=S.columns)
     S2 = S.copy(); T2 = TK.copy(); S2.loc[yuk] = S50.loc[yuk]; T2.loc[yuk] = TK50.loc[yuk]
     if DG35 and "DG" in EKSTRA:
@@ -5612,4 +5616,61 @@ def egim_test(kosu=40):
           f"KARAR: {'KABUL (200 kosuya gecer)' if (g_ or q_) and len(ko) >= 3 else 'RET'}"]
     txt = "\n".join(L)
     (R / "egim_sonuc.txt").write_text(txt, encoding="utf-8")
+    print(txt, flush=True)
+
+
+def duzeltme_test(kosu=30):
+    """24 Ara. Iki motor sorununun duzeltilmesi ve kabul edilmis kurallarin duzeltilmis motorla yeniden kontrolu. VERIYE BAKMADAN sabit.
+    ESKI: bugune kadarki test motoru. Sikisma (Compression) 2024 oncesi sabit 5; c6 = M3 son 15 barda artti (fiilen takvim: ayin ~15 gunu acik).
+    T1: sikisma butun yillarda son 200 bardan. OLCUM DUZELTMESI: canli bugun zaten boyle hesapliyor -> sonuc ne olursa olsun yeni test tabani.
+    M0: T1 + makro etkisiz (hep acik, 7 puan). Takvim gurultusunu kaldirir. KABUL (gercek veriden once sikilastirildi): toplam >= T1'in %90'i
+        VE en cok 2 donemde geride.
+    M1: T1 + makro = M3 3 aylik yillik buyume > 12 aylik buyume. KABUL: 4 donemin her birinde >= T1 ve toplamda >= %10 iyi. M0 ve M1 ikisi de gecerse toplamda iyi olan.
+    R35: T1 ama yukseliste c1 50 kurali yok (hep 35). Rejim kurali eski motorla kabul edilmisti. KALIR: T1 toplamda >= R35 ve 4 donemin en az 3'unde >= R35.
+    Cikislar (T1 uzerinde): Kx kar al yok, IZ15 takip stop %15, SX zarar stopu yok. Canli cikis KALIR: varyant GETIRI sartini (her donem >= ve toplam >= %10) gecmezse."""
+    import multiprocessing as mp, os
+    YC = {"comp_from": "1990-01-01"}
+    V, sk = {}, {}
+    def ekle(ad, P_, SP, kw=None):
+        V[ad] = (P_, SP, kw or {})
+        s_ = P_[2].values.astype(str); sk[ad] = ((s_ == "AL cift tik") | (s_ == "AL tek tik")).sum(axis=1)
+    P_, SP, _ = _yt_panel(); ekle("ESKI motor", P_, SP); print("panel eski", flush=True)
+    P1, SP1, _ = _yt_panel(**YC); ekle("T1 sikisma duzeltildi", P1, SP1)
+    s35, t35 = HAM35["P"]; ekle("R35 rejimsiz", (P1[0], P1[1], s35, P1[3], P1[4], t35, P1[6], P1[7]), SP1); print("panel T1", flush=True)
+    for ad, mm in (("M0 makro etkisiz", "sabit"), ("M1 makro ivme", "ivme")):
+        P_, SP, _ = _yt_panel(macro_mod=mm, **YC); ekle(ad, P_, SP); print("panel", ad, flush=True)
+    ekle("KX kar al yok", P1, SP1, {"karal": 1000}); ekle("IZ15 takip stop %15", P1, SP1, {"iz": (0.20, 0.15)})
+    ekle("SX zarar stopu yok", P1, SP1, {"ek_stop": None, "geri_gir": None, "slot_tut": False})
+    idx, C = P1[0], P1[1]
+    _TS.clear(); _TS.update({"V": V, "Cf": C.ffill(limit=10).values}); res = {}
+    isler = [(ad, dn, k) for ad in V for dn in range(len(_DONEMLER)) for k in range(kosu)]
+    with mp.get_context("fork").Pool(os.cpu_count()) as pool:
+        for r in pool.imap_unordered(_ts_is, isler, chunksize=4):
+            res.setdefault((r[0], r[1]), []).append((r[2], r[3], r[4], r[5], r[6], r[7], r[9]))
+    M = {k: np.nanmedian(np.array(v, float), axis=0) for k, v in res.items()}
+    L = ["MOTOR DUZELTMESI (24 Ara 2026). 5 hisse, faizsiz, spread dahil, %d kosu ortancasi." % kosu,
+         "getiri (en kotu) | en buyuk dusus | nakit | islem | stopla biten | ilk 20 gun ort. | kazanan | gunluk AL", ""]
+    for dn, (dad, b0, b1) in enumerate(_DONEMLER):
+        L.append(f"== {dad}"); m = (idx >= pd.Timestamp(b0)) & (idx <= pd.Timestamp(b1))
+        for ad in V:
+            q = M[(ad, dn)]
+            L.append(f"  {ad:22s} x{q[0]:6.2f} (x{min(a[0] for a in res[(ad, dn)]):5.2f}) | %{100 * q[1]:.0f} | %{100 * q[2]:.0f} | {q[3]:.0f} | %{100 * q[4]:.0f} | {q[5]:+.1f} | %{100 * q[6]:.0f} | {sk[ad][m].mean():.1f}")
+    g = lambda ad: [M[(ad, d)][0] for d in range(5)]
+    t = g("T1 sikisma duzeltildi"); std = lambda x: all(x[d] >= t[d] for d in range(4)) and x[4] >= 1.10 * t[4]
+    m0, m1, r35 = g("M0 makro etkisiz"), g("M1 makro ivme"), g("R35 rejimsiz")
+    L += ["", "KARARLAR:", f"  T1: yeni test tabani (olcum duzeltmesi). Eskiye oran {t[4] / g('ESKI motor')[4]:.2f}",
+          f"  M0: {'RET' if sum(m0[d] < t[d] for d in range(4)) >= 3 or m0[4] < 0.90 * t[4] else 'KABUL'} (oran {m0[4] / t[4]:.2f}, geride {sum(m0[d] < t[d] for d in range(4))}/4)",
+          f"  M1: {'KABUL' if std(m1) else 'RET'} (oran {m1[4] / t[4]:.2f}, geride {sum(m1[d] < t[d] for d in range(4))}/4)",
+          f"  Rejim kurali: {'KALIR' if t[4] >= r35[4] and sum(t[d] >= r35[d] for d in range(4)) >= 3 else 'DAYANAGI KALMADI'} (T1/R35 {t[4] / r35[4]:.2f}, onde {sum(t[d] >= r35[d] for d in range(4))}/4)"]
+    for ad in ("KX kar al yok", "IZ15 takip stop %15", "SX zarar stopu yok"):
+        L.append(f"  Canli cikis vs {ad}: {'DEGISMELI' if std(g(ad)) else 'KALIR'} (varyant orani {g(ad)[4] / t[4]:.2f})")
+    # takvim etkisi: yeni M3 degerinden bu yana gecen islem gunune gore gunluk AL
+    mm = E.align_m3(idx, E.m3_effective(P1[7], E.DEFAULTS["m3_gecikme_gun"])); yas = np.zeros(len(idx), int)
+    for i in range(1, len(idx)):
+        yas[i] = 0 if mm[i] != mm[i - 1] else yas[i - 1] + 1
+    m = idx >= pd.Timestamp("2015-01-01"); L += ["", "TAKVIM ETKISI: yeni M3 verisinden sonraki islem gununde ortalama gunluk AL sayisi (2015-2026):"]
+    for ad in ("ESKI motor", "T1 sikisma duzeltildi", "M0 makro etkisiz"):
+        L.append(f"  {ad:22s} " + " | ".join(f"{a}-{b}. gun {sk[ad][m & (yas >= a) & (yas <= b)].mean():.1f}" for a, b in ((0, 4), (5, 9), (10, 14), (15, 19), (20, 30))))
+    txt = "\n".join(L)
+    (R / "duzeltme_sonuc.txt").write_text(txt, encoding="utf-8")
     print(txt, flush=True)
