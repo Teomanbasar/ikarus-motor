@@ -1142,6 +1142,12 @@ if __name__ == "__main__":
     elif sys.argv[1] == "kap_ilk_yokla":
         from . import kap_ilk
         kap_ilk.yokla()
+    elif sys.argv[1] == "dis_gorus2":
+        from . import portfoy_bt as P
+        P.dis_gorus2_test()
+    elif sys.argv[1] == "kap_kayip":
+        from . import kap_ilk as K_
+        K_.kayip()
     elif sys.argv[1] == "ilk_rakam":
         from . import portfoy_bt as P
         P.ilk_rakam_test()

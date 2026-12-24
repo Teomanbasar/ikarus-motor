@@ -290,3 +290,41 @@ def saglama():
         L.append(f"  {d} {k:4s} n {len(g):4d} | {g.o.median():.2f} [{g.o.quantile(.25):.2f} - {g.o.quantile(.75):.2f}] | ters isaret %{100 * (g.o < 0).mean():.0f}")
     L.append("\nTutmayan ornekler: " + "; ".join(f"{a} {b}/{c} {k} KAP {x:.3g} IsY {z:.3g}" for a, b, c, k, x, z in fark[::max(1, len(fark) // 40)][:40]))
     txt = "\n".join(L); (R / "kap_ilk_saglama.txt").write_text(txt, encoding="utf-8"); print(txt)
+
+
+def kayip(butce_dk=200):
+    """24 Ara: hayatta kalma yanliligi. 2014-2022 her yil 20 Eki - 20 Kas arasinda finansal rapor veren butun sirketler (KAP), bugunku listede
+    olmayanlar ve Yahoo'da fiyati kalanlar. Artimli: data/kap_kayip.csv; ozet temel/kap_kayip.txt."""
+    F = D.DATA / "kap_kayip.csv"; s = _oturum(); t0 = time.time()
+    V = pd.read_csv(F, dtype=str) if F.exists() else pd.DataFrame(columns=["gun", "t", "ad", "konu"])
+    bitti = set(V.gun); yeni, anahtar, konu, kalan = [], None, {}, 0
+    for y in range(2014, 2023):
+        for g in pd.bdate_range(f"{y}-10-20", f"{y}-11-20"):
+            gs = g.strftime("%Y-%m-%d")
+            if gs in bitti: continue
+            if time.time() - t0 > butce_dk * 60: kalan += 1; continue
+            q = _iste(lambda: s.post(K.URL, json=K._govde(gs, gs), headers=K.BASLIK, timeout=90), gs)
+            rows = q.json() if q is not None else None
+            if rows is None: kalan += 1; continue
+            n = 0
+            for r in rows:
+                b = r.get("basic", r); anahtar = anahtar or sorted(b); k_ = str(b.get("subject") or b.get("title") or "").strip()
+                if "inansal" in k_ and "apor" in k_: konu[k_] = konu.get(k_, 0) + 1
+                if "inansal" in k_ and "apor" in k_ and str(b.get("stockCodes") or "").strip():
+                    yeni.append({"gun": gs, "t": str(b["stockCodes"]).strip(), "ad": str(b.get("companyTitle") or b.get("companyName") or b.get("title")), "konu": k_}); n += 1
+            if not n: yeni.append({"gun": gs, "t": "", "ad": "", "konu": f"satir {len(rows)}"})
+            time.sleep(1.5)
+    V = pd.concat([V, pd.DataFrame(yeni)], ignore_index=True); V.to_csv(F, index=False)
+    print("alanlar", anahtar); print("konular", sorted(konu.items(), key=lambda x: -x[1])[:8])
+    if kalan: print(f"KALAN {kalan}"); return
+    A = V[V.t.fillna("") != ""].copy(); A["y"] = A.gun.str[:4]
+    bugun = set(D.bist_list().ticker); yok = {}
+    for r in A.itertuples():
+        ks = [k.strip() for k in r.t.split(",")]
+        if not any(k in bugun for k in ks): z = yok.setdefault(r.t, [r.ad, set()]); z[0] = r.ad; z[1].add(r.y)
+    kod = sorted({k.strip() for t in yok for k in t.split(",")}); fy = D.ham_kapanis(kod, start="2013-01-01") if kod else {}
+    L = [f"KAP KAYIP SIRKETLER: {len(yok)} kod bugunku listede yok (tahvil ihraccisi / araci kurumlar dahil)", "yil: rapor veren: " + str(A.groupby("y").t.nunique().to_dict())]
+    for t, (ad, ys) in sorted(yok.items()):
+        f = next((fy[k.strip()] for k in t.split(",") if k.strip() in fy), None)
+        L.append(f"{t} | {ad} | {min(ys)}-{max(ys)} | " + ("fiyat yok" if f is None else f"fiyat {f.index[0]:%Y-%m}..{f.index[-1]:%Y-%m}, {f.iloc[0]:.2f} -> {f.iloc[-1]:.2f}"))
+    txt = "\n".join(L); (R / "kap_kayip.txt").write_text(txt, encoding="utf-8"); print(txt[:6000])
