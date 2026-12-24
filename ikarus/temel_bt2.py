@@ -81,6 +81,9 @@ ILK_BIRIM = True  # 5 Ara: gecmis veriyi ilk aciklanan TL birimine cevir (TMS 29
 KAP_ILK = True    # 24 Ara: 2022/12 - 2023/09 olaylari KAP'ta ILK ACIKLANAN rakamlarla (data/kap_ilk.csv). False = eski (TUFE'ye bolunmus) hal
 SIZDIRAN = {(2022, 12), (2023, 3), (2023, 6), (2023, 9)}
 KAP_BILGI = {}
+# Raporda birim hatasi olanlar (tum kalemler Is Yatirim'in bozulmamis rakaminin tam 1000 / 1.000.000 kati) ve KRDMA (Is Yatirim'da pay grubuna dusen kisim)
+KAP_OLCEK = {("ATAGY", 2023, 1): 1e3, ("FADE", 2023, 1): 1e3, ("ISBIR", 2023, 2): 1e3, ("TDGYO", 2023, 3): 1e3, ("GWIND", 2022, 4): 1e6,
+             ("KRDMA", 2022, 4): 4.744, ("KRDMA", 2023, 1): 4.744, ("KRDMA", 2023, 2): 4.744, ("KRDMA", 2023, 3): 4.744}
 
 
 def kap_ilk_uygula(G):
@@ -103,11 +106,12 @@ def kap_ilk_uygula(G):
                 yeni[k] = v; continue
             r = K_.get((h, d)); var += r is not None; yok += r is None
             nv = {kod: x for kod, x in v.items() if kod[0] in "12" and d != (2022, 12) or kod == "2OA"}
+            bol = KAP_OLCEK.get((h, d[0], d[1] // 3), 1.0)
             for c, x in (r or {}).items():
                 if c.endswith("_c") and x == x and x is not None:
                     kod = c[:-2]
                     if kod[0] in "34" or d == (2022, 12) or nv.get(kod) is None:
-                        nv[kod] = float(x)
+                        nv[kod] = float(x) / bol
             yeni[k] = nv
         out[h] = dict(g, tab=yeni)
     KAP_BILGI.update({"var": var, "yok": yok})
