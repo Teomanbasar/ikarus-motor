@@ -1,0 +1,43 @@
+GELECEGI GORME DUZELTMESI (24 Ara 2026). 5 hisse, faizsiz, spread dahil, 30 kosu ortancasi.
+Temettu dusulmemis fiyat bulunan hisse: 561 / 561
+Olay: ham fiyatli 43522, bulunamayan 194
+Eski piyasa degeri / dogrusu, yila gore ortanca (en dusuk %10): 2013 0.95 (0.59), 2014 0.96 (0.64), 2015 0.97 (0.67), 2016 0.98 (0.69), 2017 0.98 (0.72), 2018 0.99 (0.75), 2019 1.00 (0.79), 2020 1.00 (0.81), 2021 1.00 (0.85), 2022 1.00 (0.89), 2023 1.00 (0.92), 2024 1.00 (0.94), 2025 1.00 (0.96), 2026 1.00 (0.99)
+getiri (en kotu) | en buyuk dusus | nakit | islem | stopla biten | ilk 20 gun ort. | kazanan
+
+== 2015-17
+  T1               x  1.97 (x 1.70) | %-27 | %20 | 49 | %12 | +4.6 | %67
+  H ham fiyat      x  1.87 (x 1.48) | %-29 | %17 | 48 | %14 | +4.1 | %62
+  Y gec bilanco    x  1.97 (x 1.70) | %-27 | %20 | 49 | %12 | +4.6 | %67
+  HY ikisi         x  1.87 (x 1.48) | %-29 | %17 | 48 | %14 | +4.1 | %62
+  HY-FAZSIZ        x  1.75 (x 0.94) | %-25 | %9 | 54 | %16 | +3.3 | %65
+  sepet: T1 iyi x2.34 | T1 zayif x1.62 | HY ikisi iyi x2.37 | HY ikisi zayif x1.64
+== 2018-20
+  T1               x  3.02 (x 2.00) | %-32 | %17 | 49 | %18 | +5.8 | %69
+  H ham fiyat      x  3.15 (x 2.58) | %-35 | %18 | 49 | %17 | +5.8 | %69
+  Y gec bilanco    x  3.02 (x 2.00) | %-32 | %17 | 49 | %18 | +5.8 | %69
+  HY ikisi         x  3.15 (x 2.58) | %-35 | %18 | 49 | %17 | +5.8 | %69
+  HY-FAZSIZ        x  1.75 (x 1.17) | %-38 | %14 | 70 | %26 | +3.6 | %63
+  sepet: T1 iyi x5.25 | T1 zayif x6.26 | HY ikisi iyi x5.68 | HY ikisi zayif x6.22
+== 2021-24
+  T1               x 11.06 (x 8.16) | %-24 | %21 | 56 | %12 | +5.6 | %78
+  H ham fiyat      x 11.79 (x 6.97) | %-24 | %21 | 58 | %12 | +5.5 | %76
+  Y gec bilanco    x 10.46 (x 6.91) | %-24 | %21 | 58 | %13 | +5.6 | %74
+  HY ikisi         x 10.72 (x 7.08) | %-24 | %21 | 59 | %13 | +5.2 | %74
+  HY-FAZSIZ        x  5.19 (x 2.39) | %-46 | %12 | 93 | %24 | +4.6 | %61
+  sepet: T1 iyi x12.59 | T1 zayif x5.71 | HY ikisi iyi x11.76 | HY ikisi zayif x5.82
+== 2025-26
+  T1               x  1.12 (x 0.78) | %-28 | %13 | 30 | %30 | +2.1 | %49
+  H ham fiyat      x  1.13 (x 0.77) | %-29 | %12 | 29 | %31 | +2.2 | %48
+  Y gec bilanco    x  1.12 (x 0.78) | %-28 | %13 | 30 | %30 | +2.1 | %49
+  HY ikisi         x  1.13 (x 0.77) | %-29 | %12 | 29 | %31 | +2.2 | %48
+  HY-FAZSIZ        x  1.00 (x 0.69) | %-32 | %13 | 32 | %33 | +0.6 | %48
+  sepet: T1 iyi x1.03 | T1 zayif x0.85 | HY ikisi iyi x1.02 | HY ikisi zayif x0.86
+== 2015-2026
+  T1               x 83.70 (x29.50) | %-35 | %17 | 187 | %16 | +5.0 | %68
+  H ham fiyat      x 69.50 (x26.35) | %-35 | %18 | 188 | %17 | +5.1 | %67
+  Y gec bilanco    x 79.82 (x32.09) | %-34 | %18 | 190 | %16 | +5.0 | %68
+  HY ikisi         x 68.44 (x32.92) | %-35 | %17 | 188 | %17 | +4.8 | %66
+  HY-FAZSIZ        x 15.97 (x 5.82) | %-47 | %11 | 251 | %23 | +3.2 | %61
+  sepet: T1 iyi x160.21 | T1 zayif x49.59 | HY ikisi iyi x162.00 | HY ikisi zayif x50.75
+
+T1'e oran: H ham fiyat 0.83, Y gec bilanco 0.95, HY ikisi 0.82, HY-FAZSIZ 0.19
