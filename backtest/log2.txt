@@ -1,7 +1,60 @@
-konular: [('Pay Bazında Devre Kesici Bildirimi', 2616), ('Finansal Rapor', 1068), ('Özel Durum Açıklaması', 947), ('Payların Geri Alınmasına İlişkin Bildirim', 639), ('Faaliyet Raporu (Konsolide)', 592), ('Sorumluluk Beyanı (Konsolide)', 588), ('Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faiz İçeren)', 471), ('Sorumluluk Beyanı (Konsolide Olmayan)', 426), ('Faaliyet Raporu (Konsolide Olmayan)', 370), ('Kurumsal Yönetim Bilgi Formu', 370), ('Kurumsal Yönetim Uyum Raporu', 368), ('Şirket Genel Bilgi Formu', 346), ('Genel Kurul İşlemlerine İlişkin Bildirim', 321), ('Katılım Finansı İlkeleri Bilgi Formu ', 320), ('Sürdürülebilirlik Raporu', 300), ('Kar Payı Dağıtım İşlemlerine İlişkin Bildirim', 253), ('Bağımsız Denetim Kuruluşunun Belirlenmesi', 195), ('Pay Alım Satım Bildirimi', 181), ('İhraç Tavanına İlişkin Bildirim', 103), ('Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faizsiz)', 96), ('Faaliyet Raporu Sorumluluk Beyanı', 83), ('Piyasa Yapıcılığı Kapsamında Gerçekleştirilen İşlemler Bildirimi', 83), ('Halka Arz Fiyatının Belirlenmesinde Esas Alınan Varsayımlara İlişkin Değerlendirme Raporu', 74), ('Kayıtlı Sermaye Tavanı İşlemlerine İlişkin Bildirim', 73), ('İzahname (SPK Tarafından Onaylanan)', 71)]
-
-##### KCHOL: 2 bildirim
-HAM: {'publishDate': '10.02.2023 18:22:30', 'fundCode': None, 'kapTitle': 'KOÇ HOLDİNG A.Ş.', 'isOldKap': False, 'disclosureClass': 'FR', 'disclosureType': 'FR', 'disclosureCategory': 'FR', 'summary': None, 'subject': 'Finansal Rapor', 'relatedStocks': None, 'year': 2022, 'ruleType': 'Yıllık', 'period': 4, 'disclosureIndex': 1112769, 'isLate': False, 'stockCodes': 'KCHOL', 'hasMultiLanguageSupport': True, 'attachmentCount': 1, 'modifyStatus': None}
-== https://www.kap.org.tr/tr/Bildirim/1112769 200 text/html; charset=utf-8 5192109 bayt 0.7 sn
-   [TOPLAM VARLIKLAR] 'ctd align=\\"left\\" style=\\"vertical-align: top;\\"\\u003e\\u003cdiv class=\\"gwt-HTML\\"\\u003e\\u003cspan class=\\"space\\"\\u003e \\u003c/span\\u003e\\u003c/div\\u003e\\u003c/td\\u003e\\u003ctd align=\\"left\\" style=\\"vertical-align: top;\\"\\u003e\\u003cdiv class=\\"gwt-HTML\\"\\u003e\\u003cspan class=\\"space\\"\\u003e \\u003c/span\\u003e\\u003c/div\\u003e\\u003c/td\\u003e\\u003ctd align=\\"left\\" style=\\"vertical-align: top;\\"\\u003e\\u003cdiv class=\\"gwt-Label multi-language-content content-tr\\" style=\\"display: block;\\"\\u003eTOPLAM VARLIKLAR\\u003c/div\\u003e\\u003c/td\\u003e\\u003ctd align=\\"left\\" style=\\"vertical-align: top;\\"\\u003e\\u003cdiv class=\\"gwt-Label multi-language-content content-en\\" style=\\"display: none;\\"\\u003eTotal assets\\u003c/div\\u003e\\u003c/td\\u003e\\u003ctd align=\\"left\\" style=\\"vertical-align: top;\\"\\u003e\\u003cdiv class=\\"fa fa-question-circle fa-2x taxonomy-field-documentation  multi-language-content content-tr\\" aria-hidden=\\"true\\" style=\\"display: block;\\"\\u003e\\u003c/div\\u003e\\u003c/td\\u003e\\u003ctd align=\\"left\\" style=\\"vertical-align: top;\\"\\u003e\\u003cdiv class=\\"fa fa-question-circle fa-2x taxonomy-field-documentation  multi-language-content content-en\\" aria-hidden=\\"true\\" style=\\"'
-   [Hasılat] 'ctd align=\\"left\\" style=\\"vertical-align: top;\\"\\u003e\\u003cdiv class=\\"gwt-HTML\\"\\u003e\\u003cspan class=\\"space\\"\\u003e \\u003c/span\\u003e\\u003c/div\\u003e\\u003c/td\\u003e\\u003ctd align=\\"left\\" style=\\"vertical-align: top;\\"\\u003e\\u003cdiv class=\\"gwt-HTML\\"\\u003e\\u003cspan class=\\"space\\"\\u003e \\u003c/span\\u003e\\u003c/div\\u003e\\u003c/td\\u003e\\u003ctd align=\\"left\\" style=\\"vertical-align: top;\\"\\u003e\\u003cdiv class=\\"gwt-Label multi-language-content content-tr\\" style=\\"display: block;\\"\\u003eHasılat\\u003c/div\\u003e\\u003c/td\\u003e\\u003ctd align=\\"left\\" style=\\"vertical-align: top;\\"\\u003e\\u003cdiv class=\\"gwt-Label multi-language-content content-en\\" style=\\"display: none;\\"\\u003eRevenue\\u003c/div\\u003e\\u003c/td\\u003e\\u003ctd align=\\"left
+kap 2023-12-19 2023-12-19 429 
+kap 2023-12-19 2023-12-19 429 
+kap 2023-12-20 2023-12-20 429 
+kap 2023-12-20 2023-12-20 429 
+kap 2023-12-20 2023-12-20 429 
+kap 2023-12-20 2023-12-20 429 
+kap 2023-12-21 2023-12-21 429 
+kap 2023-12-21 2023-12-21 429 
+kap 2023-12-21 2023-12-21 429 
+kap 2023-12-21 2023-12-21 429 
+kap 2023-12-22 2023-12-22 429 
+kap 2023-12-22 2023-12-22 429 
+kap 2023-12-22 2023-12-22 429 
+kap 2023-12-22 2023-12-22 429 
+kap 2023-12-23 2023-12-23 429 
+kap 2023-12-23 2023-12-23 429 
+kap 2023-12-23 2023-12-23 429 
+kap 2023-12-23 2023-12-23 429 
+kap 2023-12-24 2023-12-24 429 
+kap 2023-12-24 2023-12-24 429 
+kap 2023-12-24 2023-12-24 429 
+kap 2023-12-24 2023-12-24 429 
+kap 2023-12-25 2023-12-25 429 
+kap 2023-12-25 2023-12-25 429 
+kap 2023-12-25 2023-12-25 429 
+kap 2023-12-25 2023-12-25 429 
+kap 2023-12-26 2023-12-26 429 
+kap 2023-12-26 2023-12-26 429 
+kap 2023-12-26 2023-12-26 429 
+kap 2023-12-26 2023-12-26 429 
+kap 2023-12-27 2023-12-27 429 
+kap 2023-12-27 2023-12-27 429 
+kap 2023-12-27 2023-12-27 429 
+kap 2023-12-27 2023-12-27 429 
+kap 2023-12-28 2023-12-28 429 
+kap 2023-12-28 2023-12-28 429 
+kap 2023-12-28 2023-12-28 429 
+kap 2023-12-28 2023-12-28 429 
+kap 2023-12-29 2023-12-29 429 
+kap 2023-12-29 2023-12-29 429 
+kap 2023-12-29 2023-12-29 429 
+kap 2023-12-29 2023-12-29 429 
+kap 2023-12-30 2023-12-30 429 
+kap 2023-12-30 2023-12-30 429 
+kap 2023-12-30 2023-12-30 429 
+dizin: 2410 rapor, 782 hisse, hata 49, 1813 sn
+yil   per
+2021  4        2
+2022  1        1
+      2        7
+      3        8
+      4      736
+2023  1       73
+      2      666
+      3      666
+KCHOL 2022 4 1 ['1112769']
+EREGL 2023 2 1 ['1182232']
+KONYA 2023 3 1 ['1216386']
+DARDL 2023 1 0 []
+EKGYO 2023 2 2 ['1186238', '1186237']
