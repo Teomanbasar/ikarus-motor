@@ -6459,3 +6459,73 @@ def bant_olcut_test(kosu=30):
     L += ["", f"O1 bant kalitesi: {'GECTI' if o1 else 'KALDI'}", f"O2 aylik fark: {'GECTI' if all(o2) else 'KALDI'}", f"O3 dusus: {'GECTI' if all(o3) else 'KALDI'}",
           f"KARAR: {'ELENMEDI (kanit degil), canli kural kalir' if ok else 'BANT ELENDI, hep 35 onerilir'}"]
     txt = "\n".join(L); (R / "bant_olcut_sonuc.txt").write_text(txt, encoding="utf-8"); print(txt, flush=True)
+
+
+def bant_veto_test(kosu=30):
+    """25 Ara. Dis gorus 5'in uc veto kontrolu, GERCEKCI tabanda: reel 15 mn TL likidite + %15 temettu stopaji. SONUCA BAKMADAN SABIT:
+      W1 bant ikiye bolunur (35-45, 45-50): IKISINDE de BIST100'e gore ortanca goreli getiri > 0 olmali. Fark yalniz birindeyse KALDI. (Goreli olcum temettusuz fiyatla.)
+      W2 bos nakit mevduat faizi (%15 stopajli) kazanirsa hep 50 / hep 35 toplami >= 1,10 olmali; altiysa 'fark nakit sifir faiz varsayiminin yan etkisi' -> KALDI. Bilgi: nakit BIST100'de.
+      W3 2025-26'da bandin stop orani P <= 35'ten en cok 5 puan fazla VE hep 50'nin dususu (faizsiz, tek parca) hep 35'ten en cok 5 puan derin.
+    KARAR: biri kalirsa 50 elenir, hep 35 onerilir. Hepsi gecerse yine kanit degil. Canli kural bu testle degismez, karar Teoman'in."""
+    global faiz_serisi
+    import multiprocessing as mp, os
+    _fz = faiz_serisi
+    from . import banka_zaman as BZ
+    blg = []
+    P0, SP, _ = _yt_panel(); (idx, C, S, PC, VR, TK, xu, m3) = P0
+    s35, t35 = HAM35["P"]; s50, t50 = HAM35["P50"]; VOL = pd.DataFrame(EKSTRA["VOL"]).reindex(index=idx, columns=C.columns)
+    def p(**d_):
+        z = dict(zip(("idx", "C", "S", "PC", "VR", "TK", "xu", "m3"), P0)); z.update(d_); return tuple(z.values())
+    # --- TUFE'ye gore sabit reel esik
+    tf = BZ.tufe_uzun(blg)
+    if tf.index[0] > pd.Timestamp("2014-06-01"):
+        raise RuntimeError(f"TUFE serisi {tf.index[0]} ile basliyor")
+    tg = tf.reindex(tf.index.union(idx)).ffill().reindex(idx).values; tg = tg / tg[-1]
+    # --- temettu
+    ham = D.ham_kapanis(list(C.columns), start="2013-01-01")
+    if len(ham) < 0.8 * C.shape[1]:
+        raise RuntimeError(f"ham fiyat eksik {len(ham)}")
+    H = pd.DataFrame(ham).reindex(index=idx, columns=C.columns)
+    ra = C.ffill().pct_change(fill_method=None); rh = H.ffill().pct_change(fill_method=None)
+    tem = (ra - rh).where(lambda x: (x > 0.002) & (x < 0.25), 0.0).fillna(0.0)
+    def temettu(k):
+        return C * ((1 + ra.fillna(0) - k * tem) / (1 + ra.fillna(0))).cumprod()
+    C_nt, C_ts = temettu(0.15), temettu(1.0)
+    def reel(S_, T_):
+        v, t_ = S_.values.astype(str), T_.values; h = np.where(v == "AL likit degil", np.where(t_ >= 2, "AL cift tik", "AL tek tik"), v)
+        a = np.isin(h, ["AL cift tik", "AL tek tik"]); return pd.DataFrame(np.where(a & ~(VOL.values > 15e6 * tg[:, None]), "AL likit degil", h).astype(object), index=idx, columns=C.columns)
+    S3, S5 = reel(s35, t35), reel(s50, t50); xr = xu.reindex(idx).ffill()
+    SK = S3.copy(); TKk = t35.copy(); yk = (xr > xr.rolling(200).mean()).shift(1).fillna(False).values.astype(bool); SK.loc[yk] = S5.loc[yk]; TKk.loc[yk] = t50.loc[yk]
+    P3, P5, PK = p(S=S3, TK=t35, C=C_nt), p(S=S5, TK=t50, C=C_nt), p(S=SK, TK=TKk, C=C_nt)
+    xm = xr.values[idx >= pd.Timestamp("2015-01-01")]; V = {}
+    for ek, kw in (("faizsiz", {}), ("mevduat", {"faizli": True}), ("BIST100", {"faizli": True, "nakit_endeks": (1.0, xm)})):
+        V[f"hep 35 {ek}"], V[f"hep 50 {ek}"], V[f"kural {ek}"] = (P3, SP, kw), (P5, SP, kw), (PK, SP, kw)
+    V["olcum"] = (p(S=S5, TK=t50, C=C_ts), SP, {})
+    _TS.clear(); _TS.update({"V": V}); res, isl = {}, []
+    faiz_serisi = lambda ix: 0.85 * _fz(ix)   # stopaj; isciler fork ile bu hali gorur
+    with mp.get_context("fork").Pool(os.cpu_count()) as pool:
+        for ad, k, kat, dd, nk, ar, T in pool.imap_unordered(_bo_is, [(ad, k) for ad in V for k in range(kosu)], chunksize=2):
+            res.setdefault(ad, []).append((kat, dd, nk))
+            if ad == "olcum" and len(T): isl.append(T)
+    faiz_serisi = _fz
+    M = {ad: np.median(np.array(v), axis=0) for ad, v in res.items()}
+    L = ["35-50 BANDI, UC VETO KONTROLU (25 Ara 2026). Gercekci taban: reel 15 mn TL likidite + stopaj. 5 hisse, 2015-2026, %d kosu ortancasi." % kosu, f"BIST100 x{xm[-1] / xm[0]:.1f}"]
+    for ad in list(V)[:-1]:
+        L.append(f"  {ad:16s} x{M[ad][0]:.1f} (en kotu x{min(r[0] for r in res[ad]):.1f}) | dusus %{100 * M[ad][1]:.0f} | hissede olmayan para %{100 * M[ad][2]:.0f}")
+    a35 = np.isin(S3.values.astype(str), ["AL cift tik", "AL tek tik"]); a50 = np.isin(S5.values.astype(str), ["AL cift tik", "AL tek tik"])
+    T = pd.concat(isl).drop_duplicates(["t", "giris", "cikis"]); i = idx.searchsorted(pd.DatetimeIndex(T.giris)); T, i = T[i > 0], i[i > 0] - 1
+    j = np.array([C.columns.get_loc(t) for t in T.t]); xg = xr.reindex(pd.DatetimeIndex(T.giris)).values; xc = xr.reindex(pd.DatetimeIndex(T.cikis)).values; pj = PC.values[i, j]; b_ = a50[i, j] & ~a35[i, j] & (pj > 35)
+    T = T.assign(gor=100 * ((1 + T.getiri.values / 100) / (xc / xg) - 1), stop=T.neden.str.startswith("STOP"), y=pd.DatetimeIndex(T.giris).year,
+                 g=np.where(b_ & (pj <= 45), "35-45", np.where(b_, "45-50", np.where(a35[i, j], "<=35", "geri")))); T = T[np.isfinite(T.gor)]
+    L += ["", "Islemler (temettusuz, masraf sonrasi, BIST100'e gore):"]; Q = {}
+    for ad, a0, a1 in (("2015-2026", 2015, 2026), ("2015-20", 2015, 2020), ("2021-24", 2021, 2024), ("2025-26", 2025, 2026)):
+        for g_ in ("<=35", "35-45", "45-50", "35-50"):
+            g = T[(T.g.isin(["35-45", "45-50"]) if g_ == "35-50" else T.g == g_) & (T.y >= a0) & (T.y <= a1)]
+            if len(g):
+                Q[(ad, g_)] = (g.gor.median(), g.stop.mean()); L.append(f"  {ad:9s} {g_:6s}: {len(g)} islem | goreli ortanca {g.gor.median():+.1f}, ortalama {g.gor.mean():+.1f} | endeksi gecen %{100 * (g.gor > 0).mean():.0f} | stop %{100 * g.stop.mean():.0f}")
+    q = lambda a, g_: Q.get((a, g_), (np.nan, np.nan)); of = lambda e_: M[f"hep 50 {e_}"][0] / M[f"hep 35 {e_}"][0]
+    w1 = q("2015-2026", "35-45")[0] > 0 and q("2015-2026", "45-50")[0] > 0; w2 = of("mevduat") >= 1.10
+    w3 = q("2025-26", "35-50")[1] <= q("2025-26", "<=35")[1] + 0.05 and M["hep 50 faizsiz"][1] >= M["hep 35 faizsiz"][1] - 0.05
+    L += ["", f"W1 iki dilim: {'GECTI' if w1 else 'KALDI'}", f"W2 nakit etkisi: {'GECTI' if w2 else 'KALDI'} (hep 50 / hep 35: faizsiz {of('faizsiz'):.2f}, mevduat {of('mevduat'):.2f}, BIST100 {of('BIST100'):.2f})",
+          f"W3 risk: {'GECTI' if w3 else 'KALDI'}", f"KARAR: {'50 ELENMEDI (kanit degil)' if w1 and w2 and w3 else '50 ELENDI, hep 35 onerilir'}"]
+    txt = "\n".join(L); (R / "bant_veto_sonuc.txt").write_text(txt, encoding="utf-8"); print(txt, flush=True)
