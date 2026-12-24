@@ -5824,3 +5824,81 @@ def gorus1_test(kosu=30):
     txt = "\n".join(L)
     (R / "gorus1_sonuc.txt").write_text(txt, encoding="utf-8")
     print(txt, flush=True)
+
+
+def sizinti2_test(kosu=30):
+    """24 Ara (dis gorus 1, ikinci cevap). VERIYE BAKMADAN sabit. Taban T = _yt_panel (sikisma + temettu + gec bilanco duzeltilmis).
+      Z : TMS 29 uygulamayan 26 doviz sirketi TUFE'ye bolunmez.   B : o gunku gercek pay sayisiyla piyasa degeri (bedelli dahil).
+      ZB: ikisi; OLCUM DUZELTMESI -> sonuc ne olursa olsun yeni taban (B ancak son piyasa degeri TradingView ile ortanca %5 icinde tutarsa).
+      D : ZB'de 2022/12, 2023/03, 06, 09 bilancolari hic kullanilmaz, 2022/09 siralamasi tasinir (yeniden duzenlenmis rakam sizintisi yok).
+      K : kontrol; 2021/12 ... 2022/09 yerine 2021/09 siralamasi (yalniz eskimenin bedeli).
+      Okuma: D/ZB (Nis 2023 - May 2024) ile K/ZB (Nis 2022 - Nis 2023) kiyaslanir. D orani K oranindan 0,15'ten fazla dusukse sizinti suphesi GUCLU.
+      ZB-FAZSIZ kiyas. Ayrica AL ile BEKLE TEKNIK'in ayni gun kiyasi 63 / 126 / 252 gunde (dis gorusun ufuk uyumsuzlugu aciklamasi)."""
+    import multiprocessing as mp, os
+    from . import firsat_bt as _FB, temel as _T
+    global MOTOR_ONBELLEK
+    V, LKs, blg = {}, {}, []; MOTOR_ONBELLEK = {}
+    hb = D.ham_bolunme(sorted(_T.gecmis_birlesik()), start="2012-12-01")
+    if len(hb) < 0.8 * 600 and kosu >= 10:
+        raise RuntimeError(f"bolunme verisi eksik {len(hb)}")
+    sz = {"2022/12", "2023/03", "2023/06", "2023/09"}; kt = {"2021/12", "2022/03", "2022/06", "2022/09"}
+    try:
+        for ad, z, b, dn_ in (("T bugunku taban", 0, 0, None), ("Z doviz sirketleri", 1, 0, None), ("B bedelli", 0, 1, None), ("ZB ikisi", 1, 1, None),
+                              ("D 2023 sizintisiz", 1, 1, (sz, "2022/09")), ("K kontrol", 1, 1, (kt, "2021/09"))):
+            _T.MUAF_KULLAN = bool(z); _FB.HAM_BOL = hb if b else None; _FB.DONUK = dn_
+            _FB.BOL_BILGI.update({"var": 0, "yok": 0, "elle": 0, "oran": [], "son": {}})
+            P_, SP, _ = _yt_panel(); V[ad] = (P_, SP, {})
+            LKs[ad] = pd.DataFrame(EKSTRA["LK"]).reindex(index=P_[0], columns=P_[1].columns).fillna(0).values > 0
+            if ad.startswith("B "):
+                o = pd.DataFrame(_FB.BOL_BILGI["oran"], columns=["yil", "o"]).groupby("yil").o
+                blg.append(f"Gercek pay sayisiyla {_FB.BOL_BILGI['var']} olay, yapilamayan {_FB.BOL_BILGI['yok']}, elle bulunan bolunme {_FB.BOL_BILGI['elle']}")
+                blg.append("Onceki PD / dogrusu, ortanca [%10 - %90]: " + ", ".join(f"{y} {a:.2f} [{c_:.2f}-{d_:.2f}]" for y, a, c_, d_ in zip(o.median().index, o.median(), o.quantile(.1), o.quantile(.9))))
+                bl = D.bist_list().set_index("ticker"); rr = []
+                for t, (g_, pd_) in _FB.BOL_BILGI["son"].items():
+                    if t in bl.index and bl.at[t, "mcap"] == bl.at[t, "mcap"]:
+                        c_ = hb[t][0]; rr.append(pd_ * float(c_.iloc[-1]) / float(c_.asof(g_)) / float(bl.at[t, "mcap"]))
+                rr = np.array(rr); blg.append(f"Saglama (son PD / TradingView): n {len(rr)}, ortanca {np.median(rr):.3f}, %90-110 arasinda olan %{100 * ((rr > .9) & (rr < 1.1)).mean():.0f}" if len(rr) else "Saglama yapilamadi")
+            print("panel", ad, flush=True)
+    finally:
+        MOTOR_ONBELLEK = None; _T.MUAF_KULLAN = True; _FB.HAM_BOL = None; _FB.DONUK = None
+    (idx, C, S, PC, VR, TK, xu, m3), SP, _k = V["ZB ikisi"]; LK = LKs["ZB ikisi"]
+    sv = S.values.astype(str); al = ((sv == "AL cift tik") | (sv == "AL tek tik")); bk = (sv == "BEKLE TEKNIK") & LK
+    Y = S.values.astype(object).copy(); Y[bk] = "AL tek tik"
+    V["ZB-FAZSIZ"] = ((idx, C, pd.DataFrame(Y, index=idx, columns=C.columns), PC, VR, TK, xu, m3), SP, {})
+    Cf = C.ffill(limit=10).values
+    assert all(list(V[a][0][1].columns) == list(C.columns) for a in V)
+    _TS.clear(); _TS.update({"V": V, "Cf": Cf}); res = {}
+    n0 = len(_DONEMLER); _DONEMLER.extend([("Nis 2023 - May 2024 (sizinti penceresi)", "2023-04-10", "2024-05-29"), ("Nis 2022 - Nis 2023 (kontrol penceresi)", "2022-04-10", "2023-04-09")])
+    try:
+        isler = [(ad, dn, k) for ad in V for dn in range(len(_DONEMLER)) for k in range(kosu)]
+        with mp.get_context("fork").Pool(os.cpu_count()) as pool:
+            for r in pool.imap_unordered(_ts_is, isler, chunksize=4):
+                res.setdefault((r[0], r[1]), []).append((r[2], r[3], r[4], r[5], r[6], r[7], r[9]))
+        donem = list(_DONEMLER)
+    finally:
+        del _DONEMLER[n0:]
+    M = {k: np.nanmedian(np.array(v, float), axis=0) for k, v in res.items()}
+    L = ["SIZINTI 2: DOVIZ SIRKETLERI, BEDELLI, 2023 BILANCOLARI (24 Ara 2026). 5 hisse, faizsiz, spread dahil, %d kosu ortancasi." % kosu] + blg + [
+         "getiri (en kotu) | en buyuk dusus | nakit | islem | stopla biten | ilk 20 gun ort. | kazanan", ""]
+    xv = xu.values.astype(float)
+    for dn, (dad, b0, b1) in enumerate(donem):
+        L.append(f"== {dad}")
+        for ad in V:
+            q = M[(ad, dn)]
+            L.append(f"  {ad:20s} x{q[0]:6.2f} (x{min(a[0] for a in res[(ad, dn)]):5.2f}) | %{100 * q[1]:.0f} | %{100 * q[2]:.0f} | {q[3]:.0f} | %{100 * q[4]:.0f} | {q[5]:+.1f} | %{100 * q[6]:.0f}")
+        m = np.where((idx >= pd.Timestamp(b0)) & (idx <= pd.Timestamp(b1)))[0]; L.append(f"  BIST100 x{xv[m[-1]] / xv[m[0]]:.2f}")
+    d_, k_ = M[("D 2023 sizintisiz", 5)][0] / M[("ZB ikisi", 5)][0], M[("K kontrol", 6)][0] / M[("ZB ikisi", 6)][0]
+    L += ["", f"T'ye oran: " + ", ".join(f"{a} {M[(a, 4)][0] / M[('T bugunku taban', 4)][0]:.2f}" for a in list(V)[1:]),
+          f"SIZINTI OKUMASI: D/ZB {d_:.2f}, K/ZB {k_:.2f} -> {'SUPHE GUCLU' if d_ < k_ - 0.15 else 'guclu isaret yok'}", "",
+          "UFUK: ayni gun AL eksi BEKLE TEKNIK, ortalama fark (puan) ve Newey-West t; 21 gunde bir gozlem:"]
+    n = len(idx)
+    for h in (63, 126, 252):
+        fr = []
+        for i in range(int(idx.searchsorted(pd.Timestamp("2015-01-01"))), n - 1 - h, 21):
+            g = 100 * (Cf[i + 1 + h] / Cf[i + 1] - 1); a, b = al[i] & np.isfinite(g), bk[i] & np.isfinite(g)
+            if a.sum() and b.sum() >= 3:
+                fr.append(g[a].mean() - g[b].mean())
+        L.append(f"  {h:3d} gun: {np.mean(fr) if fr else np.nan:+.1f}, ortanca {np.median(fr) if fr else np.nan:+.1f} (t {_nw_t(fr, lag=max(3, h // 21)):+.1f}, n {len(fr)})")
+    txt = "\n".join(L)
+    (R / "sizinti2_sonuc.txt").write_text(txt, encoding="utf-8")
+    print(txt, flush=True)

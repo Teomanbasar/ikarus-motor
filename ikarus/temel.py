@@ -414,6 +414,14 @@ def yeniden_oran(h, tab, guncelle=True):
 # Kontrol (gecmis.json.gz, satis): 4. ceyregin yildaki payi 2022'de 0,63 -> 0,29; 3. ceyregin 9 aydaki payi 2025'te 0,25 -> 0,39.
 # Kalan, muhasebe gecisinin kendisinden gelen ve gercek zamanda da gorulen tek pürüz: 2023 4. ceyrek (yil TMS 29, 9 ay nominal).
 # 3DD/3DE (gecmis_dig, 5 Ara'da ayri cekildi) ve 2OA (odenmis sermaye, nominal) dokunulmaz.
+# 24 Ara: fonksiyonel para birimi doviz oldugu icin TMS 29 UYGULAMAYAN sirketler (Midas, 9 Sub 2024 listesi, 25 sirket; + MEGMT: ikinci
+# Midas listesi ve 2022/12 rakami yeniden duzenlenmemis). Rakamlari zaten ilk aciklanan haliyle durur; TUFE'ye bolmek kari yariya indiriyordu
+# (EREGL 2022: aciklanan 18,0 mr, testte 9,4 mr).
+TMS29_MUAF = {"ALCTL", "ARENA", "BRSAN", "BRYAT", "CLEBI", "DOCO", "DOKTA", "ENKAI", "EREGL", "HTTBT", "HUNER", "INGRM", "ISDMR", "KARYE",
+              "KLMSN", "KOPOL", "KORDS", "NETAS", "PARSN", "PENTA", "PGSUS", "SEKUR", "TATEN", "TAVHL", "THYAO", "MEGMT"}
+MUAF_KULLAN = True
+
+
 def ilk_birim(G, haric=("3DD", "3DE", "2OA", "4BE", "4BEB")):
     tf = D.tufe(update=False)
 
@@ -427,6 +435,9 @@ def ilk_birim(G, haric=("3DD", "3DE", "2OA", "4BE", "4BEB")):
 
     out = {}
     for h, g in G.items():
+        if MUAF_KULLAN and h in TMS29_MUAF:
+            out[h] = g
+            continue
         tab = g["tab"]
         keys = {tuple(map(int, k.split("/"))) for k in tab}
         yeni = {}
@@ -1128,6 +1139,9 @@ if __name__ == "__main__":
             w = raw["close"].resample("ME").last()
             L.append("   ay sonu ham: " + " ".join(f"{d:%y%m}:{v:.2f}" for d, v in w.items()))
         txt = "\n".join(L); (D_.ROOT / "temel" / "fiyat_kontrol.txt").write_text(txt, encoding="utf-8"); print(txt)
+    elif sys.argv[1] == "sizinti2":
+        from . import portfoy_bt as P
+        P.sizinti2_test()
     elif sys.argv[1] == "gorus1":
         from . import portfoy_bt as P
         P.gorus1_test()

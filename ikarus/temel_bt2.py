@@ -124,6 +124,8 @@ def olaylar(G, m3):
                 row["oz_reel3"] = (oz0 / oz3 / m3_3) ** (1 / 3) - 1
             row["oz"] = oz0
             row["sermaye_son"] = sermaye_son
+            sd_ = next(((k_, tab[k_]["2OA"]) for k_ in reversed([x for x in donem if x <= d]) if (tab[k_].get("2OA") or 0) > 0), None)
+            row["sermaye_d"], row["sermaye_gun"] = (sd_[1], pd.Timestamp(sd_[0][0], sd_[0][1], 1) + pd.offsets.MonthEnd(0)) if sd_ else (None, None)
             # 22 Kas: "asil F/K" icin faaliyet kari ve net borc (parasal kazanc/kur/faiz faaliyet karinin altinda kalir)
             b = tab.get(T._bilanco_donemi(tab, d), {})
             if any(b.get(k) is not None for k in ("2AA", "2BA", "1AA")):

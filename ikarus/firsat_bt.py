@@ -60,8 +60,33 @@ HAM_FIYAT = None   # 24 Ara (test): {t: temettu dusulmemis kapanis serisi}; veri
 HAM_BILGI = {"var": 0, "yok": 0, "oran": []}
 
 
-def _mcap_fiyat(t, df, j):
-    """Giris gununden onceki kapanis, piyasa degeri icin. HAM_FIYAT yoksa duzeltilmis fiyat (eski davranis)."""
+HAM_BOL = None   # 24 Ara (test): {t: (Yahoo Close, bolunmeler)}; verilirse o gunku gercek pay sayisiyla piyasa degeri
+BOL_BILGI = {"var": 0, "yok": 0, "elle": 0, "oran": [], "son": {}}
+DONUK = None     # 24 Ara (test): ({donemler}, referans donem): o donemlerin v3r / kotu degeri referans donemden tasinir (sizinti kontrolu)
+
+
+def _mcap_fiyat(t, df, j, e=None, pay=None):
+    """Giris gununden onceki kapanis, piyasa degeri icin. HAM_FIYAT yoksa duzeltilmis fiyat (eski davranis).
+    HAM_BOL: PD = Close(g) x (bilanco gununden SONRAKI bolunme carpanlari) x bilanco gunundeki odenmis sermaye. Yahoo'nun bilmedigi
+    bolunmede Close zaten hamdir; bilanco ile g arasindaysa tek gunluk > %25 dususten carpan bulunur. Donus: PD / pay."""
+    if HAM_BOL is not None and e is not None and pay and pay == pay and t in HAM_BOL and _ok(e.get("sermaye_d")) and e["sermaye_d"] > 0:
+        c, b = HAM_BOL[t]; g_ = df.index[j - 1]; bg = e["sermaye_gun"]
+        x = c.asof(g_) if len(c) else np.nan
+        if x == x and x > 0:
+            k = float(b[b.index > bg].prod()) if len(b) else 1.0
+            ara = c[(c.index > bg - pd.Timedelta(days=5)) & (c.index <= g_)]
+            r_ = (ara / ara.shift(1)).dropna()
+            for q_ in r_[r_ < 0.75]:
+                k /= float(q_); BOL_BILGI["elle"] += 1
+            pd_ = float(x) * k * float(e["sermaye_d"])
+            BOL_BILGI["var"] += 1; BOL_BILGI["son"][t] = (g_, pd_)
+            h = HAM_FIYAT.get(t) if HAM_FIYAT is not None else None
+            y = h.asof(g_) if h is not None and len(h) else np.nan
+            if y == y and y > 0:
+                BOL_BILGI["oran"].append((g_.year, float(y) * float(pay) / pd_))
+            return pd_ / float(pay)
+    if HAM_BOL is not None:
+        BOL_BILGI["yok"] += 1
     p = float(df["close"].iloc[j - 1])
     if HAM_FIYAT is None:
         return p
@@ -88,7 +113,7 @@ def puanlar(O, px):
         j = df.index.searchsorted(e["yayin"], side="right")
         if j >= len(df) or j < 1:
             continue
-        mcap = _mcap_fiyat(e["t"], df, j) * (e["sermaye_son"] or np.nan)
+        mcap = _mcap_fiyat(e["t"], df, j, e, e["sermaye_son"]) * (e["sermaye_son"] or np.nan)
         r = e.to_dict()
         r["giris"] = df.index[j]
         r["pddd"] = mcap / e["oz"] if e.get("oz") and e["oz"] > 0 else np.nan
@@ -157,6 +182,10 @@ def puanlar(O, px):
     nk_a, fn_a = pd.to_numeric(A["nk_ttm"], errors="coerce"), pd.to_numeric(A["fnakit_ttm"], errors="coerce")
     TAHAKKUK["A"] = pd.DataFrame({"t": A["t"], "giris": A["giris"], "veto": (q["nakit_kal"] <= 0.2) | ((fn_a < 0) & (nk_a > 0))})
     out = A[["t", "donem", "giris", "v3r", "kotu"]]
+    if DONUK is not None:
+        out = out.copy(); rf = out[out["donem"] == DONUK[1]].drop_duplicates("t").set_index("t"); m_ = out["donem"].isin(DONUK[0])
+        out.loc[m_, "v3r"] = out.loc[m_, "t"].map(rf["v3r"]).values
+        out["kotu"] = out["kotu"].astype(bool); out.loc[m_, "kotu"] = out.loc[m_, "t"].map(rf["kotu"].astype(bool)).fillna(False).astype(bool).values
     if BANKA_TAB:
         out = pd.concat([out, _banka_v3(O, px)], ignore_index=True)
     return out
@@ -180,7 +209,7 @@ def _banka_v3(O, px):
         if j >= len(df) or j < 1:
             continue
         sm_ = e["sermaye_son"] if e.get("sermaye_son") and e["sermaye_son"] == e["sermaye_son"] else (SERMAYE_YEDEK.get(t) if BANKA_GRUP else None)
-        mcap = _mcap_fiyat(t, df, j) * (sm_ or np.nan)
+        mcap = _mcap_fiyat(t, df, j, e, sm_) * (sm_ or np.nan)
         y, m = map(int, e["donem"].split("/"))
         try:
             bo = T_.banka_olculer(BANKA_TAB[t], (y, m)) if t in BANKA_TAB and (y, m) in BANKA_TAB[t] else {}

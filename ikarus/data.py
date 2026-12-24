@@ -165,6 +165,29 @@ def ham_kapanis(tickers: list[str], start: str = START, chunk: int = 80) -> dict
     return out
 
 
+def ham_bolunme(tickers: list[str], start: str = START, chunk: int = 80) -> dict:
+    """24 Ara (test): {t: (Yahoo Close (yalniz Yahoo'nun bildigi bolunmelerle duzeltilmis, temettusuz), bolunme carpanlari)}."""
+    import yfinance as yf
+    out: dict = {}
+    def cek(part, th):
+        raw = yf.download([t + ".IS" for t in part], start=start, auto_adjust=False, actions=True, group_by="ticker", threads=th, progress=False)
+        for t in part:
+            try:
+                df = raw[t + ".IS"]
+                c = df["Close"].dropna(); b = df["Stock Splits"].fillna(0.0)
+                c.index = pd.DatetimeIndex(c.index).tz_localize(None).normalize(); b.index = pd.DatetimeIndex(b.index).tz_localize(None).normalize()
+                if len(c) > 50:
+                    out[t] = (c, b[b > 0])
+            except Exception:
+                pass
+    for i in range(0, len(tickers), chunk):
+        cek(tickers[i:i + chunk], True)
+    eksik = [t for t in tickers if t not in out]
+    for i in range(0, len(eksik) if len(eksik) < len(tickers) else 0, 20):
+        cek(eksik[i:i + 20], False)
+    return out
+
+
 def son_seans(simdi=None) -> pd.Timestamp:
     """Kapanmis son seansin tarihi (Istanbul saati): hafta ici 18:15 sonrasi bugun, yoksa onceki is gunu.
     Resmi tatiller burada bilinmiyor; tatilde TradingView fiyati onceki kapanisla ayni olur ve eklenmez."""
