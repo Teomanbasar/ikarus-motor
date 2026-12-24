@@ -1,60 +1,60 @@
-kap 1150118 429, 180 sn bekleniyor
-kap 1150118 429, 240 sn bekleniyor
-400 3211 sn
-kap 1190064 429, 60 sn bekleniyor
-kap 1190064 429, 120 sn bekleniyor
-kap 1190064 429, 180 sn bekleniyor
-kap 1190064 429, 240 sn bekleniyor
-500 4007 sn
-kap 1224228 429, 60 sn bekleniyor
-kap 1224228 429, 120 sn bekleniyor
-kap 1224228 429, 180 sn bekleniyor
-kap 1224228 429, 240 sn bekleniyor
-600 4819 sn
-kap 1118451 429, 60 sn bekleniyor
-kap 1118451 429, 120 sn bekleniyor
-kap 1118451 429, 180 sn bekleniyor
-kap 1118451 429, 240 sn bekleniyor
-700 5624 sn
-kap 1187360 429, 60 sn bekleniyor
-kap 1187360 429, 120 sn bekleniyor
-kap 1187360 429, 180 sn bekleniyor
-kap 1187360 429, 240 sn bekleniyor
-800 6417 sn
-kap 1122576 429, 60 sn bekleniyor
-kap 1122576 429, 120 sn bekleniyor
-kap 1122576 429, 180 sn bekleniyor
-kap 1122576 429, 240 sn bekleniyor
-900 7214 sn
-kap 1227194 429, 60 sn bekleniyor
-kap 1227194 429, 120 sn bekleniyor
-kap 1227194 429, 180 sn bekleniyor
-kap 1227194 429, 240 sn bekleniyor
-1000 8012 sn
-kap 1185341 429, 60 sn bekleniyor
-kap 1185341 429, 120 sn bekleniyor
-kap 1185341 429, 180 sn bekleniyor
-kap 1185341 429, 240 sn bekleniyor
-1100 8813 sn
-kap 1115295 429, 60 sn bekleniyor
-kap 1115295 429, 120 sn bekleniyor
-kap 1115295 429, 180 sn bekleniyor
-kap 1115295 429, 240 sn bekleniyor
-1200 9605 sn
-MNDTR 2023 3 {'310003': ' Dipnot Referansı Footnote Reference Cari Dönem 01.01.2023 - 30.09.2023 Current Period 01.01.2023 - 30.09.2023 Önceki Dönem 01.01.2022 - 30.09.2022 Previous Period 01.01.2022 - 30.09.2022 Cari Dönem 3 Aylık 01.07.2023 - 30.09.2023 Current Period 3 Months 01.07.2023 - 30.09.2023 Önceki Dönem 3 Aylık '}
-kap 1216454 429, 60 sn bekleniyor
-kap 1216454 429, 120 sn bekleniyor
-kap 1216454 429, 180 sn bekleniyor
-kap 1216454 429, 240 sn bekleniyor
-1300 10403 sn
-kap 1214603 429, 60 sn bekleniyor
-kap 1214603 429, 120 sn bekleniyor
-kap 1214603 429, 180 sn bekleniyor
-kap 1214603 429, 240 sn bekleniyor
-1400 11205 sn
-kap 1119392 429, 60 sn bekleniyor
-kap 1119392 429, 120 sn bekleniyor
-kap 1119392 429, 180 sn bekleniyor
-kap 1119392 429, 240 sn bekleniyor
-toplam 1486, bu kosuda 1486, sorun 2: [('AVHOL', '2023', '1', 'tablo yok', 1), ('DGGYO', '2023', '3', 'tablo yok', 1)]
-KALAN 378
+2022  1        1
+      2        7
+      3        9
+      4      739
+2023  1      646
+      2      750
+      3      668
+SANFM 2022 4 {'310000': ' Dipnot Referansı Footnote Reference Cari Dönem 01.01.2022 - 31.12.2022 Current Period 01.01.2022 - 31.12.2022 Önceki Dönem 01.01.2021 - 31.12.2021 Previous Period 01.01.2021 - 31.12.2021 <div class="gwt-Label '}
+SANFM 2023 1 {'310000': ' Dipnot Referansı Footnote Reference Cari Dönem 01.01.2023 - 31.03.2023 Current Period 01.01.2023 - 31.03.2023 Önceki Dönem 01.01.2022 - 31.03.2022 Previous Period 01.01.2022 - 31.03.2022 <div class="gwt-Label '}
+kap 1116776 429, 60 sn bekleniyor
+kap 1116776 429, 120 sn bekleniyor
+kap 1116776 429, 180 sn bekleniyor
+kap 1116776 429, 240 sn bekleniyor
+100 808 sn
+kap 1182946 429, 60 sn bekleniyor
+kap 1182946 429, 120 sn bekleniyor
+kap 1182946 429, 180 sn bekleniyor
+kap 1182946 429, 240 sn bekleniyor
+200 1608 sn
+kap 1185401 429, 60 sn bekleniyor
+kap 1185401 429, 120 sn bekleniyor
+kap 1185401 429, 180 sn bekleniyor
+kap 1185401 429, 240 sn bekleniyor
+300 2411 sn
+toplam 1864, bu kosuda 378, sorun 2: [('AVHOL', '2023', '1', 'tablo yok', 1), ('DGGYO', '2023', '3', 'tablo yok', 1)]
+KAP ILK SAGLAMA (24 Ara 2026): 1864 rapor, 496 sirket; donem: {('2022', '4'): 458, ('2023', '1'): 455, ('2023', '2'): 475, ('2023', '3'): 476}; nitelik {'Konsolide': 1252, 'Konsolide Olmayan': 612}
+  cari bilanco       1A    n  1400 | tutan % 97.6 | KAP'ta bos % 0.0
+  cari bilanco       1AA   n  1400 | tutan % 97.8 | KAP'ta bos % 0.4
+  cari bilanco       1AB   n  1400 | tutan % 99.4 | KAP'ta bos % 0.0
+  cari bilanco       1BL   n  1400 | tutan % 97.8 | KAP'ta bos % 0.0
+  cari bilanco       2A    n  1400 | tutan % 97.6 | KAP'ta bos % 0.0
+  cari bilanco       2AA   n  1400 | tutan % 98.8 | KAP'ta bos % 0.0
+  cari bilanco       2BA   n  1400 | tutan % 99.3 | KAP'ta bos % 0.0
+  cari bilanco       2N    n  1400 | tutan % 98.1 | KAP'ta bos % 0.0
+  cari bilanco       2O    n  1400 | tutan % 98.1 | KAP'ta bos % 0.0
+  cari bilanco       2OA   n  1400 | tutan % 99.5 | KAP'ta bos % 0.0
+  onceki donem akim  3C    n  1859 | tutan % 94.6 | KAP'ta bos % 1.6
+  onceki donem akim  3D    n  1859 | tutan % 95.8 | KAP'ta bos % 0.3
+  onceki donem akim  3DF   n  1859 | tutan % 95.6 | KAP'ta bos % 0.1
+  onceki donem akim  3Z    n  1859 | tutan % 95.3 | KAP'ta bos % 0.1
+  onceki donem akim  4B    n  1859 | tutan % 93.9 | KAP'ta bos % 3.2
+  onceki donem akim  4C    n  1858 | tutan % 93.9 | KAP'ta bos % 1.6
+  onceki donem akim  4CB   n  1858 | tutan % 93.4 | KAP'ta bos % 1.6
+  onceki donem akim  4CBC  n  1858 | tutan % 97.1 | KAP'ta bos % 0.0
+
+Bugunku testteki rakam / ilk aciklanan: ortanca [%25-%75], isareti ters olan %
+  2022/4 3C   n  446 | 0.99 [0.97 - 1.01] | ters isaret %0
+  2022/4 3DF  n  458 | 0.83 [0.48 - 0.99] | ters isaret %9
+  2022/4 3Z   n  455 | 0.41 [-0.06 - 0.72] | ters isaret %27
+  2023/1 3C   n  439 | 1.08 [1.07 - 1.18] | ters isaret %0
+  2023/1 3DF  n  454 | 0.96 [0.54 - 1.15] | ters isaret %14
+  2023/1 3Z   n  454 | 0.52 [-1.01 - 1.20] | ters isaret %37
+  2023/2 3C   n  455 | 1.00 [0.99 - 1.07] | ters isaret %0
+  2023/2 3DF  n  469 | 0.89 [0.55 - 1.00] | ters isaret %9
+  2023/2 3Z   n  468 | 0.57 [0.07 - 1.00] | ters isaret %22
+  2023/3 3C   n  463 | 1.00 [0.96 - 1.01] | ters isaret %0
+  2023/3 3DF  n  476 | 0.82 [0.54 - 0.98] | ters isaret %9
+  2023/3 3Z   n  475 | 0.37 [-0.14 - 0.86] | ters isaret %31
+
+Tutmayan ornekler: A1CAP 2022/4 4CBC KAP 5e+07 IsY 0; AGYO 2023/2 3C KAP 3.04e+07 IsY 2.88e+07; AKSUE 2023/3 4CB KAP 2.19e+07 IsY 2.11e+07; ALGYO 2023/1 4B KAP 9.82e+04 IsY 1.1e+04; ALKA 2023/1 3DF KAP 1.27e+08 IsY 1.25e+08; ATAGY 2023/1 3D KAP 1.45e+10 IsY 1.45e+07; AVGYO 2023/1 2A KAP 1.61e+07 IsY 1.56e+07; AVGYO 2023/3 1A KAP 1.22e+08 IsY 7.11e+07; BAKAB 2023/1 3D KAP 5.62e+07 IsY 5.76e+07; BRKO 2023/1 4C KAP 1.95e+06 IsY -9.37e+05; ECZYT 2023/3 1BL KAP 9.5e+09 IsY 9.37e+09; EKGYO 2023/1 3Z KAP 7.38e+08 IsY 7.71e+08; EKGYO 2023/3 1AA KAP 1.57e+10 IsY 1.51e+10; EPLAS 2022/4 4CB KAP -5.32e+07 IsY -4.62e+07; FADE 2023/1 2AA KAP 4.75e+10 IsY 4.75e+07; FONET 2023/1 3Z KAP 7.14e+06 IsY 3.1e+06; GLRYH 2023/1 4C KAP -8.73e+07 IsY -6.74e+07; GZNMI 2022/4 4C KAP 9.27e+06 IsY 9.82e+06; HLGYO 2023/2 2AA KAP 8.85e+08 IsY 7.85e+08; HUBVC 2022/4 4CBC KAP 8e+06 IsY 0; ISBIR 2023/2 2BA KAP 3.61e+11 IsY 3.61e+08; KENT 2023/3 3DF KAP 2.61e+08 IsY 2.22e+08; KRDMA 2022/4 3Z KAP 3.85e+09 IsY 8.12e+08; KRDMA 2023/1 4CB KAP 2.56e+09 IsY 5.39e+08; KRDMA 2023/3 1AB KAP 7.93e+07 IsY 1.67e+07; KZBGY 2023/2 2A KAP 3.59e+08 IsY 4.09e+08; MEPET 2023/3 4CB KAP 4.94e+07 IsY 6.62e+07; MOBTL 2023/3 3D KAP 1.91e+08 IsY 2.87e+08; PAGYO 2023/1 3D KAP 2.12e+07 IsY 1.72e+07; PETUN 2023/3 4CB KAP -1.72e+08 IsY -1.53e+08; RODRG 2022/4 4C KAP 3.71e+06 IsY 5.44e+06; RYGYO 2023/2 1A KAP 1.11e+09 IsY 1.07e+09; RYGYO 2023/3 3Z KAP 1.46e+08 IsY 1.38e+08; SISE 2022/4 4CB KAP 2.89e+08 IsY -3.55e+09; SNGYO 2023/1 2O KAP 9.81e+09 IsY 7.51e+09; SNGYO 2023/3 1AA KAP 4.9e+08 IsY 1.56e+08; SUWEN 2023/2 4C KAP 9.69e+04 IsY 3.47e+07; TDGYO 2023/3 2O KAP 1.61e+11 IsY 1.61e+08; TGSAS 2023/3 4CBC KAP -1.68e+06 IsY 0; TRGYO 2023/2 2A KAP 2.32e+09 IsY 2.29e+09
