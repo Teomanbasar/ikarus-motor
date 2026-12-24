@@ -25,6 +25,22 @@ def _oturum():
     return s
 
 
+def _iste(f, ad, deneme=8):
+    """KAP 429 (cok istek) verirse Retry-After kadar, yoksa artan sureyle bekler; siniri zorlamaz."""
+    for i in range(deneme):
+        try:
+            r = f()
+            if r.status_code == 200:
+                return r
+            bek = int(r.headers.get("Retry-After") or 0) if str(r.headers.get("Retry-After") or "").isdigit() else 0
+            bek = max(bek, 60 * (i + 1) if r.status_code == 429 else 5 * (i + 1))
+            print(f"kap {ad} {r.status_code}, {bek} sn bekleniyor", flush=True)
+        except requests.RequestException as e:
+            bek = 10 * (i + 1); print("kap hata", ad, repr(e)[:100], flush=True)
+        time.sleep(min(bek, 600))
+    return None
+
+
 def yokla():
     """Bildirim listesi alanlari + bir finansal raporun sayfa / PDF bicimi."""
     s = _oturum(); out = []; bul = {}
@@ -79,7 +95,8 @@ def dizin(bas="2023-01-15", son="2023-12-31", butce_dk=100):
         gs = g.strftime("%Y-%m-%d")
         if gs in bitti or time.time() - t0 > butce_dk * 60:
             continue
-        rows = K._cek(s, gs, gs)
+        q = _iste(lambda: s.post(K.URL, json=K._govde(gs, gs), headers=K.BASLIK, timeout=90), gs)
+        rows = q.json() if q is not None else None
         if rows is None:
             hata += 1; continue
         n = 0
@@ -92,7 +109,7 @@ def dizin(bas="2023-01-15", son="2023-12-31", butce_dk=100):
             yeni.append({"gun": gs, "t": "", "yil": "", "per": "", "tarih": "", "idx": "", "kural": ""})
         if len(rows) >= 2000:
             print("uyari: gun dolu olabilir", gs, len(rows))
-        time.sleep(0.3)
+        time.sleep(1.5)
     tum = pd.concat([eski, pd.DataFrame(yeni)], ignore_index=True); tum.to_csv(FIDX, index=False)
     a = tum[tum.t.fillna("") != ""]
     print(f"dizin: {len(a)} rapor, {a.t.nunique()} hisse, hata {hata}, {time.time() - t0:.0f} sn"); print(a.groupby(["yil", "per"]).t.nunique().to_string())
@@ -189,9 +206,10 @@ def kalem(sat, sutun: int, carpan: float) -> dict:
 
 def topla(butce_dk: float = 200, hedef=None):
     """Hedef donemlerin ilk konsolide raporu -> data/kap_ilk.csv (cari _c ve onceki donem _o sutunlari). Artimli."""
-    if not FIDX.exists():   # is kuyruga girerken dizin henuz yazilmamis olabilir
-        import subprocess
-        subprocess.run("git fetch -q origin main && git checkout origin/main -- data/kap_fr_idx.csv", shell=True, cwd=D.ROOT, check=True)
+    dizin("2023-01-15", "2023-12-31", butce_dk=100)
+    gun_ = set(pd.read_csv(FIDX, dtype=str).gun); eks = [g.strftime("%Y-%m-%d") for g in pd.date_range("2023-01-15", "2023-12-31") if g.strftime("%Y-%m-%d") not in gun_]
+    if eks:   # eksik gun varken toplama: ilk rapor yerine duzeltme raporu secilebilir
+        print(f"KALAN dizin gunu {len(eks)}: {eks[:5]}"); return
     I = pd.read_csv(FIDX, dtype=str); I = I[I.t.fillna("") != ""].copy()
     I["an"] = pd.to_datetime(I.tarih, format="%d.%m.%Y %H:%M:%S", errors="coerce")
     from . import temel as T
@@ -208,17 +226,12 @@ def topla(butce_dk: float = 200, hedef=None):
             kalan += 1; continue
         aday = []
         for r in g.head(4).itertuples():
-            for dn in range(3):
-                try:
-                    q = s.get(f"https://www.kap.org.tr/tr/Bildirim/{r.idx}", headers=H, timeout=120)
-                    if q.status_code != 200:
-                        raise RuntimeError(q.status_code)
-                    b, n, sat, bas = tablo(q.text); aday.append((r, b, n, sat, bas)); break
-                except Exception as e:
-                    time.sleep(3 * (dn + 1)); son = e
+            q = _iste(lambda: s.get(f"https://www.kap.org.tr/tr/Bildirim/{r.idx}", headers=H, timeout=120), r.idx, 5)
+            if q is None:
+                sorun.append((t, y, p, r.idx, "alinamadi"))
             else:
-                sorun.append((t, y, p, r.idx, repr(son)[:80]))
-            time.sleep(0.2)
+                b, n, sat, bas = tablo(q.text); aday.append((r, b, n, sat, bas))
+            time.sleep(1.0)
             if aday and aday[-1][3] and str(aday[-1][2] or "").strip() == "Konsolide":
                 break
         dolu = [a for a in aday if a[3]]
