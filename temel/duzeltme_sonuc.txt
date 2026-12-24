@@ -1,0 +1,62 @@
+MOTOR DUZELTMESI (24 Ara 2026). 5 hisse, faizsiz, spread dahil, 30 kosu ortancasi.
+getiri (en kotu) | en buyuk dusus | nakit | islem | stopla biten | ilk 20 gun ort. | kazanan | gunluk AL
+
+== 2015-17
+  ESKI motor             x  2.12 (x 1.59) | %-24 | %23 | 45 | %13 | +5.9 | %67 | 3.4
+  T1 sikisma duzeltildi  x  1.97 (x 1.70) | %-27 | %20 | 49 | %12 | +4.6 | %67 | 4.5
+  R35 rejimsiz           x  1.97 (x 1.59) | %-28 | %26 | 47 | %11 | +4.7 | %66 | 3.9
+  M0 makro etkisiz       x  2.27 (x 1.57) | %-27 | %15 | 54 | %12 | +3.3 | %66 | 6.3
+  M1 makro ivme          x  1.79 (x 1.29) | %-29 | %28 | 48 | %11 | +4.2 | %64 | 5.0
+  KX kar al yok          x  1.49 (x 1.27) | %-23 | %9 | 24 | %15 | +4.2 | %53 | 4.5
+  IZ15 takip stop %15    x  1.97 (x 1.68) | %-26 | %21 | 49 | %12 | +4.4 | %68 | 4.5
+  SX zarar stopu yok     x  1.99 (x 1.54) | %-33 | %18 | 46 | %0 | +3.7 | %70 | 4.5
+== 2018-20
+  ESKI motor             x  2.58 (x 2.03) | %-38 | %17 | 49 | %17 | +5.4 | %71 | 2.3
+  T1 sikisma duzeltildi  x  3.02 (x 2.00) | %-32 | %17 | 49 | %18 | +5.8 | %69 | 3.4
+  R35 rejimsiz           x  2.56 (x 2.02) | %-26 | %19 | 45 | %14 | +6.2 | %71 | 2.6
+  M0 makro etkisiz       x  3.36 (x 2.12) | %-33 | %16 | 50 | %20 | +7.2 | %70 | 5.6
+  M1 makro ivme          x  3.42 (x 2.05) | %-31 | %18 | 51 | %17 | +7.1 | %71 | 4.4
+  KX kar al yok          x  2.10 (x 1.44) | %-34 | %9 | 27 | %25 | +4.6 | %54 | 3.4
+  IZ15 takip stop %15    x  2.93 (x 2.44) | %-28 | %17 | 50 | %16 | +5.2 | %74 | 3.4
+  SX zarar stopu yok     x  3.02 (x 2.06) | %-37 | %11 | 43 | %0 | +6.3 | %74 | 3.4
+== 2021-24
+  ESKI motor             x 10.60 (x 7.82) | %-25 | %25 | 58 | %17 | +6.3 | %67 | 3.9
+  T1 sikisma duzeltildi  x 11.06 (x 8.16) | %-24 | %21 | 56 | %12 | +5.6 | %78 | 5.3
+  R35 rejimsiz           x 11.12 (x 7.24) | %-21 | %26 | 48 | %7 | +5.6 | %81 | 3.8
+  M0 makro etkisiz       x 10.71 (x 6.17) | %-30 | %15 | 62 | %16 | +5.8 | %70 | 6.8
+  M1 makro ivme          x 15.23 (x11.10) | %-18 | %29 | 54 | %7 | +8.3 | %80 | 4.2
+  KX kar al yok          x 15.24 (x 5.81) | %-39 | %15 | 34 | %11 | +5.9 | %77 | 5.3
+  IZ15 takip stop %15    x  9.73 (x 7.32) | %-24 | %21 | 64 | %12 | +5.6 | %77 | 5.3
+  SX zarar stopu yok     x 12.75 (x 9.09) | %-22 | %20 | 52 | %0 | +6.6 | %82 | 5.3
+== 2025-26
+  ESKI motor             x  1.12 (x 0.78) | %-28 | %13 | 30 | %30 | +2.1 | %49 | 11.7
+  T1 sikisma duzeltildi  x  1.12 (x 0.78) | %-28 | %13 | 30 | %30 | +2.1 | %49 | 11.7
+  R35 rejimsiz           x  1.07 (x 0.71) | %-31 | %12 | 30 | %31 | +2.0 | %47 | 9.4
+  M0 makro etkisiz       x  1.11 (x 0.78) | %-30 | %12 | 29 | %31 | +1.1 | %50 | 14.1
+  M1 makro ivme          x  1.24 (x 0.95) | %-27 | %12 | 30 | %24 | +1.9 | %51 | 7.6
+  KX kar al yok          x  1.03 (x 0.79) | %-36 | %9 | 20 | %36 | +0.4 | %41 | 11.7
+  IZ15 takip stop %15    x  1.09 (x 0.85) | %-30 | %11 | 33 | %30 | +2.2 | %55 | 11.7
+  SX zarar stopu yok     x  1.09 (x 0.62) | %-35 | %6 | 22 | %0 | +3.5 | %62 | 11.7
+== 2015-2026
+  ESKI motor             x 78.61 (x32.50) | %-35 | %20 | 187 | %18 | +5.5 | %66 | 4.7
+  T1 sikisma duzeltildi  x 83.39 (x29.42) | %-35 | %17 | 187 | %16 | +5.0 | %68 | 5.7
+  R35 rejimsiz           x 63.52 (x27.06) | %-32 | %21 | 172 | %14 | +5.1 | %69 | 4.5
+  M0 makro etkisiz       x106.64 (x39.81) | %-34 | %15 | 199 | %17 | +5.2 | %67 | 7.6
+  M1 makro ivme          x119.07 (x80.29) | %-30 | %22 | 180 | %13 | +6.0 | %69 | 5.0
+  KX kar al yok          x 86.21 (x32.31) | %-41 | %10 | 104 | %18 | +4.6 | %62 | 5.7
+  IZ15 takip stop %15    x 62.91 (x30.66) | %-33 | %18 | 198 | %15 | +5.0 | %69 | 5.7
+  SX zarar stopu yok     x 89.97 (x41.34) | %-38 | %15 | 164 | %0 | +5.5 | %75 | 5.7
+
+KARARLAR:
+  T1: yeni test tabani (olcum duzeltmesi). Eskiye oran 1.06
+  M0: KABUL (oran 1.28, geride 2/4)
+  M1: RET (oran 1.43, geride 1/4)
+  Rejim kurali: KALIR (T1/R35 1.31, onde 3/4)
+  Canli cikis vs KX kar al yok: KALIR (varyant orani 1.03)
+  Canli cikis vs IZ15 takip stop %15: KALIR (varyant orani 0.75)
+  Canli cikis vs SX zarar stopu yok: KALIR (varyant orani 1.08)
+
+TAKVIM ETKISI: yeni M3 verisinden sonraki islem gununde ortalama gunluk AL sayisi (2015-2026):
+  ESKI motor             0-4. gun 3.2 | 5-9. gun 5.0 | 10-14. gun 6.1 | 15-19. gun 4.7 | 20-30. gun 2.8
+  T1 sikisma duzeltildi  0-4. gun 3.9 | 5-9. gun 6.3 | 10-14. gun 7.3 | 15-19. gun 5.7 | 20-30. gun 3.6
+  M0 makro etkisiz       0-4. gun 6.6 | 5-9. gun 7.7 | 10-14. gun 8.2 | 15-19. gun 7.9 | 20-30. gun 7.1
