@@ -1,0 +1,34 @@
+35-50 BANDI, UC VETO KONTROLU (25 Ara 2026). Gercekci taban: reel 15 mn TL likidite + stopaj. 5 hisse, 2015-2026, 30 kosu ortancasi.
+BIST100 x12.8
+  hep 35 faizsiz   x14.0 (en kotu x7.8) | dusus %-40 | hissede olmayan para %24
+  hep 50 faizsiz   x35.8 (en kotu x18.2) | dusus %-38 | hissede olmayan para %20
+  kural faizsiz    x24.9 (en kotu x11.8) | dusus %-39 | hissede olmayan para %21
+  hep 35 mevduat   x21.3 (en kotu x11.7) | dusus %-39 | hissede olmayan para %24
+  hep 50 mevduat   x51.2 (en kotu x26.8) | dusus %-36 | hissede olmayan para %20
+  kural mevduat    x36.0 (en kotu x17.5) | dusus %-37 | hissede olmayan para %21
+  hep 35 BIST100   x17.0 (en kotu x9.0) | dusus %-41 | hissede olmayan para %24
+  hep 50 BIST100   x38.5 (en kotu x20.2) | dusus %-40 | hissede olmayan para %20
+  kural BIST100    x25.6 (en kotu x12.4) | dusus %-41 | hissede olmayan para %21
+
+Islemler (temettusuz, masraf sonrasi, BIST100'e gore):
+  2015-2026 <=35  : 798 islem | goreli ortanca -2.5, ortalama +0.9 | endeksi gecen %44 | stop %23
+  2015-2026 35-45 : 124 islem | goreli ortanca +0.0, ortalama +1.0 | endeksi gecen %50 | stop %26
+  2015-2026 45-50 : 132 islem | goreli ortanca +1.6, ortalama +4.0 | endeksi gecen %52 | stop %20
+  2015-2026 35-50 : 256 islem | goreli ortanca +1.3, ortalama +2.5 | endeksi gecen %51 | stop %23
+  2015-20   <=35  : 198 islem | goreli ortanca -4.0, ortalama -3.9 | endeksi gecen %41 | stop %30
+  2015-20   35-45 : 44 islem | goreli ortanca -0.5, ortalama +0.2 | endeksi gecen %45 | stop %23
+  2015-20   45-50 : 20 islem | goreli ortanca +5.7, ortalama +19.2 | endeksi gecen %60 | stop %15
+  2015-20   35-50 : 64 islem | goreli ortanca +0.9, ortalama +6.1 | endeksi gecen %50 | stop %20
+  2021-24   <=35  : 249 islem | goreli ortanca -1.7, ortalama +4.1 | endeksi gecen %47 | stop %13
+  2021-24   35-45 : 37 islem | goreli ortanca +2.0, ortalama -0.8 | endeksi gecen %51 | stop %22
+  2021-24   45-50 : 76 islem | goreli ortanca +2.8, ortalama +2.9 | endeksi gecen %58 | stop %13
+  2021-24   35-50 : 113 islem | goreli ortanca +2.3, ortalama +1.7 | endeksi gecen %56 | stop %16
+  2025-26   <=35  : 351 islem | goreli ortanca -2.5, ortalama +1.3 | endeksi gecen %43 | stop %27
+  2025-26   35-45 : 43 islem | goreli ortanca +1.2, ortalama +3.3 | endeksi gecen %53 | stop %33
+  2025-26   45-50 : 36 islem | goreli ortanca -4.7, ortalama -2.0 | endeksi gecen %36 | stop %36
+  2025-26   35-50 : 79 islem | goreli ortanca -2.9, ortalama +0.9 | endeksi gecen %46 | stop %34
+
+W1 iki dilim: GECTI
+W2 nakit etkisi: GECTI (hep 50 / hep 35: faizsiz 2.55, mevduat 2.41, BIST100 2.26)
+W3 risk: KALDI
+KARAR: 50 ELENDI, hep 35 onerilir
