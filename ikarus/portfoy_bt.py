@@ -6138,3 +6138,81 @@ def dis_gorus2_test(kosu=30):
     txt = "\n".join(L)
     (R / "dis_gorus2_sonuc.txt").write_text(txt, encoding="utf-8")
     print(txt, flush=True)
+
+
+def _sh2_is(a):
+    """('sis'|'r35'|'n1'|'pla', k) -> gunluk Sharpe, kat. pla: gunluk AL sayisi serisi rastgele kaydirilir VE hisse, uygun + likit havuzdan rastgele secilir."""
+    tur, k = a
+    P_ = _TS["V"]["R35" if tur == "r35" else "T"]; (idx, C, S, PC, VR, TK, xu, m3), SP, _kw = P_
+    m = idx >= pd.Timestamp("2015-01-01"); S2 = S[m]
+    if tur in ("n1", "pla"):
+        say = _TS["say"][m]
+        if tur == "pla":
+            say = np.roll(say, int(np.random.default_rng(42 + k).integers(120, len(say) - 120)))
+        S2 = _nal_ciz(S2, _TS["uygun"][m], say, 9000 + k)
+    e, _, _ = sim(idx[m], C[m], S2, PC[m], VR[m], TK[m], N=5, sira=np.random.default_rng(700 + k).random(C[m].shape), spread=SP[m], **_CANLI2)
+    return tur, k, e["deger"]
+
+
+def dis_gorus2b_test(kosu=30, npl=100):
+    """24 Ara aksam. DUZELTME: dis_gorus2 ve gercekci_test'teki plasebo, kaydirilmis AL'i bilancosu bozuk gunlere de dusuruyor; hisse ertesi gun satiliyor,
+    masraf plaseboyu eziyor (Sharpe 0,04) ve 'sanstan gelmeme olasiligi' fazla iyi cikiyor. Adil bos hipotez: her gun AL sayisi serisi rastgele
+    kaydirilir, hisseler iyi bilancolu + likit + kosmamis havuzdan rastgele secilir; cikis kurallari ayni.
+    Ek bilgi: K2 = en kotumser birlesim: reel 5 mn likidite + stopaj + yilda %1 batma + rejimsiz (c1 hep 35)."""
+    import multiprocessing as mp, os
+    from scipy.stats import norm, skew, kurtosis
+    from . import banka_zaman as BZ, temel as _T
+    P0, SP, _ = _yt_panel(); (idx, C, S, PC, VR, TK, xu, m3) = P0
+    LK = pd.DataFrame(EKSTRA["LK"]).reindex(index=idx, columns=C.columns).fillna(0).values > 0
+    VOL = pd.DataFrame(EKSTRA["VOL"]).reindex(index=idx, columns=C.columns)
+    s35, t35 = HAM35["P"]; print("panel", flush=True)
+    Sv = S.values.astype(str); TKv = TK.values; blg = []
+    # --- TUFE'ye gore sabit reel esik
+    tf = BZ.tufe_uzun(blg)
+    if tf.index[0] > pd.Timestamp("2014-06-01"):
+        raise RuntimeError(f"TUFE serisi {tf.index[0]} ile basliyor")
+    tg = tf.reindex(tf.index.union(idx)).ffill().reindex(idx).values; tg = tg / tg[-1]
+    ham_al = np.where(Sv == "AL likit degil", np.where(TKv >= 2, "AL cift tik", "AL tek tik"), Sv)
+    al0 = np.isin(ham_al, ["AL cift tik", "AL tek tik"])
+    def likit(mn):
+        ok = VOL.values > mn * 1e6 * tg[:, None]
+        return pd.DataFrame(np.where(al0 & ~ok, "AL likit degil", ham_al).astype(object), index=idx, columns=C.columns)
+    # --- temettu
+    ham = D.ham_kapanis(list(C.columns), start="2013-01-01")
+    if len(ham) < 0.8 * C.shape[1]:
+        raise RuntimeError(f"ham fiyat eksik {len(ham)}")
+    H = pd.DataFrame(ham).reindex(index=idx, columns=C.columns)
+    ra = C.ffill().pct_change(fill_method=None); rh = H.ffill().pct_change(fill_method=None)
+    tem = (ra - rh).where(lambda x: (x > 0.002) & (x < 0.25), 0.0).fillna(0.0)
+    def temettu(k):
+        return C * ((1 + ra.fillna(0) - k * tem) / (1 + ra.fillna(0))).cumprod()
+    C_nt, C_ts = temettu(0.15), temettu(1.0)
+    blg.append(f"Temettu: gun-hisse {int((tem > 0).values.sum())}, likit hisselerde yillik ortalama verim %{100 * 252 * tem.values[LK].mean():.1f}")
+    def p(**d_):
+        z = dict(zip(("idx", "C", "S", "PC", "VR", "TK", "xu", "m3"), P0)); z.update(d_); return tuple(z.values())
+    S35v, T35v = s35.values.astype(str), t35.values
+    h35 = np.where(S35v == "AL likit degil", np.where(T35v >= 2, "AL cift tik", "AL tek tik"), S35v); a35 = np.isin(h35, ["AL cift tik", "AL tek tik"])
+    S35_5 = pd.DataFrame(np.where(a35 & ~(VOL.values > 5e6 * tg[:, None]), "AL likit degil", h35).astype(object), index=idx, columns=C.columns)
+    al = np.isin(Sv, ["AL cift tik", "AL tek tik"]); uygun = (al | (Sv == "BEKLE TEKNIK")) & LK
+    ku = "K2 en kotumser"
+    V = {"T": (P0, SP, {}), "R35": (p(S=s35, TK=t35), SP, {}), ku: (p(S=S35_5, TK=t35, C=C_nt), SP, {"batma": (0.01, 0.80)})}
+    _TS.clear(); _TS.update({"V": V, "Cf": C.ffill(limit=10).values, "uygun": uygun, "say": al.sum(axis=1)})
+    res, eg = {}, {}
+    with mp.get_context("fork").Pool(os.cpu_count()) as pool:
+        for r in pool.imap_unordered(_ts_is, [(ku, dn, k) for dn in range(len(_DONEMLER)) for k in range(kosu)], chunksize=2):
+            res.setdefault(r[1], []).append((r[2], r[3]))
+        for tur, k, d in pool.imap_unordered(_sh2_is, [(t, k) for t in ("sis", "r35", "n1") for k in range(kosu)] + [("pla", k) for k in range(npl)], chunksize=2):
+            r_ = d.pct_change().dropna().values; eg.setdefault(tur, []).append((r_.mean() / r_.std(), d.iloc[-1] / d.iloc[0], r_))
+    an, ge = np.sqrt(252), 0.5772156649; pl = np.array([z[0] for z in eg["pla"]]); pk = np.array([z[1] for z in eg["pla"]])
+    L = ["SANS PAYI, DUZELTILMIS (24 Ara 2026). 5 hisse, spread dahil, 2015-2026.",
+         f"plasebo (rastgele gun + rastgele uygun hisse), {len(pl)} adet: Sharpe ort {an * pl.mean():.2f}, sd {an * pl.std():.2f}, en iyi {an * pl.max():.2f} | kat ortanca x{np.median(pk):.1f}, %95 x{np.percentile(pk, 95):.1f}, en iyi x{pk.max():.1f}"]
+    for tur, ad in (("sis", "sistem"), ("r35", "rejimsiz (c1 hep 35)"), ("n1", "gercek gun + rastgele uygun hisse")):
+        z = sorted(eg[tur], key=lambda q: q[0]); sr, _, rr = z[len(z) // 2]; g3, g4 = skew(rr), kurtosis(rr, fisher=False); y = []
+        for N in (100, 250, 500):
+            s0 = pl.mean() + pl.std() * ((1 - ge) * norm.ppf(1 - 1 / N) + ge * norm.ppf(1 - 1 / (N * np.e)))
+            y.append(f"{N} deneme (esik {an * s0:.2f}) %{100 * norm.cdf((sr - s0) * np.sqrt(len(rr) - 1) / np.sqrt(1 - g3 * sr + (g4 - 1) / 4 * sr ** 2)):.0f}")
+        kt = np.median([q[1] for q in z]); L.append(f"  {ad}: Sharpe {an * sr:.2f}, kat x{kt:.1f} (plaseboların %{100 * (pk < kt).mean():.0f}'inden iyi) | sanstan gelmeme olasiligi: " + ", ".join(y))
+    rx = xu.reindex(idx)[idx >= pd.Timestamp("2015-01-01")].pct_change().dropna().values; L.append(f"  BIST100 Sharpe {an * rx.mean() / rx.std():.2f}")
+    L += ["", "K2 EN KOTUMSER (reel 5 mn likidite + %15 stopaj + yilda %1 batma + rejimsiz): " + " | ".join(
+        f"{_DONEMLER[d][0]} x{np.median([q[0] for q in res[d]]):.2f} (x{min(q[0] for q in res[d]):.2f})" for d in range(len(_DONEMLER)))]
+    txt = "\n".join(L); (R / "dis_gorus2b_sonuc.txt").write_text(txt, encoding="utf-8"); print(txt, flush=True)
