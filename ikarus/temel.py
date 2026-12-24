@@ -1142,6 +1142,9 @@ if __name__ == "__main__":
     elif sys.argv[1] == "kap_ilk_yokla":
         from . import kap_ilk
         kap_ilk.yokla()
+    elif sys.argv[1] == "kap_ilk_ornek":
+        from . import kap_ilk
+        kap_ilk.ornek()
     elif sys.argv[1] == "sizinti2":
         from . import portfoy_bt as P
         P.sizinti2_test()

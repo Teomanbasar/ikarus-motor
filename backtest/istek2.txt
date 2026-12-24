@@ -1,1 +1,1 @@
-temel kap_ilk_yokla
+temel kap_ilk_ornek

@@ -65,3 +65,48 @@ def yokla():
                     out.append(f"== {u} HATA {e}")
     (R / "kap_ilk_yokla.txt").write_text("\n".join(out), encoding="utf-8")
     print("\n".join(out)[:4000])
+
+
+FIDX = D.DATA / "kap_fr_idx.csv"
+
+
+def dizin(bas="2023-01-15", son="2023-12-31", butce_dk=100):
+    """Butun 'Finansal Rapor' bildirimlerinin listesi (hisse, yil, donem, yayim ani, no). Artimli."""
+    s = _oturum(); t0 = time.time()
+    eski = pd.read_csv(FIDX, dtype=str) if FIDX.exists() else pd.DataFrame(columns=["gun", "t", "yil", "per", "tarih", "idx", "kural"])
+    bitti = set(eski["gun"]); yeni = []; hata = 0
+    for g in pd.date_range(bas, min(pd.Timestamp(son), pd.Timestamp.today().normalize())):
+        gs = g.strftime("%Y-%m-%d")
+        if gs in bitti or time.time() - t0 > butce_dk * 60:
+            continue
+        rows = K._cek(s, gs, gs)
+        if rows is None:
+            hata += 1; continue
+        n = 0
+        for r in rows:
+            b_ = r.get("basic", r)
+            if str(b_.get("subject") or "").strip() == "Finansal Rapor" and str(b_.get("stockCodes") or "").strip():
+                yeni.append({"gun": gs, "t": str(b_["stockCodes"]).strip(), "yil": str(b_.get("year")), "per": str(b_.get("period")),
+                             "tarih": str(b_.get("publishDate")), "idx": str(b_.get("disclosureIndex")), "kural": str(b_.get("ruleType"))}); n += 1
+        if not n:
+            yeni.append({"gun": gs, "t": "", "yil": "", "per": "", "tarih": "", "idx": "", "kural": ""})
+        if len(rows) >= 2000:
+            print("uyari: gun dolu olabilir", gs, len(rows))
+        time.sleep(0.3)
+    tum = pd.concat([eski, pd.DataFrame(yeni)], ignore_index=True); tum.to_csv(FIDX, index=False)
+    a = tum[tum.t.fillna("") != ""]
+    print(f"dizin: {len(a)} rapor, {a.t.nunique()} hisse, hata {hata}, {time.time() - t0:.0f} sn"); print(a.groupby(["yil", "per"]).t.nunique().to_string())
+    return tum
+
+
+def ornek():
+    """Ayristirici yazmak icin birkac ham sayfa (gz)."""
+    import gzip
+    I = dizin(); I = I[I.t.fillna("") != ""]; s = _oturum(); H = {k: v for k, v in K.BASLIK.items() if k != "Content-Type"}
+    (R / "kap_ornek").mkdir(exist_ok=True)
+    for t, y, p in (("KCHOL", "2022", "4"), ("EREGL", "2023", "2"), ("KONYA", "2023", "3"), ("DARDL", "2023", "1"), ("EKGYO", "2023", "2")):
+        g = I[(I.t == t) & (I.yil == y) & (I.per == p)]
+        print(t, y, p, len(g), g.idx.tolist())
+        for i in g.idx.head(1):
+            h = s.get(f"https://www.kap.org.tr/tr/Bildirim/{i}", headers=H, timeout=120).text
+            (R / "kap_ornek" / f"{t}_{y}_{p}.html.gz").write_bytes(gzip.compress(h.encode("utf-8")))
