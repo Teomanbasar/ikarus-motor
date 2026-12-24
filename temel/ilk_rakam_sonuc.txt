@@ -1,0 +1,50 @@
+ILK ACIKLANAN RAKAMLARLA (24 Ara 2026). 5 hisse, faizsiz, spread dahil, 30 kosu ortancasi.
+KAP'tan ilk rakami olan sirket-donem 1858, bulunamayan (bos birakilan) 288
+Sizinti penceresinde ust %20 gunlerinin ortusmesi: T'nin %70'i O'da da var; T 96, O 91 hisse/gun
+getiri (en kotu) | en buyuk dusus | nakit | islem | stopla biten | ilk 20 gun ort. | kazanan
+
+== 2015-17
+  T onceki taban     x  1.77 (x 1.40) | %-29 | %21 | 44 | %11 | +3.3 | %61
+  O ilk aciklanan    x  1.77 (x 1.40) | %-29 | %21 | 44 | %11 | +3.3 | %61
+  D donemler kapali  x  1.77 (x 1.40) | %-29 | %21 | 44 | %11 | +3.3 | %61
+  OM makro etkisiz   x  1.95 (x 1.45) | %-28 | %16 | 50 | %16 | +1.9 | %58
+  O-FAZSIZ           x  1.86 (x 1.07) | %-24 | %8 | 61 | %14 | +4.0 | %64
+  BIST100 x1.35 | sepet: T iyi x2.45 | T zayif x1.69 | O iyi x2.45 | O zayif x1.69
+== 2018-20
+  T onceki taban     x  3.03 (x 2.37) | %-31 | %15 | 54 | %20 | +7.3 | %74
+  O ilk aciklanan    x  3.03 (x 2.37) | %-31 | %15 | 54 | %20 | +7.3 | %74
+  D donemler kapali  x  3.03 (x 2.37) | %-31 | %15 | 54 | %20 | +7.3 | %74
+  OM makro etkisiz   x  3.42 (x 2.42) | %-29 | %15 | 52 | %21 | +7.3 | %69
+  O-FAZSIZ           x  1.77 (x 1.08) | %-38 | %14 | 68 | %25 | +5.2 | %63
+  BIST100 x1.26 | sepet: T iyi x5.70 | T zayif x6.16 | O iyi x5.70 | O zayif x6.16
+== 2021-24
+  T onceki taban     x  8.92 (x 6.37) | %-26 | %20 | 60 | %14 | +4.9 | %69
+  O ilk aciklanan    x  7.58 (x 5.37) | %-26 | %22 | 58 | %14 | +4.9 | %65
+  D donemler kapali  x  4.78 (x 3.45) | %-30 | %20 | 57 | %19 | +4.8 | %61
+  OM makro etkisiz   x  8.21 (x 4.76) | %-38 | %16 | 64 | %19 | +4.8 | %62
+  O-FAZSIZ           x  4.69 (x 2.72) | %-45 | %12 | 90 | %24 | +4.0 | %61
+  BIST100 x6.57 | sepet: T iyi x11.62 | T zayif x6.04 | O iyi x11.66 | O zayif x5.84
+== 2025-26
+  T onceki taban     x  1.12 (x 0.89) | %-31 | %11 | 30 | %29 | +2.0 | %49
+  O ilk aciklanan    x  1.11 (x 0.89) | %-31 | %11 | 30 | %29 | +2.0 | %49
+  D donemler kapali  x  1.11 (x 0.89) | %-31 | %11 | 30 | %29 | +2.0 | %49
+  OM makro etkisiz   x  1.17 (x 0.70) | %-32 | %12 | 31 | %30 | +1.5 | %48
+  O-FAZSIZ           x  1.06 (x 0.68) | %-32 | %13 | 32 | %32 | +1.5 | %52
+  BIST100 x1.11 | sepet: T iyi x1.07 | T zayif x0.85 | O iyi x1.07 | O zayif x0.85
+== 2015-2026
+  T onceki taban     x 60.96 (x32.97) | %-36 | %17 | 192 | %16 | +5.2 | %66
+  O ilk aciklanan    x 57.69 (x22.65) | %-36 | %18 | 189 | %17 | +5.5 | %65
+  D donemler kapali  x 34.01 (x16.60) | %-36 | %18 | 188 | %18 | +5.4 | %64
+  OM makro etkisiz   x 61.15 (x31.97) | %-39 | %15 | 200 | %20 | +5.0 | %61
+  O-FAZSIZ           x 17.38 (x 6.78) | %-45 | %11 | 254 | %23 | +3.9 | %61
+  BIST100 x12.98 | sepet: T iyi x173.31 | T zayif x53.06 | O iyi x173.83 | O zayif x51.31
+== Nis 2023 - May 2024
+  T onceki taban     x  2.52 (x 1.95) | %-19 | %10 | 22 | %17 | +5.0 | %79
+  O ilk aciklanan    x  2.39 (x 1.54) | %-20 | %14 | 20 | %17 | +5.7 | %72
+  D donemler kapali  x  1.37 (x 1.25) | %-32 | %11 | 18 | %33 | +0.9 | %41
+  OM makro etkisiz   x  2.40 (x 1.78) | %-19 | %14 | 20 | %16 | +6.3 | %73
+  O-FAZSIZ           x  2.43 (x 1.62) | %-21 | %8 | 24 | %18 | +6.5 | %70
+  BIST100 x2.06 | sepet: T iyi x2.93 | T zayif x2.18 | O iyi x2.94 | O zayif x2.11
+
+O / T 0.95
+M0 makro etkisiz (O tabaninda): KABUL | oran 1.06, geride 0/4
