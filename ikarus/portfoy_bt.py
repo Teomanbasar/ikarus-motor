@@ -4959,7 +4959,10 @@ def _yt_panel(**ayar):
     if SIZINTISIZ:
         if "px" not in _HAMC:
             from . import temel as _T
-            _HAMC["px"] = D.ham_kapanis(sorted(_T.gecmis_birlesik()), start="2013-01-01")
+            tk_ = sorted(_T.gecmis_birlesik()); h_ = D.ham_kapanis(tk_, start="2013-01-01")
+            if len(h_) < 0.8 * len(tk_):   # sessizce eski (hatali) hesaba donmesin
+                raise RuntimeError(f"Temettu dusulmemis fiyat eksik: {len(h_)}/{len(tk_)}")
+            _HAMC["px"] = h_
         _FB.HAM_FIYAT, B.EK_GECIKME = _HAMC["px"], TMS29_GEC
     try:
         P_ = _canli_rejim(**ayar)
