@@ -4946,14 +4946,26 @@ def grup_test():
 # KABUL (her varyant icin, veriye bakmadan): 2015-17, 2018-20, 2021-24, 2025-26 HER BIRINDE tabandan kotu degil (>=)
 # VE 2015-2026'da en az %10 iyi. Kabul eden canliya alinmadan once 200 kosu + komsu ayar saglamlik kontrolu yapilir.
 
+SIZINTISIZ = True   # 24 Ara (temel/sizinti_sonuc.txt): piyasa degeri temettu dusulmemis fiyatla + TMS 29 gec bilanco tarihleri = test tabani
+_HAMC = {}
+TMS29_GEC = {(2023, 12): 150, (2024, 3): 95, (2024, 6): 105}
+
+
 def _yt_panel(**ayar):
     global SPREAD_KAYDET, BANKA
     from . import firsat_bt as _FB
     SPREAD_KAYDET = True; BANKA = True; _FB.BANKA_GRUP = True
+    eski_ = (_FB.HAM_FIYAT, B.EK_GECIKME)
+    if SIZINTISIZ:
+        if "px" not in _HAMC:
+            from . import temel as _T
+            _HAMC["px"] = D.ham_kapanis(sorted(_T.gecmis_birlesik()), start="2013-01-01")
+        _FB.HAM_FIYAT, B.EK_GECIKME = _HAMC["px"], TMS29_GEC
     try:
         P_ = _canli_rejim(**ayar)
     finally:
         SPREAD_KAYDET = False; BANKA = False; _FB.BANKA_GRUP = False
+        _FB.HAM_FIYAT, B.EK_GECIKME = eski_
     SP = pd.DataFrame(EKSTRA.get("SP", {})).reindex(index=P_[0], columns=P_[1].columns)
     DG = EKSTRA.get("DG_REJIM")
     return P_, SP, DG
@@ -5686,7 +5698,8 @@ def sizinti_test(kosu=30):
     Ayrica iyi / zayif bilanco sepetleri (21 gunde bir, esit agirlik, maliyetsiz) T1 ve HY icin."""
     import multiprocessing as mp, os
     from . import firsat_bt as _FB
-    global MOTOR_ONBELLEK
+    global MOTOR_ONBELLEK, SIZINTISIZ
+    SIZINTISIZ = False   # bu test duzeltmeleri kendisi acip kapatir
     V, PN, blg = {}, {}, []
     MOTOR_ONBELLEK = {}
     try:
