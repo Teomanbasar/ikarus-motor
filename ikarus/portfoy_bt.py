@@ -5634,7 +5634,7 @@ def duzeltme_test(kosu=30):
     def ekle(ad, P_, SP, kw=None):
         V[ad] = (P_, SP, kw or {})
         s_ = P_[2].values.astype(str); sk[ad] = ((s_ == "AL cift tik") | (s_ == "AL tek tik")).sum(axis=1)
-    P_, SP, _ = _yt_panel(); ekle("ESKI motor", P_, SP); print("panel eski", flush=True)
+    P_, SP, _ = _yt_panel(comp_from="2024-01-01"); ekle("ESKI motor", P_, SP); print("panel eski", flush=True)
     P1, SP1, _ = _yt_panel(**YC); ekle("T1 sikisma duzeltildi", P1, SP1)
     s35, t35 = HAM35["P"]; ekle("R35 rejimsiz", (P1[0], P1[1], s35, P1[3], P1[4], t35, P1[6], P1[7]), SP1); print("panel T1", flush=True)
     for ad, mm in (("M0 makro etkisiz", "sabit"), ("M1 makro ivme", "ivme")):

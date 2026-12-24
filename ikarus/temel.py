@@ -922,6 +922,8 @@ if __name__ == "__main__":
     if sys.argv[1] not in ("hesapla",):
         from . import engine as _E
         _E.DEFAULTS["m3_gecikme_gun"] = 25
+        # 24 Ara (temel/duzeltme_sonuc.txt): sikisma butun yillarda son 200 bardan. Canli bugun zaten ayni sonucu verir.
+        _E.DEFAULTS["comp_from"] = "1990-01-01"
     if sys.argv[1] == "bt_karsilastir":
         from . import temel_bt
         for sv in (1, 2):
