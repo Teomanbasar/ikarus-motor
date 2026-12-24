@@ -1,0 +1,8 @@
+SANS PAYI, DUZELTILMIS (24 Ara 2026). 5 hisse, spread dahil, 2015-2026.
+plasebo (rastgele gun + rastgele uygun hisse), 100 adet: Sharpe ort 1.01, sd 0.18, en iyi 1.44 | kat ortanca x13.9, %95 x38.9, en iyi x49.4
+  sistem: Sharpe 1.58, kat x55.5 (plaseboların %100'inden iyi) | sanstan gelmeme olasiligi: 100 deneme (esik 1.47) %63, 250 deneme (esik 1.53) %56, 500 deneme (esik 1.57) %51
+  rejimsiz (c1 hep 35): Sharpe 1.33, kat x25.2 (plaseboların %86'inden iyi) | sanstan gelmeme olasiligi: 100 deneme (esik 1.47) %31, 250 deneme (esik 1.53) %25, 500 deneme (esik 1.57) %21
+  gercek gun + rastgele uygun hisse: Sharpe 1.08, kat x15.8 (plaseboların %60'inden iyi) | sanstan gelmeme olasiligi: 100 deneme (esik 1.47) %9, 250 deneme (esik 1.53) %6, 500 deneme (esik 1.57) %5
+  BIST100 Sharpe 0.99
+
+K2 EN KOTUMSER (reel 5 mn likidite + %15 stopaj + yilda %1 batma + rejimsiz): 2015-17 x1.54 (x1.31) | 2018-20 x1.84 (x1.43) | 2021-24 x6.19 (x3.78) | 2025-26 x1.00 (x0.74) | 2015-2026 x19.08 (x10.79)
