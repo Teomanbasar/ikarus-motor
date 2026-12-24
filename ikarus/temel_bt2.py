@@ -32,8 +32,13 @@ R = D.ROOT / "temel"
 H = (21, 63, 126)
 
 
+EK_GECIKME = {}   # 24 Ara (test): {(yil, ay): gun}; TMS 29 gecisinde gec aciklanan donemler
+
+
 def yayin(y, m):
     son = pd.Timestamp(y, m, 1) + pd.offsets.MonthEnd(0)
+    if (y, m) in EK_GECIKME:
+        return son + pd.Timedelta(days=EK_GECIKME[(y, m)])
     return son + pd.Timedelta(days=100 if m == 12 else 75)
 
 

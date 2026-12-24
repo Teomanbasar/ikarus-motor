@@ -5674,3 +5674,70 @@ def duzeltme_test(kosu=30):
     txt = "\n".join(L)
     (R / "duzeltme_sonuc.txt").write_text(txt, encoding="utf-8")
     print(txt, flush=True)
+
+
+def sizinti_test(kosu=30):
+    """24 Ara (dis gorus 1). Gelecegi gorme hatalarinin duzeltilmesi. VERIYE BAKMADAN sabit; ikisi de OLCUM DUZELTMESI -> sonuc ne olursa olsun HY yeni taban.
+      T1: bugunku taban.
+      H : piyasa degeri temettu dusulmemis fiyatla (T1'de gelecekteki temettuler gecmis fiyattan dusuluyor -> temettu verecek sirket ucuz gorunuyor).
+      Y : TMS 29 gecisi: SPK karari 28.12.2023 (yillik +10 hafta, ilk iki ara donem +6 hafta) -> son tarih + ~10 gun pay:
+          2023/12 150 gun, 2024/03 95, 2024/06 105 (normal 100 / 75).
+      HY: ikisi birden.   HY-FAZSIZ: HY'de teknik sart yok (kiyas: teknik giris hala katki yapiyor mu).
+    Ayrica iyi / zayif bilanco sepetleri (21 gunde bir, esit agirlik, maliyetsiz) T1 ve HY icin."""
+    import multiprocessing as mp, os
+    from . import firsat_bt as _FB
+    global MOTOR_ONBELLEK
+    V, PN, blg = {}, {}, []
+    MOTOR_ONBELLEK = {}
+    try:
+        px_t = None
+        for ad, h, y in (("T1", 0, 0), ("H ham fiyat", 1, 0), ("Y gec bilanco", 0, 1), ("HY ikisi", 1, 1)):
+            if h and px_t is None:
+                px_t = D.ham_kapanis(sorted(V["T1"][0][1].columns), start="2013-01-01")
+                blg.append(f"Temettu dusulmemis fiyat bulunan hisse: {len(px_t)} / {V['T1'][0][1].shape[1]}")
+            _FB.HAM_FIYAT = px_t if h else None
+            _FB.HAM_BILGI.update({"var": 0, "yok": 0, "oran": []})
+            B.EK_GECIKME = {(2023, 12): 150, (2024, 3): 95, (2024, 6): 105} if y else {}
+            P_, SP, _ = _yt_panel()
+            V[ad] = (P_, SP, {})
+            PN[ad] = pd.DataFrame(EKSTRA["LK"]).reindex(index=P_[0], columns=P_[1].columns).fillna(0).values > 0
+            if h and not y:
+                o = pd.DataFrame(_FB.HAM_BILGI["oran"], columns=["yil", "o"]).groupby("yil").o
+                blg.append(f"Olay: ham fiyatli {_FB.HAM_BILGI['var']}, bulunamayan {_FB.HAM_BILGI['yok']}")
+                blg.append("Eski piyasa degeri / dogrusu, yila gore ortanca (en dusuk %10): " + ", ".join(f"{k} {a:.2f} ({b:.2f})" for k, a, b in zip(o.median().index, o.median(), o.quantile(0.1))))
+            print("panel", ad, flush=True)
+    finally:
+        MOTOR_ONBELLEK = None; _FB.HAM_FIYAT = None; B.EK_GECIKME = {}
+    (idx, C, S, PC, VR, TK, xu, m3), SP, _k = V["HY ikisi"]
+    Y = S.values.astype(object).copy(); Y[(Y.astype(str) == "BEKLE TEKNIK") & PN["HY ikisi"]] = "AL tek tik"
+    V["HY-FAZSIZ"] = ((idx, C, pd.DataFrame(Y, index=S.index, columns=S.columns), PC, VR, TK, xu, m3), SP, {})
+    _TS.clear(); _TS.update({"V": V, "Cf": V["T1"][0][1].ffill(limit=10).values}); res = {}
+    assert all((V[a][0][1].columns == V["T1"][0][1].columns).all() for a in V)
+    isler = [(ad, dn, k) for ad in V for dn in range(len(_DONEMLER)) for k in range(kosu)]
+    with mp.get_context("fork").Pool(os.cpu_count()) as pool:
+        for r in pool.imap_unordered(_ts_is, isler, chunksize=4):
+            res.setdefault((r[0], r[1]), []).append((r[2], r[3], r[4], r[5], r[6], r[7], r[9]))
+    M = {k: np.nanmedian(np.array(v, float), axis=0) for k, v in res.items()}
+    L = ["GELECEGI GORME DUZELTMESI (24 Ara 2026). 5 hisse, faizsiz, spread dahil, %d kosu ortancasi." % kosu] + blg + [
+         "getiri (en kotu) | en buyuk dusus | nakit | islem | stopla biten | ilk 20 gun ort. | kazanan", ""]
+    sep = {}
+    for ad in ("T1", "HY ikisi"):
+        v3 = V[ad][0][4].values; Cf = C.ffill(limit=10).values; n = len(idx); LK = PN[ad]
+        for nm, m_ in (("iyi", (v3 >= 0.8) & LK), ("zayif", (v3 < 0.6) & LK)):
+            sr = {}
+            for a in range(0, n - 1, 21):
+                b = min(a + 22, n - 1)
+                if b > a + 1:
+                    g = Cf[b] / Cf[a + 1]; z = m_[a] & np.isfinite(g); sr[idx[a + 1]] = float(g[z].mean()) if z.sum() >= 5 else 1.0
+            sep[(ad, nm)] = pd.Series(sr)
+    for dn, (dad, b0, b1) in enumerate(_DONEMLER):
+        L.append(f"== {dad}")
+        for ad in V:
+            q = M[(ad, dn)]
+            L.append(f"  {ad:16s} x{q[0]:6.2f} (x{min(a[0] for a in res[(ad, dn)]):5.2f}) | %{100 * q[1]:.0f} | %{100 * q[2]:.0f} | {q[3]:.0f} | %{100 * q[4]:.0f} | {q[5]:+.1f} | %{100 * q[6]:.0f}")
+        L.append("  sepet: " + " | ".join(f"{a} {k} x{z[(z.index >= pd.Timestamp(b0)) & (z.index <= pd.Timestamp(b1))].prod():.2f}" for (a, k), z in sep.items()))
+    t = [M[("T1", d)][0] for d in range(5)]
+    L += ["", "T1'e oran: " + ", ".join(f"{ad} {M[(ad, 4)][0] / t[4]:.2f}" for ad in list(V)[1:])]
+    txt = "\n".join(L)
+    (R / "sizinti_sonuc.txt").write_text(txt, encoding="utf-8")
+    print(txt, flush=True)

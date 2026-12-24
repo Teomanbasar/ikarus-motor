@@ -140,6 +140,31 @@ def prices(tickers: list[str], start: str = START, chunk: int = 80, refresh: boo
     return out
 
 
+def ham_kapanis(tickers: list[str], start: str = START, chunk: int = 80) -> dict[str, pd.Series]:
+    """24 Ara (test): temettu dusulmemis, yalniz bolunme/bedelsiz duzeltmeli kapanis. Piyasa degeri = bu fiyat x bugunku pay sayisi.
+    auto_adjust=True serisi gelecekteki temettuleri de gecmisten duser; gecmis piyasa degerini oldugundan kucuk gosterir."""
+    import yfinance as yf
+    out: dict[str, pd.Series] = {}
+    def cek(part, th):
+        raw = yf.download([t + ".IS" for t in part], start=start, auto_adjust=False, group_by="ticker", threads=th, progress=False)
+        for t in part:
+            try:
+                df = raw[t + ".IS"] if isinstance(raw.columns, pd.MultiIndex) and (t + ".IS") in raw.columns.get_level_values(0) else raw
+                df = fix_splits(_norm(df.drop(columns=[c for c in df.columns if c == "Adj Close"])))
+                if len(df) > 50:
+                    out[t] = df["close"]
+            except Exception:
+                pass
+    for i in range(0, len(tickers), chunk):
+        cek(tickers[i:i + chunk], True)
+    eksik = [t for t in tickers if t not in out]
+    if eksik and len(eksik) < len(tickers):
+        time.sleep(5)
+        for i in range(0, len(eksik), 20):
+            cek(eksik[i:i + 20], False)
+    return out
+
+
 def son_seans(simdi=None) -> pd.Timestamp:
     """Kapanmis son seansin tarihi (Istanbul saati): hafta ici 18:15 sonrasi bugun, yoksa onceki is gunu.
     Resmi tatiller burada bilinmiyor; tatilde TradingView fiyati onceki kapanisla ayni olur ve eklenmez."""

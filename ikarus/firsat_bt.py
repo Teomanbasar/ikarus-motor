@@ -56,6 +56,24 @@ SERMAYE_YEDEK = {}        # t -> pay sayisi (bugunku piyasa degeri / son fiyat);
 DEGERLER.update({"kar_pk": ["kaz_pk", "pddd"], "kar_pk2": ["kaz_pk2", "pddd"], "yok": [], "pddd": ["pddd"], "favok+pk": ["fav_get", "kaz_pk", "pddd"]})
 
 
+HAM_FIYAT = None   # 24 Ara (test): {t: temettu dusulmemis kapanis serisi}; verilirse piyasa degeri bununla hesaplanir
+HAM_BILGI = {"var": 0, "yok": 0, "oran": []}
+
+
+def _mcap_fiyat(t, df, j):
+    """Giris gununden onceki kapanis, piyasa degeri icin. HAM_FIYAT yoksa duzeltilmis fiyat (eski davranis)."""
+    p = float(df["close"].iloc[j - 1])
+    if HAM_FIYAT is None:
+        return p
+    h = HAM_FIYAT.get(t)
+    x = h.asof(df.index[j - 1]) if h is not None and len(h) else np.nan
+    if not (x == x and x > 0):
+        HAM_BILGI["yok"] += 1
+        return p
+    HAM_BILGI["var"] += 1; HAM_BILGI["oran"].append((df.index[j - 1].year, p / float(x)))
+    return float(x)
+
+
 def _ok(v):
     return v is not None and not (isinstance(v, float) and np.isnan(v))
 
@@ -70,7 +88,7 @@ def puanlar(O, px):
         j = df.index.searchsorted(e["yayin"], side="right")
         if j >= len(df) or j < 1:
             continue
-        mcap = float(df["close"].iloc[j - 1]) * (e["sermaye_son"] or np.nan)
+        mcap = _mcap_fiyat(e["t"], df, j) * (e["sermaye_son"] or np.nan)
         r = e.to_dict()
         r["giris"] = df.index[j]
         r["pddd"] = mcap / e["oz"] if e.get("oz") and e["oz"] > 0 else np.nan
@@ -159,7 +177,7 @@ def _banka_v3(O, px):
         if j >= len(df) or j < 1:
             continue
         sm_ = e["sermaye_son"] if e.get("sermaye_son") and e["sermaye_son"] == e["sermaye_son"] else (SERMAYE_YEDEK.get(t) if BANKA_GRUP else None)
-        mcap = float(df["close"].iloc[j - 1]) * (sm_ or np.nan)
+        mcap = _mcap_fiyat(t, df, j) * (sm_ or np.nan)
         y, m = map(int, e["donem"].split("/"))
         try:
             bo = T_.banka_olculer(BANKA_TAB[t], (y, m)) if t in BANKA_TAB and (y, m) in BANKA_TAB[t] else {}
