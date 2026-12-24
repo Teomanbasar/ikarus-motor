@@ -153,6 +153,9 @@ def puanlar(O, px):
     A["kotu"] = (q["sue_nk"] <= 0.2) & (q["sue_faal"] <= 0.2)
     if HAM_DONDUR:
         return A
+    # 24 Ara (dis gorus 1, fikir 2): tahakkuk kapisi. Yalniz kayit; canli puana girmez.
+    nk_a, fn_a = pd.to_numeric(A["nk_ttm"], errors="coerce"), pd.to_numeric(A["fnakit_ttm"], errors="coerce")
+    TAHAKKUK["A"] = pd.DataFrame({"t": A["t"], "giris": A["giris"], "veto": (q["nakit_kal"] <= 0.2) | ((fn_a < 0) & (nk_a > 0))})
     out = A[["t", "donem", "giris", "v3r", "kotu"]]
     if BANKA_TAB:
         out = pd.concat([out, _banka_v3(O, px)], ignore_index=True)
@@ -226,6 +229,7 @@ def _banka_v3(O, px):
 
 
 BANKA_BILGI = {}
+TAHAKKUK = {}
 BANKA_HAM = {}
 
 

@@ -1128,6 +1128,9 @@ if __name__ == "__main__":
             w = raw["close"].resample("ME").last()
             L.append("   ay sonu ham: " + " ".join(f"{d:%y%m}:{v:.2f}" for d, v in w.items()))
         txt = "\n".join(L); (D_.ROOT / "temel" / "fiyat_kontrol.txt").write_text(txt, encoding="utf-8"); print(txt)
+    elif sys.argv[1] == "gorus1":
+        from . import portfoy_bt as P
+        P.gorus1_test()
     elif sys.argv[1] == "sizinti":
         from . import portfoy_bt as P
         P.sizinti_test()

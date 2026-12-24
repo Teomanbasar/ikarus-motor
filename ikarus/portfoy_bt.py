@@ -5239,6 +5239,9 @@ def _ts_is(a):
     rng = np.random.default_rng(31)
     for _ in range(k + 1):
         sr = rng.random(C[m].shape)
+    oz_ = _TS.get("SIRA", {}).get(ad)   # 24 Ara: varyanta ozel secim sirasi (yuksek once)
+    if oz_ is not None:
+        sr = np.nan_to_num(oz_[m], nan=-1e9)
     e, T, _x = sim(idx[m], C[m], S[m], PC[m], VR[m], TK[m], N=5, sira=sr, spread=SP[m], **{**_CANLI2, **kw})
     d = e["deger"]
     ilk = []
@@ -5756,4 +5759,68 @@ def sizinti_test(kosu=30):
     L += ["", "T1'e oran: " + ", ".join(f"{ad} {M[(ad, 4)][0] / t[4]:.2f}" for ad in list(V)[1:])]
     txt = "\n".join(L)
     (R / "sizinti_sonuc.txt").write_text(txt, encoding="utf-8")
+    print(txt, flush=True)
+
+
+def gorus1_test(kosu=30):
+    """24 Ara (dis gorus 1). Uc fikir + makro etkisiz, DUZELTILMIS TABANDA (eski testler hatali veriden; Teoman: gecersiz say). VERIYE BAKMADAN sabit.
+      M0   : makro sarti etkisiz (hep acik, 7 puan). KABUL: toplam >= tabanin %90'i ve en cok 2 donemde geride (duzeltme_test olcutu).
+      F1a  : teknik AL, P < 80, 20 gun +10 / 5 gun +15 sinirlari YOK. Giris: v3 >= 0,8, kotu surpriz yok, bilanco guncel, likit; 6-1 ay BIST100'e gore
+             momentum M > 0 (126 gunden 21 gun oncesine) ve son 21 gun getirisi <= +%15. Rastgele secim, canli cikislar.
+      F1b  : F1a ama kar al (P >= 90) yok; yoksa guclu hisse alinir alinmaz satilabilir.
+      F1c  : F1b, rastgele yerine en yuksek M once.
+      F2   : tahakkuk kapisi: (faaliyet nakdi - net kar) / varlik donemin en kotu %20'sinde YA DA faaliyet nakdi < 0 iken net kar > 0 ise yeni giris yok. Banka haric.
+      F3   : zarar stopu nominal -%20 yerine BIST100'e gore -%20 (120 gun bekleme ve +%10 geri alis ayni).
+    F1-F3 KABUL: GETIRI (4 donemin her birinde >= taban ve toplam >= %10 iyi) ya da KORUMA (dusus <= 3/4, toplam >= %95, hicbir donem < %90)."""
+    import multiprocessing as mp, os
+    from . import firsat_bt as _FB
+    P0, SP0, _ = _yt_panel()
+    idx, C, S, PC, VR, TK, xu, m3 = P0
+    LK = pd.DataFrame(EKSTRA["LK"]).reindex(index=idx, columns=C.columns).fillna(0).values > 0
+    A = _FB.TAHAKKUK["A"].copy()
+    veto = np.zeros(C.shape, bool); gi = idx.values.astype("datetime64[ns]")
+    for j, t in enumerate(C.columns):
+        e = A[A["t"] == t].sort_values("giris")
+        if len(e):
+            k = np.searchsorted(e["giris"].values.astype("datetime64[ns]"), gi, side="right") - 1
+            veto[:, j] = np.where(k >= 0, e["veto"].values.astype(bool)[np.clip(k, 0, None)], False)
+    PM, SPM, _ = _yt_panel(macro_mod="sabit")
+    CF = C.ffill(limit=10); x = xu.reindex(idx).ffill()
+    Mo = (CF.shift(21) / CF.shift(126)).div(x.shift(21) / x.shift(126), axis=0) - 1
+    r21 = CF / CF.shift(21) - 1
+    sv = S.values.astype(str); al = (sv == "AL cift tik") | (sv == "AL tek tik")
+    mom = (VR.values >= 0.8) & LK & (Mo.values > 0) & (r21.values <= 0.15)
+    def yap(g):
+        Y = np.where(al, "BEKLE", sv).astype(object); Y[g] = "AL tek tik"
+        return (idx, C, pd.DataFrame(Y, index=idx, columns=C.columns), PC, VR, TK, xu, m3)
+    X = x.to_dict()
+    gor = lambda i, j, p, gf, gt, gun: "STOP endekse gore 20" if (p / gf) / (X[gun] / X[gt]) - 1 <= -0.20 else None
+    PF = yap(mom)
+    V = {"TABAN": (P0, SP0, {}), "M0 makro etkisiz": (PM, SPM, {}), "F1a momentum": (PF, SP0, {}),
+         "F1b momentum, kar al yok": (PF, SP0, {"karal": 1000}), "F1c en yuksek momentum": (PF, SP0, {"karal": 1000}),
+         "F2 tahakkuk kapisi": (yap(al & ~veto), SP0, {}), "F3 endekse gore stop": (P0, SP0, {"ek_stop": gor})}
+    _TS.clear(); _TS.update({"V": V, "Cf": CF.values, "SIRA": {"F1c en yuksek momentum": Mo.values}}); res = {}
+    isler = [(ad, dn, k) for ad in V for dn in range(len(_DONEMLER)) for k in range(1 if ad.startswith("F1c") else kosu)]
+    with mp.get_context("fork").Pool(os.cpu_count()) as pool:
+        for r in pool.imap_unordered(_ts_is, isler, chunksize=4):
+            res.setdefault((r[0], r[1]), []).append((r[2], r[3], r[4], r[5], r[6], r[7], r[9], r[8]))
+    M = {k: np.nanmedian(np.array(v, float), axis=0) for k, v in res.items()}
+    L = ["DIS GORUS 1: UC FIKIR + MAKRO, DUZELTILMIS TABAN (24 Ara 2026). 5 hisse, faizsiz, spread dahil, %d kosu ortancasi (F1c tek kosu)." % kosu,
+         f"Tahakkuk kapisi AL gunlerinin %{100 * (al & veto).sum() / max(1, al.sum()):.0f}'ini eliyor. Gunluk aday: faz {al.sum(axis=1).mean():.1f}, momentum {mom.sum(axis=1).mean():.1f}",
+         "getiri (en kotu) | en buyuk dusus | nakit | islem | stopla biten | ilk 20 gun ort. | kazanan | 20 gun sonra zararda", ""]
+    for dn, (dad, *_x) in enumerate(_DONEMLER):
+        L.append(f"== {dad}")
+        for ad in V:
+            q = M[(ad, dn)]
+            L.append(f"  {ad:26s} x{q[0]:6.2f} (x{min(a[0] for a in res[(ad, dn)]):5.2f}) | %{100 * q[1]:.0f} | %{100 * q[2]:.0f} | {q[3]:.0f} | %{100 * q[4]:.0f} | {q[5]:+.1f} | %{100 * q[6]:.0f} | %{100 * q[7]:.0f}")
+    t = [M[("TABAN", d)] for d in range(5)]; L += ["", "KARARLAR:"]
+    for ad in list(V)[1:]:
+        z = [M[(ad, d)] for d in range(5)]; ger = [_DONEMLER[d][0] for d in range(4) if z[d][0] < t[d][0]]
+        if ad.startswith("M0"):
+            ok = len(ger) <= 2 and z[4][0] >= 0.90 * t[4][0]
+        else:
+            ok = (not ger and z[4][0] >= 1.10 * t[4][0]) or (z[4][1] >= 0.75 * t[4][1] and z[4][0] >= 0.95 * t[4][0] and all(z[d][0] >= 0.90 * t[d][0] for d in range(4)))
+        L.append(f"  {ad:26s} {'KABUL' if ok else 'RET'} | toplam oran {z[4][0] / t[4][0]:.2f} | geride: {', '.join(ger) or '-'}")
+    txt = "\n".join(L)
+    (R / "gorus1_sonuc.txt").write_text(txt, encoding="utf-8")
     print(txt, flush=True)
