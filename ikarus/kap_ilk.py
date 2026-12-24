@@ -110,3 +110,13 @@ def ornek():
         for i in g.idx.head(1):
             h = s.get(f"https://www.kap.org.tr/tr/Bildirim/{i}", headers=H, timeout=120).text
             (R / "kap_ornek" / f"{t}_{y}_{p}.html.gz").write_bytes(gzip.compress(h.encode("utf-8")))
+
+
+def ornek2(liste: str):
+    """Bilinen bildirim numaralarinin ham sayfasi (gz)."""
+    import gzip
+    s = _oturum(); H = {k: v for k, v in K.BASLIK.items() if k != "Content-Type"}
+    (R / "kap_ornek").mkdir(exist_ok=True)
+    for i in liste.split(","):
+        h = s.get(f"https://www.kap.org.tr/tr/Bildirim/{i}", headers=H, timeout=120).text
+        (R / "kap_ornek" / f"{i}.html.gz").write_bytes(gzip.compress(h.encode("utf-8"))); print(i, len(h))
