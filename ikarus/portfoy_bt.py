@@ -4434,6 +4434,7 @@ def rejim_saglam_test():
 
 
 HAM35 = {}
+C1_UST = 50   # 25 Ara: yalniz rejim_curut testinde degisir (canli 50)
 
 
 def _canli_rejim(**ayar):
@@ -4441,12 +4442,13 @@ def _canli_rejim(**ayar):
     20 Ara: ayar (faz_yok, faz_grup ...) iki panele de gecer; gunluk DAGITIM (EKSTRA['DG']) iki panelden rejime gore karistirilir."""
     P35 = _panel_ayar(**ayar)
     DG35 = dict(EKSTRA.get("DG", {}))
-    P50 = _panel_ayar(c1_esik=50, **ayar)
+    P50 = _panel_ayar(c1_esik=C1_UST, **ayar)
     idx, C, S, PC, VR, TK, xu, m3 = P35
     x = xu.reindex(idx).ffill()
     yuk = (x > x.rolling(200).mean()).shift(1).fillna(False).values
     HAM35["P"] = (S, TK)   # 24 Ara: rejimsiz (hep c1 35) hali de sakla
     S50 = P50[2].reindex(index=idx, columns=S.columns); TK50 = P50[5].reindex(index=idx, columns=S.columns)
+    HAM35["P50"] = (S50, TK50)   # 25 Ara: kosulsuz ust esik
     S2 = S.copy(); T2 = TK.copy(); S2.loc[yuk] = S50.loc[yuk]; T2.loc[yuk] = TK50.loc[yuk]
     if DG35 and "DG" in EKSTRA:
         a_ = pd.DataFrame(DG35).reindex(index=idx, columns=S.columns)
@@ -6216,3 +6218,154 @@ def dis_gorus2b_test(kosu=30, npl=100):
     L += ["", "K2 EN KOTUMSER (reel 5 mn likidite + %15 stopaj + yilda %1 batma + rejimsiz): " + " | ".join(
         f"{_DONEMLER[d][0]} x{np.median([q[0] for q in res[d]]):.2f} (x{min(q[0] for q in res[d]):.2f})" for d in range(len(_DONEMLER)))]
     txt = "\n".join(L); (R / "dis_gorus2b_sonuc.txt").write_text(txt, encoding="utf-8"); print(txt, flush=True)
+
+
+def _rc_is(a):
+    """(varyant, donem, kosu) -> kat, dusus, nakit, yukselis gunlerinde nakit, islemler (yalniz tek parca)."""
+    ad, dn, k = a
+    (idx, C, S, PC, VR, TK, xu, m3), SP, kw = _TS["V"][ad]; _, b0, b1 = _DONEMLER[dn]
+    m = (idx >= pd.Timestamp(b0)) & (idx <= pd.Timestamp(b1)); rng = np.random.default_rng(31)
+    for _ in range(k + 1):
+        sr = rng.random(C[m].shape)
+    if "batma" in kw:
+        kw = {**kw, "batma": (*kw["batma"][:2], np.random.default_rng(5000 + k))}
+    e, T, _x = sim(idx[m], C[m], S[m], PC[m], VR[m], TK[m], N=5, sira=sr, spread=SP[m], **{**_CANLI2, **kw})
+    d = e["deger"]; n = (e["nakit"] / d); y = pd.Series(_TS["yuk"], index=idx).reindex(n.index).values.astype(bool)
+    return ad, dn, float(d.iloc[-1] / d.iloc[0]), float((d / d.cummax() - 1).min()), float(n.mean()), float(n[y].mean()), (T if dn == 4 else None)
+
+
+def _dokunulmamis(L):
+    """2006-06 .. 2014-09 girisleri. Bu donemde kuralin GETIRISINE daha once bakilmadi (15 Ara'da yalniz sinyal sayisi). Bilanco filtresi yok."""
+    from . import temel as _T
+    m3 = D.m3(); xu = _xu_duzelt(D.xu100(start="2005-01-01")); xu = xu[xu.index < "2015-02-01"]
+    px = D.prices(sorted(_T.gecmis_birlesik()), start="2005-01-01"); px = {t: d[d.index < "2015-02-01"] for t, d in px.items()}
+    px = {t: d for t, d in px.items() if len(d) >= 400}
+    VV = pd.DataFrame({t: (d["close"] * d["volume"]).rolling(20).mean() for t, d in px.items()}).sort_index()
+    yuk = (xu > xu.rolling(200).mean()).shift(1); sat = []
+    for t, d in sorted(px.items()):
+        try:
+            z = {(c, h): E.compute(d, xu, m3, "D", ha=h, sig_mod="faz", c1_esik=c) for c in (35, 50) for h in (False, True)}
+        except Exception as e:
+            print("atlandi", t, repr(e)[:80]); continue
+        ix = z[(35, False)].index; c = d["close"].reindex(ix).values
+        al = {q: np.isin(z[(q, False)].sinyal.values, AL) | np.isin(z[(q, True)].sinyal.reindex(ix).values, AL) for q in (35, 50)}
+        pc = z[(35, False)].percentile.values; n = len(ix); g = np.full(n, np.nan); mn = np.full(n, np.nan)
+        for i in range(n - 64):
+            w = c[i + 1:i + 65]; g[i] = 100 * (w[-1] / w[0] - 1); mn[i] = 100 * (np.nanmin(w) / w[0] - 1)
+        xx = xu.reindex(ix).ffill().values; gx = np.full(n, np.nan); gx[:n - 64] = 100 * (xx[64:] / xx[1:n - 63] - 1)
+        sat.append(pd.DataFrame({"t": t, "gun": ix, "bant": al[50] & ~al[35] & (pc > 35) & (pc <= 50), "ucuz": al[35], "dilim": (pc > 35) & (pc <= 50),
+                                 "g": g, "gx": gx, "mn": mn, "v": VV[t].reindex(ix).values}))
+    A = pd.concat(sat); A = A[(A.gun >= "2006-06-01") & (A.gun <= "2014-09-30") & A.g.notna() & (A.g.abs() < 1000)]
+    A["yuk"] = A.gun.map(yuk).astype(float); A = A[A.yuk.notna()]
+    A = A[A.v > A.groupby("gun").v.transform(lambda x: x.quantile(0.25))]   # likit: o gunun alt ceyregi disarida
+    L += ["", f"4) DOKUNULMAMIS DONEM 2006-06..2014-09 (yalniz teknik, bilanco yok, bugun listede olan {A.t.nunique()} hisse), 63 islem gunu getirisi, gun ortalamalarinin ortalamasi:"]
+    son = {}
+    for ad, k in (("faz AL, bant 35-50", "bant"), ("faz AL, P <= 35", "ucuz"), ("bant 35-50, faz sarti yok", "dilim")):
+        X = A[A[k]]; r = {}
+        for y, yad in ((1.0, "yukselis"), (0.0, "dusus")):
+            Q = X[X.yuk == y]; q = Q.groupby("gun")[["g", "gx"]].mean(); r[y] = q
+            L.append(f"  {ad:26s} {yad:9s}: {len(Q)} hisse-gun, {len(q)} gun | getiri {q.g.mean():+.1f} | endekse gore {(q.g - q.gx).mean():+.1f} | ortanca {Q.g.median():+.1f} | -%20 goren %{100 * (Q.mn <= -20).mean():.0f}")
+        U = pd.concat([r[1.0].assign(y=1.0), r[0.0].assign(y=0.0)]).sort_index()
+        for kol, z in (("ham", U.g.values), ("endekse gore", (U.g - U.gx).values)):
+            yb = U.y.values.mean(); e_ = (U.y.values - yb); u = e_ * (z - z.mean() - (e_ @ z) / (e_ @ e_) * e_); b = (e_ @ z) / (e_ @ e_); v = u @ u
+            for l in range(1, 64):
+                v += 2 * (1 - l / 64) * (u[l:] @ u[:-l])
+            t_ = b / (np.sqrt(v) / (e_ @ e_)) if v > 0 else np.nan
+            L.append(f"      fark yukselis - dusus ({kol}): {b:+.1f} puan (t {t_:.1f})"); son[(k, kol)] = (b, t_)
+        son[(k, "yuk")] = float(r[1.0].g.mean())
+    return son
+
+
+def rejim_curut_test(kosu=30):
+    """25 Ara. c1 35/50 rejim kurali CURUTME testi (dis gorus 3). YENI ESIK SECILMEZ; komsu daha iyi ciksa da gecilmez. SONUCA BAKMADAN SABIT:
+      K1 rejim gereksiz mi : 'hep 50' toplami >= 0,90 x kural ise KALDI (rejim degil, 35 dar). Rejim tersi ('dususte 50') toplami >= 0,90 x kural ise de KALDI.
+      K2 fark kumesi       : 'hep 50' kosularinda 35 < P <= 50 bandindan yeni girisler; GECER sarti: yukseliste ortanca islem getirisi dususten >= 5 puan iyi VE stop orani daha dusuk.
+      K3 plato / yayilim   : komsular (150g, 250g, c1 45, c1 55) her biri >= 0,75 x kural VE > hep 35; ayrica kural / hep 35 kazancinin (log) en cok %75'i tek donemden.
+      K4 dokunulmamis 2006-2014: faz AL bandinda (yukselis - dusus) 63 gun ham getiri farki > 0 VE yukselis getirisi > 0. t < 1,65 ise 'gecti ama kanit zayif'.
+    KARAR: 2+ KALDI -> CURUDU, kaldirma onerilir (karar Teoman'in). 1 KALDI -> SUPHELI. 0 -> CURUTULEMEDI (kanitlandi demek degil). Canli kural bu testle degismez."""
+    global C1_UST, MOTOR_ONBELLEK
+    import multiprocessing as mp, os
+    from . import banka_zaman as BZ
+    blg, V = [], {}; MOTOR_ONBELLEK = {}
+    try:
+        P0, SP, _ = _yt_panel(); (idx, C, S, PC, VR, TK, xu, m3) = P0
+        s35, t35 = HAM35["P"]; s50, t50 = HAM35["P50"]; VOL = pd.DataFrame(EKSTRA["VOL"]).reindex(index=idx, columns=C.columns)
+        ust = {}
+        for c in (45, 55):
+            C1_UST = c; Pc, _, _ = _yt_panel(); assert list(Pc[1].columns) == list(C.columns); ust[c] = Pc; print("panel", c, flush=True)
+    finally:
+        C1_UST = 50; MOTOR_ONBELLEK = None
+    x = xu.reindex(idx).ffill(); yk = {n: (x > x.rolling(n).mean()).shift(1).fillna(False).values.astype(bool) for n in (150, 200, 250)}
+    def p(**d_):
+        z = dict(zip(("idx", "C", "S", "PC", "VR", "TK", "xu", "m3"), P0)); z.update(d_); return tuple(z.values())
+    def kar(y):
+        a, b = s35.copy(), t35.copy(); a.loc[y] = s50.loc[y]; b.loc[y] = t50.loc[y]; return p(S=a, TK=b)
+    # --- TUFE'ye gore sabit reel esik
+    tf = BZ.tufe_uzun(blg)
+    if tf.index[0] > pd.Timestamp("2014-06-01"):
+        raise RuntimeError(f"TUFE serisi {tf.index[0]} ile basliyor")
+    tg = tf.reindex(tf.index.union(idx)).ffill().reindex(idx).values; tg = tg / tg[-1]
+    # --- temettu
+    ham = D.ham_kapanis(list(C.columns), start="2013-01-01")
+    if len(ham) < 0.8 * C.shape[1]:
+        raise RuntimeError(f"ham fiyat eksik {len(ham)}")
+    H = pd.DataFrame(ham).reindex(index=idx, columns=C.columns)
+    ra = C.ffill().pct_change(fill_method=None); rh = H.ffill().pct_change(fill_method=None)
+    tem = (ra - rh).where(lambda x: (x > 0.002) & (x < 0.25), 0.0).fillna(0.0)
+    def temettu(k):
+        return C * ((1 + ra.fillna(0) - k * tem) / (1 + ra.fillna(0))).cumprod()
+    C_nt = temettu(0.15)
+    def reel(S_, T_):
+        v, t_ = S_.values.astype(str), T_.values; h = np.where(v == "AL likit degil", np.where(t_ >= 2, "AL cift tik", "AL tek tik"), v)
+        a = np.isin(h, ["AL cift tik", "AL tek tik"]); return pd.DataFrame(np.where(a & ~(VOL.values > 5e6 * tg[:, None]), "AL likit degil", h).astype(object), index=idx, columns=C.columns)
+    bt = {"batma": (0.01, 0.80)}
+    V = {"KURAL 35/50": (P0, SP, {}), "hep 35": (p(S=s35, TK=t35), SP, {}), "hep 50": (p(S=s50, TK=t50), SP, {}), "TERS (dususte 50)": (kar(~yk[200]), SP, {}),
+         "150g / 50": (kar(yk[150]), SP, {}), "250g / 50": (kar(yk[250]), SP, {}), "200g / 45": (ust[45], SP, {}), "200g / 55": (ust[55], SP, {}),
+         "kotumser KURAL": (p(S=reel(S, TK), C=C_nt), SP, bt), "kotumser hep 35": (p(S=reel(s35, t35), TK=t35, C=C_nt), SP, bt), "kotumser hep 50": (p(S=reel(s50, t50), TK=t50, C=C_nt), SP, bt)}
+    _TS.clear(); _TS.update({"V": V, "yuk": yk[200]}); res, isl = {}, {}
+    with mp.get_context("fork").Pool(os.cpu_count()) as pool:
+        for ad, dn, *q, T in pool.imap_unordered(_rc_is, [(ad, dn, k) for ad in V for dn in range(len(_DONEMLER)) for k in range(kosu)], chunksize=3):
+            res.setdefault((ad, dn), []).append(q)
+            if T is not None and len(T): isl.setdefault(ad, []).append(T)
+    M = {k: np.median(np.array(v, float), axis=0) for k, v in res.items()}; k0 = "KURAL 35/50"
+    L = ["C1 35/50 REJIM KURALI, CURUTME TESTI (25 Ara 2026). 5 hisse, faizsiz, spread dahil, %d kosu ortancasi. Yukselis gunu %%%.0f." % (kosu, 100 * yk[200][idx >= '2015-01-01'].mean()),
+         "1+3) kat: 2015-17 | 2018-20 | 2021-24 | 2025-26 | 2015-2026 (en kotu) | dusus | nakit | yukselis gunlerinde nakit"]
+    for ad in V:
+        q = [M[(ad, d)] for d in range(5)]
+        L.append(f"  {ad:18s} " + " | ".join(f"x{q[d][0]:.2f}" for d in range(5)) + f" (x{min(r[0] for r in res[(ad, 4)]):.1f}) | %{100 * q[4][1]:.0f} | %{100 * q[4][2]:.0f} | %{100 * q[4][3]:.0f}")
+    top = lambda ad: M[(ad, 4)][0]
+    # fark kumesi
+    a35 = np.isin(s35.values.astype(str), ["AL cift tik", "AL tek tik"])
+    def bant(ad):
+        T = pd.concat(isl[ad]).drop_duplicates(["t", "giris", "cikis"]); i = idx.searchsorted(pd.DatetimeIndex(T.giris)); j = np.array([C.columns.get_loc(t) for t in T.t])
+        Sx = V[ad][0][2].values.astype(str); ok = i > 0; T, i, j = T[ok], i[ok] - 1, j[ok]
+        yeni = np.isin(Sx[i, j], ["AL cift tik", "AL tek tik"]); T = T.assign(yuk=yk[200][i], bant=yeni & ~a35[i, j] & (PC.values[i, j] > 35), ucuz=yeni & a35[i, j])
+        return T
+    L += ["", "2) FARK KUMESI, portfoyde gerceklesen farkli islemler (2015-2026):"]; B2 = {}
+    for ad in ("hep 50", k0):
+        T = bant(ad)
+        for k_, kad in (("bant", "bant 35-50"), ("ucuz", "P <= 35")):
+            for y in (True, False):
+                g = T[T[k_] & (T.yuk == y)]
+                if len(g):
+                    B2[(ad, k_, y)] = (g.getiri.median(), g.neden.str.startswith("STOP").mean(), len(g))
+                    L.append(f"  {ad:12s} {kad:10s} {'yukselis' if y else 'dusus':8s}: {len(g)} islem ({g.t.nunique()} hisse) | ortanca {g.getiri.median():+.1f} | ortalama {g.getiri.mean():+.1f} | kazanan %{100 * (g.getiri > 0).mean():.0f} | stop %{100 * g.neden.str.startswith('STOP').mean():.0f}")
+    T = bant("hep 50"); T = T[T.bant].assign(ay=lambda d: pd.DatetimeIndex(d.giris).to_period("M").astype(str)); rng = np.random.default_rng(3); fr = []
+    gr = {a: g for a, g in T.groupby("ay")}; ay = list(gr)
+    for _ in range(2000 if kosu > 1 else 50):
+        Q = pd.concat([gr[ay[z]] for z in rng.integers(0, len(ay), len(ay))]) if ay else T
+        if Q.yuk.any() and (~Q.yuk).any(): fr.append(Q[Q.yuk].getiri.median() - Q[~Q.yuk].getiri.median())
+    if fr: L.append(f"  bant, yukselis - dusus ortanca farki: %90 aralik {np.percentile(fr, 5):+.1f} .. {np.percentile(fr, 95):+.1f} (ay kumeli bootstrap)")
+    blg4 = _dokunulmamis(L)
+    # kararlar
+    k1 = top("hep 50") < 0.9 * top(k0) and top("TERS (dususte 50)") < 0.9 * top(k0)
+    u, d_ = B2.get(("hep 50", "bant", True)), B2.get(("hep 50", "bant", False)); k2 = bool(u and d_ and u[0] - d_[0] >= 5 and u[1] < d_[1])
+    kom = {a: top(a) / top(k0) for a in ("150g / 50", "250g / 50", "200g / 45", "200g / 55")}; lg = [np.log(M[(k0, d)][0] / M[("hep 35", d)][0]) for d in range(4)]
+    pay = max(lg) / sum(max(z, 0) for z in lg) if max(lg) > 0 else 1.0; k3 = all(v >= 0.75 and v * top(k0) > top("hep 35") for v in kom.values()) and pay <= 0.75
+    k4 = blg4[("bant", "ham")][0] > 0 and blg4[("bant", "yuk")] > 0; kal = 4 - sum((k1, k2, k3, k4))
+    L += ["", f"K1 rejim gerekli mi: {'GECTI' if k1 else 'KALDI'} (hep 50 / kural {top('hep 50') / top(k0):.2f}, ters / kural {top('TERS (dususte 50)') / top(k0):.2f})",
+          f"K2 fark kumesi: {'GECTI' if k2 else 'KALDI'}",
+          f"K3 plato: {'GECTI' if k3 else 'KALDI'} (komsular {', '.join(f'{a} {v:.2f}' for a, v in kom.items())}; en buyuk donem payi %{100 * pay:.0f}; kural / hep 35 donem donem {', '.join(f'{np.exp(z):.2f}' for z in lg)})",
+          f"K4 dokunulmamis donem: {'KALDI' if not k4 else 'GECTI' if blg4[('bant', 'ham')][1] >= 1.65 else 'GECTI ama kanit zayif'}",
+          f"KARAR: {'CURUDU' if kal >= 2 else 'SUPHELI' if kal == 1 else 'CURUTULEMEDI (kanitlandi demek degil)'} ({kal}/4 kaldi)"]
+    txt = "\n".join(L); (R / "rejim_curut_sonuc.txt").write_text(txt, encoding="utf-8"); print(txt, flush=True)

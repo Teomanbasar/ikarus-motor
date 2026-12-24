@@ -1148,6 +1148,9 @@ if __name__ == "__main__":
     elif sys.argv[1] == "dis_gorus2b":
         from . import portfoy_bt as P
         P.dis_gorus2b_test()
+    elif sys.argv[1] == "rejim_curut":
+        from . import portfoy_bt as P
+        P.rejim_curut_test()
     elif sys.argv[1] == "kap_kayip":
         from . import kap_ilk as K_
         K_.kayip()
