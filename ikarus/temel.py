@@ -1159,7 +1159,7 @@ if __name__ == "__main__":
         P.bant_veto_test()
     elif sys.argv[1] == "zippo_pro":
         from . import zippo_pro as Z
-        Z.bul()
+        Z.sekil()
     elif sys.argv[1] == "kap_kayip":
         from . import kap_ilk as K_
         K_.kayip()
