@@ -6369,3 +6369,93 @@ def rejim_curut_test(kosu=30):
           f"K4 dokunulmamis donem: {'KALDI' if not k4 else 'GECTI' if blg4[('bant', 'ham')][1] >= 1.65 else 'GECTI ama kanit zayif'}",
           f"KARAR: {'CURUDU' if kal >= 2 else 'SUPHELI' if kal == 1 else 'CURUTULEMEDI (kanitlandi demek degil)'} ({kal}/4 kaldi)"]
     txt = "\n".join(L); (R / "rejim_curut_sonuc.txt").write_text(txt, encoding="utf-8"); print(txt, flush=True)
+
+
+def _bo_is(a):
+    ad, k = a
+    (idx, C, S, PC, VR, TK, xu, m3), SP, kw = _TS["V"][ad]; m = idx >= pd.Timestamp("2015-01-01"); rng = np.random.default_rng(31)
+    for _ in range(k + 1):
+        sr = rng.random(C[m].shape)
+    if "batma" in kw:
+        kw = {**kw, "batma": (*kw["batma"][:2], np.random.default_rng(5000 + k))}
+    e, T, _x = sim(idx[m], C[m], S[m], PC[m], VR[m], TK[m], N=5, sira=sr, spread=SP[m], **{**_CANLI2, **kw})
+    d = e["deger"]; ay = d.groupby(pd.DatetimeIndex(d.index).to_period("M")).last()
+    ar = np.log(ay / ay.shift(1).fillna(d.iloc[0]))
+    return ad, k, float(d.iloc[-1] / d.iloc[0]), float((d / d.cummax() - 1).min()), float((e["nakit"] / d).mean()), ar, T
+
+
+def bant_olcut_test(kosu=30):
+    """25 Ara. Dis gorus 4'un protokol olcutleri 2015-2026 islemlerine uygulanir (24 ay beklemek yerine). SONUCA BAKMADAN SABIT:
+      O1 bant (35 < P <= 50) islemleri: masraf sonrasi, ayni tutma suresinde BIST100'e gore ORTANCA goreli getiri > +%2 VE stop orani P <= 35 islemlerinden en cok 5 puan fazla.
+         BIST100 temettusuz oldugu icin sistem de TEMETTUSUZ fiyatla olculur.
+      O2 aylik eslestirilmis log fark (hep 50 - hep 35; kosularin aylik ortancasi) ortalamasi > 0 ve t >= 1,0.
+      O3 hep 50'nin en buyuk dususu hep 35'inkinden en cok 5 puan derin.
+      O2 ve O3 hem normal hem kotumser (reel 5 mn likidite + stopaj + %1 batma) halde tutmali.
+    OKUMA: 50 ayni veriden secildigi icin gecmesi KANIT DEGIL. Biri kalirsa bant elenir, hep 35 onerilir. Ucu de gecerse 'elenmedi': canli kural oldugu gibi kalir.
+      Ozel: O1 ortancasi <= 0 ise 50'nin kazanci hisse kalitesinden degil, paranin bosta kalmamasindandir."""
+    global MOTOR_ONBELLEK
+    import multiprocessing as mp, os
+    from . import banka_zaman as BZ
+    blg = []
+    P0, SP, _ = _yt_panel(); (idx, C, S, PC, VR, TK, xu, m3) = P0
+    s35, t35 = HAM35["P"]; s50, t50 = HAM35["P50"]; VOL = pd.DataFrame(EKSTRA["VOL"]).reindex(index=idx, columns=C.columns)
+    def p(**d_):
+        z = dict(zip(("idx", "C", "S", "PC", "VR", "TK", "xu", "m3"), P0)); z.update(d_); return tuple(z.values())
+    # --- TUFE'ye gore sabit reel esik
+    tf = BZ.tufe_uzun(blg)
+    if tf.index[0] > pd.Timestamp("2014-06-01"):
+        raise RuntimeError(f"TUFE serisi {tf.index[0]} ile basliyor")
+    tg = tf.reindex(tf.index.union(idx)).ffill().reindex(idx).values; tg = tg / tg[-1]
+    # --- temettu
+    ham = D.ham_kapanis(list(C.columns), start="2013-01-01")
+    if len(ham) < 0.8 * C.shape[1]:
+        raise RuntimeError(f"ham fiyat eksik {len(ham)}")
+    H = pd.DataFrame(ham).reindex(index=idx, columns=C.columns)
+    ra = C.ffill().pct_change(fill_method=None); rh = H.ffill().pct_change(fill_method=None)
+    tem = (ra - rh).where(lambda x: (x > 0.002) & (x < 0.25), 0.0).fillna(0.0)
+    def temettu(k):
+        return C * ((1 + ra.fillna(0) - k * tem) / (1 + ra.fillna(0))).cumprod()
+    C_nt, C_ts = temettu(0.15), temettu(1.0)
+    def reel(S_, T_):
+        v, t_ = S_.values.astype(str), T_.values; h = np.where(v == "AL likit degil", np.where(t_ >= 2, "AL cift tik", "AL tek tik"), v)
+        a = np.isin(h, ["AL cift tik", "AL tek tik"]); return pd.DataFrame(np.where(a & ~(VOL.values > 5e6 * tg[:, None]), "AL likit degil", h).astype(object), index=idx, columns=C.columns)
+    bt = {"batma": (0.01, 0.80)}
+    V = {"hep 35": (p(S=s35, TK=t35), SP, {}), "hep 50": (p(S=s50, TK=t50), SP, {}),
+         "kotumser hep 35": (p(S=reel(s35, t35), TK=t35, C=C_nt), SP, bt), "kotumser hep 50": (p(S=reel(s50, t50), TK=t50, C=C_nt), SP, bt),
+         "temettusuz hep 50": (p(S=s50, TK=t50, C=C_ts), SP, {})}
+    _TS.clear(); _TS.update({"V": V}); res, ayl, isl = {}, {}, {}
+    with mp.get_context("fork").Pool(os.cpu_count()) as pool:
+        for ad, k, kat, dd, nk, ar, T in pool.imap_unordered(_bo_is, [(ad, k) for ad in V for k in range(kosu)], chunksize=2):
+            res.setdefault(ad, []).append((kat, dd, nk)); ayl.setdefault(ad, []).append(ar)
+            if len(T): isl.setdefault(ad, []).append(T)
+    M = {ad: np.median(np.array(v), axis=0) for ad, v in res.items()}
+    L = ["BANT OLCUTLERI, GECMISTE (25 Ara 2026). 5 hisse, 2015-2026, %d kosu ortancasi." % kosu]
+    for ad in V:
+        L.append(f"  {ad:18s} x{M[ad][0]:.1f} | dusus %{100 * M[ad][1]:.0f} | nakit %{100 * M[ad][2]:.0f}")
+    xv = xu.reindex(idx).ffill(); a35 = np.isin(s35.values.astype(str), ["AL cift tik", "AL tek tik"]); a50 = np.isin(s50.values.astype(str), ["AL cift tik", "AL tek tik"])
+    T = pd.concat(isl["temettusuz hep 50"]).drop_duplicates(["t", "giris", "cikis"]); i = idx.searchsorted(pd.DatetimeIndex(T.giris)); T, i = T[i > 0], i[i > 0] - 1
+    j = np.array([C.columns.get_loc(t) for t in T.t]); xg = xv.reindex(pd.DatetimeIndex(T.giris)).values; xc = xv.reindex(pd.DatetimeIndex(T.cikis)).values
+    T = T.assign(gor=100 * ((1 + T.getiri.values / 100) / (xc / xg) - 1), stop=T.neden.str.startswith("STOP"), y=pd.DatetimeIndex(T.giris).year,
+                 grup=np.where(a50[i, j] & ~a35[i, j] & (PC.values[i, j] > 35), "bant", np.where(a35[i, j], "ucuz", "geri giris")))
+    T = T[np.isfinite(T.gor)]
+    L += ["", "O1) temettusuz, masraf sonrasi, BIST100'e gore (farkli islemler):"]; Q = {}
+    for ad, a0, a1 in (("2015-2026", 2015, 2026), ("2015-17", 2015, 2017), ("2018-20", 2018, 2020), ("2021-24", 2021, 2024), ("2025-26", 2025, 2026)):
+        for g_, gad in (("bant", "35-50"), ("ucuz", "P <= 35")):
+            g = T[(T.grup == g_) & (T.y >= a0) & (T.y <= a1)]
+            if len(g):
+                Q[(ad, g_)] = (g.gor.median(), g.stop.mean()); L.append(f"  {ad:9s} {gad:8s}: {len(g)} islem | goreli ortanca {g.gor.median():+.1f}, ortalama {g.gor.mean():+.1f} | endeksi gecen %{100 * (g.gor > 0).mean():.0f} | stop %{100 * g.stop.mean():.0f}")
+    B_ = T[T.grup == "bant"].assign(ay=lambda d: pd.DatetimeIndex(d.giris).to_period("M").astype(str)); gr = [g.gor.values for _, g in B_.groupby("ay")]; rng = np.random.default_rng(3)
+    if gr:
+        z = [np.median(np.concatenate([gr[q] for q in rng.integers(0, len(gr), len(gr))])) for _ in range(2000)]
+        L.append(f"  bant goreli ortanca, %90 aralik {np.percentile(z, 5):+.1f} .. {np.percentile(z, 95):+.1f} ({len(gr)} farkli giris ayi)")
+    b_, u_ = Q.get(("2015-2026", "bant"), (np.nan, 1)), Q.get(("2015-2026", "ucuz"), (np.nan, 0)); o1 = b_[0] > 2 and b_[1] <= u_[1] + 0.05
+    L += ["", "O2) aylik fark, hep 50 - hep 35:"]; o2, o3 = [], []
+    for on in ("", "kotumser "):
+        f = pd.concat(ayl[on + "hep 50"], axis=1).median(axis=1) - pd.concat(ayl[on + "hep 35"], axis=1).median(axis=1)
+        t_ = float(f.mean() / (f.std(ddof=1) / np.sqrt(len(f)))) if f.std() > 0 else 0.0; o2.append(f.mean() > 0 and t_ >= 1.0)
+        fk = M[on + "hep 50"][1] - M[on + "hep 35"][1]; o3.append(fk >= -0.05); en = f.sort_values(ascending=False)
+        L.append(f"  {on or 'normal'}: ayda ortalama {100 * f.mean():+.2f} puan, t {t_:.1f} (Newey-West {_nw_t(f.values, 3):.1f}), {len(f)} ay | onde %{100 * (f > 0).mean():.0f} | en iyi 5 ay cikinca {100 * en.iloc[5:].mean():+.2f} | dusus farki {100 * fk:+.0f} puan")
+    ok = o1 and all(o2) and all(o3)
+    L += ["", f"O1 bant kalitesi: {'GECTI' if o1 else 'KALDI'}", f"O2 aylik fark: {'GECTI' if all(o2) else 'KALDI'}", f"O3 dusus: {'GECTI' if all(o3) else 'KALDI'}",
+          f"KARAR: {'ELENMEDI (kanit degil), canli kural kalir' if ok else 'BANT ELENDI, hep 35 onerilir'}"]
+    txt = "\n".join(L); (R / "bant_olcut_sonuc.txt").write_text(txt, encoding="utf-8"); print(txt, flush=True)

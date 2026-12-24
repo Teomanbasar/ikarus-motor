@@ -1151,6 +1151,9 @@ if __name__ == "__main__":
     elif sys.argv[1] == "rejim_curut":
         from . import portfoy_bt as P
         P.rejim_curut_test()
+    elif sys.argv[1] == "bant_olcut":
+        from . import portfoy_bt as P
+        P.bant_olcut_test()
     elif sys.argv[1] == "kap_kayip":
         from . import kap_ilk as K_
         K_.kayip()
