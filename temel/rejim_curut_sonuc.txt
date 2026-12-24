@@ -1,0 +1,43 @@
+C1 35/50 REJIM KURALI, CURUTME TESTI (25 Ara 2026). 5 hisse, faizsiz, spread dahil, 30 kosu ortancasi. Yukselis gunu %70.
+1+3) kat: 2015-17 | 2018-20 | 2021-24 | 2025-26 | 2015-2026 (en kotu) | dusus | nakit | yukselis gunlerinde nakit
+  KURAL 35/50        x1.77 | x3.03 | x7.58 | x1.11 | x57.69 (x22.7) | %-36 | %18 | %16
+  hep 35             x1.85 | x1.97 | x6.18 | x1.01 | x26.09 (x14.8) | %-36 | %21 | %21
+  hep 50             x1.98 | x3.77 | x7.85 | x1.11 | x79.77 (x44.2) | %-35 | %16 | %16
+  TERS (dususte 50)  x2.01 | x2.50 | x6.21 | x1.08 | x40.54 (x15.3) | %-35 | %19 | %20
+  150g / 50          x1.87 | x2.94 | x7.58 | x1.15 | x60.46 (x24.1) | %-36 | %17 | %16
+  250g / 50          x1.77 | x3.03 | x7.85 | x1.09 | x53.40 (x27.5) | %-35 | %18 | %16
+  200g / 45          x1.74 | x2.49 | x7.06 | x1.06 | x34.39 (x18.2) | %-36 | %19 | %18
+  200g / 55          x1.77 | x3.03 | x7.00 | x1.11 | x46.18 (x19.3) | %-36 | %18 | %16
+  kotumser KURAL     x1.64 | x2.61 | x7.57 | x1.11 | x41.79 (x30.9) | %-36 | %19 | %18
+  kotumser hep 35    x1.54 | x1.84 | x6.19 | x1.00 | x19.08 (x10.8) | %-36 | %22 | %21
+  kotumser hep 50    x1.69 | x3.30 | x7.66 | x1.10 | x51.59 (x31.6) | %-35 | %18 | %17
+
+2) FARK KUMESI, portfoyde gerceklesen farkli islemler (2015-2026):
+  hep 50       bant 35-50 yukselis: 282 islem (138 hisse) | ortanca +15.8 | ortalama +15.3 | kazanan %70 | stop %15
+  hep 50       bant 35-50 dusus   : 37 islem (30 hisse) | ortanca +15.9 | ortalama +15.5 | kazanan %76 | stop %11
+  hep 50       P <= 35    yukselis: 747 islem (237 hisse) | ortanca +5.0 | ortalama +10.7 | kazanan %58 | stop %23
+  hep 50       P <= 35    dusus   : 267 islem (143 hisse) | ortanca +12.7 | ortalama +13.4 | kazanan %71 | stop %12
+  KURAL 35/50  bant 35-50 yukselis: 277 islem (133 hisse) | ortanca +15.9 | ortalama +15.6 | kazanan %69 | stop %15
+  KURAL 35/50  P <= 35    yukselis: 726 islem (237 hisse) | ortanca +5.0 | ortalama +10.7 | kazanan %57 | stop %23
+  KURAL 35/50  P <= 35    dusus   : 283 islem (147 hisse) | ortanca +12.9 | ortalama +14.1 | kazanan %72 | stop %11
+  bant, yukselis - dusus ortanca farki: %90 aralik -7.0 .. +7.8 (ay kumeli bootstrap)
+
+4) DOKUNULMAMIS DONEM 2006-06..2014-09 (yalniz teknik, bilanco yok, bugun listede olan 312 hisse), 63 islem gunu getirisi, gun ortalamalarinin ortalamasi:
+  faz AL, bant 35-50         yukselis : 5898 hisse-gun, 1028 gun | getiri +3.7 | endekse gore -0.6 | ortanca +0.4 | -%20 goren %19
+  faz AL, bant 35-50         dusus    : 5517 hisse-gun, 743 gun | getiri +0.8 | endekse gore -2.0 | ortanca +0.0 | -%20 goren %30
+      fark yukselis - dusus (ham): +2.9 puan (t 0.6)
+      fark yukselis - dusus (endekse gore): +1.4 puan (t 0.5)
+  faz AL, P <= 35            yukselis : 12468 hisse-gun, 1147 gun | getiri +3.9 | endekse gore -0.8 | ortanca +0.0 | -%20 goren %18
+  faz AL, P <= 35            dusus    : 26674 hisse-gun, 822 gun | getiri +3.3 | endekse gore +1.4 | ortanca +0.7 | -%20 goren %30
+      fark yukselis - dusus (ham): +0.5 puan (t 0.1)
+      fark yukselis - dusus (endekse gore): -2.1 puan (t -0.8)
+  bant 35-50, faz sarti yok  yukselis : 32645 hisse-gun, 1235 gun | getiri +2.7 | endekse gore -2.0 | ortanca -0.5 | -%20 goren %18
+  bant 35-50, faz sarti yok  dusus    : 19141 hisse-gun, 855 gun | getiri +2.2 | endekse gore +0.4 | ortanca -1.8 | -%20 goren %34
+      fark yukselis - dusus (ham): +0.5 puan (t 0.1)
+      fark yukselis - dusus (endekse gore): -2.4 puan (t -1.1)
+
+K1 rejim gerekli mi: KALDI (hep 50 / kural 1.38, ters / kural 0.70)
+K2 fark kumesi: KALDI
+K3 plato: KALDI (komsular 150g / 50 1.05, 250g / 50 0.93, 200g / 45 0.60, 200g / 55 0.80; en buyuk donem payi %59; kural / hep 35 donem donem 0.96, 1.54, 1.23, 1.11)
+K4 dokunulmamis donem: GECTI ama kanit zayif
+KARAR: CURUDU (3/4 kaldi)
