@@ -1,60 +1,7 @@
-  Z doviz sirketleri   x  3.15 (x 2.58) | %-35 | %18 | 49 | %17 | +5.8 | %69
-  B bedelli            x  3.03 (x 2.37) | %-31 | %15 | 54 | %20 | +7.3 | %74
-  ZB ikisi             x  3.03 (x 2.37) | %-31 | %15 | 54 | %20 | +7.3 | %74
-  D 2023 sizintisiz    x  3.03 (x 2.37) | %-31 | %15 | 54 | %20 | +7.3 | %74
-  K kontrol            x  3.03 (x 2.37) | %-31 | %15 | 54 | %20 | +7.3 | %74
-  ZB-FAZSIZ            x  1.72 (x 1.08) | %-38 | %14 | 68 | %25 | +5.2 | %62
-  BIST100 x1.26
-== 2021-24
-  T bugunku taban      x 10.72 (x 7.08) | %-24 | %21 | 59 | %13 | +5.2 | %74
-  Z doviz sirketleri   x 11.22 (x 8.75) | %-24 | %20 | 56 | %11 | +5.5 | %77
-  B bedelli            x  9.02 (x 6.05) | %-26 | %20 | 62 | %13 | +4.4 | %66
-  ZB ikisi             x  8.92 (x 6.37) | %-26 | %20 | 60 | %14 | +4.9 | %69
-  D 2023 sizintisiz    x  4.78 (x 3.45) | %-30 | %20 | 57 | %19 | +4.8 | %61
-  K kontrol            x  8.57 (x 5.69) | %-28 | %22 | 56 | %15 | +3.5 | %67
-  ZB-FAZSIZ            x  4.57 (x 2.26) | %-45 | %12 | 90 | %25 | +3.9 | %60
-  BIST100 x6.57
-== 2025-26
-  T bugunku taban      x  1.13 (x 0.77) | %-29 | %12 | 29 | %31 | +2.2 | %48
-  Z doviz sirketleri   x  1.13 (x 0.86) | %-31 | %13 | 32 | %29 | +2.1 | %49
-  B bedelli            x  1.16 (x 0.81) | %-29 | %12 | 29 | %31 | +1.9 | %48
-  ZB ikisi             x  1.12 (x 0.89) | %-31 | %11 | 30 | %29 | +2.0 | %49
-  D 2023 sizintisiz    x  1.12 (x 0.89) | %-31 | %11 | 30 | %29 | +2.0 | %49
-  K kontrol            x  1.12 (x 0.89) | %-31 | %11 | 30 | %29 | +2.0 | %49
-  ZB-FAZSIZ            x  1.06 (x 0.68) | %-32 | %13 | 32 | %32 | +1.5 | %52
-  BIST100 x1.12
-== 2015-2026
-  T bugunku taban      x 68.41 (x32.91) | %-35 | %17 | 188 | %17 | +4.8 | %66
-  Z doviz sirketleri   x 69.81 (x36.87) | %-36 | %17 | 188 | %17 | +4.9 | %66
-  B bedelli            x 61.24 (x22.00) | %-33 | %18 | 191 | %16 | +5.0 | %65
-  ZB ikisi             x 61.08 (x33.11) | %-36 | %17 | 192 | %16 | +5.2 | %66
-  D 2023 sizintisiz    x 33.95 (x16.60) | %-36 | %18 | 188 | %18 | +5.4 | %64
-  K kontrol            x 53.08 (x27.57) | %-36 | %18 | 186 | %17 | +4.7 | %65
-  ZB-FAZSIZ            x 15.92 (x 5.95) | %-47 | %11 | 256 | %23 | +3.9 | %61
-  BIST100 x13.00
-== Nis 2023 - May 2024 (sizinti penceresi)
-  T bugunku taban      x  2.61 (x 1.95) | %-18 | %11 | 23 | %17 | +5.1 | %79
-  Z doviz sirketleri   x  2.63 (x 2.05) | %-19 | %11 | 22 | %17 | +5.5 | %80
-  B bedelli            x  2.25 (x 1.56) | %-19 | %11 | 23 | %19 | +3.4 | %76
-  ZB ikisi             x  2.52 (x 1.95) | %-19 | %10 | 22 | %17 | +5.0 | %79
-  D 2023 sizintisiz    x  1.37 (x 1.25) | %-32 | %11 | 18 | %33 | +0.9 | %41
-  K kontrol            x  2.81 (x 2.27) | %-18 | %9 | 21 | %13 | +3.8 | %80
-  ZB-FAZSIZ            x  2.22 (x 1.62) | %-22 | %7 | 24 | %18 | +5.3 | %69
-  BIST100 x2.06
-== Nis 2022 - Nis 2023 (kontrol penceresi)
-  T bugunku taban      x  2.25 (x 1.87) | %-11 | %34 | 17 | %8 | +10.4 | %84
-  Z doviz sirketleri   x  2.25 (x 1.87) | %-11 | %34 | 17 | %8 | +10.4 | %84
-  B bedelli            x  2.48 (x 1.93) | %-13 | %31 | 18 | %7 | +10.3 | %87
-  ZB ikisi             x  2.48 (x 1.93) | %-13 | %31 | 18 | %7 | +10.3 | %87
-  D 2023 sizintisiz    x  2.48 (x 1.93) | %-13 | %31 | 18 | %7 | +10.3 | %87
-  K kontrol            x  1.95 (x 1.64) | %-16 | %37 | 14 | %14 | +8.7 | %83
-  ZB-FAZSIZ            x  1.65 (x 1.26) | %-43 | %15 | 36 | %28 | +3.1 | %62
-  BIST100 x2.01
+konular: [('Pay Bazında Devre Kesici Bildirimi', 2616), ('Finansal Rapor', 1068), ('Özel Durum Açıklaması', 947), ('Payların Geri Alınmasına İlişkin Bildirim', 639), ('Faaliyet Raporu (Konsolide)', 592), ('Sorumluluk Beyanı (Konsolide)', 588), ('Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faiz İçeren)', 471), ('Sorumluluk Beyanı (Konsolide Olmayan)', 426), ('Faaliyet Raporu (Konsolide Olmayan)', 370), ('Kurumsal Yönetim Bilgi Formu', 370), ('Kurumsal Yönetim Uyum Raporu', 368), ('Şirket Genel Bilgi Formu', 346), ('Genel Kurul İşlemlerine İlişkin Bildirim', 321), ('Katılım Finansı İlkeleri Bilgi Formu ', 320), ('Sürdürülebilirlik Raporu', 300), ('Kar Payı Dağıtım İşlemlerine İlişkin Bildirim', 253), ('Bağımsız Denetim Kuruluşunun Belirlenmesi', 195), ('Pay Alım Satım Bildirimi', 181), ('İhraç Tavanına İlişkin Bildirim', 103), ('Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faizsiz)', 96), ('Faaliyet Raporu Sorumluluk Beyanı', 83), ('Piyasa Yapıcılığı Kapsamında Gerçekleştirilen İşlemler Bildirimi', 83), ('Halka Arz Fiyatının Belirlenmesinde Esas Alınan Varsayımlara İlişkin Değerlendirme Raporu', 74), ('Kayıtlı Sermaye Tavanı İşlemlerine İlişkin Bildirim', 73), ('İzahname (SPK Tarafından Onaylanan)', 71)]
 
-T'ye oran: Z doviz sirketleri 1.02, B bedelli 0.90, ZB ikisi 0.89, D 2023 sizintisiz 0.50, K kontrol 0.78, ZB-FAZSIZ 0.23
-SIZINTI OKUMASI: D/ZB 0.54, K/ZB 0.79 -> SUPHE GUCLU
-
-UFUK: ayni gun AL eksi BEKLE TEKNIK, ortalama fark (puan) ve Newey-West t; 21 gunde bir gozlem:
-   63 gun: -0.6, ortanca -3.3 (t -0.2, n 115)
-  126 gun: -3.1, ortanca -4.9 (t -0.9, n 112)
-  252 gun: +0.4, ortanca -5.9 (t +0.1, n 106)
+##### KCHOL: 2 bildirim
+HAM: {'publishDate': '10.02.2023 18:22:30', 'fundCode': None, 'kapTitle': 'KOÇ HOLDİNG A.Ş.', 'isOldKap': False, 'disclosureClass': 'FR', 'disclosureType': 'FR', 'disclosureCategory': 'FR', 'summary': None, 'subject': 'Finansal Rapor', 'relatedStocks': None, 'year': 2022, 'ruleType': 'Yıllık', 'period': 4, 'disclosureIndex': 1112769, 'isLate': False, 'stockCodes': 'KCHOL', 'hasMultiLanguageSupport': True, 'attachmentCount': 1, 'modifyStatus': None}
+== https://www.kap.org.tr/tr/Bildirim/1112769 200 text/html; charset=utf-8 5192109 bayt 0.7 sn
+   [TOPLAM VARLIKLAR] 'ctd align=\\"left\\" style=\\"vertical-align: top;\\"\\u003e\\u003cdiv class=\\"gwt-HTML\\"\\u003e\\u003cspan class=\\"space\\"\\u003e \\u003c/span\\u003e\\u003c/div\\u003e\\u003c/td\\u003e\\u003ctd align=\\"left\\" style=\\"vertical-align: top;\\"\\u003e\\u003cdiv class=\\"gwt-HTML\\"\\u003e\\u003cspan class=\\"space\\"\\u003e \\u003c/span\\u003e\\u003c/div\\u003e\\u003c/td\\u003e\\u003ctd align=\\"left\\" style=\\"vertical-align: top;\\"\\u003e\\u003cdiv class=\\"gwt-Label multi-language-content content-tr\\" style=\\"display: block;\\"\\u003eTOPLAM VARLIKLAR\\u003c/div\\u003e\\u003c/td\\u003e\\u003ctd align=\\"left\\" style=\\"vertical-align: top;\\"\\u003e\\u003cdiv class=\\"gwt-Label multi-language-content content-en\\" style=\\"display: none;\\"\\u003eTotal assets\\u003c/div\\u003e\\u003c/td\\u003e\\u003ctd align=\\"left\\" style=\\"vertical-align: top;\\"\\u003e\\u003cdiv class=\\"fa fa-question-circle fa-2x taxonomy-field-documentation  multi-language-content content-tr\\" aria-hidden=\\"true\\" style=\\"display: block;\\"\\u003e\\u003c/div\\u003e\\u003c/td\\u003e\\u003ctd align=\\"left\\" style=\\"vertical-align: top;\\"\\u003e\\u003cdiv class=\\"fa fa-question-circle fa-2x taxonomy-field-documentation  multi-language-content content-en\\" aria-hidden=\\"true\\" style=\\"'
+   [Hasılat] 'ctd align=\\"left\\" style=\\"vertical-align: top;\\"\\u003e\\u003cdiv class=\\"gwt-HTML\\"\\u003e\\u003cspan class=\\"space\\"\\u003e \\u003c/span\\u003e\\u003c/div\\u003e\\u003c/td\\u003e\\u003ctd align=\\"left\\" style=\\"vertical-align: top;\\"\\u003e\\u003cdiv class=\\"gwt-HTML\\"\\u003e\\u003cspan class=\\"space\\"\\u003e \\u003c/span\\u003e\\u003c/div\\u003e\\u003c/td\\u003e\\u003ctd align=\\"left\\" style=\\"vertical-align: top;\\"\\u003e\\u003cdiv class=\\"gwt-Label multi-language-content content-tr\\" style=\\"display: block;\\"\\u003eHasılat\\u003c/div\\u003e\\u003c/td\\u003e\\u003ctd align=\\"left\\" style=\\"vertical-align: top;\\"\\u003e\\u003cdiv class=\\"gwt-Label multi-language-content content-en\\" style=\\"display: none;\\"\\u003eRevenue\\u003c/div\\u003e\\u003c/td\\u003e\\u003ctd align=\\"left
