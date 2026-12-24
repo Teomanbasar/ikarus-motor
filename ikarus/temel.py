@@ -1157,6 +1157,9 @@ if __name__ == "__main__":
     elif sys.argv[1] == "bant_veto":
         from . import portfoy_bt as P
         P.bant_veto_test()
+    elif sys.argv[1] == "zippo_pro":
+        from . import zippo_pro as Z
+        Z.bul()
     elif sys.argv[1] == "kap_kayip":
         from . import kap_ilk as K_
         K_.kayip()
