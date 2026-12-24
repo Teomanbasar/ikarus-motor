@@ -120,3 +120,160 @@ def ornek2(liste: str):
     for i in liste.split(","):
         h = s.get(f"https://www.kap.org.tr/tr/Bildirim/{i}", headers=H, timeout=120).text
         (R / "kap_ornek" / f"{i}.html.gz").write_bytes(gzip.compress(h.encode("utf-8"))); print(i, len(h))
+
+
+FV = D.DATA / "kap_ilk.csv"
+HEDEF = [("2022", "4"), ("2023", "1"), ("2023", "2"), ("2023", "3")]
+BIRIM = {"TL": 1.0, "1.000 TL": 1e3, "1000 TL": 1e3, "1.000.000 TL": 1e6, "1000000 TL": 1e6}
+KODLAR = ["1A", "1AA", "1AB", "1BL", "2A", "2AA", "2BA", "2N", "2O", "2OA", "3C", "3D", "3DF", "3Z", "4B", "4C", "4CB", "4CBC"]
+_B, _G, _N = ("210",), ("310",), ("520",)
+ETIKET = {"1A": (_B, "ifrs-full_CurrentAssets"), "1AA": (_B, "ifrs-full_CashAndCashEquivalents"), "1AB": (_B, "kap-fr_CurrentFinancialInvestments"),
+          "1BL": (_B, "ifrs-full_Assets"), "2A": (_B, "ifrs-full_CurrentLiabilities"), "2BA": (_B, "ifrs-full_LongtermBorrowings"),
+          "2N": (_B, "ifrs-full_Equity"), "2O": (_B, "ifrs-full_EquityAttributableToOwnersOfParent"), "2OA": (_B, "ifrs-full_IssuedCapital"),
+          "3C": (_G, "ifrs-full_Revenue"), "3D": (_G, "ifrs-full_GrossProfit"), "3Z": (_G, "ifrs-full_ProfitLossAttributableToOwnersOfParent"),
+          "4B": (_N, "ifrs-full_AdjustmentsForDepreciationAndAmortisationExpense"), "4C": (_N, "ifrs-full_CashFlowsFromUsedInOperatingActivities")}
+
+
+def tablo(h: str):
+    """KAP finansal rapor sayfasi -> (birim, nitelik, [(rol, etiket, tr ad, {sutun sirasi: deger})], sutun basliklari)."""
+    h = h.replace("\\u003c", "<").replace("\\u003e", ">").replace('\\"', '"').replace("\\u0026", "&")
+    br = re.search(r"Sunum Para Birimi</td>(?:\\r|\\n|\s)*<td>([^<]*)", h); nt = re.search(r"Finansal Tablo Niteliği</td>(?:\\r|\\n|\s)*<td>([^<]*)", h)
+    out, bas, gorulen = [], {}, set()
+    for blok in re.split(r'(?=<table class="financial-table tbl_)', h)[1:]:
+        m = re.match(r'<table class="financial-table tbl_\w*?role_(\d+)"', blok)
+        if not m or m.group(1) in gorulen:
+            continue
+        rol = m.group(1); gorulen.add(rol)
+        ilk = blok.find('taxonomy-field-name">')
+        bas[rol] = re.sub(r"\s+", " ", re.sub(r"<[^>]+>|\\r|\\n", " ", blok[:ilk if ilk > 0 else 3000]))[:600]
+        for r in re.split(r'(?=<tr class="[a-z_]*role_)', blok)[1:]:
+            a = re.search(r'taxonomy-field-name">([^<|]+)\|', r)
+            if not a:
+                continue
+            tr = re.search(r'content-tr"[^>]*>([^<]*)</div>', r); v = {}
+            for c, ic in re.findall(r'<td class="taxonomy-context-value col-order-class-(\d+)">(.*?)</td>', r, flags=re.S):
+                x = re.search(r'title="(-?[\d.]+(?:E[+-]?\d+)?)"', ic)
+                if x:
+                    v[int(c)] = float(x.group(1))
+            if v:
+                out.append((rol, a.group(1), tr.group(1) if tr else "", v))
+    return (br.group(1).strip() if br else None), (nt.group(1).strip() if nt else None), out, bas
+
+
+def kalem(sat, sutun: int, carpan: float) -> dict:
+    """Bizim kodlarla (Is Yatirim tanimi) kalemler; sutun 4 = cari donem, 5 = onceki donem."""
+    def al(roller, ad):
+        for rol, a, _, v in sat:
+            if a == ad and rol.startswith(roller) and sutun in v:
+                return v[sutun] * carpan
+        return None
+    o = {k: al(r, a) for k, (r, a) in ETIKET.items()}
+    kv, uk = al(_B, "kap-fr_CurrentBorowings"), al(_B, "kap-fr_CurrentPortionOfNoncurrentBorrowings")
+    o["2AA"] = None if kv is None and uk is None else (kv or 0) + (uk or 0)
+    if o["3Z"] is None:
+        o["3Z"] = al(_G, "ifrs-full_ProfitLoss")
+    if o["2O"] is None:
+        o["2O"] = o["2N"]
+    # Is Yatirim'in faaliyet kari: brut kar + genel yonetim + pazarlama + ar-ge + diger faaliyet gelir/gider (giderler eksi isaretli)
+    gd = [al(_G, "ifrs-full_AdministrativeExpense"), al(_G, "kap-fr_MarketingExpense") or al(_G, "ifrs-full_SellingExpense") or al(_G, "ifrs-full_DistributionCosts"),
+          al(_G, "ifrs-full_ResearchAndDevelopmentExpense"), al(_G, "ifrs-full_OtherIncome"), al(_G, "ifrs-full_OtherExpenseByFunction")]
+    es = al(_G, "ifrs-full_ProfitLossFromOperatingActivities")
+    holding = any(rol == "310004" for rol, *_ in sat)
+    o["3DF"] = (o["3D"] + sum(x or 0 for x in gd)) if holding and o["3D"] is not None else es
+    yt = al(_N, "ifrs-full_CashFlowsFromUsedInInvestingActivities")
+    o["4CB"] = None if o["4C"] is None else o["4C"] + (yt or 0)
+    pay = [v[sutun] * carpan for rol, a, _, v in sat if rol.startswith(_N) and sutun in v and re.search(r"ProceedsFromIssu\w*(Share|Equity|Capital)|ProceedsFromCapital", a)]
+    o["4CBC"] = max(pay, default=0.0) if o["4C"] is not None else None
+    return o
+
+
+def topla(butce_dk: float = 200, hedef=None):
+    """Hedef donemlerin ilk konsolide raporu -> data/kap_ilk.csv (cari _c ve onceki donem _o sutunlari). Artimli."""
+    if not FIDX.exists():   # is kuyruga girerken dizin henuz yazilmamis olabilir
+        import subprocess
+        subprocess.run("git fetch -q origin main && git checkout origin/main -- data/kap_fr_idx.csv", shell=True, cwd=D.ROOT, check=True)
+    I = pd.read_csv(FIDX, dtype=str); I = I[I.t.fillna("") != ""].copy()
+    I["an"] = pd.to_datetime(I.tarih, format="%d.%m.%Y %H:%M:%S", errors="coerce")
+    from . import temel as T
+    G = T.gecmis_birlesik(); biz = {t for t, g in G.items() if g["grup"] != "UFRS"}
+    I["h"] = [next((k.strip() for k in x.split(",") if k.strip() in biz), "") for x in I.t]
+    I = I[I.h != ""].sort_values("an")
+    eski = pd.read_csv(FV, dtype=str) if FV.exists() else pd.DataFrame(columns=["t", "yil", "per"])
+    bitti = set(zip(eski.t, eski.yil, eski.per)); s = _oturum(); H = {k: v for k, v in K.BASLIK.items() if k != "Content-Type"}
+    t0, yeni, kalan, sorun = time.time(), [], 0, []
+    for (t, y, p), g in I.groupby(["h", "yil", "per"], sort=True):
+        if (y, p) not in (hedef or HEDEF) or (t, y, p) in bitti:
+            continue
+        if time.time() - t0 > butce_dk * 60:
+            kalan += 1; continue
+        aday = []
+        for r in g.head(4).itertuples():
+            for dn in range(3):
+                try:
+                    q = s.get(f"https://www.kap.org.tr/tr/Bildirim/{r.idx}", headers=H, timeout=120)
+                    if q.status_code != 200:
+                        raise RuntimeError(q.status_code)
+                    b, n, sat, bas = tablo(q.text); aday.append((r, b, n, sat, bas)); break
+                except Exception as e:
+                    time.sleep(3 * (dn + 1)); son = e
+            else:
+                sorun.append((t, y, p, r.idx, repr(son)[:80]))
+            time.sleep(0.2)
+            if aday and aday[-1][3] and str(aday[-1][2] or "").strip() == "Konsolide":
+                break
+        dolu = [a for a in aday if a[3]]
+        if not dolu:
+            sorun.append((t, y, p, "tablo yok", len(aday))); continue
+        sec = next((a for a in dolu if str(a[2] or "").strip() == "Konsolide"), dolu[0])
+        r, b, n, sat, bas = sec
+        if b not in BIRIM:
+            sorun.append((t, y, p, r.idx, f"birim {b}")); continue
+        c, o = kalem(sat, 4, BIRIM[b]), kalem(sat, 5, BIRIM[b])
+        yeni.append({"t": t, "yil": y, "per": p, "tarih": r.tarih, "idx": r.idx, "nitelik": n, "birim": b, "adet": len(g),
+                     **{f"{k}_c": c.get(k) for k in KODLAR}, **{f"{k}_o": o.get(k) for k in KODLAR}})
+        if len(yeni) % 100 == 0:
+            pd.concat([eski, pd.DataFrame(yeni)], ignore_index=True).to_csv(FV, index=False); print(len(yeni), f"{time.time() - t0:.0f} sn", flush=True)
+        if len(yeni) <= 2 or (p in ("2", "3") and len(yeni) % 400 == 0):
+            print(t, y, p, {k: v[:300] for k, v in bas.items() if k.startswith("310")})
+    tum = pd.concat([eski, pd.DataFrame(yeni)], ignore_index=True); tum.to_csv(FV, index=False)
+    print(f"toplam {len(tum)}, bu kosuda {len(yeni)}, sorun {len(sorun)}: {sorun[:25]}")
+    if kalan:
+        print(f"KALAN {kalan}"); return
+    saglama()
+
+
+def saglama():
+    """Bozulmamis Is Yatirim rakamlariyla kiyas: (a) 2023/03, 06, 09 cari bilanco; (b) onceki donem sutunu: 2021/12 ve 2022/03, 06, 09 gelir/nakit."""
+    from . import temel as T
+    G = T.gecmis_birlesik(); V = pd.read_csv(FV, dtype={"t": str, "yil": str, "per": str}); L = []
+    say = {}; fark = []
+    for r in V.to_dict("records"):
+        y, m = int(r["yil"]), int(r["per"]) * 3; tab = {tuple(map(int, k.split("/"))): v for k, v in G.get(r["t"], {"tab": {}})["tab"].items()}
+        for k in KODLAR:
+            if k[0] in "12":
+                if m == 12: continue
+                a, b, ad = r.get(f"{k}_c"), (tab.get((y, m)) or {}).get(k), "cari bilanco"
+            else:
+                a, b, ad = r.get(f"{k}_o"), (tab.get((y - 1, m)) or {}).get(k), "onceki donem akim"
+            if b is None or b != b:
+                continue
+            a = 0.0 if (a is None or a != a) and k in ("1AB", "2AA", "2BA", "4CBC") else a
+            z = say.setdefault((ad, k), [0, 0, 0]); z[0] += 1
+            if a is None or a != a: z[2] += 1; continue
+            if abs(a - b) <= max(2000, 0.005 * abs(b)): z[1] += 1
+            else: fark.append((r["t"], r["yil"], r["per"], k, a, b))
+    L.append(f"KAP ILK SAGLAMA (24 Ara 2026): {len(V)} rapor, {V.t.nunique()} sirket; donem: {V.groupby(['yil', 'per']).size().to_dict()}; nitelik {V.nitelik.str.strip().value_counts().to_dict()}")
+    for (ad, k), (n, ok, bos) in sorted(say.items()):
+        L.append(f"  {ad:18s} {k:5s} n {n:5d} | tutan %{100 * ok / max(1, n):5.1f} | KAP'ta bos %{100 * bos / max(1, n):4.1f}")
+    # ilk aciklanan / bugun kullandigimiz (TUFE ile cevrilen) net kar
+    G2 = T.ilk_birim(G); rr = []
+    for r in V.to_dict("records"):
+        v = ((G2.get(r["t"]) or {"tab": {}})["tab"]); d = next((v[k] for k in v if tuple(map(int, k.split("/"))) == (int(r["yil"]), int(r["per"]) * 3)), {})
+        for k in ("3Z", "3DF", "3C"):
+            a, b = r.get(f"{k}_c"), d.get(k)
+            if a == a and a and b: rr.append((r["yil"] + "/" + r["per"], k, b / a))
+    q = pd.DataFrame(rr, columns=["d", "k", "o"]); L.append("\nBugunku testteki rakam / ilk aciklanan: ortanca [%25-%75], isareti ters olan %")
+    for (d, k), g in q.groupby(["d", "k"]):
+        L.append(f"  {d} {k:4s} n {len(g):4d} | {g.o.median():.2f} [{g.o.quantile(.25):.2f} - {g.o.quantile(.75):.2f}] | ters isaret %{100 * (g.o < 0).mean():.0f}")
+    L.append("\nTutmayan ornekler: " + "; ".join(f"{a} {b}/{c} {k} KAP {x:.3g} IsY {z:.3g}" for a, b, c, k, x, z in fark[::max(1, len(fark) // 40)][:40]))
+    txt = "\n".join(L); (R / "kap_ilk_saglama.txt").write_text(txt, encoding="utf-8"); print(txt)

@@ -1142,6 +1142,9 @@ if __name__ == "__main__":
     elif sys.argv[1] == "kap_ilk_yokla":
         from . import kap_ilk
         kap_ilk.yokla()
+    elif sys.argv[1] == "kap_ilk_topla":
+        from . import kap_ilk
+        kap_ilk.topla()
     elif sys.argv[1] == "kap_ilk_ornek2":
         from . import kap_ilk
         kap_ilk.ornek2(sys.argv[2])
