@@ -1160,6 +1160,9 @@ if __name__ == "__main__":
     elif sys.argv[1] == "zippo_pro":
         from . import zippo_pro as Z
         Z.veri()
+    elif sys.argv[1] == "kap_takvim":
+        from . import kap_ilk as K_
+        K_.takvim()
     elif sys.argv[1] == "kap_kayip":
         from . import kap_ilk as K_
         K_.kayip()

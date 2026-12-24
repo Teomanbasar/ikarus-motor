@@ -328,3 +328,70 @@ def kayip(butce_dk=200):
         f = next((fy[k.strip()] for k in t.split(",") if k.strip() in fy), None)
         L.append(f"{t} | {ad} | {min(ys)}-{max(ys)} | " + ("fiyat yok" if f is None else f"fiyat {f.index[0]:%Y-%m}..{f.index[-1]:%Y-%m}, {f.iloc[0]:.2f} -> {f.iloc[-1]:.2f}"))
     txt = "\n".join(L); (R / "kap_kayip.txt").write_text(txt, encoding="utf-8"); print(txt[:6000])
+
+
+def takvim(bas="2013-07-01", butce_dk=200):
+    """25 Ara: butun 'Finansal Rapor' bildirimlerinin yayin ani (2013-07 .. bugun). Az istek icin: yalniz finansal rapor sinifi (FR), 7 gunluk pencere.
+    Suzgec once 2023'un iki yogun haftasinda mevcut dizinle (kap_fr_idx.csv, suzgecsiz ve gun gun toplandi) karsilastirilir; %99 tutmazsa durur.
+    Artimli: data/kap_fr_takvim.csv. Butce dolarsa KALAN yazar, is akisi kendini yeniden baslatir."""
+    F = D.DATA / "kap_fr_takvim.csv"; s = _oturum(); t0 = time.time()
+    kol = ["hafta", "t", "yil", "per", "tarih", "idx", "kural", "konu"]
+    V = pd.read_csv(F, dtype=str) if F.exists() else pd.DataFrame(columns=kol)
+
+    def cek(a, b):
+        g = {**K._govde(a.strftime("%Y-%m-%d"), b.strftime("%Y-%m-%d")), "disclosureClass": "FR"}
+        q = _iste(lambda: s.post(K.URL, json=g, headers=K.BASLIK, timeout=120), f"{a:%Y-%m-%d}")
+        if q is None:
+            return None
+        rows = q.json(); time.sleep(2.0)
+        if len(rows) >= 2000 and b > a:   # pencere dolu: gun gun
+            rows = []
+            for g_ in pd.date_range(a, b):
+                r = cek(g_, g_)
+                if r is None:
+                    return None
+                rows += r
+        elif len(rows) >= 2000:
+            print("uyari: tek gun dolu", a, len(rows), flush=True)
+        return rows
+
+    def ayikla(rows, hafta):
+        out = []
+        for r in rows:
+            b = r.get("basic", r); k_ = str(b.get("subject") or b.get("title") or "").strip()
+            if k_ == "Finansal Rapor" and str(b.get("stockCodes") or "").strip():
+                out.append({"hafta": hafta, "t": str(b["stockCodes"]).strip(), "yil": str(b.get("year")), "per": str(b.get("period")), "tarih": str(b.get("publishDate")),
+                            "idx": str(b.get("disclosureIndex")), "kural": str(b.get("ruleType")), "konu": k_})
+        return out
+
+    if V.empty:   # suzgec saglamasi
+        I = pd.read_csv(FIDX, dtype=str); I = I[I.t.fillna("") != ""]
+        for a in ("2023-05-01", "2023-08-14"):
+            a = pd.Timestamp(a); b = a + pd.Timedelta(days=6); rows = cek(a, b)
+            if rows is None:
+                raise RuntimeError("saglama cekilemedi")
+            y = {r["idx"] for r in ayikla(rows, "")}; e = set(I[(I.gun >= f"{a:%Y-%m-%d}") & (I.gun <= f"{b:%Y-%m-%d}")].idx)
+            print(f"saglama {a:%Y-%m-%d}: satir {len(rows)}, suzgecli {len(y)}, dizinde {len(e)}, ortak {len(y & e)}", flush=True)
+            if len(y & e) < 0.99 * len(e):
+                raise RuntimeError("FR suzgeci dizinle tutmuyor")
+    bitti = set(V.hafta); yeni = []; kalan = 0; bugun = pd.Timestamp.today().normalize(); ornek = 0
+    for a in pd.date_range(bas, bugun, freq="7D"):
+        h = f"{a:%Y-%m-%d}"
+        if h in bitti:
+            continue
+        if time.time() - t0 > butce_dk * 60:
+            kalan += 1; continue
+        rows = cek(a, min(a + pd.Timedelta(days=6), bugun))
+        if rows is None:
+            kalan += 1; continue
+        if rows and ornek < 1:
+            print("HAM", str(rows[0])[:700], flush=True); ornek += 1
+        z = ayikla(rows, h); yeni += z or [{**dict.fromkeys(kol, ""), "hafta": h, "konu": f"satir {len(rows)}"}]
+        if len(yeni) > 3000:
+            V = pd.concat([V, pd.DataFrame(yeni)], ignore_index=True); V.to_csv(F, index=False); yeni = []
+    V = pd.concat([V, pd.DataFrame(yeni, columns=kol)], ignore_index=True).drop_duplicates(["hafta", "idx"]); V.to_csv(F, index=False)
+    A = V[V.t.fillna("") != ""].copy(); A["y"] = A.tarih.str.extract(r"(\d{4})")[0]
+    print(f"takvim: {len(A)} rapor, {A.t.nunique()} kod, {time.time() - t0:.0f} sn"); print(A.groupby("y").agg(n=("idx", "size"), kod=("t", "nunique"), per_bos=("per", lambda x: int((~x.isin(["1", "2", "3", "4"])).sum())),
+          yil_bos=("yil", lambda x: int((~x.fillna("").str.match(r"^20\d\d")).sum()))).to_string())
+    if kalan:
+        print(f"KALAN {kalan}")
