@@ -1,0 +1,101 @@
+IKINCI DIS GORUS OLCUMLERI (24 Ara 2026). 5 hisse, faizsiz, spread dahil, 30 kosu ortancasi.
+   TUFE: 2005-01..2026-11
+Temettu: gun-hisse 1875, likit hisselerde yillik ortalama verim %1.1
+Borc kapisi: AL gunlerinin %11'i elenir
+Gunluk AL 5.4; uygun havuz 45.5, ucuz havuz 30.6 hisse
+getiri (en kotu) | en buyuk dusus | nakit | islem | stopla biten | kazanan
+
+== 2015-17
+  T taban            x  1.77 (x 1.40) | %-29 | %21 | 44 | %11 | %61
+  L5 reel 5 mn       x  1.66 (x 1.28) | %-31 | %26 | 47 | %17 | %57
+  L15 reel 15 mn     x  1.19 (x 1.07) | %-36 | %30 | 40 | %20 | %53
+  L25 reel 25 mn     x  1.17 (x 1.14) | %-36 | %36 | 33 | %21 | %58
+  NT net temettu     x  1.76 (x 1.39) | %-29 | %21 | 44 | %11 | %61
+  TS temettusuz      x  1.71 (x 1.28) | %-29 | %21 | 44 | %11 | %61
+  B1 batma %1 -80    x  1.76 (x 1.40) | %-29 | %21 | 44 | %11 | %61
+  B2 batma %2 -80    x  1.76 (x 1.31) | %-29 | %21 | 44 | %11 | %61
+  R35 rejimsiz       x  1.85 (x 1.44) | %-29 | %24 | 44 | %12 | %64
+  KK kotumser        x  1.64 (x 1.19) | %-31 | %26 | 48 | %17 | %57
+  N1 rastgele uygun  x  1.53 (x 1.04) | %-25 | %17 | 52 | %17 | %60
+  N2 rastgele ucuz   x  1.78 (x 1.10) | %-27 | %15 | 48 | %14 | %60
+  G borc kapisi      x  1.58 (x 1.35) | %-26 | %22 | 47 | %14 | %60
+  BIST100 (temettusuz) x1.35
+== 2018-20
+  T taban            x  3.03 (x 2.37) | %-31 | %15 | 54 | %20 | %74
+  L5 reel 5 mn       x  2.65 (x 1.80) | %-32 | %15 | 52 | %19 | %73
+  L15 reel 15 mn     x  2.12 (x 1.46) | %-38 | %19 | 52 | %25 | %67
+  L25 reel 25 mn     x  2.19 (x 1.84) | %-40 | %21 | 49 | %24 | %66
+  NT net temettu     x  3.00 (x 2.33) | %-31 | %15 | 54 | %20 | %74
+  TS temettusuz      x  2.81 (x 2.08) | %-31 | %15 | 54 | %21 | %74
+  B1 batma %1 -80    x  3.00 (x 2.21) | %-31 | %16 | 54 | %20 | %74
+  B2 batma %2 -80    x  2.99 (x 2.02) | %-31 | %16 | 54 | %20 | %74
+  R35 rejimsiz       x  1.97 (x 1.62) | %-34 | %19 | 46 | %20 | %70
+  KK kotumser        x  2.61 (x 1.48) | %-32 | %15 | 52 | %19 | %73
+  N1 rastgele uygun  x  1.96 (x 1.22) | %-33 | %16 | 60 | %22 | %64
+  N2 rastgele ucuz   x  2.59 (x 1.73) | %-30 | %15 | 50 | %19 | %65
+  G borc kapisi      x  3.01 (x 2.15) | %-31 | %18 | 50 | %21 | %70
+  BIST100 (temettusuz) x1.26
+== 2021-24
+  T taban            x  7.58 (x 5.37) | %-26 | %22 | 58 | %14 | %65
+  L5 reel 5 mn       x  7.59 (x 5.37) | %-26 | %22 | 58 | %14 | %65
+  L15 reel 15 mn     x  7.44 (x 4.72) | %-26 | %22 | 58 | %14 | %64
+  L25 reel 25 mn     x  6.71 (x 3.87) | %-26 | %22 | 58 | %14 | %64
+  NT net temettu     x  7.57 (x 5.34) | %-26 | %22 | 58 | %14 | %65
+  TS temettusuz      x  7.34 (x 5.15) | %-26 | %22 | 58 | %14 | %65
+  B1 batma %1 -80    x  7.58 (x 4.54) | %-26 | %22 | 58 | %14 | %64
+  B2 batma %2 -80    x  7.30 (x 4.54) | %-26 | %22 | 58 | %14 | %64
+  R35 rejimsiz       x  6.18 (x 3.81) | %-26 | %25 | 46 | %11 | %67
+  KK kotumser        x  7.57 (x 4.53) | %-26 | %22 | 58 | %14 | %65
+  N1 rastgele uygun  x  5.15 (x 2.76) | %-44 | %18 | 78 | %21 | %64
+  N2 rastgele ucuz   x  4.92 (x 2.60) | %-41 | %18 | 69 | %22 | %60
+  G borc kapisi      x  7.50 (x 4.58) | %-26 | %22 | 56 | %14 | %65
+  BIST100 (temettusuz) x6.57
+== 2025-26
+  T taban            x  1.11 (x 0.89) | %-31 | %11 | 30 | %29 | %49
+  L5 reel 5 mn       x  1.11 (x 0.88) | %-31 | %11 | 30 | %29 | %49
+  L15 reel 15 mn     x  1.17 (x 0.76) | %-32 | %12 | 32 | %29 | %50
+  L25 reel 25 mn     x  1.24 (x 0.81) | %-32 | %12 | 32 | %29 | %49
+  NT net temettu     x  1.11 (x 0.89) | %-32 | %11 | 30 | %29 | %49
+  TS temettusuz      x  1.11 (x 0.81) | %-32 | %11 | 30 | %30 | %48
+  B1 batma %1 -80    x  1.11 (x 0.85) | %-31 | %11 | 30 | %29 | %49
+  B2 batma %2 -80    x  1.11 (x 0.85) | %-31 | %11 | 30 | %29 | %49
+  R35 rejimsiz       x  1.01 (x 0.74) | %-32 | %12 | 30 | %30 | %47
+  KK kotumser        x  1.11 (x 0.85) | %-32 | %11 | 30 | %29 | %49
+  N1 rastgele uygun  x  0.91 (x 0.65) | %-34 | %14 | 33 | %37 | %48
+  N2 rastgele ucuz   x  1.02 (x 0.60) | %-32 | %13 | 29 | %35 | %46
+  G borc kapisi      x  1.11 (x 0.76) | %-32 | %11 | 30 | %29 | %50
+  BIST100 (temettusuz) x1.11
+== 2015-2026
+  T taban            x 57.69 (x22.65) | %-36 | %18 | 189 | %17 | %65
+  L5 reel 5 mn       x 44.01 (x28.05) | %-36 | %19 | 188 | %19 | %64
+  L15 reel 15 mn     x 29.31 (x20.23) | %-39 | %21 | 184 | %19 | %62
+  L25 reel 25 mn     x 27.46 (x18.51) | %-38 | %23 | 174 | %20 | %63
+  NT net temettu     x 55.78 (x24.66) | %-36 | %18 | 190 | %17 | %65
+  TS temettusuz      x 42.53 (x17.37) | %-37 | %18 | 188 | %18 | %65
+  B1 batma %1 -80    x 48.97 (x25.35) | %-36 | %18 | 189 | %17 | %65
+  B2 batma %2 -80    x 47.92 (x20.51) | %-36 | %18 | 190 | %17 | %65
+  R35 rejimsiz       x 26.09 (x14.81) | %-36 | %21 | 171 | %17 | %64
+  KK kotumser        x 41.79 (x30.90) | %-36 | %19 | 188 | %19 | %64
+  N1 rastgele uygun  x 21.51 (x 6.14) | %-42 | %16 | 229 | %22 | %62
+  N2 rastgele ucuz   x 20.21 (x 7.39) | %-42 | %15 | 200 | %21 | %59
+  G borc kapisi      x 43.38 (x27.71) | %-38 | %19 | 187 | %18 | %63
+  BIST100 (temettusuz) x12.98
+
+ALINAN HISSELERIN GUNLUK ISLEMI (bugunku parayla, mn TL) ve pozisyonun gunluk isleme orani:
+  2015-17: en dusuk %10 1.5 | ortanca 14.6 | 5 mn altinda %35 | gunluk islemin %10'unu asan alim, 2015'te baslangic 10 bin TL: %0, 50 bin TL: %14, 250 bin TL: %44
+  2018-20: en dusuk %10 5.2 | ortanca 171.6 | 5 mn altinda %9 | gunluk islemin %10'unu asan alim, 2015'te baslangic 10 bin TL: %0, 50 bin TL: %1, 250 bin TL: %18
+  2021-24: en dusuk %10 35.2 | ortanca 148.4 | 5 mn altinda %0 | gunluk islemin %10'unu asan alim, 2015'te baslangic 10 bin TL: %0, 50 bin TL: %0, 250 bin TL: %9
+  2025-26: en dusuk %10 23.2 | ortanca 70.9 | 5 mn altinda %0 | gunluk islemin %10'unu asan alim, 2015'te baslangic 10 bin TL: %0, 50 bin TL: %2, 250 bin TL: %23
+
+DEFLATED SHARPE: sistem yillik 1.59 (ortanca kosu), plasebo ort 0.04, sd 0.19, en iyi 0.42
+  100 deneme: esik 0.52, ustunlugun sanstan gelmeme olasiligi %100.0
+  250 deneme: esik 0.57, ustunlugun sanstan gelmeme olasiligi %100.0
+  500 deneme: esik 0.61, ustunlugun sanstan gelmeme olasiligi %99.9
+
+BORC KAPISI, KESIT: iyi bilancolu ve likit (v3 >= 0,80) banka disi hisselerde elenen - elenmeyen, puan (21 gunde bir; t Newey-West)
+  63 gun, 2015-2026: +1.0 (t 0.6, n 129)
+  63 gun, 2025-26: +1.6 (t 0.4, n 21)
+  126 gun, 2015-2026: -2.6 (t -1.1, n 126)
+  126 gun, 2025-26: -4.0 (t -1.0, n 18)
+
+KARAR borc kapisi: RET | donem oranlari 0.89, 0.99, 0.99, 0.99, 0.75 | dusus -0.38 / -0.36
