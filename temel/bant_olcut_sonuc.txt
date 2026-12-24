@@ -1,0 +1,28 @@
+BANT OLCUTLERI, GECMISTE (25 Ara 2026). 5 hisse, 2015-2026, 30 kosu ortancasi.
+  hep 35             x26.1 | dusus %-36 | nakit %21
+  hep 50             x79.8 | dusus %-35 | nakit %16
+  kotumser hep 35    x19.1 | dusus %-36 | nakit %22
+  kotumser hep 50    x51.6 | dusus %-35 | nakit %18
+  temettusuz hep 50  x54.8 | dusus %-37 | nakit %17
+
+O1) temettusuz, masraf sonrasi, BIST100'e gore (farkli islemler):
+  2015-2026 35-50   : 322 islem | goreli ortanca +3.8, ortalama +6.1 | endeksi gecen %60 | stop %16
+  2015-2026 P <= 35 : 1021 islem | goreli ortanca -1.0, ortalama +1.8 | endeksi gecen %48 | stop %20
+  2015-17   35-50   : 51 islem | goreli ortanca +7.3, ortalama +8.5 | endeksi gecen %65 | stop %14
+  2015-17   P <= 35 : 197 islem | goreli ortanca +0.7, ortalama +2.2 | endeksi gecen %52 | stop %13
+  2018-20   35-50   : 70 islem | goreli ortanca +2.3, ortalama +8.8 | endeksi gecen %56 | stop %20
+  2018-20   P <= 35 : 203 islem | goreli ortanca -1.6, ortalama -0.8 | endeksi gecen %47 | stop %22
+  2021-24   35-50   : 125 islem | goreli ortanca +3.8, ortalama +3.6 | endeksi gecen %62 | stop %13
+  2021-24   P <= 35 : 257 islem | goreli ortanca -1.1, ortalama +3.5 | endeksi gecen %48 | stop %15
+  2025-26   35-50   : 76 islem | goreli ortanca +3.0, ortalama +6.0 | endeksi gecen %57 | stop %21
+  2025-26   P <= 35 : 364 islem | goreli ortanca -1.5, ortalama +2.0 | endeksi gecen %46 | stop %25
+  bant goreli ortanca, %90 aralik +1.3 .. +6.7 (77 farkli giris ayi)
+
+O2) aylik fark, hep 50 - hep 35:
+  normal: ayda ortalama +0.77 puan, t 3.1 (Newey-West 2.9), 144 ay | onde %57 | en iyi 5 ay cikinca +0.37 | dusus farki +1 puan
+  kotumser : ayda ortalama +0.70 puan, t 2.9 (Newey-West 2.8), 144 ay | onde %54 | en iyi 5 ay cikinca +0.31 | dusus farki +1 puan
+
+O1 bant kalitesi: GECTI
+O2 aylik fark: GECTI
+O3 dusus: GECTI
+KARAR: ELENMEDI (kanit degil), canli kural kalir
