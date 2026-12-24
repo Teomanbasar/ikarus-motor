@@ -103,6 +103,53 @@ def _ok(v):
     return v is not None and not (isinstance(v, float) and np.isnan(v))
 
 
+PIT = False       # 25 Ara (test): siralama donem icinde degil, her hafta (ve her yeni bilancoda) O GUN BILINEN en son bilancolarla. Canli da boyle.
+PIT_YAS = 400     # bu kadar gunden eski bilanco siralamaya hic girmez
+
+
+def _pit_ac(A, px, kolonlar):
+    """Olay satirlarini takvim gunlerine acar: her siralama gunu G icin sirketin giris <= G olan en son DONEMI. Deger olculeri G'den onceki kapanisla
+    yenilenir (bilanco gunundeki piyasa degeri x fiyat degisimi). 'donem' siralama gunu, 'bdonem' asil donem, 'bilgi' bilancoyu ogrendigimiz gun."""
+    gun = pd.DatetimeIndex(sorted(set().union(*[set(px[t].index) for t in list(A["t"].unique())])))
+    hafta = pd.Series(gun, index=gun).groupby(gun - pd.to_timedelta(gun.weekday, unit="D")).first()
+    G = pd.DatetimeIndex(sorted(set(hafta.values) | set(pd.DatetimeIndex(A["giris"].unique()).values)))
+    G = G[G >= A["giris"].min()]
+    Gv = G.values; par = []
+    for t, a in A.sort_values(["giris", "donem"]).groupby("t", sort=False):
+        a = a[a["donem"] >= a["donem"].cummax()]   # sonradan ogrenilen eski donem yeniyi ezmesin
+        gv = a["giris"].values
+        k = np.searchsorted(gv, Gv, side="right") - 1
+        df = px[t]; iv = df.index.values; c = df["close"].values.astype(float)
+        j = np.searchsorted(iv, Gv, side="left") - 1
+        kk, jj = np.clip(k, 0, None), np.clip(j, 0, None)
+        ok = (k >= 0) & (j >= 0) & ((Gv - gv[kk]) / np.timedelta64(1, "D") <= PIT_YAS) & ((Gv - iv[jj]) / np.timedelta64(1, "D") <= 15)
+        if not ok.any():
+            continue
+        je = np.clip(np.searchsorted(iv, gv, side="left") - 1, 0, None)
+        kk, jj = kk[ok], jj[ok]
+        b = a.iloc[kk][["t", "donem", "giris", "pddd", "kaz_get", "_mcap"] + (["_nb"] if "_nb" in a else []) + kolonlar].copy()
+        oran = c[jj] / c[je[kk]]
+        b["bilgi"], b["bdonem"] = b["giris"].values, b["donem"].values
+        b["giris"] = Gv[ok]
+        b["pddd"] = b["pddd"].astype(float).values * oran
+        b["kaz_get"] = b["kaz_get"].astype(float).values / oran
+        b["_mcap"] = b["_mcap"].astype(float).values * oran
+        par.append(b)
+    X = pd.concat(par, ignore_index=True)
+    X["donem"] = X["giris"].dt.strftime("%Y-%m-%d")
+    if "_nb" in X:
+        ev = X["_mcap"].astype(float) + pd.to_numeric(X["_nb"], errors="coerce")
+        X["fav_get"] = np.where(ev > 0, pd.to_numeric(X["favok_ttm"], errors="coerce") / ev, np.nan)
+        for f in ["fv_get", "fav_std_get", "sna_get", "nakit_kal", "roic", "kaz_pk", "kaz_pk2", "buyume3", "marj_deg", "capex_amort"]:
+            X[f] = np.nan
+    if "_nb" in X:
+        PIT_BILGI.update({"gun": len(G), "satir": len(X), "sirket_gun": len(X) / max(1, len(G))})
+    return X
+
+
+PIT_BILGI = {}
+
+
 def puanlar(O, px):
     """Her bilanco olayina giris gunu fiyatiyla deger olcutleri, sonra donem kesitinde siralama."""
     rows = []
@@ -139,8 +186,11 @@ def puanlar(O, px):
         for k_ in ("pk_ttm", "pk2_ttm"):
             pk = e.get(k_)
             r["kaz_" + k_[:-4]] = (e["nk_ttm"] - 0.75 * (pk if _ok(pk) else 0.0)) / mcap if _ok(e.get("nk_ttm")) and mcap > 0 else np.nan
+        r["_mcap"], r["_nb"] = mcap, nb
         rows.append(r)
     A = pd.DataFrame(rows)
+    if PIT:
+        A = _pit_ac(A, px, ["sue_nk", "sue_faal", "satis_reel", "roe_ivme", "roe", "F", "nk_ttm", "fnakit_ttm", "favok_ttm", "sektor"])
     g = A.groupby("donem")
     if SEKTOR:  # deger olcutleri sektor icinde siralanir (sektorde 5'ten az sirket varsa tum piyasa)
         gs = A.groupby(["donem", "sektor"])
@@ -181,7 +231,9 @@ def puanlar(O, px):
     # 24 Ara (dis gorus 1, fikir 2): tahakkuk kapisi. Yalniz kayit; canli puana girmez.
     nk_a, fn_a = pd.to_numeric(A["nk_ttm"], errors="coerce"), pd.to_numeric(A["fnakit_ttm"], errors="coerce")
     TAHAKKUK["A"] = pd.DataFrame({"t": A["t"], "giris": A["giris"], "veto": (q["nakit_kal"] <= 0.2) | ((fn_a < 0) & (nk_a > 0))})
-    out = A[["t", "donem", "giris", "v3r", "kotu"]]
+    out = A[["t", "donem", "giris", "v3r", "kotu"] + (["bilgi", "bdonem"] if PIT else [])]
+    if PIT:   # bagimsiz kontrol icin: her sirket-donem siralamada ILK hangi gun kullanildi
+        PIT_BILGI["ilk"] = A.groupby(["t", "bdonem"])["giris"].min()
     if DONUK is not None:
         out = out.copy(); rf = out[out["donem"] == DONUK[1]].drop_duplicates("t").set_index("t"); m_ = out["donem"].isin(DONUK[0])
         out.loc[m_, "v3r"] = out.loc[m_, "t"].map(rf["v3r"]).values
@@ -226,12 +278,15 @@ def _banka_v3(O, px):
             r["tur"] = "sigorta" if sig_ else ("kalkinma" if t in KALKINMA else "mevduat")
         else:
             r["tur"] = "banka"
+        r["_mcap"] = mcap
         rows.append(r)
     if not rows:
         return pd.DataFrame(columns=["t", "donem", "giris", "v3r", "kotu"])
     A = pd.DataFrame(rows)
     for c in ["sue_nk", "satis_reel", "roe_ivme", "F", "roe", "pddd", "kaz_get"] + cols:
         A[c] = pd.to_numeric(A[c], errors="coerce")
+    if PIT:
+        A = _pit_ac(A, px, ["sue_nk", "satis_reel", "roe_ivme", "F", "roe", "tur"] + cols)
     g = A.groupby(["donem", "tur"])
     n = g["t"].transform("count")
     r = {c: g[c].rank(pct=True) for c in ["sue_nk", "satis_reel", "roe_ivme", "F", "roe", "kaz_get"] + cols}
@@ -254,7 +309,7 @@ def _banka_v3(O, px):
                                              "v3_olan": int(A.v3r.notna().sum()), "ilk": str(A.donem.min())})
     A["hareket"], A["kalite"], A["deger"], A["banka"] = har, kal, deg, bnk
     BANKA_HAM["A"] = A
-    return A[["t", "donem", "giris", "v3r", "kotu"]]
+    return A[["t", "donem", "giris", "v3r", "kotu"] + (["bilgi", "bdonem"] if PIT else [])]
 
 
 BANKA_BILGI = {}

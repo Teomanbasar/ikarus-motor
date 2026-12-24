@@ -191,6 +191,7 @@ DEFAULTS = dict(
     faz_grup=__import__("os").environ.get("FAZ_GRUP") == "1",  # 17 Kas: 3 bar kalicilik kuralini durum yerine GRUBA uygula (alim: ALINABILIR/TOPLANIYOR/YAKIN)
     m3_gecikme_gun=0,
     c1_esik=35,
+    ha_hafta_duz=False,   # 25 Ara: yalniz test (bkz. compute, MTF)
     faz_yok=(),
     faz_zorunlu=(),   # 23 Ara (test): bu sartlar eksikse faz alim vermez, or. ("c2",). Canli bos = degisiklik yok
     macro_mod="m3",  # v4.7: taban etiket M3'un son macro_k bardaki degisiminden (eski: "xu100")
@@ -345,6 +346,10 @@ def compute(daily: pd.DataFrame, xu100: pd.Series, m3: pd.Series, tf: str = "D",
             # HA'da yarim haftanin HA kapanisi ayrica hesaplanmali; haftanin nihai HA kapanisi
             # kullanilir (son bar/canli tablo icin birebir, gecmis hafta ici gunler icin yaklasik)
             cur_adj = adjW[np.clip(wk_pos, 0, len(adjW) - 1)]
+            if P["ha_hafta_duz"]:   # 25 Ara (test): haftanin SON kapanisi yerine o gune kadarki yarim hafta mumu; gelecegi gormez
+                _g = week_start(dates)
+                _o = daily["open"].groupby(_g).transform("first"); _h = daily["high"].groupby(_g).cummax(); _l = daily["low"].groupby(_g).cummin()
+                cur_adj = ((_o + _h + _l + daily["close"]) / 4).to_numpy(float) / bw[np.clip(wk_pos, 0, len(bw) - 1)]
         if live_weekly:
             mtf_raw = _live_weekly_rank(dates, cur_adj, wk.index, adjW, P["mtf_n"])
         else:

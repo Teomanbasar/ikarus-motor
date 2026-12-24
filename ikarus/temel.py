@@ -1154,6 +1154,9 @@ if __name__ == "__main__":
     elif sys.argv[1] == "bant_olcut":
         from . import portfoy_bt as P
         P.bant_olcut_test()
+    elif sys.argv[1] == "referans":
+        from . import portfoy_bt as P
+        P.referans_test()
     elif sys.argv[1] == "bant_veto":
         from . import portfoy_bt as P
         P.bant_veto_test()

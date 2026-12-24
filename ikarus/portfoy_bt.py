@@ -139,11 +139,12 @@ def panel(ham: dict | None = None):
         ESIK = 5e6 * Mt / float(Mt.iloc[-250:].mean())
         ESIK = ESIK.clip(upper=5e6 * 1.5)
         LIKIT_BILGI.update({"esik": ESIK, "esik_yil_piyasa": ESIK.groupby(ESIK.index.year).median().to_dict()})
+    PG_ = {t: g_.sort_values("giris") for t, g_ in P.groupby("t")}; bos_ = P.iloc[:0]
     for n_, (t, df) in enumerate(sorted(px.items())):
-        ev = P[P["t"] == t].sort_values("giris")
+        ev = PG_.get(t, bos_)
         if ev.empty or len(df) < 300:
             continue
-        _k = (t, len(df), E.DEFAULTS.get("c1_esik"), E.DEFAULTS.get("m3_gecikme_gun"), str(E.DEFAULTS.get("faz_yok")), str(E.DEFAULTS.get("faz_zorunlu")), E.DEFAULTS.get("faz_grup"), E.DEFAULTS.get("comp_from"), E.DEFAULTS.get("macro_mod"))
+        _k = (t, len(df), E.DEFAULTS.get("ha_hafta_duz"), E.DEFAULTS.get("c1_esik"), E.DEFAULTS.get("m3_gecikme_gun"), str(E.DEFAULTS.get("faz_yok")), str(E.DEFAULTS.get("faz_zorunlu")), E.DEFAULTS.get("faz_grup"), E.DEFAULTS.get("comp_from"), E.DEFAULTS.get("macro_mod"))
         if MOTOR_ONBELLEK is not None and _k in MOTOR_ONBELLEK:
             rfz, rha = MOTOR_ONBELLEK[_k]
         else:
@@ -167,7 +168,8 @@ def panel(ham: dict | None = None):
         kk = np.clip(k, 0, None)
         v3r = np.where(k >= 0, ev["v3r"].values[kk].astype(float), np.nan)
         kotu = np.where(k >= 0, ev["kotu"].values[kk].astype(bool), False)
-        yas = np.where(k >= 0, (ix.values.astype("datetime64[ns]") - gv[kk]) / np.timedelta64(1, "D"), 9999)
+        gb_ = ev["bilgi"].values.astype("datetime64[ns]") if "bilgi" in ev else gv   # 25 Ara: yas, bilancoyu ogrendigimiz gunden
+        yas = np.where(k >= 0, (ix.values.astype("datetime64[ns]") - gb_[kk]) / np.timedelta64(1, "D"), 9999)
         cs, xs = pd.Series(c), pd.Series(x)
         o5 = (100 * (cs / cs.shift(5) - 1)).values
         o20x = (100 * (cs / cs.shift(20) - 1) - 100 * (xs / xs.shift(20) - 1)).values
@@ -6529,3 +6531,137 @@ def bant_veto_test(kosu=30):
     L += ["", f"W1 iki dilim: {'GECTI' if w1 else 'KALDI'}", f"W2 nakit etkisi: {'GECTI' if w2 else 'KALDI'} (hep 50 / hep 35: faizsiz {of('faizsiz'):.2f}, mevduat {of('mevduat'):.2f}, BIST100 {of('BIST100'):.2f})",
           f"W3 risk: {'GECTI' if w3 else 'KALDI'}", f"KARAR: {'50 ELENMEDI (kanit degil)' if w1 and w2 and w3 else '50 ELENDI, hep 35 onerilir'}"]
     txt = "\n".join(L); (R / "bant_veto_sonuc.txt").write_text(txt, encoding="utf-8"); print(txt, flush=True)
+
+
+# ---------------------------------------------------------------- 25 Ara: gercek yayin tarihli referans
+YAYIN_BILGI = {}
+
+
+def _yayin_tablo():
+    """{(hisse, yil, ay): ilk yayin ani}. data/kap_fr_takvim.csv; yil + per doluysa dogrudan, degilse yayin gununden donem cikarilir."""
+    V = pd.read_csv(D.DATA / "kap_fr_takvim.csv", dtype=str); V = V[V["t"].fillna("") != ""].copy()
+    V["z"] = pd.to_datetime(V["tarih"], dayfirst=True, errors="coerce"); V = V[V["z"].notna()]
+    V["y"] = pd.to_numeric(V["yil"], errors="coerce"); V["p"] = pd.to_numeric(V["per"], errors="coerce")
+    V = V.assign(k=V["t"].str.split(",")).explode("k"); V["k"] = V["k"].str.strip()
+    tam = V[(V["y"].between(2010, 2030)) & V["p"].isin([1, 2, 3, 4])]
+    T_ = {}
+    for r in tam.sort_values("z").itertuples():
+        a = (r.k, int(r.y), int(r.p) * 3)
+        T_.setdefault(a, r.z)
+    H = {k: np.sort(g["z"].values) for k, g in V.groupby("k")}   # donemi bos kayitlar icin yedek yol
+    bos = {k: np.sort(g["z"].values) for k, g in V[~V.index.isin(tam.index)].groupby("k")}
+    return T_, H, bos
+
+
+def yayin_gercek(O, G, mod="cumartesi"):
+    """Olaylarin 'yayin' gununu gercek KAP yayin gunuyle degistirir.
+      mod 'cumartesi': yayindan SONRAKI ilk cumartesi (canli temel verisi haftada bir, cumartesi sabahi yenilenir) -> pazartesi kapanisinda karar.
+      mod 'ertesi': yayin gunu -> bir sonraki islem gunu kapanisinda karar (bilgi).
+    Bulunamayan sirket-donem eski kuralda (75 / 100 gun) kalir."""
+    T_, H, bos = _yayin_tablo(); O = O.copy(); yeni, var, ger = [], [], []
+    for t, d, y0 in zip(O["t"], O["donem"], O["yayin"]):
+        y, m = map(int, d.split("/")); son = pd.Timestamp(y, m, 1) + pd.offsets.MonthEnd(0)
+        z = T_.get((t, y, m))
+        if z is not None and not (son < z <= son + pd.Timedelta(days=330)):
+            z = None
+        if z is None and t in bos:   # donem alani bos kayit: donem sonundan sonra, sonraki ceyregin erken yayinindan once
+            a = bos[t]; i = np.searchsorted(a, np.datetime64(son + pd.Timedelta(days=10)))
+            ust = {3: 60, 6: 85, 9: 60, 12: 100}[m]
+            if i < len(a) and pd.Timestamp(a[i]) <= son + pd.Timedelta(days=ust):
+                z = pd.Timestamp(a[i])
+        if z is None:
+            yeni.append(y0); var.append(False); ger.append(pd.NaT); continue
+        g = pd.Timestamp(z).normalize()
+        yeni.append(g + pd.Timedelta(days=(5 - g.weekday()) % 7 or 7) if mod == "cumartesi" else g); var.append(True); ger.append(z)
+    O["yayin_eski"], O["yayin"], O["gercek"], O["yayin_an"] = O["yayin"].values, pd.DatetimeIndex(yeni), var, ger
+    YAYIN_BILGI[mod] = O[["t", "donem", "tip", "yayin_eski", "yayin", "gercek", "yayin_an"]].copy()
+    return O
+
+
+def referans_test(kosu=30):
+    """25 Ara. GERCEK TARIHLI REFERANS. Kural ve sartlar sonuctan ONCE yazildi (proje: guclendirme_degerlendirme_1225). OLCUM DUZELTMESIDIR: sartlar tutarsa sonuc
+    ne olursa olsun R yeni referanstir; getiriye bakilarak secilmez.
+      E : bugunku referans (75/100 gun, donem ici siralama).            H : E + haftalik HA mumu duzeltmesi.
+      S : H + her hafta o gun bilinen bilancolarla siralama (bilgi).    R : S + gercek KAP yayin tarihi, sonraki cumartesiden sonra (YENI REFERANS).
+      R1: R'nin yayindan sonraki ilk islem gunu kullanan hali (bilgi).
+    GECERLILIK: G1 yayimlanmadan kullanilan bilanco 0; G2 sirket-donemlerin >= %90'inda gercek tarih; G3 2023 tarihleri onceki dizinle ayni (>= %99);
+      G4 haftalik duzeltme tek basina AL gunlerinin en cok %1'ini ve her donemin sonucunu en cok %5 degistirir.
+    Bir donem %25'ten fazla degisirse farki yaratan islemler listelenir. R'nin butun islemleri temel/referans_islem.csv."""
+    global OLAY_EK
+    import multiprocessing as mp, os
+    from . import firsat_bt as _FB
+    V, LKs, blg = {}, {}, []
+    AL_ = ["AL cift tik", "AL tek tik"]
+    try:
+        for ad, duz, pit, mod in (("E eski referans", False, False, None), ("H haftalik mum", True, False, None), ("S guncel siralama", True, True, None),
+                                  ("R gercek tarih", True, True, "cumartesi"), ("R1 ertesi gun", True, True, "ertesi")):
+            _FB.PIT = pit; OLAY_EK = (lambda O, G, m_=mod: yayin_gercek(O, G, m_)) if mod else None
+            P_, SP, _ = _yt_panel(ha_hafta_duz=duz); V[ad] = (P_, SP, {})
+            LKs[ad] = pd.DataFrame(EKSTRA["LK"]).reindex(index=P_[0], columns=P_[1].columns).fillna(0).values > 0
+            if ad.startswith("R "):
+                ilk_kul = _FB.PIT_BILGI["ilk"].copy()
+            print("panel", ad, {k: v for k, v in _FB.PIT_BILGI.items() if k != "ilk"} if pit else "", flush=True)
+    finally:
+        _FB.PIT = False; OLAY_EK = None
+    (idx, C, *_x) = V["E eski referans"][0]; xu = V["E eski referans"][0][6]
+    Cf = C.ffill(limit=10).values
+    for ad in V:
+        if list(V[ad][0][1].columns) != list(C.columns):
+            (i_, C_, S_, PC_, VR_, TK_, x_, m_), SP_, k_ = V[ad]; z = C.columns
+            V[ad] = ((i_, C.copy(), S_.reindex(columns=z).fillna("VERI YOK"), PC_.reindex(columns=z), VR_.reindex(columns=z).fillna(-1.0), TK_.reindex(columns=z).fillna(0), x_, m_), SP_.reindex(columns=z), k_)
+            blg.append(f"not: {ad} sutunlari esitlendi")
+    A = {ad: np.isin(V[ad][0][2].values.astype(str), AL_) for ad in V}
+    _TS.clear(); _TS.update({"V": V, "Cf": Cf}); res, isl = {}, []
+    ctx = mp.get_context("fork")
+    with ctx.Pool(os.cpu_count()) as pool:
+        for r in pool.imap_unordered(_ts_is, [(ad, dn, k) for ad in V for dn in range(len(_DONEMLER)) for k in range(kosu)], chunksize=4):
+            res.setdefault((r[0], r[1]), []).append((r[2], r[3], r[4], r[5], r[6], r[7], r[9], r[8], r[10]))
+        for ad, k, _kat, _dd, _nk, _ar, T in pool.imap_unordered(_bo_is, [(ad, k) for ad in ("E eski referans", "R gercek tarih") for k in range(kosu)], chunksize=2):
+            if len(T):
+                isl.append(T.assign(varyant=ad[:1], kosu=k))
+    M = {k: np.nanmedian(np.array(v, float), axis=0) for k, v in res.items()}
+    T = pd.concat(isl, ignore_index=True)
+    # --- gecerlilik
+    Y = YAYIN_BILGI["cumartesi"]; Y = Y[Y["yayin_an"].notna() | ~Y["gercek"]]; b0 = pd.Timestamp("2015-01-01") - pd.Timedelta(days=200)
+    Yk = Y[(Y["yayin"] >= b0) & Y["t"].isin(C.columns)]; gk = Y[Y["gercek"]].set_index(["t", "donem"])["yayin_an"]; gk = gk[~gk.index.duplicated()]
+    ku = ilk_kul.reindex(gk.index).dropna(); g1 = int((ku.values <= pd.DatetimeIndex(gk.reindex(ku.index)).normalize().values).sum())   # siralamada ilk kullanildigi gun, yayin gununden SONRA olmali
+    pay = float(Yk["gercek"].mean()); yy = Yk.assign(y=Yk["donem"].str[:4]).groupby("y")["gercek"].mean()
+    e_ = Yk[Yk["gercek"]]; erken = (pd.DatetimeIndex(e_["yayin_eski"]) - pd.DatetimeIndex(e_["yayin"])).days.values
+    F0 = pd.read_csv(D.DATA / "kap_fr_idx.csv", dtype=str); F0 = F0[F0["t"].fillna("") != ""]; F1 = pd.read_csv(D.DATA / "kap_fr_takvim.csv", dtype=str)
+    o_ = F0.merge(F1[["idx", "tarih", "per", "yil"]].drop_duplicates("idx"), on="idx", how="left", suffixes=("", "_n")); g3 = float((o_["tarih"] == o_["tarih_n"]).mean())
+    aE, aH, aR = A["E eski referans"], A["H haftalik mum"], A["R gercek tarih"]
+    g4a = float((aE != aH).sum() / max(1, aE.sum())); g4b = [M[("H haftalik mum", d)][0] / M[("E eski referans", d)][0] - 1 for d in range(4)]
+    G_ = {"G1 yayimlanmadan kullanilan": (g1 == 0 and len(ku) > 1000, f"{g1} / {len(ku)} sirket-donem"), "G2 gercek tarih payi": (pay >= 0.90, f"%{100 * pay:.1f}"),
+          "G3 2023 dizini ayni": (g3 >= 0.99, f"%{100 * g3:.1f}"),
+          "G4 haftalik mum etkisi": (g4a <= 0.01 and max(abs(x) for x in g4b) <= 0.05, f"AL gunu %{100 * g4a:.2f}; donemler " + " / ".join(f"{100 * x:+.1f}%" for x in g4b))}
+    xv = xu.values.astype(float)
+    L = ["GERCEK TARIHLI REFERANS (25 Ara 2026). 5 hisse, faizsiz, spread dahil, %d kosu ortancasi." % kosu] + blg + [
+        "gercek tarih payi, yil yil: " + ", ".join(f"{a} %{100 * b:.0f}" for a, b in yy.items()),
+        f"bilanco eski kurala gore kac gun ERKEN ogreniliyor: ortanca {np.median(erken):.0f}, %10-%90 {np.percentile(erken, 10):.0f}..{np.percentile(erken, 90):.0f}; eski kuraldan gec olan %{100 * (erken < 0).mean():.1f}",
+        f"AL gunleri: E {aE.sum()}, R {aR.sum()}, ortak {(aE & aR).sum()}",
+        "getiri (en kotu) | en buyuk dusus | nakit | islem | stopla biten | ilk 20 gun ort. | 20 gun sonra zararda | kazanan | tutma gunu", ""]
+    for dn, (dad, d0, d1) in enumerate(_DONEMLER):
+        L.append(f"== {dad}")
+        for ad in V:
+            q = M[(ad, dn)]
+            L.append(f"  {ad:18s} x{q[0]:6.2f} (x{min(a[0] for a in res[(ad, dn)]):5.2f}) | %{100 * q[1]:.0f} | %{100 * q[2]:.0f} | {q[3]:.0f} | %{100 * q[4]:.0f} | {q[5]:+.1f} | %{100 * q[7]:.0f} | %{100 * q[6]:.0f} | {q[8]:.0f}")
+        mm = np.where((idx >= pd.Timestamp(d0)) & (idx <= pd.Timestamp(d1)))[0]
+        L.append(f"  BIST100 x{xv[mm[-1]] / xv[mm[0]]:.2f}")
+    # --- cikis nedenleri
+    L += ["", "Cikis nedenleri (kesintisiz 2015-2026, butun kosular, islem payi):"]
+    T["nd"] = T["neden"].astype(str).str.replace(r"\s*\[.*", "", regex=True).str[:28]
+    for v_ in ("E", "R"):
+        z = T[T["varyant"] == v_]; L.append(f"  {v_}: " + ", ".join(f"{a} %{100 * b:.0f}" for a, b in z["nd"].value_counts(normalize=True).head(8).items()))
+    # --- %25'ten fazla degisen donem
+    for dn, (dad, d0, d1) in enumerate(_DONEMLER[:4]):
+        f = M[("R gercek tarih", dn)][0] / M[("E eski referans", dn)][0] - 1
+        if abs(f) > 0.25:
+            L += ["", f"{dad}: R / E {100 * f:+.0f}% (> %25). En cok fark yaratan hisseler (kosu basina ortalama toplam islem getirisi, puan; R - E):"]
+            z = T[(T["giris"] >= pd.Timestamp(d0)) & (T["giris"] <= pd.Timestamp(d1))]
+            p_ = z.pivot_table(index="t", columns="varyant", values="getiri", aggfunc="sum").fillna(0) / kosu
+            p_ = p_.reindex(columns=["E", "R"]).fillna(0); p_["f"] = p_["R"] - p_["E"]; s_ = p_["f"].sort_values()
+            L.append("  R lehine: " + ", ".join(f"{t} {x:+.0f}" for t, x in s_.iloc[::-1].head(8).items())); L.append("  E lehine: " + ", ".join(f"{t} {x:+.0f}" for t, x in s_.head(8).items()))
+    L += ["", "GECERLILIK (getiriye bakilmaz):"] + [f"  {a}: {'TUTTU' if b else 'TUTMADI'} ({c})" for a, (b, c) in G_.items()]
+    L.append("KARAR: " + ("R YENI REFERANS" if all(b for b, _ in G_.values()) else "REFERANS HENUZ GECERLI DEGIL (tutmayan sart duzeltilmeden devam yok)"))
+    T.drop(columns=["nd"]).round(4).to_csv(R / "referans_islem.csv", index=False)
+    txt = "\n".join(L); (R / "referans_sonuc.txt").write_text(txt, encoding="utf-8"); print(txt, flush=True)
