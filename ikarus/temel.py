@@ -1210,6 +1210,9 @@ if __name__ == "__main__":
     elif sys.argv[1] == "bant_olcut":
         from . import portfoy_bt as P
         P.bant_olcut_test()
+    elif sys.argv[1] == "kosullu":
+        from . import portfoy_bt as P
+        P.kosullu_kar_test()
     elif sys.argv[1] == "parca":
         from . import portfoy_bt as P
         P.parca_test()
