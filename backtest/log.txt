@@ -1,58 +1,60 @@
-M3 (EVDS): 2026-11, 2026-12 eklendi
-panel 0 A1CAP
-panel 100 BIZIM
-panel 200 ENDAE
-panel 300 ISGYO
 panel 400 MOPAS
 panel 500 SEYKM
 panel 600 YYLGD
-M3 (EVDS): 2026-11, 2026-12 eklendi
-panel 0 A1CAP
-panel 100 BIZIM
-panel 200 ENDAE
-panel 300 ISGYO
-panel 400 MOPAS
-panel 500 SEYKM
-panel 600 YYLGD
-/home/runner/work/ikarus-motor/ikarus-motor/ikarus/portfoy_bt.py:6804: UserWarning: obj.round has no effect with datetime, timedelta, or period dtypes. Use obj.dt.round(...) instead.
-  T.drop(columns=["ig", "ic", "j", "dn"]).round(3).query("kosu < 30").to_csv(R / "onarim_islem.csv", index=False)
-KAYIP NEREDE + KENDI BILANCOSU TESTI (25 Ara 2026). Gercek tarihli referans, 200 kosu.
+PARCA DENETIMI (25 Ara 2026). Gercek tarihli referans, 200 kosu.
+ortanca (%10-%90; en kotu) | dusus | nakit | islem | stop | ilk20 | zararda | kazanan | tutma | ayni tohumda R'den iyi
 
-TEST K | ortanca (%10-%90) | dusus | nakit | islem | stop | ilk20 | zararda | kazanan | tutma
-== 2015-17
-  R x1.88 (x1.53-x2.29; en kotu x1.26) | %-24 | %18 | 51 | %9 | +2.6 | %45 | %60 | 85
-  K x1.84 (x1.52-x2.29; en kotu x1.28) | %-25 | %18 | 50 | %10 | +2.5 | %44 | %61 | 86
-  K/R 0.98; ayni tohumda K > R kosularin %14'i | BIST100 x1.35
-== 2018-20
-  R x2.94 (x2.38-x3.54; en kotu x1.84) | %-32 | %16 | 54 | %15 | +6.2 | %30 | %63 | 85
-  K x2.94 (x2.38-x3.53; en kotu x1.84) | %-32 | %16 | 54 | %15 | +6.2 | %30 | %63 | 85
-  K/R 1.00; ayni tohumda K > R kosularin %0'i | BIST100 x1.26
-== 2021-24
-  R x6.15 (x4.78-x7.86; en kotu x3.79) | %-35 | %21 | 63 | %20 | +4.3 | %40 | %59 | 90
-  K x6.22 (x4.89-x8.10; en kotu x3.85) | %-35 | %21 | 63 | %20 | +4.2 | %40 | %59 | 90
-  K/R 1.01; ayni tohumda K > R kosularin %12'i | BIST100 x6.57
-== 2025-26
-  R x1.22 (x0.93-x1.53; en kotu x0.75) | %-31 | %12 | 32 | %28 | -0.6 | %58 | %50 | 98
-  K x1.22 (x0.93-x1.53; en kotu x0.75) | %-31 | %12 | 32 | %28 | -0.6 | %57 | %50 | 98
-  K/R 1.00; ayni tohumda K > R kosularin %10'i | BIST100 x1.11
-== 2015-2026
-  R x35.99 (x24.31-x56.63; en kotu x14.00) | %-43 | %16 | 211 | %16 | +3.6 | %42 | %58 | 89
-  K x35.38 (x23.32-x56.60; en kotu x14.98) | %-43 | %16 | 210 | %16 | +3.6 | %42 | %58 | 89
-  K/R 0.98; ayni tohumda K > R kosularin %31'i | BIST100 x12.95
-KARAR K: RET (dusus orani 1.00)
+== 2015-17 (BIST100 x1.35)
+  R bugunku kural        x  1.88 (x1.53-x2.29; x1.26) | %-24 | %18 | 51 | %9 | +2.6 | %45 | %60 | 85 | %0
+  P1 zarar stopu yok     x  1.91 (x1.54-x2.32; x1.19) | %-24 | %17 | 46 | %0 | +2.0 | %46 | %62 | 95 | %52
+  P2 takip stop yok      x  1.92 (x1.56-x2.50; x1.26) | %-24 | %18 | 50 | %10 | +2.9 | %43 | %62 | 86 | %40
+  P3 kar al yok          x  1.81 (x1.47-x2.22; x1.06) | %-20 | %12 | 33 | %11 | +1.9 | %45 | %57 | 132 | %44
+  P4 bilanco cikisi yok  x  1.38 (x1.15-x1.61; x0.90) | %-20 | %19 | 27 | %29 | +1.4 | %43 | %68 | 141 | %6
+  P5 teknik yok          x  1.83 (x1.36-x2.52; x0.92) | %-25 | %7 | 67 | %13 | +2.3 | %46 | %61 | 75 | %46
+  P6 yer tutma yok       x  2.02 (x1.62-x2.40; x1.26) | %-25 | %16 | 52 | %9 | +2.9 | %44 | %62 | 84 | %74
+  P7 rejim yok (35)      x  1.69 (x1.42-x2.09; x1.18) | %-22 | %23 | 46 | %9 | +0.3 | %48 | %59 | 90 | %32
+== 2018-20 (BIST100 x1.26)
+  R bugunku kural        x  2.94 (x2.38-x3.54; x1.84) | %-32 | %16 | 54 | %15 | +6.2 | %30 | %63 | 85 | %0
+  P1 zarar stopu yok     x  3.23 (x2.60-x3.77; x2.09) | %-30 | %11 | 49 | %0 | +7.2 | %25 | %69 | 99 | %78
+  P2 takip stop yok      x  2.92 (x2.39-x3.65; x1.69) | %-32 | %16 | 52 | %16 | +5.9 | %31 | %64 | 86 | %32
+  P3 kar al yok          x  3.33 (x2.43-x4.15; x2.07) | %-32 | %8 | 30 | %18 | +5.7 | %31 | %53 | 138 | %70
+  P4 bilanco cikisi yok  x  2.72 (x2.23-x3.46; x1.78) | %-25 | %18 | 37 | %23 | +6.6 | %30 | %73 | 119 | %39
+  P5 teknik yok          x  1.86 (x1.34-x2.66; x1.00) | %-38 | %12 | 72 | %21 | +4.1 | %44 | %60 | 65 | %8
+  P6 yer tutma yok       x  3.05 (x2.47-x3.79; x2.20) | %-30 | %11 | 57 | %16 | +6.6 | %28 | %63 | 85 | %70
+  P7 rejim yok (35)      x  2.26 (x2.03-x2.53; x1.65) | %-30 | %21 | 45 | %17 | +5.5 | %28 | %63 | 94 | %6
+== 2021-24 (BIST100 x6.57)
+  R bugunku kural        x  6.15 (x4.78-x7.86; x3.79) | %-35 | %21 | 63 | %20 | +4.3 | %40 | %59 | 90 | %0
+  P1 zarar stopu yok     x  7.31 (x5.97-x9.20; x4.38) | %-25 | %19 | 50 | %0 | +4.9 | %40 | %72 | 112 | %96
+  P2 takip stop yok      x  6.22 (x5.00-x8.05; x3.77) | %-35 | %22 | 57 | %23 | +4.0 | %39 | %61 | 98 | %55
+  P3 kar al yok          x  9.25 (x7.43-x11.26; x5.26) | %-37 | %16 | 39 | %12 | +5.3 | %34 | %59 | 140 | %96
+  P4 bilanco cikisi yok  x  5.47 (x4.08-x7.54; x2.60) | %-38 | %22 | 49 | %29 | +3.5 | %45 | %62 | 112 | %34
+  P5 teknik yok          x  4.81 (x3.22-x7.74; x2.21) | %-46 | %10 | 92 | %24 | +6.3 | %41 | %60 | 69 | %26
+  P6 yer tutma yok       x  6.32 (x4.78-x7.92; x4.04) | %-35 | %19 | 66 | %20 | +4.5 | %39 | %57 | 87 | %60
+  P7 rejim yok (35)      x  8.16 (x6.57-x10.22; x4.68) | %-23 | %26 | 48 | %12 | +4.5 | %40 | %67 | 112 | %86
+== 2025-26 (BIST100 x1.11)
+  R bugunku kural        x  1.22 (x0.93-x1.53; x0.75) | %-31 | %12 | 32 | %28 | -0.6 | %58 | %50 | 98 | %0
+  P1 zarar stopu yok     x  1.17 (x0.95-x1.58; x0.73) | %-35 | %6 | 24 | %0 | -0.1 | %58 | %65 | 113 | %48
+  P2 takip stop yok      x  1.24 (x0.93-x1.56; x0.79) | %-30 | %13 | 30 | %30 | -0.4 | %57 | %51 | 102 | %52
+  P3 kar al yok          x  1.05 (x0.82-x1.36; x0.66) | %-36 | %9 | 22 | %35 | -2.6 | %64 | %43 | 141 | %26
+  P4 bilanco cikisi yok  x  1.16 (x0.98-x1.49; x0.72) | %-29 | %14 | 24 | %41 | -0.5 | %58 | %52 | 127 | %50
+  P5 teknik yok          x  1.03 (x0.82-x1.31; x0.55) | %-32 | %13 | 34 | %29 | +0.4 | %54 | %50 | 94 | %27
+  P6 yer tutma yok       x  1.08 (x0.82-x1.40; x0.72) | %-37 | %4 | 34 | %32 | -1.0 | %59 | %47 | 95 | %22
+  P7 rejim yok (35)      x  1.27 (x1.01-x1.64; x0.86) | %-28 | %13 | 30 | %28 | -0.7 | %57 | %52 | 102 | %63
+== 2015-2026 (BIST100 x12.94)
+  R bugunku kural        x 35.89 (x24.22-x56.65; x13.94) | %-43 | %16 | 211 | %16 | +3.6 | %42 | %58 | 89 | %0
+  P1 zarar stopu yok     x 47.52 (x28.31-x72.12; x15.65) | %-45 | %13 | 182 | %0 | +3.9 | %41 | %65 | 105 | %82
+  P2 takip stop yok      x 42.58 (x26.29-x69.95; x18.69) | %-42 | %17 | 200 | %17 | +3.7 | %40 | %60 | 94 | %77
+  P3 kar al yok          x 58.48 (x39.37-x95.97; x18.38) | %-42 | %11 | 136 | %15 | +3.4 | %42 | %54 | 144 | %85
+  P4 bilanco cikisi yok  x 23.71 (x15.22-x38.16; x7.43) | %-37 | %18 | 138 | %29 | +3.8 | %40 | %63 | 135 | %20
+  P5 teknik yok          x 17.55 (x9.87-x34.24; x4.57) | %-47 | %10 | 268 | %20 | +3.9 | %45 | %60 | 75 | %13
+  P6 yer tutma yok       x 37.27 (x24.25-x57.67; x17.29) | %-42 | %13 | 217 | %17 | +3.8 | %41 | %58 | 90 | %54
+  P7 rejim yok (35)      x 36.77 (x23.93-x61.03; x15.97) | %-34 | %22 | 179 | %14 | +3.0 | %42 | %61 | 98 | %52
 
-OLCUM 2 (R): cikis nedeni | islem/kosu | islem getirisi ort | satistan sonra 60 gun, BIST100'e gore ort / ortanca | donem donem ort (2015-17, 18-20, 21-24, 25-26)
-  STOP zarar 20                 33.5 |  -22.3 |  +4.5 /  +2.4 | +7.0, -1.9, +7.6, +4.6 | farkli hisse-gun 322
-  bozuldu: eski/puansiz          0.8 |   +6.1 |  +6.0 / +15.3 | -6.1, +nan, +nan, +10.8 | farkli hisse-gun 4
-  bozuldu: yeni bilanco VAR     77.5 |   +1.4 |  +3.5 /  -1.5 | +3.1, +3.5, +6.6, -1.0 | farkli hisse-gun 304
-  bozuldu: yeni bilanco YOK      1.1 |   -2.9 | +21.0 /  +1.5 | -0.1, +nan, +110.3, +2.5 | farkli hisse-gun 18
-  pahali (kar al)               88.6 |  +35.3 |  +5.8 /  -0.6 | +9.8, +9.0, +3.0, +1.4 | farkli hisse-gun 321
-  takip eden stop                9.3 |   -2.9 |  -5.0 /  -9.2 | +11.1, -5.7, -2.5, -15.9 | farkli hisse-gun 56
-
-OLCUM 1: ilk 20 gun (olculen alis %99). toplam = borsa + (uygun-borsa) + (AL-uygun) + (alinan-AL)
-  2015-17: toplam +2.9 | borsa +0.3 | uygun +1.7 | teknik AL -0.1 | secilen +1.0 | 29 ay
-  2018-20: toplam +5.3 | borsa +3.0 | uygun +4.5 | teknik AL -2.2 | secilen -0.0 | 32 ay
-  2021-24: toplam +5.6 | borsa +5.3 | uygun +2.0 | teknik AL -1.7 | secilen -0.0 | 37 ay
-  2025-26: toplam +0.8 | borsa -0.1 | uygun +0.9 | teknik AL +0.3 | secilen -0.3 | 23 ay
-  2025-26 eksi 2015-24: toplam -3.9 [-6.4..-1.0] | borsa -3.0 [-5.8..-0.2] | uygun -1.8 [-3.7..+0.0] | teknik AL +1.6 [+0.1..+3.3] | secilen -0.6 [-1.1..-0.2]
-  KAYNAK: borsa | saglama (alinan - AL) +0.21
+KARAR (oran: parca cikinca / bugunku kural; dort donem, toplam, dusus):
+  P1 zarar stopu yok     1.02 / 1.10 / 1.19 / 0.96 | 1.32 | 1.03 | KATKISI KANITSIZ
+  P2 takip stop yok      1.02 / 0.99 / 1.01 / 1.02 | 1.19 | 0.98 | KATKISI KANITSIZ
+  P3 kar al yok          0.96 / 1.13 / 1.51 / 0.86 | 1.63 | 0.97 | KATKISI KANITSIZ
+  P4 bilanco cikisi yok  0.73 / 0.92 / 0.89 / 0.95 | 0.66 | 0.86 | PARCA GEREKLI
+  P5 teknik yok          0.97 / 0.63 / 0.78 / 0.85 | 0.49 | 1.08 | PARCA GEREKLI
+  P6 yer tutma yok       1.07 / 1.04 / 1.03 / 0.89 | 1.04 | 0.97 | KATKISI KANITSIZ
+  P7 rejim yok (35)      0.90 / 0.77 / 1.33 / 1.04 | 1.02 | 0.78 | KATKISI KANITSIZ
