@@ -37,6 +37,8 @@ def kutu(s: dict) -> str:
     et = v.get("etiketler") or []
     if v.get("sira", 0) < 0.6 or "Kotu bilanco surprizi" in et or "Sert dusus" in et:
         return "UZAK DUR"
+    if "Eski bilanco" in et:
+        return "BEKLE bilanco eski"
     if v["sira"] < 0.8:
         return "ORTA"
     p = r.get("percentile")

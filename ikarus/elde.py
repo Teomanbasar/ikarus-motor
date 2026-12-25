@@ -137,6 +137,8 @@ def karar(s: dict, iz: dict | None = None, alis: float | None = None) -> dict:
         sat.append(f"Temel bozuldu: temel sırası %{100 * v['sira']:.0f} (< %60)")
     if "Kotu bilanco surprizi" in (v.get("etiketler") or []):
         sat.append("Temel bozuldu: kötü bilanço sürprizi")
+    if "Eski bilanco" in (v.get("etiketler") or []):
+        dikkat.append("Bilanço 200 günden eski; yeni bilançoyu bekle, ek alım yapma")
     if r.get("kirdi"):
         dikkat.append("Stop kırıldı")
     for ad, k in (("Faz", "normal"), ("HA faz", "ha")):

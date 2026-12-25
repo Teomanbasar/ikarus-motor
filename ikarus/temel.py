@@ -593,7 +593,43 @@ def _isaretler_esas(tab, m3, d, yo, esas):
     if s and s1 and s1 > 0 and m:
         out["satis_reel"] = s / s1 / m - 1
     out["nk_ttm"] = nk0
+    if d >= (2025, 3):   # canli kartta kullanilan ek isaretler (puana girmez)
+        r1 = roe(d1)[0]
+        if r0 is not None and r1 is not None:
+            out["roe_deg"] = r0 - r1
+        def _fq(dd):
+            a_, b_ = ceyreklik(tab, dd, "3DF"), ceyreklik(tab, dd, "4B")
+            return None if a_ is None or b_ is None else a_ + b_
+        f0, f1 = _fq(d), _fq(d1)
+        if s and s > 0 and m and f0 is not None and f1 is not None:
+            out["favok_q"] = (f0 - f1 * m) / s
+        nkq = _ttm(tab, dq, "3Z"); c0, cq = _ttm(tab, d, "4C"), _ttm(tab, dq, "4C")
+        if nk0 is not None and nkq is not None:
+            out["kara_donus"] = int(nk0 > 0 and nkq <= 0)
+        if c0 is not None and cq is not None:
+            out["nakit_donus"] = int(c0 > 0 and cq <= 0)
     return out
+
+
+def skor_canli(h, grup, tab, m3, yo):
+    """25 Ara (Teoman onayi): TMS 29 uygulayan sirketlerde ceyrek ve son 12 ay hesaplari tek TL biriminde (son bilanco donemi).
+    Onceden ceyrek = 9 ay (Eylul TL) - 6 ay (Haziran TL) idi; KAP'in '3 Aylik' sutunundan ortanca %10 sapiyordu (temel/ceyrek_saglama.txt).
+    Bankalar, dovizle raporlayan muaf sirketler ve TUFE'si eksik donemler eski yolda. Doner: (yeni, eski)."""
+    s0 = skor(grup, tab, m3, yo=yo)
+    if not s0 or "maddeler" not in s0 or grup == "UFRS" or h in TMS29_MUAF or max(tab) < (2025, 3):
+        return s0, s0
+    from . import temel_bt2 as B_
+    d = max(tab); tf = _TUFE if _TUFE is not None else D.tufe(update=False)
+    try:
+        t2, y2 = B_.birim_tablo(tab, {}, d, lambda y, m: float(tf[pd.Timestamp(y, m, 1)]))
+    except KeyError as e:
+        print(f"[uyari] {h} {d}: TUFE yok ({e}), eski hesap"); return s0, s0
+    s1 = skor(grup, t2, m3, yo=y2, esas=lambda dd: ({}, {}) if dd < (2023, 12) else None if dd == (2023, 12) else (t2, y2))
+    s1["ham"]["parasal_kazanc"] = s0["ham"].get("parasal_kazanc")
+    s1.pop("yeniden_duzeltme", None)
+    if "yeniden_duzeltme" in s0:
+        s1["yeniden_duzeltme"] = s0["yeniden_duzeltme"]
+    return s1, s0
 
 
 def _isaretler(tab, m3, d, yo=None):
@@ -740,7 +776,7 @@ def parasal_kazanc_ttm(tab, d):
     return top
 
 
-def skor(grup, tab, m3, d=None, yo=None):
+def skor(grup, tab, m3, d=None, yo=None, esas=None):
     if not tab:
         return None
     if d is None:
@@ -842,7 +878,7 @@ def skor(grup, tab, m3, d=None, yo=None):
         except Exception as e:
             out["banka"] = {"hata": str(e)}
     try:
-        out["isaretler"] = {k: v for k, v in isaretler(tab, m3, d, yo).items() if k != "nk_ttm"}
+        out["isaretler"] = {k: v for k, v in isaretler(tab, m3, d, yo, esas).items() if k != "nk_ttm"}
         if yo:
             out["yeniden_duzeltme"] = {f"{p[0]}/{p[1]}{t}": round(r, 4) for (p, t), r in yo.items()}
     except Exception:
@@ -852,6 +888,22 @@ def skor(grup, tab, m3, d=None, yo=None):
     out["olculen"] = sum(1 for x in gec if x is not None)
     out["en_fazla"] = len(gec)
     return out
+
+
+def _yayin_gunleri():
+    """{(hisse, 'yil/ay'): KAP'ta ilk yayin gunu} (data/kap_fr_takvim.csv, bir kez toplandi)."""
+    f = D.DATA / "kap_fr_takvim.csv"
+    if not f.exists():
+        return {}
+    V = pd.read_csv(f, dtype=str); V = V[V["yil"].fillna("").isin(["2025", "2026"]) & V["per"].fillna("").isin(list("1234"))]
+    V["z"] = pd.to_datetime(V["tarih"], dayfirst=True, errors="coerce"); out = {}
+    for t, y, p, z in V.sort_values("z")[["t", "yil", "per", "z"]].itertuples(index=False):
+        for k in t.split(","):
+            out.setdefault((k.strip(), f"{y}/{3 * int(p):02d}"), z.strftime("%Y-%m-%d"))
+    return out
+
+
+FARK = {}   # 25 Ara: ayni cekimde eski ve yeni hesap (temel/birim_fark.json)
 
 
 def hesapla(hisseler=None, butce_dk: float = 95, isci: int = 4):
@@ -867,6 +919,7 @@ def hesapla(hisseler=None, butce_dk: float = 95, isci: int = 4):
     m3 = D.m3()
     global _TUFE
     _TUFE = D.tufe()  # 22 Kas: parasal kazanc tahmini icin (TCMB'den yeni ay eklenir)
+    yayin = _yayin_gunleri()
     t0 = time.time()
     bitti = 0
     import threading
@@ -883,7 +936,10 @@ def hesapla(hisseler=None, butce_dk: float = 95, isci: int = 4):
         grup, tab = cek(h)
         with kilit:
             yo = yeniden_oran(h, tab) if tab else {}
-        return h, skor(grup, tab, m3, yo=yo)
+        yeni, onceki = skor_canli(h, grup, tab, m3, yo)
+        if yeni and onceki and yeni is not onceki:
+            FARK[h] = {a: {"puan": x.get("puan"), "oranlar": x.get("oranlar"), "ham": x.get("ham"), "isaretler": x.get("isaretler")} for a, x in (("eski", onceki), ("yeni", yeni))}
+        return h, yeni
 
     with ThreadPoolExecutor(isci) as ex:
         for fut in as_completed([ex.submit(is_, h) for h in hisseler]):
@@ -896,6 +952,8 @@ def hesapla(hisseler=None, butce_dk: float = 95, isci: int = 4):
             bitti += 1
             if s:
                 s["guncelleme"] = pd.Timestamp.now().strftime("%Y-%m-%d")
+                onc = sonuc.get(h) or {}   # 25 Ara: bilancoyu ogrendigimiz gun (200 gun kurali). Ayni donemse tasinir; ilk kurulumda KAP yayin gunu
+                s["donem_gun"] = (onc.get("donem_gun") or yayin.get((h, s.get("donem"))) or onc.get("guncelleme") or s["guncelleme"]) if onc.get("donem") == s.get("donem") else s["guncelleme"]
                 sonuc[h] = s
             if bitti % 50 == 0:
                 print(f"{bitti}/{len(hisseler)} {time.time() - t0:.0f} sn"); yaz()
@@ -903,6 +961,8 @@ def hesapla(hisseler=None, butce_dk: float = 95, isci: int = 4):
                     ilk_kaydet()
     yaz()
     ilk_kaydet()
+    if FARK and len(hisseler) > 50:
+        (R / "birim_fark.json").write_text(json.dumps(FARK, ensure_ascii=False, separators=(",", ":"), default=float), encoding="utf-8")
     print(f"{bitti}/{len(hisseler)} hisse islendi, dosyada {len(sonuc)} hisse ({time.time() - t0:.0f} sn)")
 
 

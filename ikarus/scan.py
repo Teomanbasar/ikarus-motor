@@ -229,6 +229,8 @@ def _temel_v3(stocks, tip="sanayi", uye=None, grup_ad=None):
         cokus = (fv.get("o20_x") or 0) < -25 or ((fv.get("taban10") or 0) >= 4 and (fv.get("o20_x") or 0) < -15)
         if cokus:
             et.append("Sert dusus")
+        if k.get("donem_gun") and (pd.Timestamp.now().normalize() - pd.Timestamp(k["donem_gun"])).days > 200:
+            et.append("Eski bilanco")   # 25 Ara: 200 gunden eski bilancoyla yeni alim yok (testte de boyle)
         if (k.get("puan") or 0) >= (4 if fin else 6):
             et.append("Kaliteli bilanco")
         elif k.get("puan") is not None and k["puan"] <= (2 if fin else 3):
@@ -602,7 +604,7 @@ def run(tickers: list[str] | None = None) -> dict:
         aday = [s for s in temel if v3(s).get("dilim") == 5 and g(s)["percentile"] < 80]
         firsat = [s for s in aday if "Kotu bilanco surprizi" not in v3(s).get("etiketler", [])
                   and (fv(s).get("o20_x") or 0) <= 10 and (fv(s).get("o5") or 0) <= 15
-                  and "Sert dusus" not in v3(s).get("etiketler", [])]
+                  and "Sert dusus" not in v3(s).get("etiketler", []) and "Eski bilanco" not in v3(s).get("etiketler", [])]
         fz = lambda s: s.get("faz") or {}
         guc = lambda s: int((fz(s).get("normal") or {}).get("alim", False)) + int((fz(s).get("ha") or {}).get("alim", False))
         ga = lambda s: int(bool((s.get("geri_alim") or {}).get("aktif")))
