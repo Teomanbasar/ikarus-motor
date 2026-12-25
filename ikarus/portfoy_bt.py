@@ -6861,10 +6861,10 @@ def _kk_is(a):
     m = (idx >= pd.Timestamp(b0)) & (idx <= pd.Timestamp(b1)); o = int(np.argmax(m)); sr = np.random.default_rng([31, k]).random(C[m].shape); kay = []
     e, T, poz = sim(idx[m], C[m], S[m], PC[m], VR[m], TK[m], N=5, sira=sr, spread=SP[m], ka_kayit=kay, **{**_CANLI2, **kw})
     v = e["deger"].values.astype(float); dd = v / np.maximum.accumulate(v) - 1; i1 = int(dd.argmin()); i0 = int(v[:i1 + 1].argmax()); g = np.where(v[i1:] >= v[i0])[0]
-    K_ = pd.DataFrame(kay, columns=["i", "j", "ia", "v3", "bs", "p", "gf", "tut"]); K_[["i", "ia"]] += o; ix = e.index
+    K_ = pd.DataFrame(kay, columns=["i", "j", "ia", "v3", "bs", "p", "gf", "tut"]); K_ = K_.astype({"i": int, "j": int, "ia": int, "v3": float, "bs": bool, "p": float, "gf": float, "tut": bool}); K_[["i", "ia"]] += o; ix = e.index
     acik = pd.DataFrame([(t, gt, pd.NaT, gf, np.nan, np.nan, "acik") for t, (_a, gf, gt) in poz.items()], columns=T.columns)
     return {"ad": ad, "dn": dn, "k": k, "W": v[-1] / v[0], "dd": -dd.min(), "ddt": (ix[i0], ix[i1], ix[i1 + int(g[0])] if len(g) else pd.NaT), "yat": 1 - float((e["nakit"].values / v).mean()),
-            "az": float((e["hisse"].values < 2).mean()), "T": pd.concat([T, acik], ignore_index=True).assign(k=k, dn=dn), "K": K_.assign(k=k, dn=dn), "v": v if dn == 4 else None,
+            "az": float((e["hisse"].values < 2).mean()), "T": pd.concat([T, acik], ignore_index=True).astype({"gf": float, "cf": float, "getiri": float}).assign(k=k, dn=dn), "K": K_.assign(k=k, dn=dn), "v": v if dn == 4 else None,
             "yil": pd.Series(v, ix).groupby(ix.year).last() if dn == 4 else None}
 
 
@@ -6903,6 +6903,7 @@ def kosullu_kar_test(kosu=200):
     L.append(f"  kura belirsizligi (200 cift yeniden orneklendi, %90): toplam oran {np.percentile(bo, 5):.3f}-{np.percentile(bo, 95):.3f}; ustunluk payi %{100 * np.percentile(bw, 5):.0f}-%{100 * np.percentile(bw, 95):.0f}")
     g = [min(O[:4]) >= 1.0, O[4] >= 1.10, (d_ > r).sum() >= 0.75 * kosu]
     L += [f"  SART 1 dort donem >= 1,00: {'GECTI' if g[0] else 'KALDI'} | SART 2 toplam >= 1,10: {'GECTI' if g[1] else 'KALDI'} | SART 3 >= 150/200: {'GECTI' if g[2] else 'KALDI'} | KARAR: {'KABUL' if all(g) else 'RET'}", ""]
+    (R / "kosullu_sonuc.txt").write_text("\n".join(L), encoding="utf-8")   # rapor kismi hata verirse ana sonuc kaybolmasin
     # 2 dogrulama
     n_ = min(kosu, 40); oz = sum(np.array_equal(Q[("R", 4, k)]["v"], Q[("R*", 4, k)]["v"]) and Q[("R", 4, k)]["T"].equals(Q[("R*", 4, k)]["T"]) for k in range(n_)); uy, fk = 0, 0
     for k in range(kosu):
@@ -6919,6 +6920,7 @@ def kosullu_kar_test(kosu=200):
           f"  gercek yayin gunu bilinmeyen bilancoyla yapilan alis (R): %{100 * np.mean([x is False for x in gx]):.1f} (eski 75/100 gun kurali)", f"  P satislarinda 0,80 tarafi: asagida (R0 ile R karsilastirmasi)"]
     KR = pd.concat([Q[("R", 4, k)]["K"] for k in range(kosu)], ignore_index=True); KD = pd.concat([Q[("D", 4, k)]["K"] for k in range(kosu)], ignore_index=True); v0 = P0[4].values.astype(float)
     KR["v0"] = v0[KR.i, KR.j]; tek = KR[~KR.bs].copy(); ta = (tek.v0 >= .8) != (tek.v3 >= .8); L.append(f"  tek nedenli P satislarinin %{100 * ta.mean():.1f}'inde duzeltme 0,80 tarafini degistirdi ({tek[ta].drop_duplicates(['i', 'j']).shape[0]} / {tek.drop_duplicates(['i', 'j']).shape[0]} ayri hisse-gun); AL gunleri R0 {np.isin(P0[2].values.astype(str), ['AL cift tik', 'AL tek tik']).sum()}, R {np.isin(Sv, ['AL cift tik', 'AL tek tik']).sum()}, ortak {(np.isin(P0[2].values.astype(str), ['AL cift tik', 'AL tek tik']) & np.isin(Sv, ['AL cift tik', 'AL tek tik'])).sum()}")
+    (R / "kosullu_sonuc.txt").write_text("\n".join(L), encoding="utf-8")
     # 3 etki alani
     def geri(X):
         st = {}; out = []
@@ -6933,6 +6935,7 @@ def kosullu_kar_test(kosu=200):
     for dn in range(5):
         x = KR if dn == 4 else KR[KR.dn == dn]; t_ = x[~x.bs]; h = t_[t_.v3 >= .8]; u = lambda w: f"({w.j.nunique()}/{w.i.nunique()}/{w.ay.nunique()})"; pc = lambda w: f"%{100 * w.mean():.0f}" if len(w) else "-"
         L.append(f"  {DN[dn]:10s} P karari {len(x) / kosu:.1f}; baska neden de var {x.bs.sum() / kosu:.2f}; tek neden {len(t_) / kosu:.1f} {u(t_)}; korunacak (v3>=0,80) {len(h) / kosu:.1f} {u(h)} = {pc(t_.v3 >= .8)}; korunanlarda alistan sonra yeni rapor VAR {pc(h.yeni)}, YOK {pc(~h.yeni.astype(bool))}; stop sonrasi geri alim {pc(h.geri)}; zararda olan P satisi {pc(t_.p < t_.gf)}; sirasi gecersiz {int((t_.v3 < 0).sum())}")
+    (R / "kosullu_sonuc.txt").write_text("\n".join(L), encoding="utf-8")
     # 4 ayrim
     x60 = np.full(len(idx), np.nan); x60[:-60] = 100 * (xv[60:] / xv[:-60] - 1); L += ["", "4) PUAN AYIRDI MI: R'de tek nedenli P satisindan (fiili satis kapanisi) sonraki 60 seans, BIST100'e gore puan. once hisse-gun, sonra gun, sonra ay esit agirlik", "   F60: AYRISTIRILAMADI (nakit ortak havuzda; hayali sonraki hisse atanmadi)"]
     e = tek.drop_duplicates(["i", "j"]).copy(); e["s"] = e.i + 1; e["ay"] = idx[e.i].to_period("M"); e["dn"] = don(e.i.values); ok = e.s + 60 < len(idx); eksik = int((~ok).sum()); e = e[ok]; e["f"] = 100 * (Cf[e.s + 60, e.j] / Cf[e.s, e.j] - 1) - x60[e.s]; kap = int(e.f.isna().sum()); e = e.dropna(subset=["f"]); e["ust"] = e.v3 >= .8
@@ -6940,6 +6943,7 @@ def kosullu_kar_test(kosu=200):
     for ad, w in (("v3>=0,80", e[e.ust]), ("0,60-0,80", e[~e.ust])):
         a = ayo(w); s_ = w.groupby("j").f.mean(); en = z[s_.idxmax()]; w2 = w[w.j != s_.idxmax()]; L.append(f"   {ad:9s} n {len(w)} hisse-gun, {w.j.nunique()} sirket, {len(a)} ay | aylik ort {a.mean():+.1f}, ham ort {w.f.mean():+.1f}, ortanca {w.f.median():+.1f}, %10/%90 {w.f.quantile(.1):+.0f}/{w.f.quantile(.9):+.0f} | donemler (aylik) " + " / ".join(f"{ayo(w[w.dn == q]).mean():+.1f}" for q in range(4)) + f" | en iyi sirket ({en}) haric {ayo(w2).mean():+.1f}, en iyi ay haric {a.drop(a.idxmax()).mean():+.1f}")
     a, b = ayo(e[e.ust]), ayo(e[~e.ust]); f_ = (a - b).dropna(); L.append(f"   ust - alt: aylik ortalamalarin farki {a.mean() - b.mean():+.1f}; ikisinin birlikte oldugu {len(f_)} ayda {f_.mean():+.1f} (Newey-West 3 ay t {_nw_t(f_.values, 3):.1f})")
+    (R / "kosullu_sonuc.txt").write_text("\n".join(L), encoding="utf-8")
     # 5 korunan pozisyonlar
     h = KD[KD.tut].groupby(["k", "j", "ia"]).agg(ilk=("i", "min"), gun=("i", "size")).reset_index(); TD["key"] = list(zip(TD.k, TD.j, TD.ig)); tm = TD.set_index("key"); h["cik"] = [tm.at[(q.k, q.j, q.ia), "ic"] if (q.k, q.j, q.ia) in tm.index else -1 for q in h.itertuples()]; h["nd"] = [tm.at[(q.k, q.j, q.ia), "neden"] if (q.k, q.j, q.ia) in tm.index else "?" for q in h.itertuples()]
     h["dn"] = don(h.ilk.values); c = h[h.cik > 0].copy(); c["ek"] = c.cik - c.ilk - 1; c["get"] = 100 * (Cf[c.cik, c.j] / Cf[c.ilk + 1, c.j] - 1); c["gx"] = c["get"] - 100 * (xv[c.cik] / xv[c.ilk + 1] - 1)
@@ -6947,6 +6951,7 @@ def kosullu_kar_test(kosu=200):
     for dn in range(5):
         w = c if dn == 4 else c[c.dn == dn]
         L.append(f"  {DN[dn]:10s} kosu basina {len(w) / kosu:.1f} ({w.j.nunique()} sirket) | ek sure ort {w.ek.mean():.0f} / ortanca {w.ek.median():.0f} seans | ek getiri ort {w['get'].mean():+.1f}, ortanca {w['get'].median():+.1f}; BIST100'e gore ort {w.gx.mean():+.1f}, ortanca {w.gx.median():+.1f} | sonraki cikis: " + ", ".join(f"{n} %{100 * p:.0f}" for n, p in w.nd.value_counts(normalize=True).head(5).items()))
+    (R / "kosullu_sonuc.txt").write_text("\n".join(L), encoding="utf-8")
     # 6 risk
     L += ["", "6) RISK VE KULLANIM (kesintisiz)"]; spv = SP.values
     for ad, X in (("R", TR), ("D", TD)):
@@ -6955,6 +6960,7 @@ def kosullu_kar_test(kosu=200):
                  + f" | en kotu kosu x{al(ad, 4, 'W').min():.1f} | islem {len(w) / kosu:.0f} | gidis-donus maliyet ort %{ml.mean():.2f} | hissede %{100 * al(ad, 4, 'yat').mean():.0f} | 2'den az hisseli gun %{100 * al(ad, 4, 'az').mean():.1f} | cikis: " + ", ".join(f"{n} {p / kosu:.1f}" for n, p in w.neden.value_counts().items()))
     yl = pd.DataFrame({k: np.log(Q[("D", 4, k)]["yil"] / Q[("R", 4, k)]["yil"]) for k in range(kosu)}); yk = yl.diff().fillna(yl.iloc[:1]); yo = yk.mean(axis=1); L.append("  yil katkisi (ort. log D/R): " + ", ".join(f"{a} {b:+.3f}" for a, b in yo.items()) + f" | toplam {yo.sum():+.3f}; en iyi yil ({yo.idxmax()}) haric {yo.sum() - yo.max():+.3f}")
     sk = lambda X: X[X.ic > 0].assign(l=lambda q: 100 * np.log1p(q.getiri / 100) / 5).groupby("t").l.sum() / kosu; fs = sk(TD).sub(sk(TR), fill_value=0).sort_values(); L.append("  sirket katkisi (yaklasik, log puan, D-R): lehte " + ", ".join(f"{a} {b:+.1f}" for a, b in fs[::-1].head(8).items()) + " | aleyhte " + ", ".join(f"{a} {b:+.1f}" for a, b in fs.head(8).items()) + f" | net {fs.sum():+.1f}, en iyi sirket haric {fs.sum() - fs.max():+.1f}")
+    (R / "kosullu_sonuc.txt").write_text("\n".join(L), encoding="utf-8")
     # 7 ilk 20 gun uzlasma
     u20 = np.full(Cf.shape, np.nan); u20[:-20] = 100 * (Cf[20:] / Cf[:-20] - 1); x20 = np.full(len(idx), np.nan); x20[:-20] = 100 * (xv[20:] / xv[:-20] - 1); A_ = np.isin(Sv, ["AL cift tik", "AL tek tik"]); U_ = (Sv == "BEKLE TEKNIK") & LK
     L += ["", "7) ILK 20 GUN, R: iki eski tablonun uzlastirilmasi (ort. brut getiri; n = kosu basina alis)"]
