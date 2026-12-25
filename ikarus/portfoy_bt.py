@@ -5261,9 +5261,12 @@ def _ts_is(a):
     (idx, C, S, PC, VR, TK, xu, m3), SP, kw = _TS["V"][ad]
     _, b0, b1 = _DONEMLER[dn]
     m = (idx >= pd.Timestamp(b0)) & (idx <= pd.Timestamp(b1))
-    rng = np.random.default_rng(31)
-    for _ in range(k + 1):
-        sr = rng.random(C[m].shape)
+    if _TS.get("TOHUM"):   # 25 Ara: kosuya ozel tohum; veriye gun eklenince onceki gunlerin secimleri degismez
+        sr = np.random.default_rng([31, k]).random(C[m].shape)
+    else:
+        rng = np.random.default_rng(31)
+        for _ in range(k + 1):
+            sr = rng.random(C[m].shape)
     oz_ = _TS.get("SIRA", {}).get(ad)   # 24 Ara: varyanta ozel secim sirasi (yuksek once)
     if oz_ is not None:
         sr = np.nan_to_num(oz_[m], nan=-1e9)
@@ -6671,3 +6674,38 @@ def referans_test(kosu=30):
     L.append("KARAR: " + ("R YENI REFERANS" if all(b for b, _ in G_.values()) else "REFERANS HENUZ GECERLI DEGIL (tutmayan sart duzeltilmeden devam yok)"))
     T.drop(columns=["nd"]).round(4).to_csv(R / "referans_islem.csv", index=False)
     txt = "\n".join(L); (R / "referans_sonuc.txt").write_text(txt, encoding="utf-8"); print(txt, flush=True)
+
+
+def referans_pay_test(kosu=200):
+    """25 Ara. Referansin SANS PAYI (yalniz olcum; 'R yeni referans' kararini degistirmez, kabul/ret yok). E ve R, 200 kosu, sabit tohum.
+    Neden: 30 kosuluk ortanca, veriye bir gun eklenince x57,7 -> x50,0 oynadi (kural ayni). Cikti: ortanca, %10-%90, 30 ve 200 kosuluk ortancanin
+    ornekleme payi (bootstrap), ayni tohumda R'nin E'yi gectigi kosu orani."""
+    global OLAY_EK
+    import multiprocessing as mp, os
+    from . import firsat_bt as _FB
+    V = {}
+    try:
+        for ad, pit, mod in (("E eski referans", False, None), ("R gercek tarih", True, "cumartesi")):
+            _FB.PIT = pit; OLAY_EK = (lambda O, G, m_=mod: yayin_gercek(O, G, m_)) if mod else None
+            P_, SP, _ = _yt_panel(ha_hafta_duz=pit); V[ad] = (P_, SP, {}); print("panel", ad, flush=True)
+    finally:
+        _FB.PIT = False; OLAY_EK = None
+    C = V["E eski referans"][0][1]; z = C.columns
+    (i_, C_, S_, PC_, VR_, TK_, x_, m_), SP_, k_ = V["R gercek tarih"]
+    V["R gercek tarih"] = ((i_, C.copy(), S_.reindex(columns=z).fillna("VERI YOK"), PC_.reindex(columns=z), VR_.reindex(columns=z).fillna(-1.0), TK_.reindex(columns=z).fillna(0), x_, m_), SP_.reindex(columns=z), k_)
+    _TS.clear(); _TS.update({"V": V, "Cf": C.ffill(limit=10).values, "TOHUM": True})
+    isler = [(ad, dn, k) for ad in V for dn in range(len(_DONEMLER)) for k in range(kosu)]
+    with mp.get_context("fork").Pool(os.cpu_count()) as pool:   # map sirayi korur -> ayni k, ayni tohum
+        son = dict(zip(isler, pool.map(_ts_is, isler, chunksize=8)))
+    rg = np.random.default_rng(7); idx = V["R gercek tarih"][0][0]; xv = V["R gercek tarih"][0][6].values.astype(float)
+    pay = lambda x, n: np.std([np.median(rg.choice(x, n)) for _ in range(2000)]) / np.median(x)
+    L = [f"REFERANSIN SANS PAYI (25 Ara 2026). {kosu} kosu, sabit tohum. Yalniz olcum.",
+         "ortanca (%10 - %90; en kotu) | ortanca en buyuk dusus | islem | stop | ilk 20 gun ort. | 20 gun sonra zararda | ortancanin sans payi 30 kosu / 200 kosu", ""]
+    for dn, (dad, d0, d1) in enumerate(_DONEMLER):
+        L.append(f"== {dad}"); K = {}
+        for ad in V:
+            q = np.array([son[(ad, dn, k)][2:] for k in range(kosu)], float); K[ad] = x = q[:, 0]; o = np.nanmedian(q, axis=0)
+            L.append(f"  {ad:16s} x{np.median(x):6.2f} (x{np.percentile(x, 10):.2f} - x{np.percentile(x, 90):.2f}; x{x.min():.2f}) | %{100 * o[1]:.0f} | {o[3]:.0f} | %{100 * o[4]:.0f} | {o[5]:+.1f} | %{100 * o[6]:.0f} | +-%{100 * pay(x, 30):.0f} / +-%{100 * pay(x, 200):.0f}")
+        e, r = K["E eski referans"], K["R gercek tarih"]; lf = np.log(r / e); mm = np.where((idx >= pd.Timestamp(d0)) & (idx <= pd.Timestamp(d1)))[0]; b = xv[mm[-1]] / xv[mm[0]]
+        L.append(f"  ayni tohumda R > E: kosularin %{100 * (r > e).mean():.0f}'i; ortanca R/E {np.exp(np.median(lf)):.2f} | BIST100 x{b:.2f}; endeksi gecen kosu E %{100 * (e > b).mean():.0f}, R %{100 * (r > b).mean():.0f}")
+    txt = "\n".join(L); (R / "referans_pay_sonuc.txt").write_text(txt, encoding="utf-8"); print(txt, flush=True)
