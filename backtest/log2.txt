@@ -1,60 +1,48 @@
-EUY | None | 2014-2014 | fiyat yok
-EXIMB, THR | None | 2016-2022 | fiyat yok
-FBB, FBBNK | None | 2014-2022 | fiyat yok
-FENIS | None | 2014-2016 | fiyat yok
-FIP | None | 2014-2022 | fiyat yok
-FKT | None | 2014-2022 | fiyat yok
-FNY, QNBIN | None | 2014-2022 | fiyat yok
-FPO | None | 2014-2019 | fiyat yok
-FPY | None | 2014-2022 | fiyat yok
-FVORI | None | 2014-2014 | fiyat yok
-GCM | None | 2014-2022 | fiyat yok
-GEDIZ | None | 2014-2016 | fiyat yok
-GENYH | None | 2015-2016 | fiyat yok
-GEP | None | 2014-2022 | fiyat yok
-GGI | None | 2020-2022 | fiyat yok
-GIN, INGBN | None | 2014-2022 | fiyat yok
-GLT | None | 2014-2022 | fiyat yok
-GNI | None | 2014-2022 | fiyat yok
-GNPWR | None | 2015-2016 | fiyat yok
-GPO | None | 2014-2022 | fiyat yok
-GPY | None | 2014-2022 | fiyat yok
-GRFIN | None | 2014-2014 | fiyat yok
-GRM, GRYAT | None | 2014-2022 | fiyat yok
-GRP | None | 2022-2022 | fiyat yok
-GSB | None | 2014-2022 | fiyat yok
-GVN | None | 2014-2015 | fiyat yok
-HALKF | None | 2014-2015 | fiyat yok
-HALKI, HLY | None | 2014-2022 | fiyat yok
-HAO | None | 2022-2022 | fiyat yok
-HAP | None | 2014-2018 | fiyat yok
-HFP | None | 2014-2022 | fiyat yok
-HPY | None | 2014-2022 | fiyat yok
-HSB, HSBCB | None | 2014-2022 | fiyat yok
-HSY | None | 2014-2022 | fiyat yok
-HZNDR | None | 2014-2016 | fiyat yok
-IAZ, INVAZ | None | 2014-2022 | fiyat yok
-ICP | None | 2015-2022 | fiyat yok
-ICT | None | 2014-2022 | fiyat yok
-IEP | None | 2014-2022 | fiyat yok
-IGR | None | 2022-2022 | fiyat yok
-IKN | None | 2014-2020 | fiyat yok
-INM | None | 2014-2022 | fiyat yok
-INP | None | 2014-2018 | fiyat yok
-ISGSY | None | 2014-2022 | fiyat 2013-01..2026-12, 0.34 -> 10.29
-ISP | None | 2014-2022 | fiyat yok
-ISY | None | 2014-2022 | fiyat yok
-ISYAT | None | 2014-2022 | fiyat 2013-01..2026-12, 1.15 -> 5.42
-IVT | None | 2018-2022 | fiyat yok
-IZOCM | None | 2014-2018 | fiyat yok
-JPM | None | 2014-2014 | fiyat yok
-KCP | None | 2014-2022 | fiyat yok
-KGP | None | 2017-2019 | fiyat yok
-KGY | None | 2021-2022 | fiyat yok
-KIG | None | 2022-2022 | fiyat yok
-KILER | None | 2014-2015 | fiyat yok
-KIPA | None | 2017-2017 | fiyat yok
-KOBGS | None | 2014-2016 | fiyat yok
-KPHOL | None | 2014-2019 | fiyat yok
-KPO | None | 2019-2022 | fiyat yok
-KPT |
+saglama 2023-05-01: satir 678, suzgecli 244, dizinde 244, ortak 244
+saglama 2023-08-14: satir 604, suzgecli 224, dizinde 224, ortak 224
+HAM {'publishDate': '09.07.2013 19:06:06', 'fundCode': None, 'kapTitle': 'MARTI OTEL İŞLETMELERİ A.Ş.', 'isOldKap': False, 'disclosureClass': 'FR', 'disclosureType': 'FR', 'disclosureCategory': None, 'summary': 'Finansal Tablo Dipnot Açıklamaları', 'subject': 'Finansal Rapor', 'relatedStocks': None, 'year': 2012, 'ruleType': 'Yıllık', 'period': 4, 'disclosureIndex': 295557, 'isLate': False, 'stockCodes': 'MARTI', 'hasMultiLanguageSupport': False, 'attachmentCount': 1, 'modifyStatus': None}
+kap 2015-05-18 429, 60 sn bekleniyor
+kap 2015-05-18 429, 120 sn bekleniyor
+kap 2015-05-18 429, 180 sn bekleniyor
+kap 2015-05-18 429, 240 sn bekleniyor
+kap 2017-04-17 429, 60 sn bekleniyor
+kap 2017-04-17 429, 120 sn bekleniyor
+kap 2017-04-17 429, 180 sn bekleniyor
+kap 2017-04-17 429, 240 sn bekleniyor
+kap 2019-03-18 429, 60 sn bekleniyor
+kap 2019-03-18 429, 120 sn bekleniyor
+kap 2019-03-18 429, 180 sn bekleniyor
+kap 2019-03-18 429, 240 sn bekleniyor
+kap 2021-02-15 429, 60 sn bekleniyor
+kap 2021-02-15 429, 120 sn bekleniyor
+kap 2021-02-15 429, 180 sn bekleniyor
+kap 2021-02-15 429, 240 sn bekleniyor
+kap 2023-01-16 429, 60 sn bekleniyor
+kap 2023-01-16 429, 120 sn bekleniyor
+kap 2023-01-16 429, 180 sn bekleniyor
+kap 2023-01-16 429, 240 sn bekleniyor
+kap 2024-12-16 429, 60 sn bekleniyor
+kap 2024-12-16 429, 120 sn bekleniyor
+kap 2024-12-16 429, 180 sn bekleniyor
+kap 2024-12-16 429, 240 sn bekleniyor
+kap 2026-11-16 429, 60 sn bekleniyor
+kap 2026-11-16 429, 120 sn bekleniyor
+kap 2026-11-16 429, 180 sn bekleniyor
+kap 2026-11-16 429, 240 sn bekleniyor
+takvim: 68415 rapor, 1172 kod, 5817 sn
+          n  kod  per_bos  yil_bos
+y                                 
+2013   5801  542        0        0
+2014  12359  633        0        0
+2015  12811  657        0        0
+2016   7771  646        0        0
+2017   2485  645        0        0
+2018   2564  649        0        0
+2019   2540  650        0        0
+2020   2522  641        0        0
+2021   2633  672        0        0
+2022   2906  724        0        0
+2023   3155  785        0        0
+2024   3472  850        0        0
+2025   3617  889        0        0
+2026   3779  948        0        0
