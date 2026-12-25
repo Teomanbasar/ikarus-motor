@@ -1,60 +1,57 @@
+M3 (EVDS): 2026-11, 2026-12 eklendi
+panel 0 A1CAP
+panel 100 BIZIM
+panel 200 ENDAE
+panel 300 ISGYO
+panel 400 MOPAS
 panel 500 SEYKM
 panel 600 YYLGD
-panel R1 ertesi gun {'gun': 2057, 'satir': 829718, 'sirket_gun': 403.3631502187652}
-/home/runner/work/ikarus-motor/ikarus-motor/ikarus/portfoy_bt.py:6672: UserWarning: obj.round has no effect with datetime, timedelta, or period dtypes. Use obj.dt.round(...) instead.
-  T.drop(columns=["nd"]).round(4).to_csv(R / "referans_islem.csv", index=False)
-GERCEK TARIHLI REFERANS (25 Ara 2026). 5 hisse, faizsiz, spread dahil, 30 kosu ortancasi.
-gercek tarih payi, yil yil: 2013 %100, 2014 %97, 2015 %98, 2016 %97, 2017 %96, 2018 %94, 2019 %91, 2020 %83, 2021 %85, 2022 %88, 2023 %91, 2024 %97, 2025 %100, 2026 %100
-bilanco eski kurala gore kac gun ERKEN ogreniliyor: ortanca 32, %10-%90 18..44; eski kuraldan gec olan %2.6
-AL gunleri: E 16920, R 17355, ortak 13383
-getiri (en kotu) | en buyuk dusus | nakit | islem | stopla biten | ilk 20 gun ort. | 20 gun sonra zararda | kazanan | tutma gunu
+M3 (EVDS): 2026-11, 2026-12 eklendi
+panel 0 A1CAP
+panel 100 BIZIM
+panel 200 ENDAE
+panel 300 ISGYO
+panel 400 MOPAS
+panel 500 SEYKM
+panel 600 YYLGD
+panel E eski referans
+M3 (EVDS): 2026-11, 2026-12 eklendi
+panel 0 A1CAP
+panel 100 BIZIM
+panel 200 ENDAE
+panel 300 ISGYO
+panel 400 MOPAS
+panel 500 SEYKM
+panel 600 YYLGD
+M3 (EVDS): 2026-11, 2026-12 eklendi
+panel 0 A1CAP
+panel 100 BIZIM
+panel 200 ENDAE
+panel 300 ISGYO
+panel 400 MOPAS
+panel 500 SEYKM
+panel 600 YYLGD
+panel R gercek tarih
+REFERANSIN SANS PAYI (25 Ara 2026). 200 kosu, sabit tohum. Yalniz olcum.
+ortanca (%10 - %90; en kotu) | ortanca en buyuk dusus | islem | stop | ilk 20 gun ort. | 20 gun sonra zararda | ortancanin sans payi 30 kosu / 200 kosu
 
 == 2015-17
-  E eski referans    x  1.77 (x 1.40) | %-29 | %21 | 44 | %11 | +3.3 | %34 | %61 | 95
-  H haftalik mum     x  1.77 (x 1.40) | %-29 | %21 | 44 | %11 | +3.3 | %34 | %61 | 95
-  S guncel siralama  x  1.70 (x 1.39) | %-29 | %22 | 47 | %12 | +3.7 | %34 | %61 | 89
-  R gercek tarih     x  1.82 (x 1.41) | %-24 | %17 | 50 | %9 | +2.8 | %45 | %61 | 87
-  R1 ertesi gun      x  1.82 (x 1.40) | %-27 | %17 | 53 | %8 | +1.7 | %53 | %57 | 82
-  BIST100 x1.35
+  E eski referans  x  1.83 (x1.55 - x2.19; x1.32) | %-28 | 45 | %11 | +3.6 | %33 | +-%2 / +-%1
+  R gercek tarih   x  1.89 (x1.55 - x2.31; x1.26) | %-24 | 51 | %9 | +2.5 | %45 | +-%4 / +-%1
+  ayni tohumda R > E: kosularin %57'i; ortanca R/E 1.03 | BIST100 x1.35; endeksi gecen kosu E %100, R %98
 == 2018-20
-  E eski referans    x  3.03 (x 2.37) | %-31 | %15 | 54 | %20 | +7.3 | %32 | %74 | 85
-  H haftalik mum     x  3.03 (x 2.37) | %-31 | %15 | 54 | %20 | +7.3 | %32 | %74 | 85
-  S guncel siralama  x  3.15 (x 2.46) | %-30 | %16 | 54 | %18 | +7.1 | %31 | %73 | 84
-  R gercek tarih     x  2.86 (x 2.05) | %-32 | %16 | 53 | %14 | +6.5 | %29 | %63 | 86
-  R1 ertesi gun      x  3.18 (x 1.99) | %-32 | %16 | 56 | %14 | +6.8 | %28 | %64 | 80
-  BIST100 x1.26
+  E eski referans  x  3.00 (x2.50 - x3.53; x1.99) | %-29 | 53 | %19 | +7.0 | %33 | +-%3 / +-%1
+  R gercek tarih   x  2.94 (x2.38 - x3.54; x1.84) | %-32 | 54 | %15 | +6.2 | %30 | +-%4 / +-%2
+  ayni tohumda R > E: kosularin %47'i; ortanca R/E 0.98 | BIST100 x1.26; endeksi gecen kosu E %100, R %100
 == 2021-24
-  E eski referans    x  7.58 (x 5.37) | %-26 | %22 | 58 | %14 | +4.9 | %46 | %65 | 94
-  H haftalik mum     x  7.55 (x 5.09) | %-26 | %22 | 58 | %14 | +4.9 | %46 | %65 | 94
-  S guncel siralama  x  6.81 (x 4.50) | %-26 | %22 | 58 | %15 | +4.2 | %47 | %62 | 91
-  R gercek tarih     x  6.54 (x 4.00) | %-35 | %21 | 64 | %20 | +4.6 | %40 | %59 | 88
-  R1 ertesi gun      x  5.69 (x 3.55) | %-37 | %21 | 66 | %20 | +3.5 | %37 | %57 | 85
-  BIST100 x6.57
+  E eski referans  x  8.12 (x6.21 - x10.60; x4.74) | %-26 | 58 | %13 | +4.4 | %45 | +-%5 / +-%2
+  R gercek tarih   x  5.86 (x4.53 - x7.13; x3.67) | %-35 | 62 | %19 | +4.8 | %40 | +-%5 / +-%2
+  ayni tohumda R > E: kosularin %12'i; ortanca R/E 0.70 | BIST100 x6.57; endeksi gecen kosu E %84, R %22
 == 2025-26
-  E eski referans    x  1.10 (x 0.76) | %-34 | %11 | 31 | %31 | +2.4 | %53 | %51 | 101
-  H haftalik mum     x  1.10 (x 0.76) | %-34 | %12 | 31 | %31 | +2.4 | %53 | %51 | 101
-  S guncel siralama  x  1.15 (x 0.76) | %-33 | %13 | 33 | %31 | +2.2 | %53 | %51 | 95
-  R gercek tarih     x  1.14 (x 0.82) | %-32 | %11 | 33 | %27 | -0.7 | %58 | %48 | 95
-  R1 ertesi gun      x  1.15 (x 0.82) | %-32 | %11 | 33 | %25 | -0.6 | %60 | %47 | 96
-  BIST100 x1.10
+  E eski referans  x  1.17 (x0.94 - x1.43; x0.76) | %-32 | 32 | %30 | +2.1 | %53 | +-%4 / +-%1
+  R gercek tarih   x  1.22 (x0.93 - x1.54; x0.75) | %-31 | 32 | %28 | -0.6 | %58 | +-%4 / +-%2
+  ayni tohumda R > E: kosularin %61'i; ortanca R/E 1.05 | BIST100 x1.10; endeksi gecen kosu E %62, R %69
 == 2015-2026
-  E eski referans    x 49.98 (x21.19) | %-35 | %18 | 192 | %17 | +5.1 | %38 | %65 | 98
-  H haftalik mum     x 49.98 (x20.52) | %-35 | %18 | 192 | %17 | +5.2 | %38 | %65 | 98
-  S guncel siralama  x 46.74 (x17.80) | %-35 | %18 | 197 | %16 | +4.8 | %39 | %64 | 94
-  R gercek tarih     x 32.48 (x18.59) | %-44 | %16 | 211 | %16 | +3.6 | %43 | %58 | 89
-  R1 ertesi gun      x 35.90 (x21.28) | %-37 | %16 | 213 | %15 | +3.5 | %43 | %57 | 88
-  BIST100 x12.81
-
-Cikis nedenleri (kesintisiz 2015-2026, butun kosular, islem payi):
-  E: pahali (kar al) %45, bilanco bozuldu %32, STOP zarar 20 %16, takip eden stop %6
-  R: pahali (kar al) %42, bilanco bozuldu %38, STOP zarar 20 %16, takip eden stop %4
-
-Eski testte yayimlanmadan bilinen bilanco: 519 sirket-donem, 89 sirket. Surekli olanlar (ozel hesap donemi): BJKAS, BORSK, FENER, GSRAY, KAYSE, MARTI, MAVI, MERKO, MRGYO, TSPOR.
-  E'de bu sirketlerin islemleri: kosu basina 4.2 islem (toplam islemin %2.2'i), ortalama getiri %9.3; digerleri %13.4
-
-GECERLILIK (getiriye bakilmaz):
-  G1 yayimlanmadan kullanilan: TUTTU (0 / 20785 sirket-donem)
-  G2 gercek tarih payi: TUTTU (%93.1)
-  G3 2023 dizini ayni: TUTTU (%100.0)
-  G4 haftalik mum etkisi: TUTTU (AL gunu %0.18; donemler -0.0% / +0.0% / -0.4% / +0.0%)
-KARAR: R YENI REFERANS
+  E eski referans  x 51.25 (x33.14 - x77.05; x19.74) | %-34 | 187 | %16 | +5.0 | %39 | +-%8 / +-%4
+  R gercek tarih   x 33.07 (x22.81 - x51.23; x14.69) | %-43 | 211 | %16 | +3.8 | %42 | +-%7 / +-%3
+  ayni tohumda R > E: kosularin %19'i; ortanca R/E 0.64 | BIST100 x12.81; endeksi gecen kosu E %100, R %100
