@@ -1,0 +1,55 @@
+GERCEK TARIHLI REFERANS (25 Ara 2026). 5 hisse, faizsiz, spread dahil, 30 kosu ortancasi.
+gercek tarih payi, yil yil: 2013 %100, 2014 %97, 2015 %98, 2016 %97, 2017 %96, 2018 %94, 2019 %91, 2020 %83, 2021 %85, 2022 %88, 2023 %91, 2024 %97, 2025 %100, 2026 %100
+bilanco eski kurala gore kac gun ERKEN ogreniliyor: ortanca 32, %10-%90 18..44; eski kuraldan gec olan %2.6
+AL gunleri: E 16920, R 17355, ortak 13383
+getiri (en kotu) | en buyuk dusus | nakit | islem | stopla biten | ilk 20 gun ort. | 20 gun sonra zararda | kazanan | tutma gunu
+
+== 2015-17
+  E eski referans    x  1.77 (x 1.40) | %-29 | %21 | 44 | %11 | +3.3 | %34 | %61 | 95
+  H haftalik mum     x  1.77 (x 1.40) | %-29 | %21 | 44 | %11 | +3.3 | %34 | %61 | 95
+  S guncel siralama  x  1.70 (x 1.39) | %-29 | %22 | 47 | %12 | +3.7 | %34 | %61 | 89
+  R gercek tarih     x  1.82 (x 1.41) | %-24 | %17 | 50 | %9 | +2.8 | %45 | %61 | 87
+  R1 ertesi gun      x  1.82 (x 1.40) | %-27 | %17 | 53 | %8 | +1.7 | %53 | %57 | 82
+  BIST100 x1.35
+== 2018-20
+  E eski referans    x  3.03 (x 2.37) | %-31 | %15 | 54 | %20 | +7.3 | %32 | %74 | 85
+  H haftalik mum     x  3.03 (x 2.37) | %-31 | %15 | 54 | %20 | +7.3 | %32 | %74 | 85
+  S guncel siralama  x  3.15 (x 2.46) | %-30 | %16 | 54 | %18 | +7.1 | %31 | %73 | 84
+  R gercek tarih     x  2.86 (x 2.05) | %-32 | %16 | 53 | %14 | +6.5 | %29 | %63 | 86
+  R1 ertesi gun      x  3.18 (x 1.99) | %-32 | %16 | 56 | %14 | +6.8 | %28 | %64 | 80
+  BIST100 x1.26
+== 2021-24
+  E eski referans    x  7.58 (x 5.37) | %-26 | %22 | 58 | %14 | +4.9 | %46 | %65 | 94
+  H haftalik mum     x  7.55 (x 5.09) | %-26 | %22 | 58 | %14 | +4.9 | %46 | %65 | 94
+  S guncel siralama  x  6.81 (x 4.50) | %-26 | %22 | 58 | %15 | +4.2 | %47 | %62 | 91
+  R gercek tarih     x  6.54 (x 4.00) | %-35 | %21 | 64 | %20 | +4.6 | %40 | %59 | 88
+  R1 ertesi gun      x  5.69 (x 3.55) | %-37 | %21 | 66 | %20 | +3.5 | %37 | %57 | 85
+  BIST100 x6.57
+== 2025-26
+  E eski referans    x  1.10 (x 0.76) | %-34 | %11 | 31 | %31 | +2.4 | %53 | %51 | 101
+  H haftalik mum     x  1.10 (x 0.76) | %-34 | %12 | 31 | %31 | +2.4 | %53 | %51 | 101
+  S guncel siralama  x  1.15 (x 0.76) | %-33 | %13 | 33 | %31 | +2.2 | %53 | %51 | 95
+  R gercek tarih     x  1.14 (x 0.82) | %-32 | %11 | 33 | %27 | -0.7 | %58 | %48 | 95
+  R1 ertesi gun      x  1.15 (x 0.82) | %-32 | %11 | 33 | %25 | -0.6 | %60 | %47 | 96
+  BIST100 x1.10
+== 2015-2026
+  E eski referans    x 49.98 (x21.19) | %-35 | %18 | 192 | %17 | +5.1 | %38 | %65 | 98
+  H haftalik mum     x 49.98 (x20.52) | %-35 | %18 | 192 | %17 | +5.2 | %38 | %65 | 98
+  S guncel siralama  x 46.74 (x17.80) | %-35 | %18 | 197 | %16 | +4.8 | %39 | %64 | 94
+  R gercek tarih     x 32.48 (x18.59) | %-44 | %16 | 211 | %16 | +3.6 | %43 | %58 | 89
+  R1 ertesi gun      x 35.90 (x21.28) | %-37 | %16 | 213 | %15 | +3.5 | %43 | %57 | 88
+  BIST100 x12.81
+
+Cikis nedenleri (kesintisiz 2015-2026, butun kosular, islem payi):
+  E: pahali (kar al) %45, bilanco bozuldu %32, STOP zarar 20 %16, takip eden stop %6
+  R: pahali (kar al) %42, bilanco bozuldu %38, STOP zarar 20 %16, takip eden stop %4
+
+Eski testte yayimlanmadan bilinen bilanco: 519 sirket-donem, 89 sirket. Surekli olanlar (ozel hesap donemi): BJKAS, BORSK, FENER, GSRAY, KAYSE, MARTI, MAVI, MERKO, MRGYO, TSPOR.
+  E'de bu sirketlerin islemleri: kosu basina 4.2 islem (toplam islemin %2.2'i), ortalama getiri %9.3; digerleri %13.4
+
+GECERLILIK (getiriye bakilmaz):
+  G1 yayimlanmadan kullanilan: TUTTU (0 / 20785 sirket-donem)
+  G2 gercek tarih payi: TUTTU (%93.1)
+  G3 2023 dizini ayni: TUTTU (%100.0)
+  G4 haftalik mum etkisi: TUTTU (AL gunu %0.18; donemler -0.0% / +0.0% / -0.4% / +0.0%)
+KARAR: R YENI REFERANS
