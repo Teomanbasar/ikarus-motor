@@ -1,0 +1,53 @@
+KOSULLU KAR ALMA (25 Ara 2026). 200 eslenmis kosu, 5 hisse, faizsiz nakit. Veri sonu 2026-12-25, 561 hisse.
+
+1) SONUC  donem | R0 ortanca | R ortanca (%10-%90; en kotu) | D ortanca (%10-%90; en kotu) | D/R | D kazandi/esit/kaybetti | eslenmis oran ortanca (%10-%90) | BIST100
+  2015-17    | x1.89 | x1.892 (x1.55-x2.31; x1.26) | x1.850 (x1.52-x2.44; x1.15) | 0.9780 | 108/0/92 | 1.016 (0.81-1.27) | x1.35; endeksi gecen R %98, D %98
+  2018-20    | x2.94 | x2.939 (x2.38-x3.54; x1.84) | x3.525 (x2.68-x4.37; x2.15) | 1.1992 | 158/0/42 | 1.177 (0.90-1.56) | x1.26; endeksi gecen R %100, D %100
+  2021-24    | x5.86 | x6.380 (x4.93-x7.84; x3.94) | x9.667 (x6.85-x11.95; x5.24) | 1.5151 | 190/0/10 | 1.534 (1.12-2.05) | x6.57; endeksi gecen R %44, D %94
+  2025-26    | x1.22 | x1.148 (x0.95-x1.48; x0.66) | x1.055 (x0.82-x1.35; x0.60) | 0.9185 | 64/0/136 | 0.900 (0.66-1.20) | x1.11; endeksi gecen R %57, D %38
+  2015-2026  | x33.15 | x40.587 (x25.05-x62.72; x15.16) | x80.236 (x49.66-x126.68; x29.72) | 1.9769 | 191/0/9 | 2.015 (1.21-3.49) | x12.97; endeksi gecen R %100, D %100
+  kura belirsizligi (200 cift yeniden orneklendi, %90): toplam oran 1.860-2.123; ustunluk payi %93-%98
+  SART 1 dort donem >= 1,00: KALDI | SART 2 toplam >= 1,10: GECTI | SART 3 >= 150/200: GECTI | KARAR: RET
+
+2) DOGRULAMA
+  ozdes referans: 40/40 kosuda gunluk deger ve islemler birebir ayni | ilk ayrisma: ayrisan 200 kosunun 200'inde neden korunmus P satisi
+  gercek yayin gunu bilinmeyen bilancoyla yapilan alis (R): %0.5 (eski 75/100 gun kurali)
+  P satislarinda 0,80 tarafi: asagida (R0 ile R karsilastirmasi)
+  tek nedenli P satislarinin %1.4'inde duzeltme 0,80 tarafini degistirdi (11 / 305 ayri hisse-gun); AL gunleri R0 17386, R 17333, ortak 16417
+
+3) ETKI ALANI: R'de P >= 90 kararlari (kesintisiz, kosu basina; parantez = ayri sirket / karar gunu / ay)
+  2015-17    P karari 19.8; baska neden de var 1.00; tek neden 18.8 (52/50/22); korunacak (v3>=0,80) 13.1 (40/38/21) = %69; korunanlarda alistan sonra yeni rapor VAR %45, YOK %55; stop sonrasi geri alim %1; zararda olan P satisi %0; sirasi gecersiz 0
+  2018-20    P karari 23.2; baska neden de var 0.00; tek neden 23.2 (46/44/20); korunacak (v3>=0,80) 18.4 (35/33/17) = %80; korunanlarda alistan sonra yeni rapor VAR %46, YOK %54; stop sonrasi geri alim %1; zararda olan P satisi %0; sirasi gecersiz 0
+  2021-24    P karari 31.2; baska neden de var 0.00; tek neden 31.2 (91/85/28); korunacak (v3>=0,80) 22.9 (68/62/25) = %73; korunanlarda alistan sonra yeni rapor VAR %74, YOK %26; stop sonrasi geri alim %15; zararda olan P satisi %0; sirasi gecersiz 0
+  2025-26    P karari 14.0; baska neden de var 0.00; tek neden 14.0 (99/85/20); korunacak (v3>=0,80) 10.4 (69/62/16) = %74; korunanlarda alistan sonra yeni rapor VAR %70, YOK %30; stop sonrasi geri alim %1; zararda olan P satisi %0; sirasi gecersiz 0
+  2015-2026  P karari 88.2; baska neden de var 1.00; tek neden 87.1 (217/264/90); korunacak (v3>=0,80) 64.8 (175/195/79) = %74; korunanlarda alistan sonra yeni rapor VAR %59, YOK %41; stop sonrasi geri alim %6; zararda olan P satisi %0; sirasi gecersiz 0
+
+4) PUAN AYIRDI MI: R'de tek nedenli P satisindan (fiili satis kapanisi) sonraki 60 seans, BIST100'e gore puan. once hisse-gun, sonra gun, sonra ay esit agirlik
+   F60: AYRISTIRILAMADI (nakit ortak havuzda; hayali sonraki hisse atanmadi)
+   60 seansi dolmamis 0, fiyati kesilen/askida 0 hisse-gun disarida
+   v3>=0,80  n 220 hisse-gun, 175 sirket, 79 ay | aylik ort +4.7, ham ort +5.0, ortanca -1.2, %10/%90 -25/+39 | donemler (aylik) +8.6 / +8.4 / +0.5 / +2.3 | en iyi sirket (GLRYH) haric +4.3, en iyi ay haric +3.2
+   0,60-0,80 n 85 hisse-gun, 73 sirket, 53 ay | aylik ort +2.6, ham ort +3.7, ortanca -1.2, %10/%90 -28/+35 | donemler (aylik) -0.1 / +13.6 / -0.5 / +1.3 | en iyi sirket (YEOTK) haric +1.1, en iyi ay haric +1.3
+   ust - alt: aylik ortalamalarin farki +2.2; ikisinin birlikte oldugu 42 ayda -1.2 (Newey-West 3 ay t -0.2)
+
+5) KORUNAN POZISYONLAR (D, kesintisiz; ilk korunma ertesi kapanistan gercek cikisa)
+  2015-17    kosu basina 9.4 (35 sirket) | ek sure ort 94 / ortanca 44 seans | ek getiri ort +17.5, ortanca +6.9; BIST100'e gore ort +12.1, ortanca -0.8 | sonraki cikis: pahali (kar al) %49, bilanco bozuldu %33, takip eden stop %17
+  2018-20    kosu basina 11.4 (31 sirket) | ek sure ort 101 / ortanca 63 seans | ek getiri ort +37.6, ortanca +10.9; BIST100'e gore ort +32.6, ortanca +1.9 | sonraki cikis: takip eden stop %51, pahali (kar al) %28, bilanco bozuldu %21
+  2021-24    kosu basina 17.9 (58 sirket) | ek sure ort 61 / ortanca 45 seans | ek getiri ort +30.6, ortanca +14.3; BIST100'e gore ort +15.3, ortanca +3.3 | sonraki cikis: pahali (kar al) %56, takip eden stop %43, bilanco bozuldu %1
+  2025-26    kosu basina 7.9 (66 sirket) | ek sure ort 58 / ortanca 47 seans | ek getiri ort +5.4, ortanca +0.5; BIST100'e gore ort +2.9, ortanca +0.0 | sonraki cikis: takip eden stop %46, pahali (kar al) %43, bilanco bozuldu %10, STOP zarar 20 %1
+  2015-2026  kosu basina 46.6 (155 sirket) | ek sure ort 77 / ortanca 51 seans | ek getiri ort +25.4, ortanca +10.5; BIST100'e gore ort +16.8, ortanca +2.2 | sonraki cikis: pahali (kar al) %46, takip eden stop %40, bilanco bozuldu %14, STOP zarar 20 %0
+
+6) RISK VE KULLANIM (kesintisiz)
+  R: en buyuk dusus ortanca %43.2, kotu %10 sinir %47.2, en kotu %51.5 | tipik: tepe 2018-01, dip 2019-01, toparlanma 2019-11; dip yili dagilimi 2019 %86, 2018 %8, 2026 %4, 2023 %3 | en kotu kosu x15.2 | islem 207 | gidis-donus maliyet ort %1.22 | hissede %84 | 2'den az hisseli gun %5.1 | cikis: pahali (kar al) 88.2, bilanco bozuldu 77.3, STOP zarar 20 32.3, takip eden stop 8.9
+  D: en buyuk dusus ortanca %42.1, kotu %10 sinir %45.7, en kotu %48.3 | tipik: tepe 2018-04, dip 2019-01, toparlanma 2019-10; dip yili dagilimi 2023 %56, 2019 %30, 2026 %10, 2018 %6 | en kotu kosu x29.7 | islem 159 | gidis-donus maliyet ort %1.27 | hissede %89 | 2'den az hisseli gun %4.1 | cikis: bilanco bozuldu 66.6, pahali (kar al) 38.5, STOP zarar 20 27.6, takip eden stop 26.2
+  yil katkisi (ort. log D/R): 2015 +0.030, 2016 -0.039, 2017 +0.022, 2018 +0.132, 2019 +0.106, 2020 +0.060, 2021 -0.059, 2022 +0.141, 2023 +0.305, 2024 -0.019, 2025 +0.073, 2026 -0.050 | toplam +0.702; en iyi yil (2023) haric +0.397
+  sirket katkisi (yaklasik, log puan, D-R): lehte BLCYT +24.4, GRSEL +21.9, HEKTS +14.1, GLBMD +9.5, YGGYO +8.7, VKGYO +7.8, MACKO +7.3, MNDTR +6.0 | aleyhte FONET -10.4, DZGYO -6.4, MAKTK -5.9, TRENJ -5.5, NATEN -5.3, FMIZP -5.3, NUGYO -4.8, GOZDE -4.4 | net +38.8, en iyi sirket haric +14.3
+
+7) ILK 20 GUN, R: iki eski tablonun uzlastirilmasi (ort. brut getiri; n = kosu basina alis)
+  2015-17  (a) donem nakitle baslar, kapanan alislar, kosu ortalamalarinin ortancasi +2.5 -> (b) islem agirlikli +2.6 (n 51) -> (c) acik kalanlar eklenince +2.8 (56) -> (d) kesintisiz kosu +2.8 (56) -> (e) geri alimlar haric +2.8 (55) -> (f) kiyas adayi olan gunler +2.8 (55)
+           20. gun zararda: alinan %43, ayni gunlerin AL adaylari %44, endeks ekside %39; endeks arti iken alinan zararda %23, eksi iken %74 | en kotu kapanis kaybi L20 ort 5.0, endekse gore 4.3
+  2018-20  (a) donem nakitle baslar, kapanan alislar, kosu ortalamalarinin ortancasi +6.2 -> (b) islem agirlikli +6.2 (n 54) -> (c) acik kalanlar eklenince +5.9 (58) -> (d) kesintisiz kosu +4.9 (60) -> (e) geri alimlar haric +5.4 (57) -> (f) kiyas adayi olan gunler +5.4 (57)
+           20. gun zararda: alinan %36, ayni gunlerin AL adaylari %37, endeks ekside %33; endeks arti iken alinan zararda %18, eksi iken %73 | en kotu kapanis kaybi L20 ort 3.9, endekse gore 4.3
+  2021-24  (a) donem nakitle baslar, kapanan alislar, kosu ortalamalarinin ortancasi +4.4 -> (b) islem agirlikli +4.5 (n 59) -> (c) acik kalanlar eklenince +4.3 (64) -> (d) kesintisiz kosu +4.6 (62) -> (e) geri alimlar haric +5.5 (54) -> (f) kiyas adayi olan gunler +5.8 (53)
+           20. gun zararda: alinan %37, ayni gunlerin AL adaylari %37, endeks ekside %35; endeks arti iken alinan zararda %24, eksi iken %63 | en kotu kapanis kaybi L20 ort 5.3, endekse gore 7.1
+  2025-26  (a) donem nakitle baslar, kapanan alislar, kosu ortalamalarinin ortancasi +0.1 -> (b) islem agirlikli +0.2 (n 30) -> (c) acik kalanlar eklenince -0.0 (32) -> (d) kesintisiz kosu +0.6 (30) -> (e) geri alimlar haric +0.7 (29) -> (f) kiyas adayi olan gunler +0.7 (29)
+           20. gun zararda: alinan %52, ayni gunlerin AL adaylari %52, endeks ekside %45; endeks arti iken alinan zararda %37, eksi iken %70 | en kotu kapanis kaybi L20 ort 7.1, endekse gore 5.9
