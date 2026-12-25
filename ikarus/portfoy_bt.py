@@ -197,6 +197,10 @@ def panel(ham: dict | None = None):
             EKSTRA.setdefault("SP", {})[t] = f(cs_spread(df).reindex(ix).values)
         VR[t] = f(np.where(boz, -1.0, np.nan_to_num(v3r, nan=-1.0)))
         TK[t] = f(fz.astype(int) + ha.astype(int))
+        if "bdonem" in ev:   # 25 Ara (test): o gun bilinen son bilanconun donemi ve 'eski / puansiz' isareti
+            bo_ = ev["bdonem"].str[:4].astype(int).values * 12 + ev["bdonem"].str[5:].astype(int).values
+            EKSTRA.setdefault("BD", {})[t] = f(np.where(k >= 0, bo_[kk].astype(float), np.nan))
+            EKSTRA.setdefault("ES", {})[t] = f(((yas > 200) | np.isnan(v3r)).astype(float))
         if n_ % 100 == 0:
             print("panel", n_, t)
     return idx, pd.DataFrame(C), pd.DataFrame(S), pd.DataFrame(PC), pd.DataFrame(VR), pd.DataFrame(TK), xu.reindex(idx).ffill(), m3
@@ -205,8 +209,9 @@ def panel(ham: dict | None = None):
 def sim(idx, C, S, PC, VR, TK, N=10, faizli=True, sadece_cift=False, iz=None, karal=80, iz_vol=None, agirlik=None, sert=False, sira=None, al_set=None,
         ek_stop=None, alim_kontrol=False, p5_oncelik=False, haric=None, geri_gir=None, slot_tut=False, bekle_max=120,
         iz_geri=False, boyut=None, grup=None, grup_max=None, taban_kilit=False, max_gun=None, doldur_son=False, nakit_endeks=None, trend_muaf=False, yer_ac=False, spread=None, batma=None, dagit=None,
-        cikis_ek=None, cift_oncelik=False, hafta_max=None):
-    """hafta_max (23 Ara): ayni takvim haftasinda en fazla bu kadar YENI alim karari (geri girisler haric).
+        cikis_ek=None, cift_oncelik=False, hafta_max=None, kendi_bilanco=None):
+    """kendi_bilanco (25 Ara)=(BD, ES): 'bilanco bozuldu' satisi yalniz sirket alistan SONRA yeni bilanco acikladiysa (ya da bilanco eskidiyse / puan yoksa).
+    hafta_max (23 Ara): ayni takvim haftasinda en fazla bu kadar YENI alim karari (geri girisler haric).
     yer_ac=True (16 Ara): gercek AL var ama yer yoksa en az kazandiran trend pozisyonu satilip yer acilir.
     geri_gir(i, j, p, cikis_fiyat, cikis_gun, gun) -> True: ek_stop ile satilan hisse 'duzeltince' yeniden alinir (oncelikli).
     slot_tut=True: stoplanan hissenin yeri en fazla bekle_max gun nakitte bekler (yerine baska hisse alinmaz)."""
@@ -342,7 +347,8 @@ def sim(idx, C, S, PC, VR, TK, N=10, faizli=True, sadece_cift=False, iz=None, ka
                 bek_sat.append((t, "pahali (kar al)"))
             elif max_gun is not None and (gun - poz[t][2]).days >= max_gun:
                 bek_sat.append((t, "zaman doldu"))   # 5 Ara: azami tutma suresi (takvim gunu)
-            elif VRv[i, j] < 0:
+            elif VRv[i, j] < 0 and (kendi_bilanco is None or kendi_bilanco[1][i, j] > 0 or np.isnan(kendi_bilanco[0][i, j])
+                                    or not (kendi_bilanco[0][i, j] <= kendi_bilanco[0][idx.get_loc(poz[t][2]), j])):
                 bek_sat.append((t, "bilanco bozuldu"))
             elif iz and not np.isnan(p) and tepe[t] >= gf * (1 + iz[0]) and p <= tepe[t] * (1 - iz[1]):
                 bek_sat.append((t, "takip eden stop"))
@@ -5273,6 +5279,8 @@ def _ts_is(a):
     S_ = S[m]
     if ad in _TS.get("NAL", {}):   # 24 Ara: her gun gercek AL sayisi kadar, uygun hisselerden RASTGELE secim
         S_ = _nal_ciz(S_, _TS["NAL"][ad][0][m], _TS["NAL"][ad][1][m], 1000 + k)
+    if "kendi_bilanco" in kw:
+        kw = {**kw, "kendi_bilanco": tuple(x_[m] for x_ in kw["kendi_bilanco"])}
     if "batma" in kw:   # (yillik oran, kayip) -> kosuya ozel tohum
         kw = {**kw, "batma": (*kw["batma"][:2], np.random.default_rng(5000 + k))}
     e, T, _x = sim(idx[m], C[m], S_, PC[m], VR[m], TK[m], N=5, sira=sr, spread=SP[m], **{**_CANLI2, **kw})
@@ -6709,3 +6717,89 @@ def referans_pay_test(kosu=200):
         e, r = K["E eski referans"], K["R gercek tarih"]; lf = np.log(r / e); mm = np.where((idx >= pd.Timestamp(d0)) & (idx <= pd.Timestamp(d1)))[0]; b = xv[mm[-1]] / xv[mm[0]]
         L.append(f"  ayni tohumda R > E: kosularin %{100 * (r > e).mean():.0f}'i; ortanca R/E {np.exp(np.median(lf)):.2f} | BIST100 x{b:.2f}; endeksi gecen kosu E %{100 * (e > b).mean():.0f}, R %{100 * (r > b).mean():.0f}")
     txt = "\n".join(L); (R / "referans_pay_sonuc.txt").write_text(txt, encoding="utf-8"); print(txt, flush=True)
+
+
+def _on_is(a):
+    ad, k = a
+    (idx, C, S, PC, VR, TK, xu, m3), SP, kw = _TS["V"][ad]; m = idx >= pd.Timestamp("2015-01-01")
+    if "kendi_bilanco" in kw:
+        kw = {**kw, "kendi_bilanco": tuple(x_[m] for x_ in kw["kendi_bilanco"])}
+    sr = np.random.default_rng([31, k]).random(C[m].shape)
+    _e, T, _x = sim(idx[m], C[m], S[m], PC[m], VR[m], TK[m], N=5, sira=sr, spread=SP[m], **{**_CANLI2, **kw})
+    return T.assign(kosu=k, varyant=ad)
+
+
+def onarim_test(kosu=200):
+    """25 Ara ogle. Gercek tarihli referans (R), 200 kosu, sabit tohum. Hepsi kosmadan ONCE yazildi.
+    OLCUM 1, ilk 20 islem gunu: alinan = borsa + (uygun - borsa) + (AL - uygun) + (alinan - AL). Uygun: karar gunu BEKLE TEKNIK + likit. Geri alimlar haric.
+      2025-26 ile 2015-24 ortalamasi farkinin yarisindan fazlasini tasiyan parca kaynaktir; hicbiri tasimiyorsa ya da ay bootstrap %90 araligi sifiri iceriyorsa BELIRSIZ.
+      Saglama: alinan - AL +-1 puan icinde.
+    OLCUM 2, satistan sonraki 60 islem gunu, BIST100'e gore, cikis nedenine gore; 'bilanco bozuldu' ikiye ayrilir: sirketin yeni bilancosu var / yok.
+    TEST K (tek degisiklik): 'bilanco bozuldu' satisi yalniz sirket alistan sonra KENDI yeni bilancosunu acikladiysa (kotu surpriz dahil); bilanco >200 gun eskiyse yine satilir.
+      Gerekce: sira, sirketin bilancosu degismeden de (baskalari aciklayinca, fiyat yukselince) 0,60 altina iner; bu bozulma degildir. Karsi gorus: goreli ucuzluk/kalite
+      kaybi da bilgidir. KABUL (GETIRI yolu): dort donemin her birinde ortanca >= R ve 2015-2026 >= x1,10 R. KORUMA yolu: dusus <= 0,75, toplam >= 0,95, her donem >= 0,90.
+      Aksi RET. Esik aranmaz, ikinci surum denenmez."""
+    global OLAY_EK
+    import multiprocessing as mp, os
+    from . import firsat_bt as _FB
+    try:
+        _FB.PIT = True; OLAY_EK = lambda O, G: yayin_gercek(O, G, "cumartesi")
+        P_, SP, _ = _yt_panel(ha_hafta_duz=True)
+    finally:
+        _FB.PIT = False; OLAY_EK = None
+    idx, C, S, PC, VR, TK, xu, m3 = P_; al_ = lambda a: pd.DataFrame(EKSTRA[a]).reindex(index=idx, columns=C.columns).values.astype(float)
+    BD, ES, LK = al_("BD"), np.nan_to_num(al_("ES"), nan=1.0), np.nan_to_num(al_("LK")) > 0
+    V = {"R": (P_, SP, {}), "K": (P_, SP, {"kendi_bilanco": (BD, ES)})}; Cf = C.ffill(limit=10).values
+    _TS.clear(); _TS.update({"V": V, "Cf": Cf, "TOHUM": True})
+    isler = [(ad, dn, k) for ad in V for dn in range(len(_DONEMLER)) for k in range(kosu)]
+    with mp.get_context("fork").Pool(os.cpu_count()) as pool:
+        son = dict(zip(isler, pool.map(_ts_is, isler, chunksize=8)))
+        T = pd.concat(pool.map(_on_is, [(ad, k) for ad in V for k in range(kosu)], chunksize=4), ignore_index=True)
+    xv = xu.values.astype(float); Sv = S.values.astype(str); L = [f"KAYIP NEREDE + KENDI BILANCOSU TESTI (25 Ara 2026). Gercek tarihli referans, {kosu} kosu.", ""]
+    # ---- test K
+    M = {}
+    L.append("TEST K | ortanca (%10-%90) | dusus | nakit | islem | stop | ilk20 | zararda | kazanan | tutma")
+    for dn, (dad, d0, d1) in enumerate(_DONEMLER):
+        L.append(f"== {dad}"); X = {}
+        for ad in V:
+            q = np.array([son[(ad, dn, k)][2:] for k in range(kosu)], float); M[(ad, dn)] = o = np.nanmedian(q, axis=0); X[ad] = q[:, 0]
+            L.append(f"  {ad} x{o[0]:.2f} (x{np.percentile(q[:, 0], 10):.2f}-x{np.percentile(q[:, 0], 90):.2f}; en kotu x{q[:, 0].min():.2f}) | %{100 * o[1]:.0f} | %{100 * o[2]:.0f} | {o[3]:.0f} | %{100 * o[4]:.0f} | {o[5]:+.1f} | %{100 * o[6]:.0f} | %{100 * o[7]:.0f} | {o[8]:.0f}")
+        mm = np.where((idx >= pd.Timestamp(d0)) & (idx <= pd.Timestamp(d1)))[0]
+        L.append(f"  K/R {M[('K', dn)][0] / M[('R', dn)][0]:.2f}; ayni tohumda K > R kosularin %{100 * (X['K'] > X['R']).mean():.0f}'i | BIST100 x{xv[mm[-1]] / xv[mm[0]]:.2f}")
+    o = [M[("K", d)][0] / M[("R", d)][0] for d in range(5)]; dd = M[("K", 4)][1] / M[("R", 4)][1]
+    g = all(x >= 1 for x in o[:4]) and o[4] >= 1.10; kr = dd <= 0.75 and o[4] >= 0.95 and all(x >= 0.90 for x in o[:4])
+    L += [f"KARAR K: {'KABUL (GETIRI)' if g else 'KABUL (KORUMA)' if kr else 'RET'} (dusus orani {dd:.2f})", ""]
+    # ---- olcum 2
+    T["ig"] = idx.searchsorted(pd.DatetimeIndex(T.giris)); T["ic"] = idx.searchsorted(pd.DatetimeIndex(T.cikis)); T["j"] = C.columns.get_indexer(T.t)
+    T["nd"] = T.neden.astype(str)
+    bb = T.nd == "bilanco bozuldu"; kr_ = (T.ic.values - 1).clip(0)
+    yeni = BD[kr_, T.j] > BD[T.ig, T.j]; eski = ES[kr_, T.j] > 0
+    T.loc[bb, "nd"] = np.where(eski[bb], "bozuldu: eski/puansiz", np.where(yeni[bb], "bozuldu: yeni bilanco VAR", "bozuldu: yeni bilanco YOK"))
+    def ileri(i, j, n):
+        ok = i + n < len(idx); i2 = np.where(ok, i + n, 0); return np.where(ok, 100 * (Cf[i2, j] / Cf[i, j] - 1), np.nan), np.where(ok, 100 * (xv[i2] / xv[i] - 1), np.nan)
+    h, x = ileri(T.ic.values, T.j.values, 60); T["s60"] = h - x
+    T["dn"] = np.select([T.cikis < "2018", T.cikis < "2021", T.cikis < "2025"], [0, 1, 2], 3)
+    L.append("OLCUM 2 (R): cikis nedeni | islem/kosu | islem getirisi ort | satistan sonra 60 gun, BIST100'e gore ort / ortanca | donem donem ort (2015-17, 18-20, 21-24, 25-26)")
+    for nd, z in T[T.varyant == "R"].groupby("nd"):
+        L.append(f"  {nd:28s} {len(z) / kosu:5.1f} | {z.getiri.mean():+6.1f} | {z.s60.mean():+5.1f} / {z.s60.median():+5.1f} | " + ", ".join(f"{z.s60[z.dn == q].mean():+.1f}" for q in range(4)) + f" | farkli hisse-gun {z.drop_duplicates(['t', 'cikis']).shape[0]}")
+    # ---- olcum 1
+    z = T[(T.varyant == "R") & (T.ig > 0)].copy(); kg = z.ig.values - 1
+    z = z[np.isin(Sv[kg, z.j.values], ["AL cift tik", "AL tek tik"])]
+    u20 = np.full(C.shape, np.nan); u20[:-20] = 100 * (Cf[20:] / Cf[:-20] - 1); x20 = np.full(len(idx), np.nan); x20[:-20] = 100 * (xv[20:] / xv[:-20] - 1)
+    A_ = np.isin(Sv, ["AL cift tik", "AL tek tik"]); U_ = (Sv == "BEKLE TEKNIK") & LK
+    ort = {}
+    for i in np.unique(z.ig):
+        ort[i] = (x20[i], np.nanmean(u20[i][U_[i - 1]]) if np.isfinite(u20[i][U_[i - 1]]).sum() >= 3 else np.nan, np.nanmean(u20[i][A_[i - 1]]) if np.isfinite(u20[i][A_[i - 1]]).any() else np.nan)
+    q = np.array([ort[i] for i in z.ig]); z["B"], z["U"], z["A"] = q[:, 0], q[:, 1] - q[:, 0], q[:, 2] - q[:, 1]; z["Se"] = u20[z.ig.values, z.j.values] - q[:, 2]; z["top"] = u20[z.ig.values, z.j.values]
+    n0 = len(z); z = z.dropna(subset=["B", "U", "A", "Se"]); z["dn"] = np.select([z.giris < "2018", z.giris < "2021", z.giris < "2025"], [0, 1, 2], 3); z["ay"] = pd.DatetimeIndex(z.giris).to_period("M").astype(str)
+    KL = ["top", "B", "U", "A", "Se"]; L += ["", f"OLCUM 1: ilk 20 gun (olculen alis %{100 * len(z) / n0:.0f}). toplam = borsa + (uygun-borsa) + (AL-uygun) + (alinan-AL)"]
+    for dn in range(4):
+        L.append(f"  {_DONEMLER[dn][0]}: " + " | ".join(f"{a} {z.loc[z.dn == dn, c].mean():+.1f}" for a, c in zip(["toplam", "borsa", "uygun", "teknik AL", "secilen"], KL)) + f" | {z[z.dn == dn].ay.nunique()} ay")
+    ag = z.groupby(["ay", z.dn == 3])[KL].agg("sum"); ag["n"] = z.groupby(["ay", z.dn == 3]).size(); ag = ag.reset_index(level=1); ag.columns = ["yeni"] + KL + ["n"]; rg = np.random.default_rng(5)
+    a0, a1 = ag[~ag.yeni][KL + ["n"]].values, ag[ag.yeni][KL + ["n"]].values; f_ = lambda w: w[:, :5].sum(0) / w[:, 5].sum(); fark = f_(a1) - f_(a0)
+    bs = np.array([f_(a1[rg.integers(0, len(a1), len(a1))]) - f_(a0[rg.integers(0, len(a0), len(a0))]) for _ in range(3000)]); lo, hi = np.percentile(bs, [5, 95], axis=0)
+    L.append("  2025-26 eksi 2015-24: " + " | ".join(f"{a} {fark[i]:+.1f} [{lo[i]:+.1f}..{hi[i]:+.1f}]" for i, a in enumerate(["toplam", "borsa", "uygun", "teknik AL", "secilen"])))
+    kay = [a for i, a in enumerate(["borsa", "uygun", "teknik AL", "secilen"], 1) if fark[0] < 0 and fark[i] / fark[0] > 0.5 and hi[i] < 0]
+    L.append("  KAYNAK: " + (", ".join(kay) if kay else "BELIRSIZ") + f" | saglama (alinan - AL) {z.Se.mean():+.2f}")
+    T.drop(columns=["ig", "ic", "j", "dn"]).round(3).query("kosu < 30").to_csv(R / "onarim_islem.csv", index=False)
+    txt = "\n".join(L); (R / "onarim_sonuc.txt").write_text(txt, encoding="utf-8"); print(txt, flush=True)
