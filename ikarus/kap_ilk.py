@@ -395,3 +395,42 @@ def takvim(bas="2013-07-01", butce_dk=200):
           yil_bos=("yil", lambda x: int((~x.fillna("").str.match(r"^20\d\d")).sum()))).to_string())
     if kalan:
         print(f"KALAN {kalan}")
+
+
+def ceyrek_saglama(n=60):
+    """25 Ara. TMS 29 ceyrek duzeltmesinin BAGIMSIZ sinamasi: KAP raporundaki ayri '3 Aylik' sutunu (6) ile testin ceyregi.
+    eski: 6A - 3A dogrudan; yeni: onceki birikimli tutar TUFE ile cari ay birimine getirilir. Rastgele n sirket, 2024/06, 2024/09, 2025/06, 2025/09, ilk rapor."""
+    import numpy as np
+    from . import temel as T
+    H_ = T.ilk_birim(T.gecmis_birlesik()); tf = D.tufe(update=False); cp = lambda y, m: float(tf[pd.Timestamp(y, m, 1)])
+    ad = sorted(h for h, g in H_.items() if g["grup"] != "UFRS" and h not in T.TMS29_MUAF and all(f"{y}/{m}" in g["tab"] for y in (2024, 2025) for m in (3, 6, 9)))
+    ad = list(np.random.default_rng(29).choice(ad, n, replace=False))
+    V = pd.read_csv(D.DATA / "kap_fr_takvim.csv", dtype=str); V["z"] = pd.to_datetime(V.tarih, dayfirst=True, errors="coerce")
+    V = V.assign(k=V.t.fillna("").str.split(",")).explode("k"); V["k"] = V.k.str.strip(); V = V[V.k.isin(ad)].sort_values("z")
+    s = _oturum(); HD = {k: v for k, v in K.BASLIK.items() if k != "Content-Type"}; r, sorun = [], 0
+    for h in ad:
+        for y, m in ((2024, 6), (2024, 9), (2025, 6), (2025, 9)):
+            g = V[(V.k == h) & (V.yil == str(y)) & (V.per == str(m // 3))]; dolu = None
+            for i in g.idx.head(2):
+                q = _iste(lambda: s.get(f"https://www.kap.org.tr/tr/Bildirim/{i}", headers=HD, timeout=120), i, 5); time.sleep(1.0)
+                if q is None:
+                    continue
+                b, nt, sat, bas = tablo(q.text)
+                if sat and b in BIRIM:
+                    dolu = (b, sat)
+                    if str(nt or "").strip() == "Konsolide":
+                        break
+            if dolu is None:
+                sorun += 1; continue
+            c4, c6 = kalem(dolu[1], 4, BIRIM[dolu[0]]), kalem(dolu[1], 6, BIRIM[dolu[0]]); a, p = H_[h]["tab"][f"{y}/{m}"], H_[h]["tab"][f"{y}/{m - 3}"]
+            for kod in ("3C", "3DF", "3Z"):
+                if None in (a.get(kod), p.get(kod), c4.get(kod), c6.get(kod)):
+                    continue
+                r.append((h, y, m, kod, c4[kod], a[kod], c6[kod], a[kod] - p[kod], a[kod] - p[kod] * cp(y, m) / cp(y, m - 3)))
+    X = pd.DataFrame(r, columns=["t", "yil", "ay", "kod", "kap_kum", "test_kum", "kap_3ay", "eski", "yeni"]); X.to_csv(R / "ceyrek_saglama.txt", index=False)
+    X["kum_ok"] = (X.test_kum / X.kap_kum - 1).abs() < 0.02; print(f"olcum {len(X)}, {X.t.nunique()} sirket, alinamayan {sorun}; birikimli tutar tutan %{100 * X.kum_ok.mean():.0f}")
+    for ad_, Z in (("hepsi", X), ("birikimlisi tutanlar", X[X.kum_ok])):
+        for kod, z in Z.groupby("kod"):
+            o = z.kap_kum.abs().clip(lower=1); e, w = (z.eski - z.kap_3ay).abs(), (z.yeni - z.kap_3ay).abs(); p = z.kap_3ay.abs().clip(lower=1)
+            print(f"  {ad_} {kod}: n {len(z)} | KAP 3 ay ile fark, ortanca %: eski {100 * (e / p).median():.1f}, yeni {100 * (w / p).median():.1f} | %2 icinde: eski %{100 * (e / p < .02).mean():.0f}, yeni %{100 * (w / p < .02).mean():.0f}"
+                  f" | isareti ters: eski {int((np.sign(z.eski) != np.sign(z.kap_3ay)).sum())}, yeni {int((np.sign(z.yeni) != np.sign(z.kap_3ay)).sum())}")

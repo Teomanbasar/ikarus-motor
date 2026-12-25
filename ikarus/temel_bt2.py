@@ -118,7 +118,45 @@ def kap_ilk_uygula(G):
     return out
 
 
+BIRIM_DUZ = False   # 25 Ara (test): TMS 29 sirketlerinde her olay o gunun TL'sinde, tek muhasebe esasinda (birim_tablo)
+
+
+def _tufe_ay():
+    tf = D.tufe(update=False)
+    return lambda y, m: float(tf[pd.Timestamp(y, m, 1)])
+
+
+def birim_tablo(ham, nom, d, cp):
+    """TMS 29 uygulayan sirket, olay donemi d >= 2023/12. Doner: (tablo, yo). Tablo: butun TL kalemleri CPI(d) biriminde, TMS 29 esasinda.
+    ham: Is Yatirim (en son raporun birimi); nom: ilk aciklanan (kendi birimi). Bilgi kurali: 2023 ara donemin duzeltilmis hali ancak 2024'un ayni donemi
+    aciklandiysa (<= d) bilinir; oncesinde nominal hali durur ve TMS 29 tutariyla cikarma yapilmaz."""
+    cd = cp(*d); out, yo = {}, {}; anah = set(ham)
+    for e in ham:
+        if e > d:
+            continue
+        y, m = e; own = cp(y, m) if y >= 2022 else cd; v, n = ham[e], nom.get(e, {}); fb, fg, kb, kg = cd / own, cd / own, nom, nom
+        if m == 12 and y >= 2022:
+            son = 12 if y == 2022 else max([b for a, b in anah if a == y + 1], default=None)
+            u = own if son is None else cp(y + 1, son); fb = fg = cd / u; kb = kg = ham
+        elif y >= 2024 or (y == 2023 and (2024, m) <= d and (2024, m) in anah):
+            fg = cd / (cp(y + 1, m) if (y + 1, m) in anah else own); kg = ham; kb = ham if y >= 2024 else nom
+        r = {}
+        for kod in set(v) | set(n):
+            akim = kod[0] in "34"; x = (kg if akim else kb).get(e, {}).get(kod)
+            r[kod] = x if x is None or kod in ("2OA", "3DD", "3DE", "4BE", "4BEB") else x * (fg if akim else fb)
+        out[e] = r; yo[(e, "g")] = yo[(e, "b")] = cd / own
+    y, m = d
+    if y == 2024 and m < 12 and (2022, 12) in out and (2023, m) in out:   # gecen yilin son 12 ayi yalniz nominal esasta var: toplam ona esitlenir
+        s = out.setdefault((2022, m), {})
+        for kod in out[(2023, m)]:
+            if kod[0] in "34":
+                t_ = T._ttm(nom, (2023, m), kod); a, b = out[(2023, m)].get(kod), out[(2022, 12)].get(kod)
+                s[kod] = None if None in (t_, a, b) else a + b - t_ * cd / cp(2023, m)
+    return out, yo
+
+
 def olaylar(G, m3):
+    G_ham = G; cp = _tufe_ay() if BIRIM_DUZ else None
     if ILK_BIRIM:
         G = T.ilk_birim(G)
     GO = kap_ilk_uygula(G) if KAP_ILK and ILK_BIRIM else None
@@ -137,9 +175,13 @@ def olaylar(G, m3):
         tab_o = {tuple(map(int, k.split("/"))): v for k, v in GO[h]["tab"].items()} if GO is not None else None
         for d in donem:
             tab = tab_o if tab_o is not None and d in SIZDIRAN else tab_g
+            yo_, esas_ = None, None
+            if BIRIM_DUZ and d >= (2023, 12) and g["grup"] != "UFRS" and h not in T.TMS29_MUAF:
+                tab, yo_ = birim_tablo({tuple(map(int, k.split("/"))): v for k, v in G_ham[h]["tab"].items()}, tab_o, d, cp)
+                esas_ = (lambda dd, a_=tab, b_=yo_, n_=tab_o: (n_, {}) if dd < (2023, 12) else None if dd == (2023, 12) else (a_, b_))
             alt = {k: v for k, v in tab.items() if k <= d}
             try:
-                s = T.skor(g["grup"], alt, m3, d=d)
+                s = T.skor(g["grup"], alt, m3, d=d, yo=yo_)
             except Exception:
                 s = None
             row = {"t": h, "donem": f"{d[0]}/{d[1]:02d}", "yayin": yayin(*d), "tip": "banka" if g["grup"] == "UFRS" else "sanayi"}
@@ -158,7 +200,11 @@ def olaylar(G, m3):
                 if len(bos) == 2 and all("akit" in b_ for b_ in bos) and s["olculen"] > 0:
                     row["F"] = s["puan"] * s["en_fazla"] / s["olculen"]
             d1 = (d[0] - 1, d[1])
-            row.update(T.isaretler(tab, m3, d))
+            if esas_ is not None:
+                c9 = sum(cp(2023, i) for i in range(1, 10)) / 9
+                row.update(T.isaretler({**tab, "_c912": cp(2023, 12) / c9} if d == (2023, 12) else tab, m3, d, yo_, esas_))
+            else:
+                row.update(T.isaretler(tab, m3, d))
             # ozkaynak 3 yillik reel buyume (yillik ortalama)
             d3 = (d[0] - 3, d[1])
             oz0 = tab.get(T._bilanco_donemi(tab, d), {}).get("2O")

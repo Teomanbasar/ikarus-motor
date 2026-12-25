@@ -420,6 +420,7 @@ def yeniden_oran(h, tab, guncelle=True):
 TMS29_MUAF = {"ALCTL", "ARENA", "BRSAN", "BRYAT", "CLEBI", "DOCO", "DOKTA", "ENKAI", "EREGL", "HTTBT", "HUNER", "INGRM", "ISDMR", "KARYE",
               "KLMSN", "KOPOL", "KORDS", "NETAS", "PARSN", "PENTA", "PGSUS", "SEKUR", "TATEN", "TAVHL", "THYAO", "MEGMT"}
 MUAF_KULLAN = True
+BANKA_HAM_KULLAN = False   # 25 Ara (test): bankalar TMS 29 uygulamaz (BDDK); TUFE'ye bolmek AKBNK 2022 karini 60 -> 31 mr yapiyordu
 
 
 def ilk_birim(G, haric=("3DD", "3DE", "2OA", "4BE", "4BEB")):
@@ -435,7 +436,7 @@ def ilk_birim(G, haric=("3DD", "3DE", "2OA", "4BE", "4BEB")):
 
     out = {}
     for h, g in G.items():
-        if MUAF_KULLAN and h in TMS29_MUAF:
+        if (MUAF_KULLAN and h in TMS29_MUAF) or (BANKA_HAM_KULLAN and g["grup"] == "UFRS"):
             out[h] = g
             continue
         tab = g["tab"]
@@ -540,7 +541,62 @@ def ceyreklik(tab, d, kod):
     return None if p is None else a - p
 
 
-def isaretler(tab, m3, d, yo=None):
+def isaretler(tab, m3, d, yo=None, esas=None):
+    """esas (25 Ara, yalniz test): dd -> (tablo, yo) | None; ceyrek/yil hesaplari o donemin tutarli olcu birimindeki tablosundan alinir (temel_bt2.birim_tablo)."""
+    if esas is not None:
+        return _isaretler_esas(tab, m3, d, yo or {}, esas)
+    return _isaretler(tab, m3, d, yo)
+
+
+def _isaretler_esas(tab, m3, d, yo, esas):
+    """isaretler ile ayni tanimlar; fark: her donem tek olcu biriminde. Gecmis farklar kendi donemlerinin TL'sinde tutulur (eski tanim)."""
+    import numpy as np
+    out = {}; fark = {"3Z": [], "3DF": []}
+    N = esas((2023, 9))[0]
+    for dd in sorted(set(k for k in tab if isinstance(k, tuple) and k <= d) | set(k for k in N if k <= d)):
+        e = esas(dd)
+        if e is None:
+            continue
+        tx, yx = e; d1 = (dd[0] - 1, dd[1]); m = _m3_oran(m3, dd, d1)
+        if not m:
+            continue
+        m *= yx.get((dd, "g"), 1.0) / yx.get((d1, "g"), 1.0)
+        for kod, ad in (("3Z", "sue_nk"), ("3DF", "sue_faal")):
+            q, q1 = ceyreklik(tx, dd, kod), ceyreklik(tx, d1, kod)
+            if q is None or q1 is None:
+                continue
+            f = (q - q1 * m) / yx.get((dd, "g"), 1.0)
+            if dd == d:
+                g = fark[kod][-8:]
+                if len(g) >= 4:
+                    oz = tx.get(dd, {}).get("2O") or 0; p = float(np.std(g)) + (0.005 * abs(oz) if oz else 0)
+                    if p > 0:
+                        out[ad] = f / p
+            fark[kod].append(f)
+    y, m_ = d; d1 = (y - 1, m_); dq = (y, m_ - 3) if m_ > 3 else (y - 1, 12)
+    if dq not in tab and dq not in N and m_ in (6, 12) and yarim_yillik(tab):
+        dq = (y, 6) if m_ == 12 else (y - 1, 12)
+
+    def roe(dd):
+        tx = tab if dd >= (2023, 12) else N
+        nk = _ttm(tx, dd, "3Z"); oz = tx.get(_bilanco_donemi(tx, dd), {}).get("2O")
+        return None if nk is None or not oz or oz <= 0 else nk / oz, nk
+    (r0, nk0), (rq, _) = roe(d), roe(dq)
+    if r0 is not None and rq is not None:
+        out["roe_ivme"] = r0 - rq
+    m = _m3_oran(m3, d, d1); e = esas(d)
+    if e is not None and m:
+        m *= yo.get((d, "g"), 1.0) / yo.get((d1, "g"), 1.0); s, s1 = ceyreklik(tab, d, "3C"), ceyreklik(tab, d1, "3C")
+    else:   # 2023/12: yil TMS 29, 9 ay nominal; yalniz satis yaklasik cevrilebilir (kar cevrilemez -> surpriz olculmez)
+        a, b = tab.get(d, {}).get("3C"), N.get((2023, 9), {}).get("3C")
+        s = None if a is None or b is None else a - b * tab["_c912"]; s1 = ceyreklik(N, d1, "3C")
+    if s and s1 and s1 > 0 and m:
+        out["satis_reel"] = s / s1 / m - 1
+    out["nk_ttm"] = nk0
+    return out
+
+
+def _isaretler(tab, m3, d, yo=None):
     """Hareket isaretleri (10 Kas 2026 testinde ise yarayanlar). temel_bt2 de bunu kullanir.
     sue_nk / sue_faal: bu ceyregin net kari / esas faaliyet kari - gecen yilin ayni ceyregi x M3 buyumesi,
       hissenin onceki 8 ceyrekteki ayni farklarin oynakligina bolunmus (en az 4 gecmis fark).
@@ -1172,6 +1228,9 @@ if __name__ == "__main__":
     elif sys.argv[1] == "zippo_pro":
         from . import zippo_pro as Z
         Z.veri()
+    elif sys.argv[1] == "ceyrek_saglama":
+        from . import kap_ilk as K_
+        K_.ceyrek_saglama()
     elif sys.argv[1] == "kap_takvim":
         from . import kap_ilk as K_
         K_.takvim()
