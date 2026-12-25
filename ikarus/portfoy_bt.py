@@ -6803,3 +6803,43 @@ def onarim_test(kosu=200):
     L.append("  KAYNAK: " + (", ".join(kay) if kay else "BELIRSIZ") + f" | saglama (alinan - AL) {z.Se.mean():+.2f}")
     T.drop(columns=["ig", "ic", "j", "dn"]).round(3).query("kosu < 30").to_csv(R / "onarim_islem.csv", index=False)
     txt = "\n".join(L); (R / "onarim_sonuc.txt").write_text(txt, encoding="utf-8"); print(txt, flush=True)
+
+
+def parca_test(kosu=200):
+    """25 Ara. PARCA DENETIMI, gercek tarihli referansta. Bugunku kurallar hatali eski tabanda kabul edilmisti; her parca TEK TEK cikarilir. Esik aranmaz, birlesim denenmez.
+      P1 zarar stopu yok | P2 takip eden stop yok | P3 kar al yok | P4 bilanco cikisi yok | P5 teknik (faz) yok | P6 stop sonrasi yer tutma yok | P7 rejim yok (c1 hep 35)
+    CIKARMA KABUL: dort donemin her birinde ortanca >= R ve toplam >= x1,10 R ve ayni tohumda kosularin >= %75'inde R'den iyi (7 deneme oldugu icin ek sart).
+      KORUMA: dusus <= 0,75, toplam >= 0,95, her donem >= 0,90. PARCA GEREKLI: cikarinca toplam <= 0,90 ve en az 3 donemde kotu. Digerleri: KATKISI KANITSIZ (degisiklik yok)."""
+    global OLAY_EK
+    import multiprocessing as mp, os
+    from . import firsat_bt as _FB
+    try:
+        _FB.PIT = True; OLAY_EK = lambda O, G: yayin_gercek(O, G, "cumartesi")
+        P_, SP, _ = _yt_panel(ha_hafta_duz=True)
+    finally:
+        _FB.PIT = False; OLAY_EK = None
+    idx, C, S, PC, VR, TK, xu, m3 = P_
+    LK = np.nan_to_num(pd.DataFrame(EKSTRA["LK"]).reindex(index=idx, columns=C.columns).values.astype(float)) > 0
+    Sf = S.mask((S == "BEKLE TEKNIK") & LK, "AL tek tik"); S35 = HAM35["P"][0].reindex(index=idx, columns=C.columns)
+    s_ = lambda X: (idx, C, X, PC, VR, TK, xu, m3); VR0 = VR.clip(lower=0.0)
+    V = {"R bugunku kural": (P_, SP, {}), "P1 zarar stopu yok": (P_, SP, {"ek_stop": None, "geri_gir": None, "slot_tut": False}), "P2 takip stop yok": (P_, SP, {"iz": None}),
+         "P3 kar al yok": (P_, SP, {"karal": 1000}), "P4 bilanco cikisi yok": ((idx, C, S, PC, VR0, TK, xu, m3), SP, {}), "P5 teknik yok": (s_(Sf), SP, {}),
+         "P6 yer tutma yok": (P_, SP, {"slot_tut": False}), "P7 rejim yok (35)": (s_(S35), SP, {})}
+    _TS.clear(); _TS.update({"V": V, "Cf": C.ffill(limit=10).values, "TOHUM": True})
+    isler = [(ad, dn, k) for ad in V for dn in range(len(_DONEMLER)) for k in range(kosu)]
+    with mp.get_context("fork").Pool(os.cpu_count()) as pool:
+        son = dict(zip(isler, pool.map(_ts_is, isler, chunksize=8)))
+    Q = {(ad, dn): np.array([son[(ad, dn, k)][2:] for k in range(kosu)], float) for ad in V for dn in range(5)}; M = {a: np.nanmedian(q, axis=0) for a, q in Q.items()}
+    xv = xu.values.astype(float); L = [f"PARCA DENETIMI (25 Ara 2026). Gercek tarihli referans, {kosu} kosu.", "ortanca (%10-%90; en kotu) | dusus | nakit | islem | stop | ilk20 | zararda | kazanan | tutma | ayni tohumda R'den iyi", ""]
+    for dn, (dad, d0, d1) in enumerate(_DONEMLER):
+        mm = np.where((idx >= pd.Timestamp(d0)) & (idx <= pd.Timestamp(d1)))[0]; L.append(f"== {dad} (BIST100 x{xv[mm[-1]] / xv[mm[0]]:.2f})")
+        for ad in V:
+            q, o = Q[(ad, dn)][:, 0], M[(ad, dn)]
+            L.append(f"  {ad:22s} x{o[0]:6.2f} (x{np.percentile(q, 10):.2f}-x{np.percentile(q, 90):.2f}; x{q.min():.2f}) | %{100 * o[1]:.0f} | %{100 * o[2]:.0f} | {o[3]:.0f} | %{100 * o[4]:.0f} | {o[5]:+.1f} | %{100 * o[6]:.0f} | %{100 * o[7]:.0f} | {o[8]:.0f} | %{100 * (q > Q[('R bugunku kural', dn)][:, 0]).mean():.0f}")
+    L += ["", "KARAR (oran: parca cikinca / bugunku kural; dort donem, toplam, dusus):"]
+    for ad in list(V)[1:]:
+        o = [M[(ad, d)][0] / M[("R bugunku kural", d)][0] for d in range(5)]; dd = M[(ad, 4)][1] / M[("R bugunku kural", 4)][1]; w = (Q[(ad, 4)][:, 0] > Q[("R bugunku kural", 4)][:, 0]).mean()
+        k = "CIKARMA KABUL" if min(o[:4]) >= 1 and o[4] >= 1.10 and w >= 0.75 else "CIKARMA KABUL (KORUMA)" if dd <= 0.75 and o[4] >= 0.95 and min(o[:4]) >= 0.90 else \
+            "PARCA GEREKLI" if o[4] <= 0.90 and sum(x < 1 for x in o[:4]) >= 3 else "KATKISI KANITSIZ"
+        L.append(f"  {ad:22s} " + " / ".join(f"{x:.2f}" for x in o[:4]) + f" | {o[4]:.2f} | {dd:.2f} | {k}")
+    txt = "\n".join(L); (R / "parca_sonuc.txt").write_text(txt, encoding="utf-8"); print(txt, flush=True)
