@@ -6555,7 +6555,8 @@ def _yayin_tablo():
 
 def yayin_gercek(O, G, mod="cumartesi"):
     """Olaylarin 'yayin' gununu gercek KAP yayin gunuyle degistirir.
-      mod 'cumartesi': yayindan SONRAKI ilk cumartesi (canli temel verisi haftada bir, cumartesi sabahi yenilenir) -> pazartesi kapanisinda karar.
+      mod 'cumartesi': yayindan en az 2 gun sonraki ilk cumartesi (canli temel verisi haftada bir, cumartesi yenilenir; cuma yayimlanan sonraki haftaya kalir)
+        -> pazartesi kapanisinda karar.
       mod 'ertesi': yayin gunu -> bir sonraki islem gunu kapanisinda karar (bilgi).
     Bulunamayan sirket-donem eski kuralda (75 / 100 gun) kalir."""
     T_, H, bos = _yayin_tablo(); O = O.copy(); yeni, var, ger = [], [], []
@@ -6572,7 +6573,8 @@ def yayin_gercek(O, G, mod="cumartesi"):
         if z is None:
             yeni.append(y0); var.append(False); ger.append(pd.NaT); continue
         g = pd.Timestamp(z).normalize()
-        yeni.append(g + pd.Timedelta(days=(5 - g.weekday()) % 7 or 7) if mod == "cumartesi" else g); var.append(True); ger.append(z)
+        g2 = g + pd.Timedelta(days=2)   # canlida olculdu (7 Kas 2026): cuma yayimlananlarin %3'u, persembe yayimlananlarin %100'u o cumartesiki veride
+        yeni.append(g2 + pd.Timedelta(days=(5 - g2.weekday()) % 7) if mod == "cumartesi" else g); var.append(True); ger.append(z)
     O["yayin_eski"], O["yayin"], O["gercek"], O["yayin_an"] = O["yayin"].values, pd.DatetimeIndex(yeni), var, ger
     YAYIN_BILGI[mod] = O[["t", "donem", "tip", "yayin_eski", "yayin", "gercek", "yayin_an"]].copy()
     return O
@@ -6661,6 +6663,10 @@ def referans_test(kosu=30):
             p_ = z.pivot_table(index="t", columns="varyant", values="getiri", aggfunc="sum").fillna(0) / kosu
             p_ = p_.reindex(columns=["E", "R"]).fillna(0); p_["f"] = p_["R"] - p_["E"]; s_ = p_["f"].sort_values()
             L.append("  R lehine: " + ", ".join(f"{t} {x:+.0f}" for t, x in s_.iloc[::-1].head(8).items())); L.append("  E lehine: " + ", ".join(f"{t} {x:+.0f}" for t, x in s_.head(8).items()))
+    gz = Y[Y["gercek"]]; gz = gz[pd.DatetimeIndex(gz["yayin_an"]).normalize() > pd.DatetimeIndex(gz["yayin_eski"])]
+    oz = gz.groupby("t").size(); oz = set(oz[oz >= 8].index); zE = T[(T["varyant"] == "E")]; zo = zE[zE["t"].isin(oz)]
+    L += ["", f"Eski testte yayimlanmadan bilinen bilanco: {len(gz)} sirket-donem, {gz['t'].nunique()} sirket. Surekli olanlar (ozel hesap donemi): {', '.join(sorted(oz))}.",
+          f"  E'de bu sirketlerin islemleri: kosu basina {len(zo) / kosu:.1f} islem (toplam islemin %{100 * len(zo) / max(1, len(zE)):.1f}'i), ortalama getiri %{zo['getiri'].mean() if len(zo) else float('nan'):.1f}; digerleri %{zE[~zE['t'].isin(oz)]['getiri'].mean():.1f}"]
     L += ["", "GECERLILIK (getiriye bakilmaz):"] + [f"  {a}: {'TUTTU' if b else 'TUTMADI'} ({c})" for a, (b, c) in G_.items()]
     L.append("KARAR: " + ("R YENI REFERANS" if all(b for b, _ in G_.values()) else "REFERANS HENUZ GECERLI DEGIL (tutmayan sart duzeltilmeden devam yok)"))
     T.drop(columns=["nd"]).round(4).to_csv(R / "referans_islem.csv", index=False)
