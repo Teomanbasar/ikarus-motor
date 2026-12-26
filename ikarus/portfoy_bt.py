@@ -6976,3 +6976,104 @@ def kosullu_kar_test(kosu=200):
         ek = c_[c_.x < 0]; ar = c_[c_.x >= 0]
         L.append(f"           20. gun zararda: alinan %{100 * (e_.u < 0).mean():.0f}, ayni gunlerin AL adaylari %{100 * e_.Az.mean():.0f}, endeks ekside %{100 * (c_.x < 0).mean():.0f}; endeks arti iken alinan zararda %{100 * (ar.u < 0).mean():.0f}, eksi iken %{100 * (ek.u < 0).mean():.0f} | en kotu kapanis kaybi L20 ort {c_.L.mean():.1f}, endekse gore {c_.G.mean():.1f}")
     TR.drop(columns=["key"], errors="ignore").query("k < 20").round(3).to_csv(R / "kosullu_islem_R.csv", index=False); txt = "\n".join(L); (R / "kosullu_sonuc.txt").write_text(txt, encoding="utf-8"); print(txt, flush=True)
+
+
+def havuz_test(kosu=200):
+    """26 Ara. AL HAVUZU HANGI ASAMADA ZAYIFLADI? Yalniz TESHIS; yeni kural yok, canli degismez. Tanim ve olcut kosmadan ONCE yazildi.
+    R (TMS 29 + banka duzeltmeli, gercek KAP tarihli), kesintisiz 200 kosu. Endeksin alistan sonraki 20 seansi ARTI olan normal alislar (geri alimlar ayri).
+    Karar gunu kumeleri (o kosuda elde olan ve stop sonrasi bekletilen hisseler hepsinden cikarilir):
+      L likit | B: L + v3 >= 0,80, kotu surpriz yok, bilanco eski degil | U: B + P < 80, kacmamis, cokus yok | A: U + teknik AL | S: alinan.
+    Iki olcu: zararda kalma payi (ana) ve endeksin gerisinde kalma payi (dogrulama). Agirlik: kosu-gun -> gun -> ay -> donem, esit.
+    KAYNAK olcutu: 2025-26 eksi 2021-24 farkinda bir asama (L, B-L, U-B, A-U, S-A) ancak su ucu birden saglarsa kaynak sayilir: (1) toplam farkin yarisindan fazlasi;
+      (2) 3 aylik blok bootstrap %90 araligi sifiri icermez; (3) hangi ay cikarilirsa cikarilsin isaret ayni. Dogrulama olcusunde de ayni yonde olmali. Yoksa BELIRSIZ."""
+    global OLAY_EK
+    import multiprocessing as mp, os
+    from . import firsat_bt as _FB, temel as _T
+    try:
+        _T.BANKA_HAM_KULLAN = True; B.BIRIM_DUZ = True; _FB.PIT = True; OLAY_EK = lambda O, G: yayin_gercek(O, G, "cumartesi")
+        P_, SP, _ = _yt_panel(ha_hafta_duz=True)
+    finally:
+        _T.BANKA_HAM_KULLAN = False; B.BIRIM_DUZ = False; _FB.PIT = False; OLAY_EK = None
+    idx, C, S, PC, VR, TK, xu, m3 = P_; z = C.columns; Sv = S.values.astype(str); V_ = VR.values.astype(float); xv = xu.values.astype(float); Cf = C.ffill(limit=10).values; n_ = len(idx)
+    _TS.clear(); _TS.update({"V": {"R": (P_, SP, {})}, "Cf": Cf, "TOHUM": True})
+    with mp.get_context("fork").Pool(os.cpu_count()) as pool:
+        Q = pool.map(_kk_is, [("R", 4, k) for k in range(kosu)], chunksize=4)
+    LK = np.nan_to_num(pd.DataFrame(EKSTRA["LK"]).reindex(index=idx, columns=z).values.astype(float)) > 0; AL_ = ["AL cift tik", "AL tek tik"]
+    kL = LK & np.isfinite(C.values); kB = kL & (V_ >= 0.80); kA = np.isin(Sv, AL_); kU = kB & (kA | (Sv == "BEKLE TEKNIK")); disi = int((kA & ~kU).sum()); kA = kA & kU
+    u = np.full(Cf.shape, np.nan); u[:-20] = Cf[20:] / Cf[:-20] - 1; x = np.full(n_, np.nan); x[:-20] = xv[20:] / xv[:-20] - 1; f = np.isfinite(u)
+    dn_ = lambda i: 0 if idx[i] < pd.Timestamp("2018") else 1 if idx[i] < pd.Timestamp("2021") else 2 if idx[i] < pd.Timestamp("2025") else 3
+    DN = [q[0] for q in _DONEMLER]; AS = ["L", "B", "U", "A", "S"]; r, tk, dis = [], [], {"geri": 0, "ufuk": 0, "x0": 0, "fiyat": 0, "gec": 0}
+    for q in Q:
+        T = q["T"]; ig = idx.searchsorted(pd.DatetimeIndex(T.giris)); j = z.get_indexer(T.t); ic = np.array([idx.searchsorted(c) if c == c else n_ for c in T.cikis]); st = T.neden.astype(str).str.startswith("STOP").values
+        geri = np.zeros(len(T), bool); bek = []
+        for a in np.argsort(ig, kind="stable"):
+            geri[a] = any(j[b] == j[a] and ic[b] < ig[a] and (idx[ig[a] - 1] - idx[ic[b]]).days <= 120 for b in np.where(st)[0])
+        for b in np.where(st)[0]:   # bekletilen aralik: stop satisi .. 120 gun ya da geri alis
+            s_ = [ig[a] for a in np.where(geri)[0] if j[a] == j[b] and ig[a] > ic[b]]; bek.append((j[b], ic[b], min([idx.searchsorted(idx[ic[b]] + pd.Timedelta(days=120))] + s_)))
+        dis["geri"] += int(geri.sum())
+        for i in np.unique(ig[~geri]):
+            al = j[(ig == i) & ~geri]; d = i - 1
+            if not np.isfinite(x[i]):
+                dis["ufuk"] += len(al); continue
+            gc = [a for a in al if not kA[d, a]]; dis["gec"] += len(gc); al = np.array([a for a in al if kA[d, a] and f[i, a]], int); dis["fiyat"] += int(((ig == i) & ~geri).sum()) - len(gc) - len(al)
+            for a in al:
+                tk.append((q["k"], i, a, u[i, a], x[i]))
+            if not len(al):
+                continue
+            yok = np.zeros(len(z), bool); yok[j[(ig <= d) & (ic > d)]] = True
+            for a, b0, b1 in bek:
+                if b0 <= d < b1:
+                    yok[a] = True
+            yok[al] = False; o = [i, len(al), int((kA[d] & ~yok).sum())]
+            for K in (kL, kB, kU, kA):
+                m = K[d] & ~yok & f[i]; w = u[i, m]; o += [(w < 0).mean(), (w < x[i]).mean(), w.mean()]
+            w = u[i, al]; r.append(o + [(w < 0).mean(), (w < x[i]).mean(), w.mean()])
+    kol = ["i", "k_", "n"] + [f"{a}{m}" for a in AS for m in "zgr"]; G = pd.DataFrame(r, columns=kol); tk = pd.DataFrame(tk, columns=["k", "i", "j", "u", "x"]); dis["x0"] = int((tk.x == 0).sum())
+    G["sec"] = G.n > G.k_; GN = G.groupby("i").mean(); GN["x"] = x[GN.index]; GN["dn"] = [dn_(i) for i in GN.index]; GN["ay"] = idx[GN.index].to_period("M")
+    for m in "zgr":
+        for a, b in (("B", "L"), ("U", "B"), ("A", "U"), ("S", "A")):
+            GN[f"{a}-{b}{m}"] = GN[a + m] - GN[b + m]
+    tk["dn"] = [dn_(i) for i in tk.i]; P1 = GN[GN.x > 0]; ayl = lambda W, c: W.groupby("ay")[c].mean(); AD = ["L", "B-L", "U-B", "A-U", "S-A"]
+    # endeks arti butun pencereler, esit agirlikli piyasa
+    gg = [i for i in range(1, n_ - 20) if idx[i] >= pd.Timestamp("2015-01-01") and x[i] > 0]; H = pd.DataFrame([(i, (u[i, kL[i - 1] & f[i]] < 0).mean(), (u[i, kL[i - 1] & f[i]] < x[i]).mean(), u[i, kL[i - 1] & f[i]].mean(), x[i]) for i in gg], columns=["i", "z", "g", "r", "x"]); H["dn"] = [dn_(i) for i in H.i]; H["ay"] = idx[H.i].to_period("M")
+    p = lambda v: f"{100 * v:+.1f}"; L = [f"AL HAVUZU TESHISI (26 Ara 2026). R, kesintisiz, {kosu} kosu. Veri sonu {idx[-1]:%Y-%m-%d}. Yalniz olcum.",
+         f"disarida (kosu basina): geri alim {dis['geri'] / kosu:.1f}, 20 seansi dolmayan {dis['ufuk'] / kosu:.2f}, karar gunu AL olmayan (gecikmis emir) {dis['gec'] / kosu:.2f}, fiyati eksik {dis['fiyat'] / kosu:.2f}; endeks tam sifir {dis['x0']}; AL olup U disinda kalan hisse-gun {disi}", "",
+         "1) ENDEKSIN 20 SEANSI ARTI IKEN  (sutunlar: " + " | ".join(DN[:4]) + " | 2025-26 eksi 2021-24)"]
+    def sat(ad, v, bic=lambda q: f"%{100 * q:.1f}"):
+        L.append(f"  {ad:46s} " + " | ".join(bic(q) for q in v) + (f" | {100 * (v[3] - v[2]):+.1f}" if bic(0.5).startswith("%") or bic(0.5).startswith("+") else ""))
+    ar = tk[tk.x > 0]; sat("ozgun tanim (islem agirlikli) zararda", [(ar[ar.dn == q].u < 0).mean() for q in range(4)]); sat("  ayni, endeksin gerisinde", [(ar[ar.dn == q].u < ar[ar.dn == q].x).mean() for q in range(4)])
+    L.append("  ayri karar gunu / ay / sirket                  " + " | ".join(f"{ar[ar.dn == q].i.nunique()}/{P1[P1.dn == q].ay.nunique()}/{ar[ar.dn == q].j.nunique()}" for q in range(4)))
+    for m, ad in (("z", "ZARARDA KALMA PAYI"), ("g", "ENDEKSIN GERISINDE KALMA PAYI"), ("r", "ORTALAMA 20 GUN GETIRISI (puan)")):
+        L.append(f"  -- {ad}"); mm = {"z": "z", "g": "g", "r": "r"}[m]
+        sat("butun arti pencerelerde L", [ayl(H[H.dn == q], mm).mean() for q in range(4)], p if m == "r" else lambda q: f"%{100 * q:.1f}")
+        for a in AD:
+            sat(("alis tarihlerinde " if a == "L" else "") + a, [ayl(P1[P1.dn == q], a + m).mean() for q in range(4)], p if a != "L" or m == "r" else lambda q: f"%{100 * q:.1f}")
+        sat("alinan S (ortak agirlik)", [ayl(P1[P1.dn == q], "S" + m).mean() for q in range(4)], p if m == "r" else lambda q: f"%{100 * q:.1f}")
+    sat("secim yapilabilen (aday > alinan) kosu-gun payi", [P1[P1.dn == q].sec.mean() for q in range(4)]); L.append("  secim yapilabilen ayri gun                     " + " | ".join(str(int((P1[P1.dn == q].sec > 0).sum())) for q in range(4)))
+    L.append("  endeks artisi, alis gunleri ortanca (puan)      " + " | ".join(p(P1[P1.dn == q].x.median()) for q in range(4)) + " ; butun arti pencereler " + " | ".join(p(H[H.dn == q].x.median()) for q in range(4)))
+    for ad, fn in (("zararda olanlarin ort. kaybi", lambda w: w[w < 0].mean()), ("kazananlarin ort. kazanci", lambda w: w[w >= 0].mean()), ("20. gun ortanca getiri", lambda w: w.median())):
+        L.append(f"  {ad:46s} " + " | ".join(p(fn(ar[ar.dn == q].u)) for q in range(4)))
+    # endeks artisi buyuklugune gore esleme
+    L.append("  endeks artisi dilimine gore S zararda (0-2 / 2-5 / 5-10 / 10+), gun sayisi:"); kes = [0, .02, .05, .10, 9]
+    for q in range(4):
+        w = P1[P1.dn == q]; c = pd.cut(w.x, kes); L.append(f"    {DN[q]:8s} " + " | ".join(f"%{100 * w[c == k].Sz.mean():.0f} (L %{100 * w[c == k].Lz.mean():.0f}; {int((c == k).sum())} gun)" if (c == k).any() else "-" for k in c.cat.categories))
+    w3, w2 = P1[P1.dn == 3], P1[P1.dn == 2]; a3 = pd.cut(w3.x, kes).value_counts(normalize=True); m2 = w2.groupby(pd.cut(w2.x, kes), observed=True)[["Sz", "Lz"]].mean(); es = (m2.mul(a3, axis=0)).dropna().sum() / a3.reindex(m2.index).sum(); L.append(f"    2021-24, 2025-26'nin dilim agirligiyla: S %{100 * es.Sz:.0f}, L %{100 * es.Lz:.0f}; 2025-26 gercek (gun agirlikli): S %{100 * w3.Sz.mean():.0f}, L %{100 * w3.Lz.mean():.0f}")
+    # kaynak karari
+    rg = np.random.default_rng(26)
+    def blok(y):
+        n = len(y); s0 = rg.integers(0, n, (4000, int(np.ceil(n / 3)))); ii = (s0[:, :, None] + np.arange(3)).reshape(4000, -1)[:, :n] % n; return y[ii].mean(1)
+    def tablo_(W, ad):
+        L.extend(["", f"{ad}: 2025-26 eksi 2021-24 farki (puan) [3 aylik blok %90] | toplam icindeki pay | tek ay cikinca en az / en cok"]); out = {}
+        for m, md in (("z", "zararda"), ("g", "endeksin gerisinde")):
+            st = {a: ayl(W[W.dn == 3], a + m).mean() - ayl(W[W.dn == 2], a + m).mean() for a in AD + ["S"]}
+            for a in AD + ["S"]:
+                y1, y0 = ayl(W[W.dn == 3], a + m).values, ayl(W[W.dn == 2], a + m).values; bb = blok(y1) - blok(y0); lo, hi = np.percentile(bb, [5, 95]); lv = [np.delete(y1, i).mean() - y0.mean() for i in range(len(y1))] + [y1.mean() - np.delete(y0, i).mean() for i in range(len(y0))]
+                out[(a, m)] = (st[a], lo, hi, min(lv), max(lv)); L.append(f"  {md:19s} {'TOPLAM' if a == 'S' else a:7s} {100 * st[a]:+.1f} [{100 * lo:+.1f}..{100 * hi:+.1f}] | %{100 * st[a] / st['S']:.0f} | {100 * min(lv):+.1f} / {100 * max(lv):+.1f}")
+        return out
+    o = tablo_(P1, "2) KAYNAK, endeks arti"); t_ = o[("S", "z")][0]
+    kay = [a for a in AD if t_ > 0 and o[(a, "z")][0] / t_ > 0.5 and o[(a, "z")][1] > 0 and o[(a, "z")][3] > 0 and o[(a, "g")][0] > 0]; L.append("  KARAR: KAYNAK " + (", ".join(kay) if kay else "BELIRSIZ"))
+    tablo_(GN, "3) EK BILGI, butun alislar (endeks arti + eksi)")
+    L.extend(["", "4) 2025-26 ay ay (endeks arti; gun sayisi | S zararda | L, B-L, U-B, A-U, S-A puan | endeks artisi)"])
+    for a, w in P1[P1.dn == 3].groupby("ay"):
+        L.append(f"  {a} {len(w):2d} | %{100 * w.Sz.mean():.0f} | " + ", ".join(p(w[c + 'z'].mean()) for c in AD) + f" | {p(w.x.mean())}")
+    txt = "\n".join(L); (R / "havuz_sonuc.txt").write_text(txt, encoding="utf-8"); print(txt, flush=True)
