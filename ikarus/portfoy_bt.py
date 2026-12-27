@@ -7244,3 +7244,93 @@ def karne_test(asama="kapsam"):
             b["x"], b["dn"] = x, q_; L.append(f"  {h}g: " + " | ".join(p(b[(b.dn == d_) & (b.v3r > 2 / 3)].x.mean() - b[(b.dn == d_) & (b.v3r < 1 / 3)].x.mean()) for d_ in range(4)) + f" ; olay {len(b)}")
     ev.drop(columns=[c for c in ev.columns if c.startswith("_")]).to_csv(R / "karne_olay.csv.gz", index=False, compression="gzip")
     txt = "\n".join(L); (R / "karne_sonuc.txt").write_text(txt, encoding="utf-8"); print(txt, flush=True)
+
+
+def n1_test(asama="kapsam"):
+    """27 Ara. N1: AYNI GUN YENI AL VEREN ADAYLAR ICINDE net kar surprizi en yuksek olani secmek kuradan iyi mi? Protokol sonuctan ONCE sabit
+    (proje: al_secim_protokol_chatgpt_N1_1227). Yalniz olcum; satis / stop yok, canli degismez. asama 'kapsam': yalniz sayim, getiri hesaplanmaz.
+    Olay = sirket + mali rapor donemi: o raporla butun AL sartlarinin ILK birlikte tuttugu kapanis t. Giris e = t+1 kapanisi. Aday kumesi = o gunun yeni olaylari (>= 2, banka disi).
+    d(t,h) = (m/n) x [lider ort - puanlilarin ort]; m <= 1 ise 0. r = (1 + brut) / (1 + 0,002 + makas/2) - 1; e'de islem yoksa r = 0.
+    Ceyrek (e'nin takvim ceyregi, 120 seansi dolmus) >= 3 ayirt edici gun ise gecerli; >= 24 ceyrek, her donemde >= 4.
+    KABUL: 60g > 0 ve t60 >= 3; 120g > 0; >= 3 donemde ikisi de > 0; 2025-26'da ikisi de >= 0; her lider sirket tek tek cikinca en dusuk 60g > 0."""
+    global OLAY_EK
+    from . import firsat_bt as _FB, temel as _T
+    KY = {}
+    try:
+        _T.BANKA_HAM_KULLAN = True; B.BIRIM_DUZ = True; B.KARNE = True; _FB.PIT = True; _FB.KAYIT = KY; OLAY_EK = lambda O, G: yayin_gercek(O, G, "cumartesi")
+        P_, SP, _ = _yt_panel(ha_hafta_duz=True)
+    finally:
+        _T.BANKA_HAM_KULLAN = False; B.BIRIM_DUZ = False; B.KARNE = False; _FB.PIT = False; _FB.KAYIT = None; OLAY_EK = None
+    idx, C, S, VR = P_[0], P_[1], P_[2], P_[4]; z = C.columns; n_ = len(idx); Cv = C.values.astype(float); Sv = S.values.astype(str); Vv = VR.values.astype(float); SPv = np.nan_to_num(SP.values.astype(float))
+    BD = pd.DataFrame(EKSTRA["BD"]).reindex(index=idx, columns=z).values.astype(float)
+    A = KY["A"]; A = A[A.t.isin(z)].copy(); A["bd"] = A.bdonem.str[:4].astype(int) * 12 + A.bdonem.str[5:].astype(int); san = np.isin(z, A.t.unique())
+    R_ = A.sort_values("giris").groupby(["t", "bd"]).agg(ilk=("giris", "first"), sue=("sue_nk", "first"), ger=("gercek", "first"), bilgi=("bilgi", "first"), yay=("yayin_an" if "yayin_an" in A else "bilgi", "first")).to_dict("index")
+    al = np.isin(Sv, ["AL cift tik", "AL tek tik"]) & san[None, :] & np.isfinite(BD); say = {"AL hisse-gun": int(al.sum())}; ol, bas = [], 0
+    for j in np.where(al.any(0))[0]:
+        i = np.where(al[:, j])[0]
+        for b in np.unique(BD[i, j]):
+            k = (z[j], int(b)); i0 = i[BD[i, j] == b][0]
+            if k not in R_ or R_[k]["ilk"] <= idx[0] + pd.Timedelta(days=7):   # gecmis basindan once gelen rapor: onceki AL'i bilinmiyor
+                bas += 1; continue
+            q = R_[k]; ol.append((z[j], int(b), i0, j, float(q["sue"]) if q["sue"] == q["sue"] and q["sue"] is not None else np.nan, bool(q["ger"]), i0 - idx.searchsorted(q["ilk"]), q["ilk"]))
+    E_ = pd.DataFrame(ol, columns=["t", "bd", "i", "j", "sue", "ger", "yas", "ilk"]); say["gecmis basi belirsiz (disarida)"] = bas
+    assert not E_.duplicated(["t", "bd"]).any() and (E_.yas >= 0).all()
+    E_ = E_[E_.i + 1 < n_].copy(); E_["cq"] = [idx[i + 1].year * 4 + (idx[i + 1].month - 1) // 3 for i in E_.i]; E_ = E_[E_.cq >= 2015 * 4]
+    son = pd.Series(np.arange(n_), index=[x.year * 4 + (x.month - 1) // 3 for x in idx]).groupby(level=0).max(); olg = {q for q, i in son.items() if n_ - 1 - i >= 120}
+    say["ilk AL ureten sirket-rapor (2015+)"] = len(E_); say["olgunlasmamis"] = int((~E_.cq.isin(olg)).sum()); E_ = E_[E_.cq.isin(olg)].copy()
+    say["tahmini yayin tarihli"] = int((~E_.ger).sum()); E_["n"] = E_.groupby("i").t.transform("size"); say["rakipsiz (tek yeni aday)"] = int((E_.n == 1).sum()); E2 = E_[E_.n >= 2].copy()
+    dn = lambda q: 0 if q < 2018 * 4 else 1 if q < 2021 * 4 else 2 if q < 2025 * 4 else 3; DN = ["2015-17", "2018-20", "2021-24", "2025-26"]; ad_q = lambda q: f"{q // 4}/{q % 4 + 1}"
+    g = E2.groupby("i"); GN = pd.DataFrame({"cq": g.cq.first(), "n": g.size(), "m": g.sue.count(), "fark": g.sue.nunique() >= 2}); GN["dn"] = GN.cq.map(dn); GN["tam"] = [int(al[i].sum()) for i in GN.index]
+    say["secimli sirket-rapor"] = len(E2); say["puani eksik aday %"] = round(100 * E2.sue.isna().mean(), 1) if len(E2) else 0
+    ay = GN[GN.fark].groupby("cq").size(); gq = sorted(q for q in olg if q >= 8060 and ay.get(q, 0) >= 3); nq = [sum(dn(q) == p for q in gq) for p in range(4)]; yet = len(gq) >= 24 and min(nq) >= 4
+    L = [f"N1: YENI AL ADAYLARI ICINDE NET KAR SURPRIZIYLE SECIM ({asama}) 27 Ara 2026. Veri sonu {idx[-1]:%Y-%m-%d}. Yalniz olcum; canli degismedi.", " | ".join(f"{a}: {b}" for a, b in say.items()), "",
+         "KAPSAM  donem | ilk AL sirket-rapor | rakipsiz | karsilastirma gunu | ayirt edici gun | gecerli ceyrek / olgun ceyrek | gun basina ortanca yeni aday / tam AL listesi"]
+    for p in range(4):
+        w, a = GN[GN.dn == p], E_[E_.cq.map(dn) == p]
+        L.append(f"  {DN[p]} | {len(a)} | {int((a.n == 1).sum())} | {len(w)} | {int(w.fark.sum())} | {nq[p]} / {len({q for q in olg if q >= 8060 and dn(q) == p})} | {w.n.median():.0f} / {w.tam.median():.0f}")
+    L += [f"  toplam gecerli ceyrek {len(gq)} (sart 24, her donemde 4) -> {'YETERLI' if yet else 'VERI YETERSIZ'}", "  ceyrek: ayirt edici gun  " + ", ".join(f"{ad_q(q)}:{ay.get(q, 0)}" for q in sorted(q for q in olg if q >= 8060))]
+    # tam listeyle (devam eden AL'ler dahil) kac gunde secim var: yalniz sayim
+    kay = [(i, int(al[i].sum())) for i in range(n_) if idx[i].year >= 2015]; tq = pd.DataFrame(kay, columns=["i", "n"]); tq["cq"] = [idx[i].year * 4 + (idx[i].month - 1) // 3 for i in tq.i]; tq["dn"] = tq.cq.map(dn)
+    yg = set(E_.i); tq["yeni"] = tq.i.isin(yg)
+    L += ["  tam AL listesinde >= 2 hisse olan gun: " + " | ".join(str(int(((tq.dn == p) & (tq.n >= 2)).sum())) for p in range(4)) + " ; bunlardan en az bir YENI aday olan: " + " | ".join(str(int(((tq.dn == p) & (tq.n >= 2) & tq.yeni).sum())) for p in range(4))]
+    yq = tq[(tq.n >= 2) & tq.yeni & tq.cq.isin(olg)].groupby("cq").size(); y3 = [q for q in yq.index if yq[q] >= 3]; L.append(f"  (ayni bilgi: en az 1 yeni aday + liste >= 2 olan gunle >= 3 gunluk ceyrek: {len(y3)}, donem {[sum(dn(q) == p for q in y3) for p in range(4)]})")
+    # B'den AL'e gecis: iyi bilancolu raporlardan kaci AL uretti, surprizin uctebirine gore
+    ilkA = A[A.groupby(["t", "bd"]).giris.transform("min") == A.giris]; bb = ilkA[(ilkA.v3r >= 0.80) & (ilkA.giris >= "2015-01-01")].copy(); bb["al"] = [(t, b) in set(zip(E_.t, E_.bd)) for t, b in zip(bb.t, bb.bd)] if len(bb) < 1 else pd.Series(list(zip(bb.t, bb.bd)), index=bb.index).isin(set(zip(E_.t, E_.bd)))
+    bb["u"] = bb.groupby("giris").sue_nk.rank(pct=True); L.append("  iyi bilancoyla gelen raporlarin AL uretme payi, surprizin alt / orta / ust uctebiri: " + " / ".join(f"%{100 * bb[(bb.u > a) & (bb.u <= b)].al.mean():.0f}" for a, b in ((0, 1 / 3), (1 / 3, 2 / 3), (2 / 3, 1.01))))
+    dg = {}
+    for i in range(n_):
+        if idx[i].year >= 2015:
+            m = (Vv[i] >= 0.80) & san
+            for s, c in zip(*np.unique(Sv[i][m], return_counts=True)):
+                dg[s] = dg.get(s, 0) + int(c)
+    top = sum(dg.values()); L.append("  v3 >= 0,80 hisse-gunlerinin durumu: " + ", ".join(f"{s} %{100 * c / top:.1f}" for s, c in sorted(dg.items(), key=lambda a: -a[1])))
+    if asama == "kapsam" or not yet:
+        txt = "\n".join(L); (R / ("n1_kapsam.txt" if asama == "kapsam" else "n1_sonuc.txt")).write_text(txt, encoding="utf-8"); print(txt, flush=True); return
+    Cf = C.ffill(limit=10).values.astype(float); e = E2.i.values + 1; j = E2.j.values; E2["c"] = 0.002 + 0.5 * SPv[e, j]; p0 = Cv[e, j]; yok = ~np.isfinite(p0); E2["yok"] = yok; ileri = 0
+    for h in (60, 120):
+        br = Cf[e + h, j] / p0 - 1; ileri += int((~np.isfinite(br) & ~yok).sum()); E2[f"b{h}"] = np.where(yok, 0.0, br); E2[f"r{h}"] = np.where(yok, 0.0, (1 + br) / (1 + E2.c.values) - 1)
+    L += ["", f"GECERLILIK: tekrar {int(E2.duplicated(['t', 'bd']).sum())}; e'de fiyat yok {int(yok.sum())} ({','.join(E2[E2.yok].t)}); ileri fiyati kayip {ileri}"]
+    rows = []
+    for i, w in E2.groupby("i"):
+        v = w[w.sue.notna()]; o = {"i": i, "cq": w.cq.iloc[0], "n": len(w), "m": len(v), "ayirt": v.sue.nunique() >= 2}
+        ld = v[v.sue == v.sue.max()] if len(v) else v; o["lider"] = tuple(ld.t); o["yas"] = ld.yas.mean() if len(ld) else np.nan
+        for c in ("r60", "r120", "b60", "b120"):
+            o[c] = len(v) / len(w) * (ld[c].mean() - v[c].mean()) if len(v) >= 2 else 0.0
+        rows.append(o)
+    G = pd.DataFrame(rows); G = G[G.cq.isin(gq)].copy(); G["dn"] = G.cq.map(dn); q_ = lambda W, c: W.groupby("cq")[c].mean(); p = lambda v: "-" if v != v else f"{100 * v:+.2f}"
+    f60, f120 = q_(G, "r60"), q_(G, "r120"); m60, t60, _p = karne_nw(f60); m120, t120, _ = karne_nw(f120); D60 = [f60[[x for x in f60.index if dn(x) == k]].mean() for k in range(4)]; D120 = [f120[[x for x in f120.index if dn(x) == k]].mean() for k in range(4)]
+    L += ["", "SONUC (puan, giris maliyeti sonrasi). donem | gecerli ceyrek | karsilastirma / ayirt edici gun | lider sirket | 60 | 120 | ikisi de arti"]
+    for k in range(4):
+        w = G[G.dn == k]; L.append(f"  {DN[k]} | {nq[k]} | {len(w)} / {int(w.ayirt.sum())} | {len(set(x for a in w[w.ayirt].lider for x in a))} | {p(D60[k])} | {p(D120[k])} | {'evet' if D60[k] > 0 and D120[k] > 0 else 'hayir'}")
+    ay_ = G[G.ayirt]; L.append(f"  TOPLAM | {len(gq)} | {len(G)} / {len(ay_)} | {len(set(x for a in ay_.lider for x in a))} | {p(m60)} | {p(m120)} | t60 {t60:+.2f} (t120 {t120:+.2f}) | brut {p(q_(G, 'b60').mean())} / {p(q_(G, 'b120').mean())}")
+    lo = {}
+    for s in sorted(set(x for a in ay_.lider for x in a)):
+        w = G[[not (y and s in a) for y, a in zip(G.ayirt, G.lider)]]; lo[s] = q_(w, "r60").mean() if len(w) else np.nan
+    mn = min(lo, key=lo.get); sart = [("1 60g > 0 ve t60 >= 3", m60 > 0 and t60 >= 3), ("2 120g > 0", m120 > 0), ("3 en az 3 donemde ikisi de > 0", sum(a > 0 and b > 0 for a, b in zip(D60, D120)) >= 3),
+                                           ("4 2025-26 ikisi de >= 0", D60[3] >= 0 and D120[3] >= 0), ("5 tek sirkete bagli degil", lo[mn] > 0)]
+    L += [f"  lider sirketler tek tek cikinca en dusuk 60g: {p(lo[mn])} ({mn})", "", "SARTLAR: " + " | ".join(f"{a}: {'TAMAM' if b else 'KALDI'}" for a, b in sart), "KARAR: " + ("GECERSIZ (ileri fiyat kaybi)" if ileri else "KABUL (canliya kendiliginden girmez)" if all(b for _, b in sart) else "RET")]
+    en = f60.idxmax(); L += ["", "ACIKLAMA (karar disi)", f"  liderin kurayi gecme payi (ayirt edici gun) %{100 * (ay_.r60 > 0).mean():.0f} / 120g %{100 * (ay_.r120 > 0).mean():.0f}; gunluk fark ortancasi {p(ay_.r60.median())} / {p(ay_.r120.median())}; en iyi ceyrek {ad_q(en)} cikinca 60g {p(f60.drop(en).mean())}; arti ceyrek %{100 * (f60 > 0).mean():.0f}",
+          "  liderin rapor yasi (seans): " + " | ".join(f"{ad}: {len(w)} gun, {p(w.r60.mean())} / {p(w.r120.mean())}" for ad, w in (("0-30", ay_[ay_.yas <= 30]), ("31-60", ay_[(ay_.yas > 30) & (ay_.yas <= 60)]), ("61+", ay_[ay_.yas > 60]))),
+          f"  ortalama alis maliyeti %{100 * E2.c.mean():.2f}; ortanca tam liste {G.i.map(lambda i: al[i].sum()).median():.0f}, yeni aday {G.n.median():.0f}"]
+    E2["gun"] = idx[E2.i.values]; E2.to_csv(R / "n1_aday.csv.gz", index=False, compression="gzip")
+    txt = "\n".join(L); (R / "n1_sonuc.txt").write_text(txt, encoding="utf-8"); print(txt, flush=True)

@@ -1273,6 +1273,9 @@ if __name__ == "__main__":
     elif sys.argv[1] in ("karne_kapsam", "karne"):
         from . import portfoy_bt as P
         P.karne_test("kapsam" if sys.argv[1] == "karne_kapsam" else "sonuc")
+    elif sys.argv[1] in ("n1_kapsam", "n1"):
+        from . import portfoy_bt as P
+        P.n1_test("kapsam" if sys.argv[1] == "n1_kapsam" else "sonuc")
     elif sys.argv[1] == "havuz":
         from . import portfoy_bt as P
         P.havuz_test()
