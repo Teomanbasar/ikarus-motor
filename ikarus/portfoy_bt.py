@@ -7077,3 +7077,170 @@ def havuz_test(kosu=200):
     for a, w in P1[P1.dn == 3].groupby("ay"):
         L.append(f"  {a} {len(w):2d} | %{100 * w.Sz.mean():.0f} | " + ", ".join(p(w[c + 'z'].mean()) for c in AD) + f" | {p(w.x.mean())}")
     txt = "\n".join(L); (R / "havuz_sonuc.txt").write_text(txt, encoding="utf-8"); print(txt, flush=True)
+
+
+KARNE_OLCU = [("Net kar surprizi", "sue_nk", 1), ("Faaliyet kari surprizi", "sue_faal", 1), ("Reel satis buyumesi", "satis_reel", 1), ("ROE degisimi", "roe_ivme", 1),
+              ("F-skoru", "F", 1), ("ROE", "roe", 1), ("FAVOK / firma degeri", "fav_get", 1), ("PD/DD (dusuk iyi)", "pddd", -1), ("Nakit kalitesi", "k_nakit", 1),
+              ("Faaliyet kari / varlik", "k_efk", 1), ("Marj yonu", "k_marj", 1), ("Net borc / FAVOK (dusuk iyi)", "k_borc", -1)]
+
+
+def karne_yuzdelik(v):
+    """u = (daha kotu + 0,5 x esit) / gecerli; eksik -> nan. Esit degerliler bolunmez."""
+    v = np.asarray(v, float); o = np.full(len(v), np.nan); g = np.isfinite(v); w = v[g]
+    if len(w):
+        s = np.sort(w); o[g] = (np.searchsorted(s, w, "left") + 0.5 * (np.searchsorted(s, w, "right") - np.searchsorted(s, w, "left"))) / len(w)
+    return o
+
+
+def karne_nw(d):
+    """d: takvim ceyregi (tam sayi) -> fark. Protokol 3.5: Bartlett 2 gecikme, bosluklar bitisik sayilmaz."""
+    from scipy.stats import t as tt
+    n = len(d)
+    if n < 3:
+        return np.nan, np.nan, np.nan
+    o = d.mean(); u = (d - o).to_dict(); C = lambda k: sum(u[q] * u[q - k] for q in u if q - k in u)
+    s2 = (C(0) + 2 * (2 / 3) * C(1) + 2 * (1 / 3) * C(2)) / (n * (n - 1))
+    if not s2 > 0:
+        return o, np.nan, np.nan
+    t = o / s2 ** 0.5
+    return o, t, float(tt.sf(t, n - 1))
+
+
+def karne_test(asama="kapsam"):
+    """27 Ara. BILANCO KARNESI. Yalniz OLCUM: portfoy, stop, satis, teknik sart yok; canli degismez. Tanim ve sinirlar sonuctan ONCE sabit
+    (proje: bilanco_karnesi_protokol_chatgpt_1227 + bilanco_karnesi_plani_1227). asama 'kapsam': yalniz sayim, getiriye bakilmaz. 'sonuc': karar tablosu.
+    Olay: sirket-donemin v3 siralamasinda ILK kullanildigi gun t (gercek KAP tarihi sart). e: t'den sonraki ilk seansin kapanisi. X(h) = getiri - o gunku likit akranlarin ortancasi.
+    A: t'de likit, puanli, bilancosu <= 200 gunluk banka disi sirketler. B: A icinde v3 sirasi >= 0,80. Olcu her evrende t'deki akranlarla siralanir: u > 2/3 ust, u < 1/3 alt.
+    Olgunlasma: ceyregin son gununden veri sonuna >= 120 seans. Ceyrek gecerli: ust ve altta >= 5 farkli sirket VE olcu o ceyregin olaylarinin >= %50'sinde var
+      (yoksa TMS 29 gecisinde yalniz muaf sirketlerle ceyrek kurulurdu). Kapsam: >= 24 ceyrek, her donemde >= 4.
+    GECER: 60 ve 120 fark > 0; ayni en az uc donemde ikisi de > 0; 2025-26'da ikisi de >= 0; 24 sinamada Holm p <= 0,05 (60 gun, tek yon);
+      B'de ayrica ust grup - butun B > 0 (60 ve 120). v3'un kendisi kiyas satiri; karar ve Holm disi."""
+    global OLAY_EK
+    from . import firsat_bt as _FB, temel as _T
+    KY = {}
+    try:
+        _T.BANKA_HAM_KULLAN = True; B.BIRIM_DUZ = True; B.KARNE = True; _FB.PIT = True; _FB.KAYIT = KY; OLAY_EK = lambda O, G: yayin_gercek(O, G, "cumartesi")
+        P_, SP, _ = _yt_panel(ha_hafta_duz=True)
+    finally:
+        _T.BANKA_HAM_KULLAN = False; B.BIRIM_DUZ = False; B.KARNE = False; _FB.PIT = False; _FB.KAYIT = None; OLAY_EK = None
+    idx, C = P_[0], P_[1]; z = C.columns; n_ = len(idx); Cv = C.values.astype(float); Cf = C.ffill(limit=10).values.astype(float)
+    LK = (np.nan_to_num(pd.DataFrame(EKSTRA["LK"]).reindex(index=idx, columns=z).values.astype(float)) > 0) & np.isfinite(Cv)
+    sek = dict(zip(D.bist_list()["ticker"], D.bist_list()["sektor"]))
+    A = KY["A"]; A = A[A.t.isin(z)].copy(); A["i"] = idx.get_indexer(A.giris); A["j"] = z.get_indexer(A.t); A = A[(A.i >= 0) & A.v3r.notna()]
+    kot = ~(pd.to_numeric(A.oz, errors="coerce") > 0); A.loc[kot, ["roe", "roe_ivme"]] = np.nan
+    ilk = A.groupby(["t", "bdonem"]).giris.transform("min") == A.giris
+    A["lk"] = LK[A.i.values, A.j.values] & ((A.giris - A.bilgi).dt.days <= 200)
+    MM = KARNE_OLCU + [("[kiyas] v3 puani", "v3r", 1)]; kd = [k for _, k, _ in MM]
+    for _, k, s in MM:
+        A["_" + k] = s * pd.to_numeric(A[k], errors="coerce")
+    ev = A[ilk & (A.giris >= "2014-12-29")]; say = {"ilk olay (likit olmayan dahil)": len(ev)}
+    say["gercek KAP tarihi yok"] = int((ev.gercek != True).sum()); ev = ev[ev.gercek == True]
+    say["likit degil"] = int((~ev.lk).sum()); ev = ev[ev.lk]
+    gec = (ev.giris - ev.bilgi).dt.days > 10; say["siralamaya 10 gunden gec giren"] = int(gec.sum()); ev = ev[~gec]
+    ev = ev[ev.i + 1 < n_].copy(); ev["e"] = ev.i + 1; ev["cq"] = [idx[e].year * 4 + (idx[e].month - 1) // 3 for e in ev.e]; ev = ev[ev.cq >= 2015 * 4]
+    son = pd.Series(np.arange(n_), index=[x.year * 4 + (x.month - 1) // 3 for x in idx]).groupby(level=0).max()
+    olg = {q for q, i in son.items() if n_ - 1 - i >= 120}; say["olgunlasmamis ceyrek"] = int((~ev.cq.isin(olg)).sum()); ev = ev[ev.cq.isin(olg)]
+    gir = np.isfinite(Cv[ev.e.values, ev.j.values]); say["ertesi gun kapanisi yok"] = int((~gir).sum()); ev = ev[gir].copy(); say["KARNEYE GIREN OLAY"] = len(ev)
+    gr = {i: a for i, a in A[A.lk & A.i.isin(set(ev.i))].groupby("i")}
+    dn = lambda q: 0 if q < 2018 * 4 else 1 if q < 2021 * 4 else 2 if q < 2025 * 4 else 3
+    ad_q = lambda q: f"{q // 4}/{q % 4 + 1}"
+    U = {}
+    for i, a in gr.items():
+        for E_, w in (("A", a), ("B", a[a.v3r >= 0.80])):
+            for k in kd:
+                for t, x in zip(w.t.values, karne_yuzdelik(w["_" + k].values)):
+                    U[(E_, k, i, t)] = x
+    ev["B"] = ev.v3r >= 0.80
+    for E_ in "AB":
+        for k in kd:
+            x = np.array([U.get((E_, k, i, t), np.nan) for i, t in zip(ev.i, ev.t)]); ev[f"{E_}_{k}"] = np.where(x > 2 / 3, 1, np.where(x < 1 / 3, -1, np.where(np.isfinite(x), 0, np.nan)))
+    L = [f"BILANCO KARNESI ({asama}) 27 Ara 2026. Veri sonu {idx[-1]:%Y-%m-%d}. Yalniz olcum; canli degismedi.", " | ".join(f"{a}: {b}" for a, b in say.items()),
+         f"B'deki olay {int(ev.B.sum())}, sirket A {ev.t.nunique()} / B {ev[ev.B].t.nunique()}; karar gunundeki ortanca akran sayisi A {np.median([len(a) for a in gr.values()]):.0f} / B {np.median([(a.v3r >= 0.8).sum() for a in gr.values()]):.0f}"]
+    sg = A[A.i == A.i.max()]; L.append("son siralama gunu %s, v3 sirasi >= 0,80 ve likit: %s" % (str(idx[A.i.max()])[:10], ",".join(sorted(sg[(sg.v3r >= .8) & sg.lk].t))))
+    def evren(E_):
+        return ev if E_ == "A" else ev[ev.B]
+    def gecerli(E_, k, W):
+        w = W[W[f"{E_}_{k}"].notna()]; g = w.groupby("cq"); ku = w[w[f"{E_}_{k}"] == 1].groupby("cq").t.nunique(); ka = w[w[f"{E_}_{k}"] == -1].groupby("cq").t.nunique(); pay = g.size() / W.groupby("cq").size()
+        return [q for q in sorted(W.cq.unique()) if ku.get(q, 0) >= 5 and ka.get(q, 0) >= 5 and pay.get(q, 0) >= 0.5]
+    if asama != "kapsam":
+        for h in (60, 120):
+            md = {}
+            for i in ev.i.unique():
+                m = LK[i]; r = Cf[i + 1 + h] / Cv[i + 1] - 1; md[i] = np.nanmedian(r[m])
+            r = Cf[ev.e.values + h, ev.j.values] / Cv[ev.e.values, ev.j.values] - 1
+            ev[f"R{h}"] = r; ev[f"X{h}"] = r - np.array([md[i] for i in ev.i])
+            bo = {i: np.nanmean((Cf[i + 1 + h] / Cv[i + 1] - 1)[a[a.v3r >= 0.8].j.values]) if (a.v3r >= 0.8).any() else np.nan for i, a in gr.items()}
+            ev[f"Y{h}"] = r - np.array([bo[i] for i in ev.i])
+        eks = ev.X60.isna() | ev.X120.isna(); kay = ev[eks]; L.append(f"ufukta fiyati kaybolan olay: {len(kay)} (B'de {int(kay.B.sum())}): {', '.join(sorted(kay.t.unique()))}")
+        ham_ev = ev; ev = ev[~eks].copy()
+    kap = {}
+    L += ["", "KAPSAM (gecerli takvim ceyregi: toplam | 2015-17, 2018-20, 2021-24, 2025-26 | ceyrek basina ortanca ust/alt sirket | olcusu olan olay)"]
+    for E_ in "AB":
+        W = evren(E_)
+        for ad, k, _ in MM:
+            q = gecerli(E_, k, W); c = [sum(dn(x) == p for x in q) for p in range(4)]; w = W[W.cq.isin(q)]; s = w.groupby(["cq", f"{E_}_{k}"]).t.nunique().unstack()
+            kap[(E_, k)] = (q, len(q) >= 24 and min(c) >= 4)
+            L.append(f"  {E_} {ad:30s} {len(q):3d} | {c} | {s[1.0].median() if len(q) else 0:.0f}/{s[-1.0].median() if len(q) else 0:.0f} | %{100 * W[f'{E_}_{k}'].notna().mean():.0f} | {'yeterli' if kap[(E_, k)][1] else 'VERI YETERSIZ'} | olmayan: {','.join(ad_q(x) for x in sorted(W.cq.unique()) if x not in q)}")
+    if asama == "kapsam":
+        txt = "\n".join(L); (R / "karne_kapsam.txt").write_text(txt, encoding="utf-8"); print(txt, flush=True); return
+    ort = lambda w, c: w.groupby(["cq", "t"])[c].mean().groupby(level=0).mean()
+    S_ = {}
+    for E_ in "AB":
+        for ad, k, _ in MM:
+            q, yet = kap[(E_, k)]; W = evren(E_); W = W[W.cq.isin(q)]; us, al = W[W[f"{E_}_{k}"] == 1], W[W[f"{E_}_{k}"] == -1]
+            o = {"ad": ad, "yet": yet, "n": len(q), "us": us, "al": al}
+            for h in (60, 120):
+                f = ort(us, f"X{h}") - ort(al, f"X{h}"); o[f"f{h}"] = f; o[f"o{h}"], o[f"t{h}"], o[f"p{h}"] = karne_nw(f)
+                o[f"d{h}"] = [f[[x for x in f.index if dn(x) == p]].mean() if len(f) else np.nan for p in range(4)]
+                y = us.dropna(subset=[f"Y{h}"]); yy = ort(y, f"Y{h}"); o[f"y{h}"] = yy.mean() if len(yy) else np.nan; o[f"yd{h}"] = [yy[[x for x in yy.index if dn(x) == p]].mean() if len(yy) else np.nan for p in range(4)]
+            S_[(E_, k)] = o
+    an = [(E_, k) for E_ in "AB" for _, k, _ in KARNE_OLCU]; ph = {a: (S_[a]["p60"] if S_[a]["yet"] and S_[a]["p60"] == S_[a]["p60"] else 1.0) for a in an}; ust = 0.0; HP = {}
+    for r_, a in enumerate(sorted(an, key=lambda a: ph[a])):
+        ust = max(ust, min(1.0, ph[a] * (len(an) - r_))); HP[a] = ust
+    p = lambda v: "   - " if v != v else f"{100 * v:+5.1f}"
+    L += ["", "SONUC (puan). fark = ust ucte bir - alt ucte bir, likit ortancaya gore; ustB = ust grup - butun B", "  olcu | ceyrek | ust/alt sirket | 60g | 120g | t60 | Holm p | ustB 60/120 | karar"]
+    for E_ in "AB":
+        for ad, k, _ in MM:
+            o = S_[(E_, k)]; ref = k == "v3r"; ned = []
+            if not o["yet"]:
+                ned = ["veri yetersiz"]
+            else:
+                if not (o["o60"] > 0 and o["o120"] > 0): ned.append("fark")
+                if sum(a > 0 and b > 0 for a, b in zip(o["d60"], o["d120"])) < 3: ned.append("donem")
+                if not (o["d60"][3] >= 0 and o["d120"][3] >= 0): ned.append("2025-26")
+                if not ref and not HP[(E_, k)] <= 0.05: ned.append("Holm")
+                if E_ == "B" and not (o["y60"] > 0 and o["y120"] > 0): ned.append("butun B")
+            L.append(f"  {E_} {ad:30s} | {o['n']:2d} | {o['us'].t.nunique()}/{o['al'].t.nunique()} | {p(o['o60'])} | {p(o['o120'])} | {o['t60']:+.2f} | {'-' if ref else format(HP[(E_, k)], '.3f')} | {(p(o['y60']) + ' / ' + p(o['y120'])) if E_ == 'B' else '-'} | {'kiyas' if ref else 'GECTI' if not ned else 'GECMEDI: ' + ', '.join(ned)}")
+    L += ["", "DONEMLER (60g ; 120g: 2015-17 / 2018-20 / 2021-24 / 2025-26 ; olay ust-alt)"]
+    for E_ in "AB":
+        for ad, k, _ in MM:
+            o = S_[(E_, k)]; c = lambda w: "/".join(str(int((w.cq.map(dn) == q).sum())) for q in range(4))
+            L.append(f"  {E_} {ad:30s} {' '.join(p(v) for v in o['d60'])} ; {' '.join(p(v) for v in o['d120'])} ; {c(o['us'])} - {c(o['al'])}" + (f" ; ustB60 {' '.join(p(v) for v in o['yd60'])}" if E_ == "B" else ""))
+    L += ["", "ACIKLAMA (karar disi): ham p | en iyi ceyrek cikinca 60g | en katkili sirket cikinca 60g | ortak gun sayisi ve o gunlerdeki 60g farki | ustte en buyuk sektor payi"]
+    for E_ in "AB":
+        for ad, k, _ in MM:
+            o = S_[(E_, k)]; f = o["f60"]
+            if len(f) < 3:
+                continue
+            us, al = o["us"], o["al"]; ks = us.groupby(["cq", "t"]).X60.mean().groupby(level=1).sum(); en = ks.idxmax(); g_ = (ort(us[us.t != en], "X60") - ort(al[al.t != en], "X60")).mean()
+            og = sorted(set(us.i) & set(al.i)); of = np.mean([us[us.i == i].X60.mean() - al[al.i == i].X60.mean() for i in og]) if og else np.nan; sp = us.t.map(sek).value_counts(normalize=True)
+            L.append(f"  {E_} {ad:30s} p {o['p60']:.4f} | {p(f.drop(f.idxmax()).mean())} ({ad_q(f.idxmax())}) | {p(g_)} ({en}) | {len(og)}, {p(of)} | %{100 * sp.iloc[0]:.0f} {sp.index[0]}")
+    if len(kay):   # iki uc: kaybolanlar -%100 / +%100
+        ters = []
+        for (E_, k), o in S_.items():
+            if not o["yet"] or k == "v3r": continue
+            v = []
+            for a_, b_ in ((-1.0, 1.0), (1.0, -1.0)):
+                w = ham_ev[(ham_ev.cq.isin(kap[(E_, k)][0])) & (ham_ev.B | (E_ == "A"))].copy(); m_ = w.X60.isna(); w["X60"] = np.where(m_, np.where(w[f"{E_}_{k}"] == 1, a_, b_), w.X60); v.append((ort(w[w[f"{E_}_{k}"] == 1], "X60") - ort(w[w[f"{E_}_{k}"] == -1], "X60")).mean())
+            if min(v) * max(v) <= 0: ters.append(f"{E_} {o['ad']} ({p(min(v))} .. {p(max(v))})")
+        L += ["", "Kaybolan sirketler iki uca konunca 60g isareti degisen: " + ("; ".join(ters) or "yok")]
+    bn = KY.get("banka")
+    if bn is not None and len(bn):   # yalniz bilgi
+        b = bn[bn.t.isin(z) & bn.v3r.notna()].copy(); b["i"] = idx.get_indexer(b.giris); b["j"] = z.get_indexer(b.t); b = b[(b.i >= 0)]; b = b[LK[b.i.values, b.j.values]]
+        b = b[(b.groupby(["t", "bdonem"]).giris.transform("min") == b.giris) & (b.giris >= "2015-01-01") & (b.i + 121 < n_)]
+        L += ["", "BANKALAR (yalniz bilgi): ust ucte bir - alt ucte bir v3, olay ortalamasi"]
+        for h in (60, 120):
+            x = Cf[b.i.values + 1 + h, b.j.values] / Cv[b.i.values + 1, b.j.values] - 1 - np.array([np.nanmedian((Cf[i + 1 + h] / Cv[i + 1] - 1)[LK[i]]) for i in b.i]); q_ = [dn(idx[i].year * 4) for i in b.i]
+            b["x"], b["dn"] = x, q_; L.append(f"  {h}g: " + " | ".join(p(b[(b.dn == d_) & (b.v3r > 2 / 3)].x.mean() - b[(b.dn == d_) & (b.v3r < 1 / 3)].x.mean()) for d_ in range(4)) + f" ; olay {len(b)}")
+    ev.drop(columns=[c for c in ev.columns if c.startswith("_")]).to_csv(R / "karne_olay.csv.gz", index=False, compression="gzip")
+    txt = "\n".join(L); (R / "karne_sonuc.txt").write_text(txt, encoding="utf-8"); print(txt, flush=True)

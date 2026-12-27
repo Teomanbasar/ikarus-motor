@@ -148,6 +148,7 @@ def _pit_ac(A, px, kolonlar):
 
 
 PIT_BILGI = {}
+KAYIT = None      # 27 Ara (yalniz test): dict verilirse siralamanin ham olculeri saklanir
 
 
 def puanlar(O, px):
@@ -232,6 +233,10 @@ def puanlar(O, px):
     nk_a, fn_a = pd.to_numeric(A["nk_ttm"], errors="coerce"), pd.to_numeric(A["fnakit_ttm"], errors="coerce")
     TAHAKKUK["A"] = pd.DataFrame({"t": A["t"], "giris": A["giris"], "veto": (q["nakit_kal"] <= 0.2) | ((fn_a < 0) & (nk_a > 0))})
     out = A[["t", "donem", "giris", "v3r", "kotu"] + (["bilgi", "bdonem"] if PIT else [])]
+    if KAYIT is not None and PIT:   # 27 Ara: bilanco karnesi
+        K_ = A[["t", "giris", "bilgi", "bdonem", "v3r", "sue_nk", "sue_faal", "satis_reel", "roe_ivme", "F", "roe", "fav_get", "pddd"]].copy()
+        e_ = O.drop_duplicates(["t", "donem"]).set_index(["t", "donem"])[["k_nakit", "k_efk", "k_marj", "k_borc", "oz", "gercek"]]
+        KAYIT["A"] = K_.join(e_, on=["t", "bdonem"])
     if PIT:   # bagimsiz kontrol icin: her sirket-donem siralamada ILK hangi gun kullanildi
         PIT_BILGI["ilk"] = A.groupby(["t", "bdonem"])["giris"].min()
     if DONUK is not None:
@@ -239,7 +244,9 @@ def puanlar(O, px):
         out.loc[m_, "v3r"] = out.loc[m_, "t"].map(rf["v3r"]).values
         out["kotu"] = out["kotu"].astype(bool); out.loc[m_, "kotu"] = out.loc[m_, "t"].map(rf["kotu"].astype(bool)).fillna(False).astype(bool).values
     if BANKA_TAB:
-        out = pd.concat([out, _banka_v3(O, px)], ignore_index=True)
+        bn_ = _banka_v3(O, px); out = pd.concat([out, bn_], ignore_index=True)
+        if KAYIT is not None:
+            KAYIT["banka"] = bn_.copy()
     return out
 
 

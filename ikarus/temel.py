@@ -1270,6 +1270,9 @@ if __name__ == "__main__":
     elif sys.argv[1] == "bant_olcut":
         from . import portfoy_bt as P
         P.bant_olcut_test()
+    elif sys.argv[1] in ("karne_kapsam", "karne"):
+        from . import portfoy_bt as P
+        P.karne_test("kapsam" if sys.argv[1] == "karne_kapsam" else "sonuc")
     elif sys.argv[1] == "havuz":
         from . import portfoy_bt as P
         P.havuz_test()

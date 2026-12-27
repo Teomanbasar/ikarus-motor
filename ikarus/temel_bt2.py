@@ -155,6 +155,40 @@ def birim_tablo(ham, nom, d, cp):
     return out, yo
 
 
+KARNE = False   # 27 Ara (yalniz test): bilanco karnesinin dort yeni olcusu
+
+
+def karne_olculeri(tab, d, tms):
+    """Protokol: bilanco_karnesi_protokol_chatgpt_1227. tms: tablo birim_tablo'dan (butun tutarlar d biriminde). Karsilastirilamayan donem -> None.
+      k_nakit: (12 ay faaliyet nakdi - 12 ay net kar) / ort. varlik. Veride konsolide net kar yok, ana ortaklik payi var: ikisi ancak azinlik payi
+               ozkaynagin <= %5'iyse ayni kapsam sayilir; degilse olcu yok.
+      k_efk  : 12 ay esas faaliyet kari / ort. varlik.   k_marj: son iki ceyrek EFK/hasilat - gecen yilin ayni iki ceyregi.   k_borc: net borc / 12 ay FAVOK (FAVOK > 0)."""
+    y, m = d; d1 = (y - 1, m); o = dict(k_nakit=None, k_efk=None, k_marj=None, k_borc=None)
+    esas = lambda e: "N" if not tms else "T" if e >= (2023, 12) or e == (2022, 12) or (e[0] == 2023 and (2024, e[1]) <= d and (2024, e[1]) in tab) else "N"
+    b, b1 = tab.get(d, {}), tab.get(d1, {}); v, v1 = b.get("1BL"), b1.get("1BL")
+    if v and v1 and v > 0 and v1 > 0 and (not tms or m == 12 or d1 >= (2024, 3)):   # 2023 ara donem bilancosunun TMS 29'lu hali yok
+        ort = (v + v1) / 2; fk, nk, fn = (T._ttm(tab, d, k) for k in ("3DF", "3Z", "4C"))
+        if fk is not None:
+            o["k_efk"] = fk / ort
+        n, a = b.get("2N"), b.get("2O")
+        if None not in (nk, fn, n, a) and n > 0 and abs(n - a) <= 0.05 * n:
+            o["k_nakit"] = (fn - nk) / ort
+    onc = lambda e: (e[0], e[1] - 3) if e[1] > 3 else (e[0] - 1, 12)
+    def marj(q):
+        t = []
+        for c in (q, onc(q)):
+            if len({esas(c)} | ({esas(onc(c))} if c[1] > 3 else set())) > 1 or (tms and esas(c) != "T"):
+                return None
+            t += [T.ceyreklik(tab, c, "3DF"), T.ceyreklik(tab, c, "3C")]
+        return None if None in t or t[1] + t[3] <= 0 else (t[0] + t[2]) / (t[1] + t[3])
+    if not T.yarim_yillik(tab):
+        a, c = marj(d), marj(d1); o["k_marj"] = None if a is None or c is None else a - c
+    fk, am = T._ttm(tab, d, "3DF"), T._ttm(tab, d, "4B")
+    if None not in (fk, am) and fk + am > 0 and any(b.get(k) is not None for k in ("2AA", "2BA", "1AA")):
+        o["k_borc"] = ((b.get("2AA") or 0) + (b.get("2BA") or 0) - (b.get("1AA") or 0) - (b.get("1AB") or 0)) / (fk + am)
+    return o
+
+
 def olaylar(G, m3):
     G_ham = G; cp = _tufe_ay() if BIRIM_DUZ else None
     if ILK_BIRIM:
@@ -244,6 +278,8 @@ def olaylar(G, m3):
             # 13 Ara: varlik buyumesi icin (nk_ttm isaretler icinden geliyor)
             row["varlik1"] = tab.get(T._bilanco_donemi(tab, (d[0] - 1, d[1])), {}).get("1BL") if (d[0] - 1, d[1]) in tab else None
             row["tufe1"] = _tufe_oran(d, (d[0] - 1, d[1]))
+            if KARNE:
+                row.update(karne_olculeri(tab, d, yo_ is not None))
             rows.append(row)
     return pd.DataFrame(rows)
 
