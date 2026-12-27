@@ -1,0 +1,14 @@
+N1: YENI AL ADAYLARI ICINDE NET KAR SURPRIZIYLE SECIM (kapsam) 27 Ara 2026. Veri sonu 2026-12-25. Yalniz olcum; canli degismedi.
+AL hisse-gun: 16423 | gecmis basi belirsiz (disarida): 3 | ilk AL ureten sirket-rapor (2015+): 1209 | olgunlasmamis: 94 | tahmini yayin tarihli: 2 | rakipsiz (tek yeni aday): 376 | secimli sirket-rapor: 739 | puani eksik aday %: 8.7
+
+KAPSAM  donem | ilk AL sirket-rapor | rakipsiz | karsilastirma gunu | ayirt edici gun | gecerli ceyrek / olgun ceyrek | gun basina ortanca yeni aday / tam AL listesi
+  2015-17 | 213 | 91 | 45 | 37 | 5 / 12 | 2 / 9
+  2018-20 | 190 | 87 | 40 | 37 | 6 / 12 | 2 / 6
+  2021-24 | 421 | 127 | 89 | 76 | 9 / 16 | 2 / 10
+  2025-26 | 291 | 71 | 55 | 52 | 6 / 6 | 2 / 17
+  toplam gecerli ceyrek 26 (sart 24, her donemde 4) -> YETERLI
+  ceyrek: ayirt edici gun  2015/1:0, 2015/2:3, 2015/3:6, 2015/4:7, 2016/1:2, 2016/2:0, 2016/3:11, 2016/4:4, 2017/1:2, 2017/2:1, 2017/3:0, 2017/4:1, 2018/1:3, 2018/2:3, 2018/3:9, 2018/4:1, 2019/1:2, 2019/2:8, 2019/3:3, 2019/4:1, 2020/1:0, 2020/2:4, 2020/3:2, 2020/4:1, 2021/1:0, 2021/2:1, 2021/3:6, 2021/4:8, 2022/1:6, 2022/2:7, 2022/3:5, 2022/4:1, 2023/1:0, 2023/2:10, 2023/3:0, 2023/4:1, 2024/1:3, 2024/2:2, 2024/3:7, 2024/4:19, 2025/1:5, 2025/2:14, 2025/3:11, 2025/4:8, 2026/1:7, 2026/2:7
+  tam AL listesinde >= 2 hisse olan gun: 462 | 445 | 641 | 465 ; bunlardan en az bir YENI aday olan: 124 | 115 | 206 | 124
+  (ayni bilgi: en az 1 yeni aday + liste >= 2 olan gunle >= 3 gunluk ceyrek: 42, donem [11, 11, 14, 6])
+  iyi bilancoyla gelen raporlarin AL uretme payi, surprizin alt / orta / ust uctebiri: %31 / %27 / %21
+  v3 >= 0,80 hisse-gunlerinin durumu: BEKLE TEKNIK %53.2, PAHALI (kar al) %30.0, BEKLE KACTI %7.3, AL tek tik %3.6, AL cift tik %3.3, SERT DUSUS %1.5, AL likit degil %1.0
