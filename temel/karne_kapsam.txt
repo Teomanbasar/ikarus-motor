@@ -1,0 +1,32 @@
+BILANCO KARNESI (kapsam) 27 Ara 2026. Veri sonu 2026-12-25. Yalniz olcum; canli degismedi.
+ilk olay (likit olmayan dahil): 18359 | gercek KAP tarihi yok: 40 | likit degil: 1380 | siralamaya 10 gunden gec giren: 0 | olgunlasmamis ceyrek: 653 | ertesi gun kapanisi yok: 11 | KARNEYE GIREN OLAY: 16275
+B'deki olay 3391, sirket A 547 / B 442; karar gunundeki ortanca akran sayisi A 335 / B 68
+son siralama gunu 2026-12-21, v3 sirasi >= 0,80 ve likit: A1YEN,AEFES,AFYON,AGHOL,AHGAZ,AKFGY,AKSA,AKSGY,ALARK,ARASE,ARDYZ,ARMGD,ARSAN,AYDEM,AYGAZ,BAGFS,BASGZ,BESLR,BLCYT,CCOLA,CEOEM,CLEBI,CVKMD,DGATE,DOHOL,DYOBY,EBEBK,EGEGY,EGGUB,EGPRO,ENJSA,ESCOM,FADE,FONET,FORTE,GLRYH,GOKNR,GOLTS,GRSEL,GSDDE,GSDHO,HLGYO,IHEVA,INDES,INFO,INTEM,JANTS,KBORU,KCHOL,KIMMR,KMPUR,KORDS,KRDMA,KRDMB,KRDMD,KRPLS,KRSTL,KRVGD,MAKIM,MAVI,METRO,MNDRS,MOPAS,MRGYO,MTRKS,NETAS,NTGAZ,ONCSM,ORGE,PAGYO,PETUN,PKENT,PLTUR,REEDR,RGYAS,RUBNS,SAFKR,SAHOL,SMRTG,SRVGY,TATGD,TCKRC,TEHOL,TGSAS,TRENJ,TRMET,TTKOM,TUPRS,TUREX,ULUUN,VBTYZ,VKGYO,YATAS,YEOTK,YUNSA
+
+KAPSAM (gecerli takvim ceyregi: toplam | 2015-17, 2018-20, 2021-24, 2025-26 | ceyrek basina ortanca ust/alt sirket | olcusu olan olay)
+  A Net kar surprizi                43 | [11, 12, 14, 6] | 103/104 | %92 | yeterli | olmayan: 2015/1,2024/1,2024/2
+  A Faaliyet kari surprizi          43 | [11, 12, 14, 6] | 98/102 | %92 | yeterli | olmayan: 2015/1,2024/1,2024/2
+  A Reel satis buyumesi             46 | [12, 12, 16, 6] | 102/96 | %96 | yeterli | olmayan: 
+  A ROE degisimi                    46 | [12, 12, 16, 6] | 104/102 | %98 | yeterli | olmayan: 
+  A F-skoru                         46 | [12, 12, 16, 6] | 105/100 | %96 | yeterli | olmayan: 
+  A ROE                             46 | [12, 12, 16, 6] | 105/100 | %98 | yeterli | olmayan: 
+  A FAVOK / firma degeri            46 | [12, 12, 16, 6] | 108/101 | %98 | yeterli | olmayan: 
+  A PD/DD (dusuk iyi)               46 | [12, 12, 16, 6] | 104/98 | %98 | yeterli | olmayan: 
+  A Nakit kalitesi                  34 | [3, 12, 13, 6] | 86/86 | %62 | VERI YETERSIZ | olmayan: 2015/1,2015/2,2015/3,2015/4,2016/1,2016/2,2016/3,2016/4,2017/2,2024/2,2024/3,2024/4
+  A Faaliyet kari / varlik          43 | [12, 12, 13, 6] | 99/100 | %90 | yeterli | olmayan: 2024/2,2024/3,2024/4
+  A Marj yonu                       44 | [12, 12, 14, 6] | 96/98 | %90 | yeterli | olmayan: 2024/1,2024/2
+  A Net borc / FAVOK (dusuk iyi)    46 | [12, 12, 16, 6] | 94/91 | %88 | yeterli | olmayan: 
+  A [kiyas] v3 puani                46 | [12, 12, 16, 6] | 104/102 | %100 | yeterli | olmayan: 
+  B Net kar surprizi                44 | [11, 12, 15, 6] | 22/23 | %94 | yeterli | olmayan: 2015/1,2024/1
+  B Faaliyet kari surprizi          44 | [11, 12, 15, 6] | 22/22 | %94 | yeterli | olmayan: 2015/1,2024/1
+  B Reel satis buyumesi             46 | [12, 12, 16, 6] | 21/21 | %97 | yeterli | olmayan: 
+  B ROE degisimi                    46 | [12, 12, 16, 6] | 22/24 | %99 | yeterli | olmayan: 
+  B F-skoru                         45 | [12, 12, 15, 6] | 23/22 | %96 | yeterli | olmayan: 2024/1
+  B ROE                             45 | [12, 12, 15, 6] | 22/23 | %99 | yeterli | olmayan: 2024/1
+  B FAVOK / firma degeri            45 | [12, 12, 15, 6] | 23/22 | %97 | yeterli | olmayan: 2024/1
+  B PD/DD (dusuk iyi)               45 | [12, 12, 15, 6] | 22/22 | %99 | yeterli | olmayan: 2024/1
+  B Nakit kalitesi                  33 | [3, 12, 12, 6] | 19/18 | %61 | VERI YETERSIZ | olmayan: 2015/1,2015/2,2015/3,2015/4,2016/1,2016/2,2016/3,2016/4,2017/2,2024/1,2024/2,2024/3,2024/4
+  B Faaliyet kari / varlik          42 | [12, 12, 12, 6] | 22/22 | %90 | yeterli | olmayan: 2024/1,2024/2,2024/3,2024/4
+  B Marj yonu                       44 | [12, 12, 14, 6] | 20/22 | %92 | yeterli | olmayan: 2024/1,2024/2
+  B Net borc / FAVOK (dusuk iyi)    45 | [12, 12, 15, 6] | 21/23 | %99 | yeterli | olmayan: 2024/1
+  B [kiyas] v3 puani                45 | [12, 12, 15, 6] | 22/23 | %100 | yeterli | olmayan: 2024/1
