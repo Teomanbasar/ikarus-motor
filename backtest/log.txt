@@ -14,8 +14,8 @@ panel 300 ISGYO
 panel 400 MOPAS
 panel 500 SEYKM
 panel 600 YYLGD
-N1: YENI AL ADAYLARI ICINDE NET KAR SURPRIZIYLE SECIM (kapsam) 27 Ara 2026. Veri sonu 2026-12-25. Yalniz olcum; canli degismedi.
-AL hisse-gun: 16423 | gecmis basi belirsiz (disarida): 3 | ilk AL ureten sirket-rapor (2015+): 1209 | olgunlasmamis: 94 | tahmini yayin tarihli: 2 | rakipsiz (tek yeni aday): 376 | secimli sirket-rapor: 739 | puani eksik aday %: 8.7
+N1: YENI AL ADAYLARI ICINDE NET KAR SURPRIZIYLE SECIM (sonuc) 27 Ara 2026. Veri sonu 2026-12-25. Yalniz olcum; canli degismedi.
+AL hisse-gun: 16424 | gecmis basi belirsiz (disarida): 3 | ilk AL ureten sirket-rapor (2015+): 1209 | olgunlasmamis: 94 | tahmini yayin tarihli: 2 | rakipsiz (tek yeni aday): 376 | secimli sirket-rapor: 739 | puani eksik aday %: 8.7
 
 KAPSAM  donem | ilk AL sirket-rapor | rakipsiz | karsilastirma gunu | ayirt edici gun | gecerli ceyrek / olgun ceyrek | gun basina ortanca yeni aday / tam AL listesi
   2015-17 | 213 | 91 | 45 | 37 | 5 / 12 | 2 / 9
@@ -28,3 +28,21 @@ KAPSAM  donem | ilk AL sirket-rapor | rakipsiz | karsilastirma gunu | ayirt edic
   (ayni bilgi: en az 1 yeni aday + liste >= 2 olan gunle >= 3 gunluk ceyrek: 42, donem [11, 11, 14, 6])
   iyi bilancoyla gelen raporlarin AL uretme payi, surprizin alt / orta / ust uctebiri: %31 / %27 / %21
   v3 >= 0,80 hisse-gunlerinin durumu: BEKLE TEKNIK %53.2, PAHALI (kar al) %30.0, BEKLE KACTI %7.3, AL tek tik %3.6, AL cift tik %3.3, SERT DUSUS %1.5, AL likit degil %1.0
+
+GECERLILIK: tekrar 0; e'de fiyat yok 0 (); ileri fiyati kayip 0
+
+SONUC (puan, giris maliyeti sonrasi). donem | gecerli ceyrek | karsilastirma / ayirt edici gun | lider sirket | 60 | 120 | ikisi de arti
+  2015-17 | 5 | 37 / 31 | 29 | +0.11 | +4.73 | evet
+  2018-20 | 6 | 31 / 30 | 27 | -5.40 | -13.26 | hayir
+  2021-24 | 9 | 83 / 71 | 66 | +2.16 | +2.72 | evet
+  2025-26 | 6 | 55 / 52 | 50 | +2.59 | +7.76 | evet
+  TOPLAM | 26 | 206 / 184 | 148 | +0.12 | +0.58 | t60 +0.08 (t120 +0.21) | brut +0.12 / +0.57
+  lider sirketler tek tek cikinca en dusuk 60g: -0.29 (TSGYO)
+
+SARTLAR: 1 60g > 0 ve t60 >= 3: KALDI | 2 120g > 0: TAMAM | 3 en az 3 donemde ikisi de > 0: TAMAM | 4 2025-26 ikisi de >= 0: TAMAM | 5 tek sirkete bagli degil: KALDI
+KARAR: RET
+
+ACIKLAMA (karar disi)
+  liderin kurayi gecme payi (ayirt edici gun) %47 / 120g %46; gunluk fark ortancasi -0.79 / -2.59; en iyi ceyrek 2021/4 cikinca 60g -0.62; arti ceyrek %42
+  liderin rapor yasi (seans): 0-30: 134 gun, -0.51 / -0.91 | 31-60: 39 gun, +1.84 / +6.16 | 61+: 11 gun, -1.15 / +5.67
+  ortalama alis maliyeti %0.60; ortanca tam liste 10, yeni aday 2
