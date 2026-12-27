@@ -1,0 +1,87 @@
+HEMEN AL / BEKLE (T1): SAYIM, getiriye bakilmadi. Veri sonu 2026-12-25.
+yeni rapor: 18359 | v3>=0,80: 3770 | gercek KAP tarihli: 3759 | likit: 3527 | ilk gun durumu: BEKLE TEKNIK 1672, PAHALI (kar al) 1174, BEKLE KACTI 336, AL cift tik 147, AL tek tik 135, SERT DUSUS 50, ZAYIF 13
+T1 tanimina uyan olay (butun donem) 1954; olgun ceyreklerde 1859
+AL aramasi 03.11.2026 sonrasina tasan olay 0 () -> cikarilan ceyrek: yok
+
+donem | gecerli ceyrek | olay | sirket | giris gunu | ilk gun AL | sonradan AL | hic AL yok | ust ucte bir olay
+  2015-17 | 12 | 342 | 157 | 55 | 58 | 121 | 163 | 71
+  2018-20 | 12 | 368 | 176 | 59 | 30 | 107 | 231 | 78
+  2021-24 | 15 | 755 | 309 | 92 | 99 | 220 | 436 | 201
+  2025-26 | 6 | 385 | 214 | 40 | 84 | 132 | 169 | 82
+  toplam gecerli ceyrek 45 (sart 24, her donemde 4) -> YETERLI ; elenen: 2022/4
+  sonradan AL'de bekleme (seans) ortanca 21, %10-%90 5-52
+  surprize gore AL uretme payi (alt / orta / ust): %48 / %47 / %41
+  portfoyde bilanco yolu, ilk gun AL OLMAYAN olay (D1 / D2): 2015-17 284 / 59 | 2018-20 338 / 73 | 2021-24 665 / 175 | 2025-26 371 / 88
+
+T1 SONUC (puan; Bekle eksi Hemen; arti = beklemek iyi)
+  dogrulama: ilk gun AL'de fark sifir: TAMAM | ileri fiyat kaybi 0: TAMAM | girilmeyende bekle = 1: TAMAM | tekrar 0: TAMAM | e0'da islem yok 1
+  ANA nakit                    60: -10.19 (t -3.01) [-4.06 / -20.45 / -9.95 / -2.53] | 120: -20.49 (t -3.37) [-9.15 / -35.99 / -24.25 / -2.80] | olay 1850, ceyrek 45
+  sepet (bilgi)                60: -0.85 (t -1.10) [-0.25 / -3.11 / -0.49 / +1.56] | 120: -2.06 (t -1.75) [-2.36 / -3.24 / -2.45 / +1.85] | olay 1850, ceyrek 45
+  ust ucte bir, nakit (bilgi)  60: -10.60 (t -2.56) [-2.84 / -26.73 / -7.33 / -0.19] | 120: -17.45 (t -3.30) [-3.33 / -34.55 / -21.49 / +0.27] | olay 432, ceyrek 43
+  ust ucte bir, sepet (bilgi)  60: -0.67 (t -0.36) [+0.89 / -7.82 / +1.81 / +4.98] | 120: +1.53 (t +0.74) [+2.08 / +0.32 / -0.10 / +6.74] | olay 432, ceyrek 43
+  60 seans yaklasik %90 aralik -15.88 .. -4.50
+  tek sirket cikinca 60: -10.34 (AEFES) .. -9.91 (MTRYO) | tek ceyrek cikinca: -10.92 (2021/1) .. -8.66 (2019/4)
+
+  SART | BEKLE | HEMEN AL
+  1 60 seans ve |t|>=3 | KALDI | TAMAM
+  2 120 seans yonu | KALDI | TAMAM
+  3 en az 3 donem | KALDI | TAMAM
+  4 2025-26 | KALDI | TAMAM
+  5 tek sirket | KALDI | TAMAM
+  6 tek ceyrek | KALDI | TAMAM
+  T1 KARARI: HEMEN AL
+
+  ACIKLAMA (karar disi): sinif | olay 60/120 | D60'a katki | D120'ye katki | hisse / sepet degisimi (bekleme suresince, 60)
+    ilk gun AL               271/271 | +0.00 | +0.00 | +0.00 / +0.00
+    sonradan AL, girdi       552/579 | -0.36 | -0.47 | +1.34 / +3.68
+    bitise kadar giris yok   1027/1000 | -9.83 | -20.03 | +15.72 / +12.93
+  ortalama deger (60): hemen +13.74, bekle +3.55; hemenin onde oldugu ceyrek %71; gunluk degil olay ortancasi -3.08
+
+PORTFOY TESTI. 200 eslenmis kosu, 5 hisse, faizsiz nakit, 2015-01-01 - 2026-10-30
+  donem | BIST100 | R ortanca (%10-%90) | D1 ortanca (%10-%90) | D2 ortanca (%10-%90) | D1/R | D2/R | R'yi gecen D1, D2 | nakit R/D1/D2 | en buyuk dusus R/D1/D2
+  2015-17   | x1.35 | x1.883 (1.53-2.29) | x1.660 (1.27-2.26) | x1.740 (1.42-2.15) | 0.8812 | 0.9239 | 70, 62 | %18/%14/%14 | %24/%24/%24
+  2018-20   | x1.26 | x2.939 (2.38-3.54) | x2.391 (1.83-3.20) | x3.309 (2.54-4.22) | 0.8134 | 1.1258 | 30, 146 | %16/%14/%13 | %32/%30/%29
+  2021-24   | x6.57 | x6.380 (4.93-7.84) | x4.636 (3.28-5.99) | x3.760 (2.81-5.19) | 0.7266 | 0.5893 | 22, 3 | %20/%19/%17 | %35/%35/%36
+  2025-26   | x1.08 | x1.175 (0.97-1.51) | x1.118 (0.89-1.47) | x1.135 (0.89-1.46) | 0.9513 | 0.9658 | 72, 64 | %8/%8/%9 | %27/%28/%28
+  2015-2026 | x12.59 | x41.584 (25.73-62.97) | x20.751 (12.46-34.58) | x32.748 (18.22-52.36) | 0.4990 | 0.7875 | 13, 47 | %16/%14/%13 | %43/%39/%37
+  2021-26   | x7.20 | x9.021 (6.28-12.62) | x5.769 (3.82-8.37) | x5.002 (3.32-7.35) | 0.6395 | 0.5544 | 18, 7 | %16/%16/%15 | %35/%35/%37
+
+  D1 SARTLAR
+    1 ilk uc donem >= 1,00: 0.8812 / 0.8134 / 0.7266 -> KALDI
+    2 2025-26 >= 0,95: 0.9513 -> TAMAM
+    3 toplam >= 1.10: 0.4990 (kura %90 0.46-0.54) -> KALDI
+    4 gecen kosu >= 150: 13/200 -> KALDI
+    5 2021-26 / BIST100 >= 1,15: 0.8017 (R 1.2538) -> KALDI
+    6 DZGYO haric > 1,00: 0.4977 -> KALDI
+    7 en iyi yil (2018) haric fark > 0: -0.8126 -> KALDI
+    bilanco yolundan alis, kosu basina ortanca 72 (sart 20)
+    D1 KARARI: KALDI
+    bilgi | donem: yol alislari ; ayni koldaki diger alislar (getiri %)
+      2015-17: 21.5 alis, ort +5.2, ortanca +6.8 ; 38.2 alis, ort +5.2, ortanca +3.2
+      2018-20: 21.7 alis, ort +5.3, ortanca +4.4 ; 40.9 alis, ort +9.4, ortanca +7.5
+      2021-24: 23.1 alis, ort +17.0, ortanca +8.7 ; 48.9 alis, ort +17.0, ortanca +11.1
+      2025-26: 6.4 alis, ort -0.2, ortanca -3.9 ; 21.6 alis, ort +7.7, ortanca +2.3
+    yil katkisi ln(D/R): 2015 -0.030, 2016 +0.002, 2017 -0.085, 2018 +0.139, 2019 +0.020, 2020 -0.360, 2021 -0.114, 2022 -0.074, 2023 +0.026, 2024 -0.073, 2025 -0.062, 2026 -0.065
+    sirket katkisi: lehte DZGYO +0.178, AVGYO +0.141, EDIP +0.052, MRGYO +0.049, EKGYO +0.045 | aleyhte VKGYO -0.124, TTKOM -0.107, TURGG -0.093, TLMAN -0.090, AYGAZ -0.067
+
+  D2 SARTLAR
+    1 ilk uc donem >= 1,00: 0.9239 / 1.1258 / 0.5893 -> KALDI
+    2 2025-26 >= 0,95: 0.9658 -> TAMAM
+    3 toplam >= 1.20: 0.7875 (kura %90 0.73-0.84) -> KALDI
+    4 gecen kosu >= 160: 47/200 -> KALDI
+    5 2021-26 / BIST100 >= 1,15: 0.6952 (R 1.2538) -> KALDI
+    6 AVGYO haric > 1,00: 0.7083 -> KALDI
+    7 en iyi yil (2018) haric fark > 0: -0.3946 -> KALDI
+    bilanco yolundan alis, kosu basina ortanca 43 (sart 20)
+    D2 KARARI: KALDI
+    bilgi | donem: yol alislari ; ayni koldaki diger alislar (getiri %)
+      2015-17: 9.3 alis, ort +2.8, ortanca +6.5 ; 47.7 alis, ort +6.1, ortanca +6.6
+      2018-20: 13.6 alis, ort +11.8, ortanca +6.0 ; 50.2 alis, ort +11.2, ortanca +7.5
+      2021-24: 16.4 alis, ort +13.5, ortanca +6.1 ; 55.1 alis, ort +17.5, ortanca +13.4
+      2025-26: 3.6 alis, ort -2.5, ortanca -15.6 ; 24.9 alis, ort +7.5, ortanca +2.0
+    yil katkisi ln(D/R): 2015 -0.012, 2016 +0.007, 2017 -0.066, 2018 +0.133, 2019 +0.091, 2020 -0.032, 2021 -0.167, 2022 -0.042, 2023 +0.003, 2024 -0.092, 2025 -0.018, 2026 -0.067
+    sirket katkisi: lehte AVGYO +0.112, ALGYO +0.109, KUTPO +0.084, DEVA +0.066, ZOREN +0.061 | aleyhte TLMAN -0.096, TURGG -0.094, SILVR -0.087, VKGYO -0.068, AYGAZ -0.066
+
+BIRLIKTE OKUMA
+  D1: portfoy KALDI, T1 HEMEN AL, ilgili grupta 60 seans farki -10.19 -> degisiklik yok
+  D2: portfoy KALDI, T1 HEMEN AL, ilgili grupta 60 seans farki -10.60 -> degisiklik yok
