@@ -1,0 +1,14 @@
+HEMEN AL / BEKLE (T1): SAYIM, getiriye bakilmadi. Veri sonu 2026-12-25.
+yeni rapor: 18359 | v3>=0,80: 3770 | gercek KAP tarihli: 3759 | likit: 3527 | ilk gun durumu: BEKLE TEKNIK 1672, PAHALI (kar al) 1174, BEKLE KACTI 336, AL cift tik 147, AL tek tik 135, SERT DUSUS 50, ZAYIF 13
+T1 tanimina uyan olay (butun donem) 1954; olgun ceyreklerde 1859
+AL aramasi 03.11.2026 sonrasina tasan olay 0 () -> cikarilan ceyrek: yok
+
+donem | gecerli ceyrek | olay | sirket | giris gunu | ilk gun AL | sonradan AL | hic AL yok | ust ucte bir olay
+  2015-17 | 12 | 342 | 157 | 55 | 58 | 121 | 163 | 71
+  2018-20 | 12 | 368 | 176 | 59 | 30 | 107 | 231 | 78
+  2021-24 | 15 | 755 | 309 | 92 | 99 | 220 | 436 | 201
+  2025-26 | 6 | 385 | 214 | 40 | 84 | 132 | 169 | 82
+  toplam gecerli ceyrek 45 (sart 24, her donemde 4) -> YETERLI ; elenen: 2022/4
+  sonradan AL'de bekleme (seans) ortanca 21, %10-%90 5-52
+  surprize gore AL uretme payi (alt / orta / ust): %48 / %47 / %41
+  portfoyde bilanco yolu, ilk gun AL OLMAYAN olay (D1 / D2): 2015-17 284 / 59 | 2018-20 338 / 73 | 2021-24 665 / 175 | 2025-26 371 / 88
