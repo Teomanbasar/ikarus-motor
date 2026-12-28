@@ -1,15 +1,7 @@
-kap 1509466 429, 60 sn bekleniyor
-kap 1509466 429, 120 sn bekleniyor
-kap 1509466 429, 180 sn bekleniyor
-kap 1509466 429, 240 sn bekleniyor
-kap 1336515 429, 60 sn bekleniyor
-kap 1336515 429, 120 sn bekleniyor
-kap 1336515 429, 180 sn bekleniyor
-kap 1336515 429, 240 sn bekleniyor
-olcum 697, 60 sirket, alinamayan 1; birikimli tutar tutan %91
-  hepsi 3C: n 229 | KAP 3 ay ile fark, ortanca %: eski 9.0, yeni 0.0 | %2 icinde: eski %7, yeni %82 | isareti ters: eski 1, yeni 1
-  hepsi 3DF: n 234 | KAP 3 ay ile fark, ortanca %: eski 10.2, yeni 0.0 | %2 icinde: eski %14, yeni %76 | isareti ters: eski 14, yeni 6
-  hepsi 3Z: n 234 | KAP 3 ay ile fark, ortanca %: eski 10.7, yeni 0.0 | %2 icinde: eski %10, yeni %76 | isareti ters: eski 13, yeni 7
-  birikimlisi tutanlar 3C: n 209 | KAP 3 ay ile fark, ortanca %: eski 9.0, yeni 0.0 | %2 icinde: eski %5, yeni %89 | isareti ters: eski 0, yeni 0
-  birikimlisi tutanlar 3DF: n 215 | KAP 3 ay ile fark, ortanca %: eski 9.6, yeni 0.0 | %2 icinde: eski %14, yeni %82 | isareti ters: eski 11, yeni 3
-  birikimlisi tutanlar 3Z: n 213 | KAP 3 ay ile fark, ortanca %: eski 10.0, yeni 0.0 | %2 icinde: eski %11, yeni %81 | isareti ters: eski 11, yeni 5
+2021-03-01: 1034 bildirim, uygun 2
+2023-06-05: 562 bildirim, uygun 9
+2026-11-16: 1119 bildirim, uygun 12
+ODA konulari: [('Özel Durum Açıklaması', 294), ('Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faiz İçeren)', 152), ('Payların Geri Alınmasına İlişkin Bildirim', 117), ('Genel Kurul İşlemlerine İlişkin Bildirim', 116), ('Pay Alım Satım Bildirimi', 101), ('Kar Payı Dağıtım İşlemlerine İlişkin Bildirim', 74), ('Bağımsız Denetim Kuruluşunun Belirlenmesi', 53), ('Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faizsiz)', 44), ('Kredi Derecelendirmesi', 35), ('Yatırım Kuruluşu Varant - Sertifika - Senetlerine İlişkin Bildirim', 30), ('Sermaye Artırımı - Azaltımı İşlemlerine İlişkin Bildirim', 27), ('Kayıtlı Sermaye Tavanı İşlemlerine İlişkin Bildirim', 17), ('İhraç Tavanına İlişkin Bildirim', 15), ('Esas Sözleşme Tadili', 13), ('Yeni İş İlişkisi', 12), ('İhale Süreci / Sonucu', 11), ('Şirket Merkezi Değişikliği', 6), ('Birleşme İşlemlerine İlişkin Bildirim', 6), ('İlişkili Taraf İşlemleri', 6), ('Yönetim Kurulu Komiteleri', 5), ('Genel Kurul Bildirimi', 4), ('Hak Kullanım Süreç İptal Bildirimi', 4), ('Kurumsal Yönetim İlkelerine Uyum Derecelendirmesi', 4), ('Geleceğe Dönük Değerlendirmeler', 3), ('Ünvan Değişikliği', 3), ('Finansal Tablo ve-veya Dipnot Değişikliği', 2), ('Pazar Geçiş Başvurusu', 2), ('Geri Alınan Payların Elden Çıkarılması', 2), ('Bölünme İşlemlerine İlişkin Bildirim', 2), ('Sürdürülebilirlik Uyum Raporu', 2), ('Maddi Duran Varlık Alımı', 2), ('TSRS Uyumlu Sürdürülebilirlik Raporu', 2), ('Haber ve Söylentilere İlişkin Açıklama', 2), ("TTK'nın 376. Maddesi Kapsamında Yapılan İşlemler", 1), ('Entegre Rapor', 1), ('Finansal Duran Varlık Edinimi', 1), ('Kar Dağıtım Politikası', 1), ('Bilgilendirme Politikası', 1), ('Toptan Alış Satış İşlemi Bildirimi', 1), ('Olağan Dışı Fiyat ve Miktar Hareketleri', 1), ('Ortaklık Aleyhine Dava Açılması veya Davaya İlişkin Gelişmeler', 1), ('Fon Kurucusu Tarafından Yapılan Pay Alım Satım Bildirimi', 1), ('Faaliyetlerin Kısmen veya Tamamen Durdurulması ya da İmkansız Hale Gelmesi', 1), ('Pay Dışı Sermaye Piyasası Aracı Alım Satım Bildirimi', 1)]
+HAM: {'publishDate': '03.03.2021 00:52:26', 'fundCode': None, 'kapTitle': 'KONTROLMATİK TEKNOLOJİ ENERJİ VE MÜHENDİSLİK A.Ş.', 'isOldKap': False, 'disclosureClass': 'ODA', 'disclosureType': 'ODA', 'disclosureCategory': 'ODA', 'summary': 'İhaleye teklif verilmesi', 'subject': 'İhale Süreci / Sonucu', 'relatedStocks': None, 'year': None, 'ruleType': '-', 'period': None, 'disclosureIndex': 914700, 'isLate': False, 'stockCodes': 'KONTR', 'hasMultiLanguageSupport': False, 'attachmentCount': 0, 'modifyStatus': None}
+  uzunluk 36823, konumlar [22373, 27587, 28233, 28407, 28523, 28678, 28844, 28971]
+  METIN: p.org.tr","attachments":[],"lang":"tr","indis":0}]}] 37:["$","div",null,{"className":" bg-white py-8 px-6 lg:rounded-xl rounded-none lg:mt-0 mt-5","children":[["$","div",null,{"className":"flex flex-row justify-between text-danger
