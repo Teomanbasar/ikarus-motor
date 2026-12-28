@@ -1276,6 +1276,9 @@ if __name__ == "__main__":
     elif sys.argv[1] == "yeni_puan":
         from . import yeni_puan
         yeni_puan.test()
+    elif sys.argv[1] in ("is_yokla", "is_topla"):
+        from . import kap_is
+        kap_is.yokla() if sys.argv[1] == "is_yokla" else kap_is.topla()
     elif sys.argv[1] == "zirve_eski":
         from . import zirve_eski
         zirve_eski.calistir()
