@@ -1273,6 +1273,9 @@ if __name__ == "__main__":
     elif sys.argv[1] in ("karne_kapsam", "karne"):
         from . import portfoy_bt as P
         P.karne_test("kapsam" if sys.argv[1] == "karne_kapsam" else "sonuc")
+    elif sys.argv[1] == "yeni_puan":
+        from . import yeni_puan
+        yeni_puan.test()
     elif sys.argv[1] == "kesif_panel":
         from . import kesif_bt
         kesif_bt.calistir()

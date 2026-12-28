@@ -209,7 +209,7 @@ def panel(ham: dict | None = None):
 def sim(idx, C, S, PC, VR, TK, N=10, faizli=True, sadece_cift=False, iz=None, karal=80, iz_vol=None, agirlik=None, sert=False, sira=None, al_set=None,
         ek_stop=None, alim_kontrol=False, p5_oncelik=False, haric=None, geri_gir=None, slot_tut=False, bekle_max=120,
         iz_geri=False, boyut=None, grup=None, grup_max=None, taban_kilit=False, max_gun=None, doldur_son=False, nakit_endeks=None, trend_muaf=False, yer_ac=False, spread=None, batma=None, dagit=None,
-        cikis_ek=None, cift_oncelik=False, hafta_max=None, kendi_bilanco=None, kosullu_ka=None, ka_kayit=None):
+        cikis_ek=None, cift_oncelik=False, hafta_max=None, kendi_bilanco=None, kosullu_ka=None, ka_kayit=None, tavan_kilit=False):
     """kosullu_ka (25 Ara)=0.80: TEK aktif satis nedeni P >= karal iken v3 sirasi >= esik ise o kapanista satis emri uretilmez (ertesi kapanis yeniden bakilir).
     ka_kayit: liste verilirse her P >= karal karari yazilir (gun no, hisse no, alis gun no, v3, baska neden var mi, fiyat, maliyet, tutuldu mu).
     kendi_bilanco (25 Ara)=(BD, ES): 'bilanco bozuldu' satisi yalniz sirket alistan SONRA yeni bilanco acikladiysa (ya da bilanco eskidiyse / puan yoksa).
@@ -307,6 +307,8 @@ def sim(idx, C, S, PC, VR, TK, N=10, faizli=True, sadece_cift=False, iz=None, ka
             p = Cv[i, col[t]]
             if np.isnan(p) or p <= 0:
                 continue
+            if tavan_kilit and i > 0 and Cv[i - 1, col[t]] > 0 and p / Cv[i - 1, col[t]] - 1 >= 0.095:
+                continue   # 28 Ara: kapanista tavana kilitli, alinamaz
             kat = 1.0
             if boyut == "ucuz":      # 24 Kas: cok ucuz (P<=5) hisseye 1.4 pay, digerlerine 0.8
                 kat = 1.4 if PCv[i, col[t]] <= 5 else 0.8
