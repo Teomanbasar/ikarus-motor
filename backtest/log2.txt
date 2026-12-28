@@ -1,7 +1,60 @@
-2021-03-01: 1034 bildirim, uygun 2
-2023-06-05: 562 bildirim, uygun 9
-2026-11-16: 1119 bildirim, uygun 12
-ODA konulari: [('Özel Durum Açıklaması', 294), ('Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faiz İçeren)', 152), ('Payların Geri Alınmasına İlişkin Bildirim', 117), ('Genel Kurul İşlemlerine İlişkin Bildirim', 116), ('Pay Alım Satım Bildirimi', 101), ('Kar Payı Dağıtım İşlemlerine İlişkin Bildirim', 74), ('Bağımsız Denetim Kuruluşunun Belirlenmesi', 53), ('Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faizsiz)', 44), ('Kredi Derecelendirmesi', 35), ('Yatırım Kuruluşu Varant - Sertifika - Senetlerine İlişkin Bildirim', 30), ('Sermaye Artırımı - Azaltımı İşlemlerine İlişkin Bildirim', 27), ('Kayıtlı Sermaye Tavanı İşlemlerine İlişkin Bildirim', 17), ('İhraç Tavanına İlişkin Bildirim', 15), ('Esas Sözleşme Tadili', 13), ('Yeni İş İlişkisi', 12), ('İhale Süreci / Sonucu', 11), ('Şirket Merkezi Değişikliği', 6), ('Birleşme İşlemlerine İlişkin Bildirim', 6), ('İlişkili Taraf İşlemleri', 6), ('Yönetim Kurulu Komiteleri', 5), ('Genel Kurul Bildirimi', 4), ('Hak Kullanım Süreç İptal Bildirimi', 4), ('Kurumsal Yönetim İlkelerine Uyum Derecelendirmesi', 4), ('Geleceğe Dönük Değerlendirmeler', 3), ('Ünvan Değişikliği', 3), ('Finansal Tablo ve-veya Dipnot Değişikliği', 2), ('Pazar Geçiş Başvurusu', 2), ('Geri Alınan Payların Elden Çıkarılması', 2), ('Bölünme İşlemlerine İlişkin Bildirim', 2), ('Sürdürülebilirlik Uyum Raporu', 2), ('Maddi Duran Varlık Alımı', 2), ('TSRS Uyumlu Sürdürülebilirlik Raporu', 2), ('Haber ve Söylentilere İlişkin Açıklama', 2), ("TTK'nın 376. Maddesi Kapsamında Yapılan İşlemler", 1), ('Entegre Rapor', 1), ('Finansal Duran Varlık Edinimi', 1), ('Kar Dağıtım Politikası', 1), ('Bilgilendirme Politikası', 1), ('Toptan Alış Satış İşlemi Bildirimi', 1), ('Olağan Dışı Fiyat ve Miktar Hareketleri', 1), ('Ortaklık Aleyhine Dava Açılması veya Davaya İlişkin Gelişmeler', 1), ('Fon Kurucusu Tarafından Yapılan Pay Alım Satım Bildirimi', 1), ('Faaliyetlerin Kısmen veya Tamamen Durdurulması ya da İmkansız Hale Gelmesi', 1), ('Pay Dışı Sermaye Piyasası Aracı Alım Satım Bildirimi', 1)]
-HAM: {'publishDate': '03.03.2021 00:52:26', 'fundCode': None, 'kapTitle': 'KONTROLMATİK TEKNOLOJİ ENERJİ VE MÜHENDİSLİK A.Ş.', 'isOldKap': False, 'disclosureClass': 'ODA', 'disclosureType': 'ODA', 'disclosureCategory': 'ODA', 'summary': 'İhaleye teklif verilmesi', 'subject': 'İhale Süreci / Sonucu', 'relatedStocks': None, 'year': None, 'ruleType': '-', 'period': None, 'disclosureIndex': 914700, 'isLate': False, 'stockCodes': 'KONTR', 'hasMultiLanguageSupport': False, 'attachmentCount': 0, 'modifyStatus': None}
-  uzunluk 36823, konumlar [22373, 27587, 28233, 28407, 28523, 28678, 28844, 28971]
-  METIN: p.org.tr","attachments":[],"lang":"tr","indis":0}]}] 37:["$","div",null,{"className":" bg-white py-8 px-6 lg:rounded-xl rounded-none lg:mt-0 mt-5","children":[["$","div",null,{"className":"flex flex-row justify-between text-danger
+kap 2026-07-22 2026-07-24 429 
+kap 2026-07-22 2026-07-24 429 
+kap 2026-07-22 2026-07-24 429 
+bosluk 2026-07-22
+kap 2026-07-25 2026-07-27 429 
+kap 2026-07-25 2026-07-27 429 
+kap 2026-07-25 2026-07-27 429 
+kap 2026-07-25 2026-07-27 429 
+bosluk 2026-07-25
+kap 2026-07-28 2026-07-30 429 
+kap 2026-07-28 2026-07-30 429 
+kap 2026-07-28 2026-07-30 429 
+kap 2026-07-28 2026-07-30 429 
+bosluk 2026-07-28
+kap 2026-07-31 2026-08-02 429 
+kap 2026-07-31 2026-08-02 429 
+kap 2026-07-31 2026-08-02 429 
+kap 2026-07-31 2026-08-02 429 
+bosluk 2026-07-31
+kap 2026-08-03 2026-08-05 429 
+kap 2026-08-03 2026-08-05 429 
+kap 2026-08-03 2026-08-05 429 
+kap 2026-08-03 2026-08-05 429 
+bosluk 2026-08-03
+kap 2026-08-06 2026-08-08 429 
+kap 2026-08-06 2026-08-08 429 
+kap 2026-08-06 2026-08-08 429 
+kap 2026-08-06 2026-08-08 429 
+bosluk 2026-08-06
+kap 2026-08-09 2026-08-11 429 
+kap 2026-08-09 2026-08-11 429 
+kap 2026-08-09 2026-08-11 429 
+kap 2026-08-09 2026-08-11 429 
+bosluk 2026-08-09
+kap 2026-08-12 2026-08-14 429 
+kap 2026-08-12 2026-08-14 429 
+kap 2026-08-12 2026-08-14 429 
+kap 2026-08-12 2026-08-14 429 
+bosluk 2026-08-12
+kap 2026-08-15 2026-08-17 429 
+kap 2026-08-15 2026-08-17 429 
+kap 2026-08-15 2026-08-17 429 
+kap 2026-08-15 2026-08-17 429 
+bosluk 2026-08-15
+kap 2026-08-18 2026-08-20 429 
+kap 2026-08-18 2026-08-20 429 
+kap 2026-08-18 2026-08-20 429 
+kap 2026-08-18 2026-08-20 429 
+bosluk 2026-08-18
+kap 2026-08-21 2026-08-23 429 
+kap 2026-08-21 2026-08-23 429 
+kap 2026-08-21 2026-08-23 429 
+kap 2026-08-21 2026-08-23 429 
+bosluk 2026-08-21
+kap 2026-08-24 2026-08-26 429 
+liste: 4172 yeni, toplam 4172, buraya kadar 2026-12-29, cekilemeyen pencere ['2021-10-28', '2021-10-31', '2021-11-03', '2021-11-06', '2021-11-09', '2021-11-12', '2021-11-15', '2021-11-18', '2021-11-21', '2021-11-24', '2021-11-27', '2021-11-30', '2021-12-03', '2021-12-06', '2021-12-09', '2022-10-08', '2022-10-11', '2022-10-14', '2022-10-17', '2022-10-20', '2022-10-23', '2022-10-26', '2022-10-29', '2022-11-01', '2022-11-04', '2022-11-07', '2022-11-10', '2022-11-13', '2022-11-16', '2022-11-19', '2023-09-18', '2023-09-21', '2023-09-24', '2023-09-27', '2023-09-30', '2023-10-03', '2023-10-06', '2023-10-09', '2023-10-12', '2023-10-15', '2023-10-18', '2023-10-21', '2023-10-24', '2023-10-27', '2023-10-30', '2024-08-28', '2024-08-31', '2024-09-03', '2024-09-06', '2024-09-09', '2024-09-12', '2024-09-15', '2024-09-18', '2024-09-21', '2024-09-24', '2024-09-27', '2024-09-30', '2024-10-03', '2024-10-06', '2024-10-09', '2025-08-08', '2025-08-11', '2025-08-14', '2025-08-17', '2025-08-20', '2025-08-23', '2025-08-26', '2025-08-29', '2025-09-01', '2025-09-04', '2025-09-07', '2025-09-10', '2025-09-13', '2025-09-16', '2025-09-19', '2026-07-10', '2026-07-13', '2026-07-16', '2026-07-19', '2026-07-22', '2026-07-25', '2026-07-28', '2026-07-31', '2026-08-03', '2026-08-06', '2026-08-09', '2026-08-12', '2026-08-15', '2026-08-18', '2026-08-21'], 61 dk
+ornek 897222 Özet Bilgi","footerNote":"Yukarıdaki açıklamalarımızın, Sermaye Piyasası Kurulu'nun yürürlükteki Özel Durumlar Tebliğinde yer alan esaslara uygun olduğunu, bu konuda/konularda tarafımıza ulaşan bilgileri tam olarak yansıttığını, bilgilerin defter, kayıt ve belgelerimize uygun olduğunu, konuyla ilgili bilgileri tam ve doğru olarak elde etmek için gerekli tüm çabaları gösterdiğimizi ve yapılan bu açıklamalardan sorumlu olduğumuzu beyan ederiz.","PDF":"PDF","WORD":"WORD","PRINT":"YAZDIR","EXCEl":"EXCEl","notificationPublishDate":"Gönderim Tarihi","notificationType":"Bildirim Tipi","notificationYear":"Yıl","notificationPeriod":"Periyot","notifications":"Bildirimler","financial":"Finansal Tablolar","corporate":"Hak Kullanımları","participationFinance":"Katılım Finans","clickParticipationFinanceLinkTitle":"Katılım Finans Bilgi Formları için tıklayınız","relatedNotification":"Düzeltilmiş Bildir
+ornek 897218 Özet Bilgi","footerNote":"Yukarıdaki açıklamalarımızın, Sermaye Piyasası Kurulu'nun yürürlükteki Özel Durumlar Tebliğinde yer alan esaslara uygun olduğunu, bu konuda/konularda tarafımıza ulaşan bilgileri tam olarak yansıttığını, bilgilerin defter, kayıt ve belgelerimize uygun olduğunu, konuyla ilgili bilgileri tam ve doğru olarak elde etmek için gerekli tüm çabaları gösterdiğimizi ve yapılan bu açıklamalardan sorumlu olduğumuzu beyan ederiz.","PDF":"PDF","WORD":"WORD","PRINT":"YAZDIR","EXCEl":"EXCEl","notificationPublishDate":"Gönderim Tarihi","notificationType":"Bildirim Tipi","notificationYear":"Yıl","notificationPeriod":"Periyot","notifications":"Bildirimler","financial":"Finansal Tablolar","corporate":"Hak Kullanımları","participationFinance":"Katılım Finans","clickParticipationFinanceLinkTitle":"Katılım Finans Bilgi Formları için tıklayınız","relatedNotification":"Düzeltilmiş Bildir
+metin: 900 yeni, capasiz 0, kalan 3272, hatalar {'sayfa 429': 72}, 153 dk
+KALAN is iliskisi verisi: devam edecek
