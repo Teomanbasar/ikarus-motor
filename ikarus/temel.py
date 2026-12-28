@@ -1276,6 +1276,9 @@ if __name__ == "__main__":
     elif sys.argv[1] == "yeni_puan":
         from . import yeni_puan
         yeni_puan.test()
+    elif sys.argv[1] == "zirve_eski":
+        from . import zirve_eski
+        zirve_eski.calistir()
     elif sys.argv[1] == "kesif_panel":
         from . import kesif_bt
         kesif_bt.calistir()
