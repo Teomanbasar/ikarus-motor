@@ -1,0 +1,11 @@
+ZIRVEYE YAKINLIK, BAKILMAMIS DONEM 2006-06..2014-09 (28 Ara 2026). Sartlar onceden: yol_sorgulama_1228 S6. Bilanco yok; bugun listede olan hisseler.
+hisse 321, evrende ay basina ortalama 191; maliyet degisim basina %0.55
+
+aylik ustunluk, puan (t) | tum donem | 2006-09 | 2010-14 | hisse/ay | pozitif ay
+zirveye yakin ust %30 (KARAR)    | -0.06 (-0.2) | -0.38 (-0.7) | +0.18 (+0.6) | 58 | %54
+zirveye yakin ust %10            | -0.22 (-0.5) | -0.29 (-0.3) | -0.17 (-0.3) | 20 | %46
+zirveden uzak alt %30            | -0.73 (-2.8) | -0.55 (-1.2) | -0.86 (-2.8) | 57 | %35
+son 60 seansta teknik AL         | -0.64 (-3.1) | -0.48 (-1.2) | -0.76 (-3.8) | 87 | %26
+
+karar satiri yil yil (aylik farklarin toplami, puan): 2006:-1 2007:+3 2008:+7 2009:-25 2010:-8 2011:+4 2012:+7 2013:+9 2014:-2
+KARAR: DESTEK YOK (2021-26'ya ozgu sayilir)
