@@ -1,1 +1,1 @@
-temel t1
+temel kesif_panel
