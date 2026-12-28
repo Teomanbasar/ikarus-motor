@@ -1,0 +1,20 @@
+YENI PUAN, RESMI KOSU (28.12.2026). 200 eslenmis kosu, 5 hisse, faizsiz, tavanda alinmaz / tabanda satilmaz, 8 Subat 2023 yok sayilir. Veri sonu 2026-12-28, test sonu 2026-10-30, 561 hisse.
+
+donem | BIST100 | YENI ortanca (%10-%90; en kotu) | BUGUN ortanca (%10-%90; en kotu) | oran | yeni kazanir | en buyuk dusus yeni/bugun | islem yeni/bugun
+  2015-17   | x1.35 | x2.89 (1.9-4.5; 1.5) | x1.92 (1.6-2.3; 1.3) | 1.50 | 172/200 | %20/%24 | 42/51
+  2018-20   | x1.26 | x3.65 (2.2-7.4; 1.7) | x2.90 (2.3-3.5; 1.8) | 1.26 | 138/200 | %45/%32 | 53/53
+  2021-24   | x6.57 | x14.80 (8.5-29.9; 4.4) | x6.91 (5.4-8.8; 4.0) | 2.14 | 192/200 | %31/%30 | 71/56
+  2025-26   | x1.08 | x1.27 (0.8-1.9; 0.5) | x1.14 (0.9-1.5; 0.7) | 1.12 | 129/200 | %39/%29 | 33/29
+  2021-26   | x7.20 | x18.59 (9.6-41.6; 4.4) | x9.44 (6.5-13.4; 3.7) | 1.97 | 178/200 | %40/%31 | 107/88
+  2015-2026 | x12.59 | x192.40 (70.5-573.3; 19.1) | x43.39 (26.5-69.7; 17.6) | 4.43 | 193/200 | %48/%43 | 209/202
+  yillar yeni | bugun: 2021 %+37 | %+24 ; 2022 %+298 | %+147 ; 2023 %+72 | %+35 ; 2024 %+66 | %+65 ; 2025 %+35 | %+29 ; 2026 %-9 | %+6
+
+SARTLAR
+  1 2021-26 >= x12: x18.59 -> TAMAM
+  2 donemler (ilk uc >= 1,00; 2025-26 >= 0,95): 1.50 / 1.26 / 2.14 / 1.12 -> TAMAM
+  3 bugunkunu gecen kosu >= 150/200: 178/200 -> TAMAM
+  4 en iyi 5 sirket (THYAO, ASUZU, AKSEN, GLYHO, NTHOL) haric >= x12: x15.98 -> TAMAM
+  5 kotumser hal: bugunkunun ve BIST100'un ustunde: yeni x16.65, bugun x6.26, BIST100 x7.20 -> TAMAM
+KARAR: GECTI
+
+gunluk aday ortanca (2021+): 39
