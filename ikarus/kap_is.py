@@ -78,3 +78,50 @@ def yokla():
             L.append(f"  HATA {e}")
         time.sleep(1.2)
     txt = "\n".join(L); (DATA.parent / "temel" / "is_yokla.txt").write_text(txt, encoding="utf-8"); print(txt[:3000])
+
+
+def govde(t):
+    """Sayfa metninden bildirim formu: 'Ozet Bilgi'den itibaren. Bulunamazsa son 9000 karakter."""
+    i = t.find("Özet Bilgi")
+    return (t[i:i + 6000], "") if i >= 0 else (t[-9000:], "capa yok")
+
+
+def topla(butce_dk: float = 150):
+    t0 = time.time(); s = _oturum(); gecen = lambda: (time.time() - t0) / 60
+    # 1) liste
+    eski = pd.read_csv(LISTE, dtype=str) if LISTE.exists() else pd.DataFrame(columns=["tarih", "hisse", "ilgili", "konu", "ozet", "index"])
+    a = pd.Timestamp(IZ.read_text().strip()) if IZ.exists() else pd.Timestamp(BAS); a = max(a, pd.Timestamp(BAS)); son = pd.Timestamp.today().normalize(); yeni, bosluk = [], []
+    while a <= son and gecen() < butce_dk:
+        b = min(a + pd.Timedelta(days=2), son); rows = _pencere(s, a, b)
+        if rows is None:
+            bosluk.append(f"{a:%Y-%m-%d}"); print("bosluk", a.date())
+        for r in rows or []:
+            if _uygun(r):
+                yeni.append({"tarih": str(r.get("publishDate") or ""), "hisse": str(r.get("stockCodes") or ""), "ilgili": str(r.get("relatedStocks") or ""), "konu": str(r.get("subject") or ""),
+                             "ozet": str(r.get("summary") or "").replace("\n", " ")[:300], "index": str(r.get("disclosureIndex") or "")})
+        a = b + pd.Timedelta(days=1); time.sleep(0.5)
+    L = pd.concat([eski, pd.DataFrame(yeni)]).drop_duplicates("index"); L.to_csv(LISTE, index=False); IZ.write_text(f"{min(a, son):%Y-%m-%d}"); liste_tam = a > son
+    print(f"liste: {len(yeni)} yeni, toplam {len(L)}, buraya kadar {a:%Y-%m-%d}, cekilemeyen pencere {bosluk}, {gecen():.0f} dk")
+    # 2) metin (yeniden baslarsa kaldigi yerden)
+    var = set()
+    if METIN.exists():
+        with gzip.open(METIN, "rt", encoding="utf-8") as f:
+            var = {json.loads(x)["index"] for x in f if x.strip()}
+    yap = [i for i in L["index"] if i not in var]; n = capasiz = 0; hata = {}
+    with gzip.open(METIN, "at", encoding="utf-8") as f:
+        for i in yap:
+            if gecen() > butce_dk:
+                break
+            for k in range(4):
+                try:
+                    m, h = govde(sayfa(s, i)); f.write(json.dumps({"index": i, "metin": m, "hata": h}, ensure_ascii=False) + "\n"); n += 1; capasiz += bool(h)
+                    if n <= 2:
+                        print("ornek", i, m[:900])
+                    break
+                except Exception as e:
+                    hata[str(e)[:60]] = hata.get(str(e)[:60], 0) + 1; time.sleep(60 if "429" in str(e) else 3 * (k + 1))
+            time.sleep(0.9)
+    kalan = len(yap) - n
+    print(f"metin: {n} yeni, capasiz {capasiz}, kalan {kalan}, hatalar {hata}, {gecen():.0f} dk")
+    if (not liste_tam or kalan) and (n > 20 or yeni):      # ilerleme yoksa kendini yeniden baslatmaz
+        print("KALAN is iliskisi verisi: devam edecek")
