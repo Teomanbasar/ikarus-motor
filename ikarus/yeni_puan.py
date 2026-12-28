@@ -36,7 +36,7 @@ def alinir(sira, o5, o20x):
 
 # ------------------------------------------------------------------------------------------------ CANLI
 def canli(stocks: list, px: dict, xu: pd.Series, dosya) -> dict:
-    """Her taramada: haftanin ilk islem gununde sira yenilenir, hafta boyunca gecerli. stocks'a 'yp' ekler; doner: {'hafta', 'liste', 'n'}."""
+    """Her taramada: haftanin ilk islem gununde sira yenilenir, hafta boyunca gecerli. stocks'a 'yp' ekler; doner: hafta, liste, giren, cikan."""
     gun = pd.Timestamp(xu.index[-1]).tz_localize(None).normalize() if getattr(xu.index, "tz", None) is None else pd.Timestamp(xu.index[-1]).tz_convert("Europe/Istanbul").tz_localize(None).normalize()
     try:
         K = json.loads(dosya.read_text(encoding="utf-8"))
@@ -58,11 +58,13 @@ def canli(stocks: list, px: dict, xu: pd.Series, dosya) -> dict:
         if len(rows) < 100:   # veri eksikse eski siralar korunur
             print("[uyari] yeni puan: yalniz", len(rows), "hisse; siralama yenilenmedi")
         else:
-            X = pd.DataFrame(rows).set_index("t"); R = puanla(X)
+            X = pd.DataFrame(rows).set_index("t"); R = puanla(X); once = {t for t, v in K["sira"].items() if v["sira"] >= AL_SIRA}
             for t, r in R.iterrows():
                 if r["sira"] == r["sira"]:
                     K["sira"][t] = {"gun": f"{gun:%Y-%m-%d}", "sira": round(float(r["sira"]), 4), "iyi": round(float(r["iyilesme"]), 3), "zirve": round(float(X.at[t, "zirve"]), 3)}
             K["hafta"], K["gun"], K["n"] = hafta, f"{gun:%Y-%m-%d}", int(R["sira"].notna().sum())
+            simdi = {t for t, v in K["sira"].items() if v["sira"] >= AL_SIRA and v["gun"] == K["gun"]}
+            K["giren"] = sorted(simdi - once) if once else []; K["cikan"] = sorted(t for t in once if not R["sira"].get(t, 0) >= SAT_SIRA)
     K["sira"] = {t: v for t, v in K["sira"].items() if np.busday_count(v["gun"], f"{gun:%Y-%m-%d}") <= SIRA_OMRU}
     liste = []
     for s in stocks:
@@ -79,7 +81,7 @@ def canli(stocks: list, px: dict, xu: pd.Series, dosya) -> dict:
     K["giris"] = {t: g for t, g in K["giris"].items() if (K["sira"].get(t) or {}).get("sira", 0) >= AL_SIRA}
     H = {s["t"]: s for s in stocks}; liste.sort(key=lambda t: -H[t]["yp"]["sira"])
     dosya.write_text(json.dumps(K, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    return {"hafta": K.get("hafta"), "gun": K.get("gun"), "n": K.get("n"), "liste": liste}
+    return {"hafta": K.get("hafta"), "gun": K.get("gun"), "n": K.get("n"), "liste": liste, "giren": K.get("giren", []), "cikan": K.get("cikan", [])}
 
 
 # ------------------------------------------------------------------------------------------------ TEST

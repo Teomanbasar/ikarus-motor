@@ -84,6 +84,12 @@ def mesaj(res: dict, tf: str = "D") -> str | None:
     n = {k: sum(1 for t in L["sinyal"] if g(t)["sinyal"] == k) for k in ("ALINABILIR", "TOPLANIYOR", "YAKIN", "DAGITIM")}
     lines.append(f"Toplam: {n['ALINABILIR']} ALINABILIR · {n['TOPLANIYOR']} TOPLANIYOR · {n['YAKIN']} YAKIN · "
                  f"{len(L['ucuz'])} ucuz hisse")
+    Y = res.get("yeni_puan") or {}
+    if tf == "D" and Y.get("liste"):
+        lines.append(f"🟢 <b>Yeni puan listesi</b>: {len(Y['liste'])} hisse · en üsttekiler {', '.join(Y['liste'][:8])}")
+        if Y.get("giren") and Y.get("gun") == p.get("xu100_tarih"):
+            lines.append(f"Bu hafta giren: {', '.join(Y['giren'][:15])}")
+        lines.append("")
     if tf == "D":
         try:
             from . import elde

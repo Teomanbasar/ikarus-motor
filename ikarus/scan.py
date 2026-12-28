@@ -572,6 +572,12 @@ def run(tickers: list[str] | None = None) -> dict:
     _geri_alim_ekle(stocks)
     # 24 Kas (Teoman): iceriden alim-satim sistemden cikarildi (veri ve test raporlari duruyor: data/kap_pas*.csv, temel/icerden2_sonuc.txt)
 
+    try:   # 28 Ara (Teoman onayi): yeni puan listesi; mevcut sinyalleri degistirmez
+        from . import yeni_puan as _yp
+        yp_ozet = _yp.canli(stocks, px, xu, D.DATA / "yeni_puan.json")
+    except Exception as e:
+        print("[uyari] yeni puan", e); yp_ozet = {}
+
     # piyasa ozeti (makro etiketi BIST100'den, tum hisselerde ayni)
     m3e = E.m3_effective(m3)
     ref = next((s for s in stocks if s["t"] in ("THYAO", "AKBNK", "GARAN")), stocks[0] if stocks else None)
@@ -644,6 +650,7 @@ def run(tickers: list[str] | None = None) -> dict:
         "listeler": {"D": L_D, "W": lists("W")},
         "hisseler": stocks,
         "defter": defter_ozet,
+        "yeni_puan": yp_ozet,
         "elde_iz": elde_iz,
         "elde_stop": elde_stop,
         "not": "Yatirim tavsiyesi degildir. Sinyal kurali 19 Zippo tablosundan cikarilmis adaydir.",
