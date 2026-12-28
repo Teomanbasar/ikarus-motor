@@ -3,7 +3,7 @@
 #include <string.h>
 #include <stdlib.h>
 #define MAL 0.002
-typedef struct{double stop,geri; int bekle; double iz_a,iz_b; double kar; double kos_v; double pen_iz; double kar_iz; double bilanco; int slot_tut; int N; double volk; double be_a; double kar_alt; int kilit; } Kural;
+typedef struct{double stop,geri; int bekle; double iz_a,iz_b; double kar; double kos_v; double pen_iz; double kar_iz; double bilanco; int slot_tut; int N; double volk; double be_a; double kar_alt; int kilit; double bat_p,bat_k; int tohum; } Kural;
 // kos_v: P>=kar iken VR>=kos_v ise tut (kosullu). kar_iz>0: P>=kar gorulunce satma, o andan sonraki tepeden kar_iz dususte sat (kos_v sarti varsa once o).
 // bilanco: VR < bilanco -> 'bozuldu' (canli: VR=-1 zaten <0; esik 0)
 // volk>0: stop = -volk*sig (sig matrisi), sinirli 0.10-0.45
@@ -12,7 +12,7 @@ int sim(int T,int M,const double*C,const signed char*AL,const double*PC,const do
   double cash=100000; int N=k->N; double *son=malloc(M*8); for(int j=0;j<M;j++)son[j]=NAN;
   int pj[32],pg[32],np=0; double pa[32],pf[32],pt[32]; int parm[32]; double partepe[32];
   int bj[256],bg[256],nb=0; double bp[256];
-  int al[64],nal=0,sj[64],sn[64],ns=0; int ni=0;
+  unsigned long long rs=88172645463325252ULL^((unsigned long long)(k->tohum+1)*2654435761ULL);int al[64],nal=0,sj[64],sn[64],ns=0; int ni=0;
   for(int i=0;i<T;i++){
     const double*c=C+(size_t)i*M; const double*sp=SP+(size_t)i*M;
     for(int q=0;q<ns;q++){int j=sj[q];double p=c[j];int x=-1;for(int a=0;a<np;a++)if(pj[a]==j)x=a;
@@ -26,6 +26,7 @@ int sim(int T,int M,const double*C,const signed char*AL,const double*PC,const do
       double t=e0/N;if(cash<t)t=cash;if(t<1000)break;double hs=0.5*sp[j];double a=t/(p*(1+MAL+hs));cash-=a*p*(1+MAL+hs);pj[np]=j;pg[np]=i;pa[np]=a;pf[np]=p;pt[np]=p;parm[np]=0;partepe[np]=0;np++;}
     nal=0; for(int j=0;j<M;j++)if(!isnan(c[j]))son[j]=c[j];
     double e=cash;for(int a=0;a<np;a++)e+=pa[a]*(isnan(son[pj[a]])?pf[a]:son[pj[a]]); eq[i]=e;nak[i]=cash;
+    if(k->bat_p>0)for(int a=0;a<np;a++){rs^=rs<<13;rs^=rs>>7;rs^=rs<<17;double u=(rs>>11)*(1.0/9007199254740992.0);if(u<k->bat_p/252){double p0=(isnan(son[pj[a]])?pf[a]:son[pj[a]])*(1-k->bat_k);cash+=pa[a]*p0*(1-MAL);if(ni<maxi){Isl z={pj[a],pg[a],i,9,pf[a],p0,100*(p0/pf[a]-1)};isl[ni]=z;}ni++;for(int b=a;b<np-1;b++){pj[b]=pj[b+1];pg[b]=pg[b+1];pa[b]=pa[b+1];pf[b]=pf[b+1];pt[b]=pt[b+1];parm[b]=parm[b+1];partepe[b]=partepe[b+1];}np--;a--;}}
     const double*pc=PC+(size_t)i*M,*vr=VR+(size_t)i*M;
     for(int a=0;a<np;a++){int j=pj[a];double p=c[j];int g=!isnan(p);if(g&&p>pt[a])pt[a]=p;double gf=pf[a];int nd=0;
       int boz=vr[j]<k->bilanco; int iz=k->iz_a>=0&&g&&pt[a]>=gf*(1+k->iz_a)&&p<=pt[a]*(1-k->iz_b);

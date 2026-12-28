@@ -3,9 +3,9 @@ from concurrent.futures import ThreadPoolExecutor
 Y='/home/claude/kesif/panel/'
 L=ct.CDLL('/home/claude/kesif/sim.so')
 class K(ct.Structure):
-    _fields_=[('stop',ct.c_double),('geri',ct.c_double),('bekle',ct.c_int),('iz_a',ct.c_double),('iz_b',ct.c_double),('kar',ct.c_double),('kos_v',ct.c_double),('pen_iz',ct.c_double),('kar_iz',ct.c_double),('bilanco',ct.c_double),('slot_tut',ct.c_int),('N',ct.c_int),('volk',ct.c_double),('be_a',ct.c_double),('kar_alt',ct.c_double),('kilit',ct.c_int)]
+    _fields_=[('stop',ct.c_double),('geri',ct.c_double),('bekle',ct.c_int),('iz_a',ct.c_double),('iz_b',ct.c_double),('kar',ct.c_double),('kos_v',ct.c_double),('pen_iz',ct.c_double),('kar_iz',ct.c_double),('bilanco',ct.c_double),('slot_tut',ct.c_int),('N',ct.c_int),('volk',ct.c_double),('be_a',ct.c_double),('kar_alt',ct.c_double),('kilit',ct.c_int),('bat_p',ct.c_double),('bat_k',ct.c_double),('tohum',ct.c_int)]
 ISL=np.dtype([('j','i4'),('ig','i4'),('ic','i4'),('neden','i4'),('gf','f8'),('cf','f8'),('get','f8')])
-V0=dict(stop=.20,geri=.10,bekle=120,iz_a=.20,iz_b=.25,kar=90,kos_v=9,pen_iz=0,kar_iz=0,bilanco=0,slot_tut=1,N=5,volk=0,be_a=0,kar_alt=0,kilit=0)
+V0=dict(stop=.20,geri=.10,bekle=120,iz_a=.20,iz_b=.25,kar=90,kos_v=9,pen_iz=0,kar_iz=0,bilanco=0,slot_tut=1,N=5,volk=0,be_a=0,kar_alt=0,kilit=0,bat_p=0,bat_k=0,tohum=0)
 p1=np.load(Y+'p1.npz');p2=np.load(Y+'p2.npz');p3=np.load(Y+'p3.npz')
 idx=pd.DatetimeIndex(p1['idx'].astype('datetime64[ns]'));kol=p1['kol'].astype(str);C=np.ascontiguousarray(p1['C']);xu=p1['xu']
 Sad=p1['Sad'].astype(str);S=p1['S'];BZad=p1['BZad'].astype(str);BZ=p1['BZ'];PC=np.ascontiguousarray(p2['PC']);VR=np.ascontiguousarray(p2['VR']);TK=p2['TK'];SP=np.ascontiguousarray(np.nan_to_num(p3['SP']));LK=p3['LK']>0;BD=p3['BD']
@@ -24,7 +24,7 @@ def bir(a,b,k,kur,al=None,vr=None,pc=None,haric=None,rmat=None):
     A=al[s]
     if haric is not None: A=A.copy();A[:,haric]=0
     A=np.ascontiguousarray(A);R=np.random.default_rng([31,k]).random((T,C.shape[1])) if rmat is None else rmat
-    eq=np.empty(T);nk=np.empty(T);I=np.empty(4000,ISL);ac=ct.c_int();kk=K(**{**V0,**kur});P=lambda x:x.ctypes.data_as(ct.c_void_p)
+    eq=np.empty(T);nk=np.empty(T);I=np.empty(4000,ISL);ac=ct.c_int();kk=K(**{**V0,**kur,'tohum':k});P=lambda x:x.ctypes.data_as(ct.c_void_p)
     c_,p_,v_,s_,g_=(np.ascontiguousarray(x[s]) for x in (C,pc,vr,SP,SIG));G=GUN[s].copy()
     n=L.sim(T,C.shape[1],P(c_),P(A),P(p_),P(v_),P(s_),P(g_),P(G),P(R),ct.byref(kk),P(eq),P(nk),P(I),4000,ct.byref(ac))
     I=I[:n].copy();I['ig']+=m[0];I['ic'][I['ic']>=0]+=m[0]
