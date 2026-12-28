@@ -1,7 +1,6 @@
 """Eldekiler: Teoman'in kendi hisseleri. Liste data/elde.json'da durur (bulutta, cihazdan bagimsiz).
 Telegram komutlari (telegram_dinle.py):
   ekle KCHOL 250 [12.11.2026]   -> listeye ekler (fiyat ve tarih isteğe bagli)
-  ekle KCHOL 250 12.11.2026 yeni -> yeni puan listesinden alindi: satis yeni kurala gore izlenir (28 Ara)
   cikar KCHOL                   -> listeden cikarir
   stop KCHOL 170                -> zarar stopuyla 170'ten satildi: listeden cikar, 120 gun geri giris takibi (24 Kas)
   eldekiler                     -> liste ve son karar (SAT / DIKKAT / TUT)
@@ -116,23 +115,6 @@ def iz_hesap(L: list, px: dict) -> dict:
     return out
 
 
-def karar_yeni(s: dict, iz: dict | None = None, alis: float | None = None) -> dict:
-    """28 Ara: yeni puanla alinan hisse. Sat: sira %70'in altina indi / takip eden stop / zarar stopu. Percentile ve eski temel sirasi bakilmaz."""
-    from .yeni_puan import SAT_SIRA
-    r = s.get("D") or {}; y = s.get("yp") or {}; fy, p, sat, dikkat = r.get("fiyat"), r.get("percentile"), [], []
-    if alis and fy and fy <= alis * (1 - ZARAR):
-        sat.append(f"Zarar stopu: alıştan {100 * (fy / alis - 1):+.0f}% (sınır −%{int(100 * ZARAR)})")
-    elif alis and fy and fy <= alis * (1 - ZARAR + 0.05):
-        dikkat.append(f"Zarar stopuna yakın: alıştan {100 * (fy / alis - 1):+.0f}%; stop {alis * (1 - ZARAR):.2f}")
-    if iz and iz.get("tetik"):
-        sat.append(f"Takip eden stop: zirve {iz['tepe']:.2f}, stop {iz['stop']:.2f} altına indi")
-    if y.get("sira") is None:
-        sat.append("Yeni puan sırası yok (bilanço eski ya da hisse sığ)")
-    elif y["sira"] < SAT_SIRA:
-        sat.append(f"Yeni puan sırası %{100 * y['sira']:.0f} (< %{100 * SAT_SIRA:.0f})")
-    return {"karar": "SAT" if sat else ("DİKKAT" if dikkat else "TUT"), "neden": sat + dikkat, "fiyat": fy, "percentile": p}
-
-
 def karar(s: dict, iz: dict | None = None, alis: float | None = None) -> dict:
     r = s.get("D") or {}
     v = (s.get("temel") or {}).get("v3") or {}
@@ -179,7 +161,7 @@ def ozet(res: dict, L: list | None = None) -> list[str]:
         if not s or not s.get("D"):
             out.append(f"<b>{h['t']}</b> taramada yok"); continue
         iz = (res.get("elde_iz") or {}).get(h["t"])
-        k = (karar_yeni if h.get("kural") == "yeni" else karar)(s, iz, h.get("fiyat"))
+        k = karar(s, iz, h.get("fiyat"))
         ik = {"SAT": "🔴", "DİKKAT": "🟠", "TUT": "🟢"}[k["karar"]]
         get = f" ({100 * (k['fiyat'] / h['fiyat'] - 1):+.1f}%)" if h.get("fiyat") and k["fiyat"] else ""
         if iz:
@@ -207,7 +189,7 @@ def komut(txt: str) -> str | None:
     parca = t.lstrip("/").split()
     if low.startswith("ekle") and len(parca) >= 2:
         hisse = re.sub(r"[^A-Z0-9]", "", parca[1].upper())
-        fiyat = tarih = None; yeni_k = any(x.lower() == "yeni" for x in parca[2:])
+        fiyat = tarih = None
         for x in parca[2:]:
             m = re.fullmatch(r"(\d{1,2})[./](\d{1,2})[./](\d{4})", x)
             if m:
@@ -217,9 +199,9 @@ def komut(txt: str) -> str | None:
             except ValueError:
                 pass
         L = [h for h in yukle() if h["t"] != hisse]
-        L.append({"t": hisse, "fiyat": fiyat, "tarih": tarih, **({"kural": "yeni"} if yeni_k else {})})
+        L.append({"t": hisse, "fiyat": fiyat, "tarih": tarih})
         kaydet(L, [x for x in stop_yukle() if x["t"] != hisse])
-        return f"✅ {hisse} eldekilere eklendi" + (f" (alış {fiyat})" if fiyat else "") + (", satış yeni puan kuralına göre izlenecek" if yeni_k else "") + f". Listede {len(L)} hisse."
+        return f"✅ {hisse} eldekilere eklendi" + (f" (alış {fiyat})" if fiyat else "") + f". Listede {len(L)} hisse."
     if low.startswith("stop") and len(parca) >= 3:
         # 'stop KCHOL 170' -> zarar stopuyla 170'ten satildi; listeden cikar, geri giris takibine al
         hisse = re.sub(r"[^A-Z0-9]", "", parca[1].upper())
