@@ -28,7 +28,7 @@ def olculer():
             nb=lambda x:None if not x or x.get('2N') is None else (x.get('2AA') or 0)+(x.get('2BA') or 0)-(x.get('1AA') or 0)-(x.get('1AB') or 0)
             def roic(x,k):
                 q=nb(x);v=None if q is None else x['2N']+q;return k/v if k is not None and v and v>0 else None
-            r['kk']=kk;r['nb']=nb(b);r['fborc']=((b.get('2AA') or 0)+(b.get('2BA') or 0)) if b else None;r['roic']=roic(b,kk);a=roic(b1,kk1);r['droic']=None if None in (r['roic'],a) else r['roic']-a
+            r['ttmsat']=s;r['ttmnk']=tt('3Z');r['kk']=kk;r['nb']=nb(b);r['fborc']=((b.get('2AA') or 0)+(b.get('2BA') or 0)) if b else None;r['roic']=roic(b,kk);a=roic(b1,kk1);r['droic']=None if None in (r['roic'],a) else r['roic']-a
             fa,am,cf,cx=tt('3DF'),tt('4B'),tt('4C'),tt('4CAI');fv=None if None in (fa,am) else fa+am;r['favok']=fv
             r['nakdon']=cf/fv if cf is not None and fv and fv>0 else None;r['fcf']=None if None in (cf,cx) else cf+cx;r['cf']=cf
             nk=tt('3Z');v0,v1=b.get('1BL'),b1.get('1BL');r['tahak']=(nk-cf)/((v0+v1)/2) if None not in (nk,cf,v0,v1) else None
