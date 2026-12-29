@@ -196,6 +196,49 @@ def gecmis_dig(butce_dk: float = 150, isci: int = 4):
     return kalan
 
 
+YENI_KOD = {"1AA", "1AB", "1AC", "1AF", "1BG", "1BH", "1BL", "2AA", "2BA", "2AAGAA", "2N", "2O", "3C", "3D", "3DA", "3DB", "3DC", "3DD", "3DE", "3DF", "3HA", "3HAA", "3HB", "3HC", "3Z",
+            "4B", "4BC", "4BD", "4C", "4CAI", "4CB"}   # 29 Ara: Teoman'in temel analiz onerileri testi; oranlar tek kaynaktan kurulsun diye mevcut kalemler de yeniden alinir
+
+
+def gecmis_yeni(butce_dk: float = 150, isci: int = 4):
+    """29 Ara: YENI_KOD, 2013/3-2026/9 -> temel/gecmis_yeni.json.gz (artimli; gecmis_dig ile ayni yol). Yalniz test verisi."""
+    import gzip
+    from concurrent.futures import ThreadPoolExecutor
+    fd = R / "gecmis_yeni.json.gz"
+    G = json.loads(gzip.decompress((R / "gecmis.json.gz").read_bytes()))
+    U = json.loads(gzip.decompress(fd.read_bytes())) if fd.exists() else {}
+    donemler = [(y, m) for y in range(2013, 2027) for m in (3, 6, 9, 12) if (y, m) <= (2026, 9)]
+    yap = [h for h in G if G[h].get("grup") == "XI_29" and not U.get(h, {}).get("tamam")]; t0 = time.time(); n = 0
+    yaz = lambda: fd.write_bytes(gzip.compress(json.dumps(U, separators=(",", ":")).encode()))
+
+    def is_(h):
+        if time.time() - t0 > butce_dk * 60:
+            return h, None
+        tab = {}
+        for i in range(0, len(donemler), 4):
+            dl = donemler[i:i + 4]
+            for it in _cek4(h, "XI_29", dl):
+                if it.get("itemCode") not in YENI_KOD:
+                    continue
+                for j, (y, m) in enumerate(dl, 1):
+                    v = it.get(f"value{j}")
+                    if v not in (None, ""):
+                        try:
+                            tab.setdefault(f"{y}/{m}", {})[it["itemCode"]] = float(v)
+                        except (TypeError, ValueError):
+                            pass
+        return h, tab
+    with ThreadPoolExecutor(isci) as ex:
+        for h, tab in ex.map(is_, yap):
+            if tab is None:
+                continue
+            U[h] = {"tab": tab, "tamam": bool(tab)}; n += 1
+            if n % 100 == 0:
+                print(f"yeni {n}/{len(yap)} {time.time() - t0:.0f} sn"); yaz()
+    yaz(); kalan = sum(1 for h in G if G[h].get("grup") == "XI_29" and not U.get(h, {}).get("tamam"))
+    print(f"gecmis_yeni: {n} yeni, dosyada {len(U)}, kalan {kalan}"); return kalan if n > 5 else 0
+
+
 EK_KOD = {"4BE", "4BEB"}  # 13 Ara: net yabanci para pozisyonu (ve hedge dahil); bilanco kalemi, ham (birim cevrilmez)
 
 
@@ -1279,6 +1322,9 @@ if __name__ == "__main__":
     elif sys.argv[1] in ("is_yokla", "is_topla"):
         from . import kap_is
         kap_is.yokla() if sys.argv[1] == "is_yokla" else kap_is.topla()
+    elif sys.argv[1] == "gecmis_yeni":
+        if gecmis_yeni():
+            print("KALAN gecmis_yeni")
     elif sys.argv[1] == "is1":
         from . import is1_bt
         is1_bt.test()
