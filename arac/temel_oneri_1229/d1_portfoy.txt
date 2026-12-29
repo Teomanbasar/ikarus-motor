@@ -1,0 +1,9 @@
+kontrol: v3 ile yeniden kurulan AL 16287 gercek 16361 ortak 16278
+BIST [np.float64(1.35), np.float64(1.26), np.float64(6.57), np.float64(1.08), np.float64(12.59), np.float64(7.2), np.float64(1.73)]
+B: aday/gun 7.5 | 2015-17 x1.91 2018-20 x2.89 2021-24 x7.00 2025-26 x1.14 2015-2026 x44.81 2021-26 x9.70 2015-20 x4.67 | kotu%10 6.6 | dusus 21-26 31 15-20 43 | yillar +24 +150 +34 +72 +28 +5
+P1: aday/gun 5.0 | 2015-17 x1.73 2018-20 x2.28 2021-24 x7.37 2025-26 x1.07 2015-2026 x27.95 2021-26 x8.84 2015-20 x3.43 | kotu%10 6.7 | dusus 21-26 31 15-20 39 | yillar +23 +137 +30 +93 +34 -9
+   1 oran 0.911 KALDI ; 2 donem 0.90 / 0.79 / 1.05 / 0.94 KALDI ; 3 kura 81 KALDI ; 4 ilk5siz 7.7/7.6 (DZGYO,GLRYH,FONET,MAKTK,SAHOL) TAMAM ; 5 en iyi yil 2024 haric 0.819 KALDI ; 6 dusus -0.4 / -4.5 TAMAM ; 7 kotumser 7.69 / 6.80 TAMAM  => KALDI
+P2: aday/gun 6.1 | 2015-17 x1.47 2018-20 x3.18 2021-24 x6.05 2025-26 x0.96 2015-2026 x26.64 2021-26 x6.18 2015-20 x4.51 | kotu%10 4.8 | dusus 21-26 34 15-20 33 | yillar +20 +182 +39 +28 +14 -8
+   1 oran 0.637 KALDI ; 2 donem 0.77 / 1.10 / 0.86 / 0.85 KALDI ; 3 kura 27 KALDI ; 4 ilk5siz 5.4/8.9 (ARENA,PAPIL,TTKOM,GLYHO,TCELL) KALDI ; 5 en iyi yil 2022 haric 0.565 KALDI ; 6 dusus +2.5 / -10.0 KALDI ; 7 kotumser 4.76 / 6.80 KALDI  => KALDI
+P3: aday/gun 4.1 | 2015-17 x1.21 2018-20 x2.72 2021-24 x6.16 2025-26 x1.13 2015-2026 x19.52 2021-26 x6.59 2015-20 x3.37 | kotu%10 5.2 | dusus 21-26 30 15-20 29 | yillar +20 +173 +45 +30 +8 -1
+   1 oran 0.679 KALDI ; 2 donem 0.63 / 0.94 / 0.88 / 0.99 KALDI ; 3 kura 26 KALDI ; 4 ilk5siz 5.9/8.4 (TDGYO,TTKOM,GLYHO,GLRYH,MTRKS) KALDI ; 5 en iyi yil 2022 haric 0.620 KALDI ; 6 dusus -1.1 / -14.1 TAMAM ; 7 kotumser 4.74 / 6.80 KALDI  => KALDI
