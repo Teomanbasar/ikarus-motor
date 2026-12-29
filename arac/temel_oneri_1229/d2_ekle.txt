@@ -1,0 +1,38 @@
+deprem haftasi gunleri [('2023-02-01', np.float64(-5.3)), ('2023-02-02', np.float64(0.8)), ('2023-02-03', np.float64(5.2)), ('2023-02-06', np.float64(-1.3)), ('2023-02-07', np.float64(-8.6)), ('2023-02-08', np.float64(0.0)), ('2023-02-15', np.float64(9.9)), ('2023-02-16', np.float64(1.2)), ('2023-02-17', np.float64(0.4)), ('2023-02-20', np.float64(2.4))]
+eksik gunler: 2023-12-2x ['2023-12-20', '2023-12-21', '2023-12-22', '2023-12-26', '2023-12-27', '2023-12-28', '2023-12-29'] ['2022-06-22', '2022-06-23', '2022-06-24', '2022-06-27', '2022-06-28', '2022-06-29', '2022-06-30'] ['2025-12-22', '2025-12-23', '2025-12-24', '2025-12-26', '2025-12-29', '2025-12-30']
+taban YENI {'2021-26': 18.54, '2015-17': 2.89, '2018-20': 3.6, '2021-24': 14.68, '2025-26': 1.29} BUGUN {'2021-26': 9.48, '2015-17': 1.91, '2018-20': 2.89, '2021-24': 6.88, '2025-26': 1.14}
+A1 butun sinir disi gunler 0: YENI {'2021-26': 16.11, '2015-17': 2.83, '2018-20': 3.37, '2021-24': 12.46, '2025-26': 1.32} BUGUN {'2021-26': 9.46, '2015-17': 1.91, '2018-20': 2.86, '2021-24': 6.89, '2025-26': 1.14}
+   yalniz yukari olanlar 0 (en kotumser): YENI {'2021-26': 16.28, '2015-17': 2.83, '2018-20': 2.95, '2021-24': 12.29, '2025-26': 1.29} BUGUN {'2021-26': 9.41, '2015-17': 1.91, '2018-20': 2.86, '2021-24': 6.84, '2025-26': 1.14}
+   8 ve 15 Subat 2023 tamamen 0: YENI {'2021-26': 17.18, '2015-17': 2.89, '2018-20': 3.6, '2021-24': 13.57, '2025-26': 1.29} BUGUN {'2021-26': 9.65, '2015-17': 1.91, '2018-20': 2.89, '2021-24': 6.98, '2025-26': 1.14}
+   8 Subat 2023 alisi yasak {'2021-26': 17.8}
+[uyari] TradingView hisse listesi alinamadi (HTTPSConnectionPool(host='scanner.tradingview.com', port=443): Max retries exceeded with url: /turkey/scan (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))); depodaki son liste kullaniliyor
+[uyari] TradingView hisse listesi alinamadi (HTTPSConnectionPool(host='scanner.tradingview.com', port=443): Max retries exceeded with url: /turkey/scan (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))); depodaki son liste kullaniliyor
+B {'2015-17': np.float64(1.91), '2018-20': np.float64(2.89), '2021-24': np.float64(7.0), '2025-26': np.float64(1.14), '2021-26': np.float64(9.7), '2015-20': np.float64(4.67)} dusus 31 43 kotumser 6.8
+[kontrol] v3 yeniden kurma     21-26 x  9.6 (0.99) 15-20 x4.7 | 1.06 0.76 0.96 1.06 | kura 89 | ilk5siz 0.95 | 2026 haric 0.96 | dusus -1/-4 | kotumser 7.0 | aday 7.2 | sart -----+- 1/7
+P1 bugunku+bayrak (duzelt.)    21-26 x 10.6 (1.09) 15-20 x3.4 | 0.90 0.79 1.03 1.10 | kura 126 | ilk5siz 1.00 | 2024 haric 1.00 | dusus -1/-5 | kotumser 8.9 | aday 6.2 | sart ---++++ 4/7
+P2 onerilen puan (duzelt.)     21-26 x  6.9 (0.71) 15-20 x4.5 | 0.77 1.10 0.91 0.90 | kura 36 | ilk5siz 0.69 | 2022 haric 0.62 | dusus +3/-10 | kotumser 4.8 | aday 6.3 | sart ------- 0/7
+P3 P2+bayrak (duzelt.)         21-26 x  6.1 (0.63) 15-20 x3.4 | 0.63 0.94 0.85 0.92 | kura 16 | ilk5siz 0.71 | 2022 haric 0.58 | dusus +2/-14 | kotumser 4.5 | aday 5.3 | sart -----+- 1/7
+SAHTE H: ortanca oran 1.04, %5 0.91, %95 1.21
+SAHTE K: ortanca oran 0.97, %5 0.84, %95 1.15
+SAHTE D: ortanca oran 0.93, %5 0.75, %95 1.13
+H+ Cekirdek kar surprizi       21-26 x 11.0 (1.13) 15-20 x4.1 | 1.04 0.71 1.15 1.01 | kura 138 | ilk5siz 0.92 | 2023 haric 0.97 | dusus +0/-1 | kotumser 7.5 | aday 7.1 | sart +----++- 3/8
+H+ ROIC degisimi               21-26 x  9.4 (0.97) 15-20 x3.6 | 1.02 0.63 0.94 1.00 | kura 82 | ilk5siz 0.91 | 2025 haric 0.89 | dusus +0/-4 | kotumser 7.2 | aday 7.1 | sart -----++- 2/8
+H+ Brut marj degisimi          21-26 x 10.7 (1.11) 15-20 x4.1 | 1.04 0.70 1.06 1.08 | kura 119 | ilk5siz 0.97 | 2022 haric 1.04 | dusus -1/-4 | kotumser 8.0 | aday 7.1 | sart +---+++- 4/8
+H+ Ihracat payi degisimi       21-26 x 10.6 (1.09) 15-20 x4.1 | 1.02 0.71 1.12 1.01 | kura 127 | ilk5siz 0.86 | 2022 haric 1.04 | dusus +0/-3 | kotumser 7.8 | aday 7.3 | sart ----+++- 3/8
+K+ ROIC                        21-26 x  9.0 (0.93) 15-20 x5.2 | 1.07 0.88 0.97 1.00 | kura 80 | ilk5siz 0.79 | 2022 haric 0.87 | dusus +5/-5 | kotumser 5.5 | aday 7.3 | sart -------- 0/8
+K+ Tahakkuk                    21-26 x  8.5 (0.88) 15-20 x5.4 | 1.09 0.98 0.96 1.00 | kura 74 | ilk5siz 0.76 | 2022 haric 0.86 | dusus -1/-2 | kotumser 7.5 | aday 7.6 | sart -----++- 2/8
+K+ Nakit donusumu              21-26 x  8.9 (0.92) 15-20 x5.1 | 1.03 0.91 0.93 1.00 | kura 83 | ilk5siz 0.81 | 2022 haric 0.83 | dusus -1/-6 | kotumser 6.8 | aday 7.4 | sart -----+-- 1/8
+K+ Nakit suresi degisimi       21-26 x  8.4 (0.86) 15-20 x5.6 | 1.08 0.95 0.92 1.02 | kura 60 | ilk5siz 0.75 | 2023 haric 0.81 | dusus +1/-6 | kotumser 5.8 | aday 7.7 | sart -----+-- 1/8
+K+ Faiz karsilama              21-26 x  8.6 (0.89) 15-20 x4.8 | 0.93 0.90 0.87 1.08 | kura 62 | ilk5siz 0.85 | 2026 haric 0.86 | dusus -0/-8 | kotumser 6.2 | aday 7.4 | sart -----+-- 1/8
+K+ Refinansman riski           21-26 x 10.3 (1.06) 15-20 x4.6 | 1.09 0.76 1.03 1.11 | kura 117 | ilk5siz 0.91 | 2026 haric 1.01 | dusus +0/-7 | kotumser 6.8 | aday 7.4 | sart ----++-- 2/8
+K+ Alacak sismesi              21-26 x  8.3 (0.85) 15-20 x6.4 | 1.12 1.04 0.87 1.01 | kura 63 | ilk5siz 0.94 | 2025 haric 0.82 | dusus +1/-5 | kotumser 6.1 | aday 7.5 | sart -----+-- 1/8
+K+ Stok sismesi                21-26 x  9.3 (0.96) 15-20 x6.2 | 1.16 0.96 0.98 1.01 | kura 86 | ilk5siz 0.95 | 2023 haric 0.94 | dusus +0/-3 | kotumser 7.1 | aday 7.3 | sart -----+-- 1/8
+K+ Ihracat payi                21-26 x  9.9 (1.03) 15-20 x4.4 | 0.95 0.84 1.08 1.03 | kura 112 | ilk5siz 0.91 | 2023 haric 0.92 | dusus +5/-1 | kotumser 7.2 | aday 7.6 | sart ------+- 1/8
+K+ Kaliteli kapasite artisi    21-26 x  7.5 (0.77) 15-20 x4.8 | 1.09 0.73 0.79 0.98 | kura 37 | ilk5siz 0.81 | 2022 haric 0.64 | dusus +7/-5 | kotumser 5.6 | aday 7.3 | sart -------- 0/8
+D+ Serbest nakit verimi        21-26 x  8.0 (0.82) 15-20 x4.6 | 1.00 0.83 0.93 0.98 | kura 66 | ilk5siz 0.79 | 2023 haric 0.80 | dusus -1/-6 | kotumser 6.1 | aday 6.5 | sart -----+-- 1/8
+D+ Karliliga gore PD/DD        21-26 x 10.1 (1.04) 15-20 x4.2 | 1.02 0.71 1.08 1.05 | kura 119 | ilk5siz 0.95 | 2023 haric 0.99 | dusus +0/-3 | kotumser 7.3 | aday 7.4 | sart -----++- 2/8
+D+ Kendi gecmisine gore ucuzluk 21-26 x  9.3 (0.96) 15-20 x6.1 | 1.17 0.96 0.96 1.04 | kura 83 | ilk5siz 0.94 | 2022 haric 0.93 | dusus -1/-4 | kotumser 6.9 | aday 7.3 | sart -----+-- 1/8
+H hepsi                        21-26 x 10.0 (1.03) 15-20 x5.0 | 1.19 0.75 1.05 1.01 | kura 100 | ilk5siz 0.84 | 2023 haric 0.98 | dusus -0/-2 | kotumser 7.5 | aday 7.2 | sart -----++- 2/8
+K hepsi                        21-26 x  8.5 (0.87) 15-20 x4.8 | 0.98 0.87 0.86 0.95 | kura 66 | ilk5siz 0.75 | 2025 haric 0.77 | dusus +6/-6 | kotumser 6.5 | aday 8.0 | sart -------- 0/8
+D hepsi                        21-26 x  8.6 (0.89) 15-20 x4.8 | 1.02 0.82 0.94 1.04 | kura 71 | ilk5siz 0.86 | 2023 haric 0.85 | dusus -1/-3 | kotumser 6.8 | aday 7.0 | sart -----+-- 1/8
+HEPSI birden                   21-26 x  8.2 (0.85) 15-20 x5.4 | 0.97 1.02 1.04 0.89 | kura 71 | ilk5siz 0.68 | 2022 haric 0.72 | dusus +6/-9 | kotumser 6.3 | aday 7.9 | sart -------- 0/8

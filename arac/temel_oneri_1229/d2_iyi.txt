@@ -1,0 +1,18 @@
+[uyari] TradingView hisse listesi alinamadi (HTTPSConnectionPool(host='scanner.tradingview.com', port=443): Max retries exceeded with url: /turkey/scan (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))); depodaki son liste kullaniliyor
+[uyari] TradingView hisse listesi alinamadi (HTTPSConnectionPool(host='scanner.tradingview.com', port=443): Max retries exceeded with url: /turkey/scan (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))); depodaki son liste kullaniliyor
+B {'2015-17': np.float64(1.91), '2018-20': np.float64(2.89), '2021-24': np.float64(7.0), '2025-26': np.float64(1.14), '2021-26': np.float64(9.7), '2015-20': np.float64(4.67)} dusus 31 43 kotumser 6.8
+60g iyi + gitmemis         n  1074 ort  -2.1 (t -1.7) ortanca hisse  -6.1 | -2.1 -5.7 +1.3 -3.8
+60g iyi + gitmis           n  2709 ort  -0.6 (t -0.8) ortanca hisse  -5.7 | -0.6 -1.5 +0.7 -2.2
+60g iyi degil + gitmemis   n  1781 ort  -1.6 (t -1.3) ortanca hisse  -6.6 | -4.5 -2.9 +1.8 -4.2
+60g ikisi de degil         n  5282 ort  -0.7 (t -0.9) ortanca hisse  -7.0 | -0.5 -0.6 -0.1 -2.3
+120g iyi + gitmemis         n  1022 ort  -5.2 (t -1.6) ortanca hisse -12.4 | +1.9 -15.9 +1.4 -9.4
+120g iyi + gitmis           n  2625 ort  -0.9 (t -0.7) ortanca hisse  -9.7 | -0.0 -1.2 +0.2 -4.5
+120g iyi degil + gitmemis   n  1710 ort  -3.6 (t -1.4) ortanca hisse -13.0 | -7.8 -7.7 +3.3 -8.8
+120g ikisi de degil         n  5118 ort  +0.2 (t +0.1) ortanca hisse -13.1 | -1.3 +0.6 +1.8 -3.0
+250g iyi + gitmemis         n   942 ort  -7.6 (t -1.1) ortanca hisse -24.4 | -2.8 -26.8 +4.3 -6.6
+250g iyi + gitmis           n  2439 ort  -8.6 (t -2.3) ortanca hisse -23.8 | +1.7 -7.4 -12.1 -16.2
+250g iyi degil + gitmemis   n  1587 ort  -0.9 (t -0.2) ortanca hisse -25.2 | -9.7 -8.3 +12.6 -17.0
+250g ikisi de degil         n  4775 ort  -1.1 (t -0.4) ortanca hisse -25.1 | -2.3 +3.2 -2.1 -7.4
+K1 iyi+gitmemis+teknik         21-26 x  8.7 (0.90) 15-20 x3.7 | 0.59 1.17 1.18 0.89 | kura 72 | ilk5siz 0.71 | 2023 haric 0.64 | dusus -1/-12 | kotumser 8.3 | aday 4.1 | sart -----++ 2/7
+K2 iyi+gitmemis, tekniksiz     21-26 x  4.8 (0.49) 15-20 x1.9 | 0.65 0.54 0.71 0.84 | kura 12 | ilk5siz 0.42 | 2023 haric 0.45 | dusus +5/-8 | kotumser 3.3 | aday 27.5 | sart ------- 0/7
+K3 bugunku + K1                21-26 x  6.7 (0.69) 15-20 x5.1 | 0.86 1.14 0.83 0.94 | kura 22 | ilk5siz 0.72 | 2022 haric 0.62 | dusus +5/-9 | kotumser 4.4 | aday 9.3 | sart ------- 0/7
