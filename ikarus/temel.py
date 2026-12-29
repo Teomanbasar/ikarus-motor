@@ -208,15 +208,15 @@ def gecmis_yeni(butce_dk: float = 150, isci: int = 4):
     G = json.loads(gzip.decompress((R / "gecmis.json.gz").read_bytes()))
     U = json.loads(gzip.decompress(fd.read_bytes())) if fd.exists() else {}
     donemler = [(y, m) for y in range(2013, 2027) for m in (3, 6, 9, 12) if (y, m) <= (2026, 9)]
-    yap = [h for h in G if G[h].get("grup") == "XI_29" and not U.get(h, {}).get("tamam")]; t0 = time.time(); n = 0
+    donemler = [donemler[i:i + 4] for i in range(0, 52, 4)] + [donemler[-4:]]   # servis dortten az donemde bos donuyor: son grup 2025/12-2026/9
+    yap = [h for h in G if G[h].get("grup") == "XI_29" and not U.get(h, {}).get("tamam3")]; t0 = time.time(); n = 0
     yaz = lambda: fd.write_bytes(gzip.compress(json.dumps(U, separators=(",", ":")).encode()))
 
     def is_(h):
         if time.time() - t0 > butce_dk * 60:
             return h, None
-        tab = {}
-        for i in range(0, len(donemler), 4):
-            dl = donemler[i:i + 4]
+        tab = dict(U.get(h, {}).get("tab") or {})
+        for dl in (donemler[-1:] if tab else donemler):
             for it in _cek4(h, "XI_29", dl):
                 if it.get("itemCode") not in YENI_KOD:
                     continue
@@ -232,10 +232,10 @@ def gecmis_yeni(butce_dk: float = 150, isci: int = 4):
         for h, tab in ex.map(is_, yap):
             if tab is None:
                 continue
-            U[h] = {"tab": tab, "tamam": bool(tab)}; n += 1
+            U[h] = {"tab": tab, "tamam": bool(tab), "tamam3": True}; n += 1
             if n % 100 == 0:
                 print(f"yeni {n}/{len(yap)} {time.time() - t0:.0f} sn"); yaz()
-    yaz(); kalan = sum(1 for h in G if G[h].get("grup") == "XI_29" and not U.get(h, {}).get("tamam"))
+    yaz(); kalan = sum(1 for h in G if G[h].get("grup") == "XI_29" and not U.get(h, {}).get("tamam3"))
     print(f"gecmis_yeni: {n} yeni, dosyada {len(U)}, kalan {kalan}"); return kalan if n > 5 else 0
 
 
