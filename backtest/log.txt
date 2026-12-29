@@ -1,6 +1,6 @@
-yeni 100/588 822 sn
-yeni 200/588 1705 sn
-yeni 300/588 2498 sn
-yeni 400/588 3166 sn
-yeni 500/588 3435 sn
+yeni 100/588 49 sn
+yeni 200/588 74 sn
+yeni 300/588 96 sn
+yeni 400/588 164 sn
+yeni 500/588 206 sn
 gecmis_yeni: 588 yeni, dosyada 588, kalan 0
