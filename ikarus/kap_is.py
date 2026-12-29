@@ -90,7 +90,7 @@ def govde(t):
     return t[:20000], ""
 
 
-def topla(butce_dk: float = 2):
+def topla(butce_dk: float = 150):
     t0 = time.time(); s = _oturum(); gecen = lambda: (time.time() - t0) / 60
     # 1) liste
     eski = pd.read_csv(LISTE, dtype=str) if LISTE.exists() else pd.DataFrame(columns=["tarih", "hisse", "ilgili", "konu", "ozet", "index"])
