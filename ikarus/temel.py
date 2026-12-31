@@ -1325,6 +1325,9 @@ if __name__ == "__main__":
     elif sys.argv[1] == "gecmis_yeni":
         if gecmis_yeni():
             print("KALAN gecmis_yeni")
+    elif sys.argv[1] == "is_kacan":
+        from . import kap_is
+        kap_is.kacan()
     elif sys.argv[1] == "kredi_faiz":
         from . import kredi_faiz
         kredi_faiz.topla()

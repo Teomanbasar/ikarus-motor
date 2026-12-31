@@ -130,3 +130,18 @@ def topla(butce_dk: float = 150):
     print(f"metin: {n} yeni, metin dolu gorunen {dolu}, kalan {kalan}, hatalar {hata}, {gecen():.0f} dk")
     if butce_dk > 10 and (not liste_tam or kalan) and (n > 20 or yeni):      # ilerleme yoksa kendini yeniden baslatmaz
         print("KALAN is iliskisi verisi: devam edecek")
+
+
+def kacan():
+    """31 Ara: suzgec 'subject' disinda kalan siparis/sozlesme haberlerinin payi. Yalniz 2021+ ornek haftalar, getiri yok."""
+    s = _oturum(); L = []; top = [0, 0]; ornek = []
+    pat = re.compile(r"sözleşme imza|sipariş|yeni iş|iş ilişkisi|ihale|satış sözleşmesi|proje sözleşme")
+    for a in pd.date_range("2021-02-01", "2026-11-30", freq="17W-MON"):
+        r = _pencere(s, a, a + pd.Timedelta(days=4))
+        if r is None:
+            L.append(f"{a:%Y-%m-%d} alinamadi"); continue
+        o = [x for x in r if x.get("stockCodes") and x.get("disclosureClass") == "ODA"]
+        al = [x for x in o if _uygun(x)]; k = [x for x in o if not _uygun(x) and pat.search(_duz(x.get("summary")))]
+        top[0] += len(al); top[1] += len(k); L.append(f"{a:%Y-%m-%d} alinan {len(al)} | baska baslikta aday {len(k)}")
+        ornek += [f"{x.get('subject')} || {x.get('stockCodes')} || {x.get('summary')}" for x in k]; time.sleep(0.4)
+    t = "\n".join(L + [f"TOPLAM alinan {top[0]} aday {top[1]}"] + ornek); (DATA.parent / "temel" / "is_kacan.txt").write_text(t, encoding="utf-8"); print(t[-1500:])
