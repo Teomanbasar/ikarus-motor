@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Cevrimdisi test kitini kurar. Canli sisteme baglanmaz, gizli anahtar istemez, sonunda referansi dogrular.
 # Kullanim (depo kokunden): bash arac/dis_kit/kur.sh [hedef klasor]
-set -euo pipefail
+set -euo pipefail; export GIT_TERMINAL_PROMPT=0
 KOK="$(cd "$(dirname "$0")/../.." && pwd)"; HEDEF="${1:-$HOME/ikarus-kit}"
 mkdir -p "$HEDEF"; HEDEF="$(cd "$HEDEF" && pwd)"; mkdir -p "$HEDEF/kesif"
 python3 -m pip install -q "pandas>=2.2" "numpy>=1.26" "scipy" "yfinance>=0.2.50" "requests" 2>/dev/null || python3 -m pip install -q --break-system-packages pandas numpy scipy yfinance requests
