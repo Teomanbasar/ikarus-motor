@@ -1,0 +1,138 @@
+2021-02-01 alinan 6 | baska baslikta aday 3
+2021-05-31 alinan 7 | baska baslikta aday 1
+2021-09-27 alinan 9 | baska baslikta aday 9
+2022-01-24 alinan 6 | baska baslikta aday 5
+2022-05-23 alinan 11 | baska baslikta aday 10
+2022-09-19 alinan 19 | baska baslikta aday 10
+2023-01-16 alinan 15 | baska baslikta aday 5
+2023-05-15 alinan 27 | baska baslikta aday 9
+2023-09-11 alinan 27 | baska baslikta aday 7
+2024-01-08 alinan 31 | baska baslikta aday 12
+2024-05-06 alinan 16 | baska baslikta aday 10
+2024-09-02 alinan 18 | baska baslikta aday 4
+2024-12-30 alinan 20 | baska baslikta aday 6
+2025-04-28 alinan 15 | baska baslikta aday 1
+2025-08-25 alinan 18 | baska baslikta aday 3
+2025-12-22 alinan 33 | baska baslikta aday 12
+2026-04-20 alinan 22 | baska baslikta aday 2
+2026-08-17 alinan 11 | baska baslikta aday 5
+TOPLAM alinan 311 aday 114
+Özel Durum Açıklaması || RALYH || İHALE İLANI
+Özel Durum Açıklaması || EPLAS || VAKIFBAK İHALESİ SONUCUNDA TAPU DEVRİ BİLGİSİ
+Özel Durum Açıklaması || KATMR || Yeni Sipariş Alınması Hk. 
+Özel Durum Açıklaması || KATMR || İhale Süreci Hk.
+Özel Durum Açıklaması || ALCTL || Şirketimizin satışa yönelik aldığı yeni iş emri hk.
+Özel Durum Açıklaması || ALCTL || Şirketimizin satışa yönelik aldığı yeni iş emri hk.
+Özel Durum Açıklaması || ALCTL || Şirketimizin satışa yönelik aldığı yeni iş emri hk.
+Özel Durum Açıklaması || ALCTL || Şirketimizin satışa yönelik aldığı yeni iş emri hakkında
+Özel Durum Açıklaması || EKGYO || İstanbul Kartal Esentepe 2. Etap İhale İlanı
+Özel Durum Açıklaması || TRILC || Turkfleks Marka Serumları Doğrudan Temin İhale
+Özel Durum Açıklaması || EKGYO || İstanbul Başakşehir Kayabaşı 8. Etap İhale İlanı
+Özel Durum Açıklaması || EKGYO || Bizim Mahalle 1. Etap 4. Kısım Projesi Sözleşme İmzalanması
+Özel Durum Açıklaması || OYA, OYYAT || OYAK Yatırım ile Fibabanka Yeni İş birliği Hakkında
+Özel Durum Açıklaması || EKGYO || İhale Ertelemesi
+Özel Durum Açıklaması || CCOLA || Geri Alım İhalesinin Sonuçlanması
+Özel Durum Açıklaması || ESEN || Şirketimizin "Anahtar Teslim Çatı Öztüketim Güneş Enerji Santrali" Kurulumu İşi için Sözleşme İmzalaması Hk
+Özel Durum Açıklaması || AYDEM || Akköprü HES İhalesinin İptal Edilmesi
+Özel Durum Açıklaması || BRKO || İhracat Çalışmalarındaki Gelişmeler ve Sözleşme İmzalanması Hk. 
+Özel Durum Açıklaması || GATEG || YENİ İŞ İLİŞKİSİ GİZLİLİK SÖZLEŞMESİ HAKKINDA,
+Özel Durum Açıklaması || EKGYO || İstanbul Avcılar Firuzköy 1. Etap 2. Kısım İhalesi 1. Oturum Sonucu
+Özel Durum Açıklaması || EKGYO || Avcılar Firuzköy 1. Etap 1. Kısım İhalesi 2. Oturum Tarihi
+Özel Durum Açıklaması || CEOEM || YENİ İŞ ALIMI HAKKINDA,
+Özel Durum Açıklaması || GESAN || Yeni İş İlişkisi
+Özel Durum Açıklaması || EKGYO || Antalya Aksu 1. Etap İhale İlanı
+Özel Durum Açıklaması || EKGYO || İstanbul Avcılar Firuzköy 1. Etap 1. Kısım İhalesi 1. Oturum Sonucu
+Özel Durum Açıklaması || ESEN || Şirketimizin "Anahtar Teslim Çatı Öztüketim Güneş Enerji Santrali" Kurulumu İşi için Sözleşme İmzalaması Hk.
+Kredi Derecelendirmesi || JANTS || Kredi Derecelendirme Sözleşme İmzalanması
+Özel Durum Açıklaması || OTKAR || Yeni Sipariş Bilgisi - 34 Milyon USD
+Özel Durum Açıklaması || MSGYO || Yeni İş Sözleşmesi
+Finansal Duran Varlık Edinimi || GWIND || Gökova Elektrik Üretim ve Ticaret A.Ş.'nin Paylarının Devralınmasına İlişkin Sözleşme İmzalanması
+Özel Durum Açıklaması || ROYAL || Royal BCF 1 Ticari ve İktisadi Bütünlüğü Satış ihalesinin sonucu hakkında
+Özel Durum Açıklaması || EKGYO || İstanbul Çekmeköy 3. Etap 4. Kısım Sözleşme İmzalanması (Düzeltme)
+Özel Durum Açıklaması || EKGYO || İstanbul Çekmeköy 3. Etap 4. Kısım Sözleşme İmzalanması
+Özel Durum Açıklaması || GESAN || Yeni Sipariş Alınmaı
+Özel Durum Açıklaması || CEOEM || YENİ İŞ ALIMI HAKKINDA,
+Özel Durum Açıklaması || EKGYO || Balıkesir Altıeylül Sözleşme İmzalanması
+Özel Durum Açıklaması || GESAN || İhale Sonucu Bildirimi
+Özel Durum Açıklaması || RALYH || KESİNLEŞEN İHALE KARARI
+Özel Durum Açıklaması || GESAN || İhale Süreci Bildirimi / Europower Enerji A.Ş.
+Özel Durum Açıklaması || GESAN || İhale Süreci Bildirimi / Europower Enerji A.Ş.
+Özel Durum Açıklaması || PKART || Sözleşme İmzalanması Hk.
+Özel Durum Açıklaması || IMASM || Yeni Sipariş Alınması Hk.
+Özel Durum Açıklaması || KATMR || Yeni Sipariş Alınması Hk.
+Özel Durum Açıklaması || EKGYO || İstanbul Arnavutköy Dursunköy Sözleşme İmzalanması
+Özel Durum Açıklaması || GLCVY || İhaleye Konu Alacakların Devrinin İhaleyi Açan Bankanın Yönetim Kurulu tarafından onaylanması
+Özel Durum Açıklaması || PSGYO || Muğla Bodrum Türbükü Arsa Satışı Karşılığı Gelir Paylaşımı İşi Sözleşme İmzalanması
+Özel Durum Açıklaması || EKGYO || İstanbul Çekmeköy Arsa Satışı Karşılığı Gelir Paylaşımı İşi Sözleşme İmzalanması
+Özel Durum Açıklaması || EKGYO || Bodrum Muğla Türbükü Arsa Satışı Karşılığı Gelir Paylaşımı İşi Sözleşme İmzalanması 
+Özel Durum Açıklaması || EKGYO || Trabzon Ortahisar Sanayi İhale iptali
+Özel Durum Açıklaması || RALYH || İHALE İLANI
+Özel Durum Açıklaması || SNICA || Boru Radyatör ve Kombi Ürünleri Satış Sözleşmesi İmzalanması hk.
+Özel Durum Açıklaması || ASUZU || Fransa ve İsrail Siparişleri Hk.
+Sözleşme İmzalanması || TSPOR || Umut Güneş İle Sözleşme İmzalanması Hakkında.
+Özel Durum Açıklaması || EKGYO || İstanbul Beşiktaş Akat Arsa Satışı Karşılığı Gelir Paylaşımı İşi Sözleşme İmzalanması 
+Sözleşme İmzalanması || TSPOR || Ognjen Bakic İle Sözleşme İmzalanması Hakkında.
+Sözleşme İmzalanması || TSPOR || Ognjen Bakic İle Sözleşme İmzalanması Hakkında.
+Özel Durum Açıklaması || RALYH || İHALE İLANI
+Sözleşme İmzalanması || TSPOR || Ebere Paul Onuachu İle Sözleşme İmzalanması hakkında.
+Özel Durum Açıklaması || RALYH || İHALE İLANI
+Özel Durum Açıklaması || INFO, IYF || Likidite Sağlayıcılık İşlemlerine İlişkin Sözleşme İmzalanması ve Borsa İstanbul A.Ş. ye Başvuru Yapılması hk.
+
+Özel Durum Açıklaması || EGEEN || Uzun Vadeli Çerçeve Sözleşme İmzalanmasına Yönelik Görüşmelere Başlanılması hk.
+Özel Durum Açıklaması || EKGYO || Hatay Antakya 2. Etap Sözleşme Deprem Konutları Sözleşme İmzalanması
+Özel Durum Açıklaması || EKGYO || Malatya Merkez 1. Etap 2. Kısım Deprem Konutları Sözleşme İmzalanması
+Özel Durum Açıklaması || EKGYO || Malatya Merkez 2. Etap 2. Kısım Deprem Konutları Sözleşme İmzalanması
+Özel Durum Açıklaması || ALCTL || Şirketimizin satışa yönelik aldığı yeni iş emri hk.
+Özel Durum Açıklaması || HUNER || Sözleşme İmzalanması Hk.
+Özel Durum Açıklaması || EKGYO || Hatay Antakya 4. Etap Deprem Konutları Sözleşme İmzalanması
+Özel Durum Açıklaması || EKGYO || Hatay Antakya 1. Etap Deprem Konutları Sözleşme İmzalanması
+Özel Durum Açıklaması || EKGYO || Hatay Antakya 3. Etap Deprem Konutları Sözleşme İmzalanması
+Özel Durum Açıklaması || MIATK || Yeni Proje Siparişi 
+Özel Durum Açıklaması || SNICA || Üst Yapı Boru ve Radyatör Satış Sözleşmesinin İmzalanması
+Özel Durum Açıklaması || SNICA || Üst Yapı Boru Ürünlerinin Satışına İlişkin Sözleşme İmzalanması
+Özel Durum Açıklaması || INFO, IYF || Likidite Sağlayıcılık İşlemlerine İlişkin Sözleşme İmzalanması ve Borsa İstanbul A.Ş. ye Başvuru Yapılması Hk.
+Özel Durum Açıklaması || INFO, IYF || Likidite Sağlayıcılık İşlemlerine İlişkin Sözleşme İmzalanması ve Borsa İstanbul A.Ş. ye Başvuru Yapılması Hk.
+Özel Durum Açıklaması || INFO, IYF || Likidite Sağlayıcılık İşlemlerine İlişkin Sözleşme İmzalanması ve Borsa İstanbul A.Ş. ye Başvuru Yapılması Hk.
+Özel Durum Açıklaması || SISE || Eurobond Geri Alım İhalesi İlk Sonuçları 
+Özel Durum Açıklaması || RALYH || İhale İlanı
+Özel Durum Açıklaması || ENERY || Dağıtım Şebekesi Satış İhalesi Sonucu
+Özel Durum Açıklaması || ENERY || Dağıtım Şebekesi Satış İhalesi Sonucu
+Özel Durum Açıklaması || AHGAZ || Dağıtım Şebekesi Satış İhalesi Sonucu
+Özel Durum Açıklaması || AHGAZ || Dağıtım Şebekesinin Satış İhalesi Sonucu
+Özel Durum Açıklaması || KATMR || Yeni Sipariş Alınması Hk.
+Sözleşme İmzalanması || TSPOR || Serdar Saatçı İle Sözleşme İmzalanması Hakkında.
+Sözleşme İmzalanması || TSPOR || Simon Bokote Banza İle Sözleşme İmzalanması akkında.
+Özel Durum Açıklaması || ASGYO || Yeni Sözleşme İmzalanması
+Özel Durum Açıklaması || IMASM || Yeni Siparişin Alınması Hk.
+Özel Durum Açıklaması || KATMR || Yeni sipariş alınması hakkında.
+Özel Durum Açıklaması || ALTNY || Bağlı Ortaklığımız DASAL Havacılık Teknolojileri'nin Yeni İş Anlaşması Hk.
+Özel Durum Açıklaması || ALTNY || Bağlı Ortaklığımız TAAC Havacılık Teknolojileri'nin Yeni İş Anlaşması Hk.
+Özel Durum Açıklaması || DUNYH || Şirketimizin Gayrimenkulünün Satışına İlişkin Sözleşme İmzalanması Hakkında,
+Özel Durum Açıklaması || MEGMT || Makine ve Ekipman Siparişi Hk.
+Özel Durum Açıklaması || KCAER || Nisan 2025 Sipariş Tutarına İlişkin Bilgilendirme
+Özel Durum Açıklaması || DCTTR || Yeni iş koluna girilmesi
+Özel Durum Açıklaması || GLCVY || İhale sonrası Devir ve Temlik İşlemlerinin tamamlanması hk.
+
+Özel Durum Açıklaması || SMRVA || Tahsili Gecikmiş Alacak Portföyü Alımı-İhaleye Konu Alacakların Devrine Yönelik Sözleşmenin İmza Sürecinin Tamamlanması
+
+Özel Durum Açıklaması || GSDHO || GSD Varlık Yönetim A.Ş.- İhale sonrası Devir ve Temlik İşlemlerinin tamamlanması hk.
+Özel Durum Açıklaması || SMRVA || Tahsili Gecikmiş Alacak Portföyü Alımı-İhaleye Konu Alacakların Devrine Yönelik Sözleşmenin İmza Sürecinin Tamamlanması
+Özel Durum Açıklaması || GLCVY || İhale sonrası Devir ve Temlik İşlemlerinin tamamlanması hk.
+
+Özel Durum Açıklaması || SMRVA || Tahsili Gecikmiş Alacak Portföyü Alımı-İhaleye Konu Alacakların Devrine Yönelik Sözleşmenin İmza Sürecinin Tamamlanması
+Özel Durum Açıklaması || EKGYO || İzmir Bayraklı 1. Etap İhalesi 2. Oturum Tarihi 
+Özel Durum Açıklaması || EKGYO || İstanbul Ataşehir Kayışdağı İhalesi 1. Oturum Sonucu
+Özel Durum Açıklaması || EKGYO || Adana Yüreğir Cumhuriyet 1.Etap ihalesi 1. Oturum Sonucu
+Özel Durum Açıklaması || EKGYO || İstanbul Esenler Atışalanı 4. Etap Arsa Satışı Karşılığı Gelir Paylaşımı İşi Sözleşme İmzalanması 
+Özel Durum Açıklaması || EKGYO || İzmir Çeşme Musalla 1. Etap İhalesi 2. Oturum Tarihi 
+Özel Durum Açıklaması || GENIL || Devlet Malzeme Ofisi İhale Bildirimi
+Özel Durum Açıklaması || NTGAZ || Trakyagaz İhalesi Sözleşme İmzası
+Özel Durum Açıklaması || EKGYO || İzmir Bayraklı 1. Etap İhalesi 1. Oturum Sonucu
+Özel Durum Açıklaması || IMASM || Yeni Siparişin Alınması Hk.
+Özel Durum Açıklaması || ICUGS || İştirak Satış Sözleşmesi Yetkisi
+Özel Durum Açıklaması || BJKAS || TERA Holding ve Grup Şirketleri ile Mevcut İş İlişkisinin Genişletilmesi
+Özel Durum Açıklaması || BERA || Grup şirketlerimizden MPG Makine A.Ş.'nin Yeni İş İlişkisi Hakkında
+Özel Durum Açıklaması || KONKA || İştirakimiz MPG Makine?nin Yeni Siparişleri Hakkında
+Özel Durum Açıklaması || GLCVY || İhale sonrası Devir ve Temlik İşlemlerinin tamamlanması hk.
+
+Özel Durum Açıklaması || EKGYO || İstanbul Küçükçekmece Halkalı Batı 2. Etap İhalesi 1. Oturum Sonucu

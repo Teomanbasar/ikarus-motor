@@ -1,14 +1,19 @@
-bie_kt100h TP.KTF10 | İhtiyaç Kredisi (TL, Akım, %) | 04-01-2002..18-12-2026
-bie_kt100h TP.KTF101 | İhtiyaç Kredisi (KMH Dahil) (TL, Akım, %) | 27-07-2012..18-12-2026
-bie_kt100h TP.KTF11 | Taşıt Kredisi (TL, Akım, %) | 04-01-2002..18-12-2026
-bie_kt100h TP.KTF12 | Konut Kredisi (TL, Akım, %) | 04-01-2002..18-12-2026
-bie_kt100h TP.KTF17 | Ticari Krediler (TL, Akım, %) | 04-01-2002..18-12-2026
-bie_kt100h TP.KTF17.EUR | Ticari Krediler (Euro, Akım, %) | 04-01-2002..18-12-2026
-bie_kt100h TP.KTF17.USD | Ticari Krediler (ABD doları, Akım,%) | 04-01-2002..18-12-2026
-bie_kt100h TP.KTF18 | Ticari Krediler (Tüzel Kişi KMH ve Kurumsal Kredi Kartları Hariç) (TL, Akım, %) | 27-07-2012..18-12-2026
-bie_kt100h TP.KTFTUK | Tüketici Kredisi (İhtiyaç+Taşıt+Konut) (TL, Akım, %) | 04-01-2002..18-12-2026
-bie_kt100h TP.KTFTUK01 | Tüketici Kredisi (KMH Dahil) (İhtiyaç+Taşıt+Konut) (TL, Akım, %) | 27-07-2012..18-12-2026
-TP.KTF17: 781 deger 2012-01-06..2026-12-18 | yil ort: 2012:14 2013:11 2014:14 2015:14 2016:15 2017:16 2018:24 2019:21 2020:13 2021:21 2022:22 2023:29 2024:60 2025:58 2026:52
-TP.KTF18: 752 deger 2012-07-27..2026-12-18 | yil ort: 2012:10 2013:9 2014:12 2015:13 2016:14 2017:15 2018:24 2019:21 2020:12 2021:20 2022:22 2023:28 2024:59 2025:52 2026:48
-TP.KTF12: 781 deger 2012-01-06..2026-12-18 | yil ort: 2012:12 2013:10 2014:12 2015:12 2016:13 2017:12 2018:19 2019:18 2020:12 2021:18 2022:19 2023:29 2024:43 2025:40 2026:39
-TP.APIFON4: 3767 deger 2012-01-02..2026-12-29 | yil ort: 2012:8 2013:6 2014:9 2015:8 2016:8 2017:11 2018:18 2019:21 2020:11 2021:18 2022:13 2023:18 2024:49 2025:44 2026:39
+inin tamamlanması hk.
+
+Özel Durum Açıklaması || SMRVA || Tahsili Gecikmiş Alacak Portföyü Alımı-İhaleye Konu Alacakların Devrine Yönelik Sözleşmenin İmza Sürecinin Tamamlanması
+Özel Durum Açıklaması || EKGYO || İzmir Bayraklı 1. Etap İhalesi 2. Oturum Tarihi 
+Özel Durum Açıklaması || EKGYO || İstanbul Ataşehir Kayışdağı İhalesi 1. Oturum Sonucu
+Özel Durum Açıklaması || EKGYO || Adana Yüreğir Cumhuriyet 1.Etap ihalesi 1. Oturum Sonucu
+Özel Durum Açıklaması || EKGYO || İstanbul Esenler Atışalanı 4. Etap Arsa Satışı Karşılığı Gelir Paylaşımı İşi Sözleşme İmzalanması 
+Özel Durum Açıklaması || EKGYO || İzmir Çeşme Musalla 1. Etap İhalesi 2. Oturum Tarihi 
+Özel Durum Açıklaması || GENIL || Devlet Malzeme Ofisi İhale Bildirimi
+Özel Durum Açıklaması || NTGAZ || Trakyagaz İhalesi Sözleşme İmzası
+Özel Durum Açıklaması || EKGYO || İzmir Bayraklı 1. Etap İhalesi 1. Oturum Sonucu
+Özel Durum Açıklaması || IMASM || Yeni Siparişin Alınması Hk.
+Özel Durum Açıklaması || ICUGS || İştirak Satış Sözleşmesi Yetkisi
+Özel Durum Açıklaması || BJKAS || TERA Holding ve Grup Şirketleri ile Mevcut İş İlişkisinin Genişletilmesi
+Özel Durum Açıklaması || BERA || Grup şirketlerimizden MPG Makine A.Ş.'nin Yeni İş İlişkisi Hakkında
+Özel Durum Açıklaması || KONKA || İştirakimiz MPG Makine?nin Yeni Siparişleri Hakkında
+Özel Durum Açıklaması || GLCVY || İhale sonrası Devir ve Temlik İşlemlerinin tamamlanması hk.
+
+Özel Durum Açıklaması || EKGYO || İstanbul Küçükçekmece Halkalı Batı 2. Etap İhalesi 1. Oturum Sonucu
