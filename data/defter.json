@@ -1,10 +1,14 @@
 {
  "baslangic": "2026-11-16",
- "son_gun": "2026-12-31",
+ "son_gun": "2027-01-01",
  "bekleyen_al": [
   [
-   "ISGYO",
+   "MEPET",
    "AL ✓"
+  ],
+  [
+   "TATGD",
+   "AL ✓✓"
   ]
  ],
  "kural": {
@@ -112,7 +116,7 @@
      "karar": "AL ✓",
      "getiri": 1.06,
      "fazla": 0.19,
-     "kutu_bugun": "BEKLE teknik"
+     "kutu_bugun": "AL ✓✓"
     },
     "HLGYO": {
      "t": "HLGYO",
@@ -280,6 +284,14 @@
      "karar": "AL ✓",
      "getiri": 2.34,
      "fazla": -0.16,
+     "kutu_bugun": "AL ✓"
+    },
+    "ISGYO": {
+     "t": "ISGYO",
+     "giris": "2027-01-01",
+     "karar": "AL ✓",
+     "getiri": -0.4,
+     "fazla": -0.4,
      "kutu_bugun": "AL ✓"
     }
    },
@@ -469,7 +481,7 @@
      "karar": "AL ✓",
      "getiri": 1.06,
      "fazla": 0.19,
-     "kutu_bugun": "BEKLE teknik",
+     "kutu_bugun": "AL ✓✓",
      "stop_aktif": false,
      "stop": 3.53,
      "stop_aktiflesme": 4.91
@@ -715,6 +727,17 @@
      "stop_aktif": false,
      "stop": 9.21,
      "stop_aktiflesme": 12.65
+    },
+    "ISGYO": {
+     "t": "ISGYO",
+     "giris": "2027-01-01",
+     "karar": "AL ✓",
+     "getiri": -0.4,
+     "fazla": -0.4,
+     "kutu_bugun": "AL ✓",
+     "stop_aktif": false,
+     "stop": 15.11,
+     "stop_aktiflesme": 21.34
     }
    },
    "kapali": [
@@ -880,7 +903,7 @@
      "karar": "AL ✓",
      "getiri": 1.06,
      "fazla": 0.19,
-     "kutu_bugun": "BEKLE teknik",
+     "kutu_bugun": "AL ✓✓",
      "stop_aktif": false,
      "stop": 3.11,
      "stop_aktiflesme": 4.91
@@ -1047,7 +1070,7 @@
      "fazla": -7.53,
      "kutu_bugun": "BEKLE teknik",
      "stop_aktif": false,
-     "stop": 2.56,
+     "stop": 2.57,
      "stop_aktiflesme": 4.09
     },
     "VBTYZ": {
@@ -1082,6 +1105,39 @@
      "stop_aktif": false,
      "stop": 8.12,
      "stop_aktiflesme": 12.65
+    },
+    "CONSE": {
+     "t": "CONSE",
+     "giris": "2027-01-01",
+     "karar": "GERI GIRIS (stop sonrasi)",
+     "getiri": -0.4,
+     "fazla": -0.4,
+     "kutu_bugun": "BEKLE teknik",
+     "stop_aktif": false,
+     "stop": 0.97,
+     "stop_aktiflesme": 1.55
+    },
+    "MOPAS": {
+     "t": "MOPAS",
+     "giris": "2027-01-01",
+     "karar": "GERI GIRIS (stop sonrasi)",
+     "getiri": -0.4,
+     "fazla": -0.4,
+     "kutu_bugun": "BEKLE teknik",
+     "stop_aktif": false,
+     "stop": 10.43,
+     "stop_aktiflesme": 16.68
+    },
+    "ISGYO": {
+     "t": "ISGYO",
+     "giris": "2027-01-01",
+     "karar": "AL ✓",
+     "getiri": -0.4,
+     "fazla": -0.4,
+     "kutu_bugun": "AL ✓",
+     "stop_aktif": false,
+     "stop": 13.34,
+     "stop_aktiflesme": 21.34
     }
    },
    "kapali": [
@@ -1248,10 +1304,7 @@
      "cikis": "2026-12-24"
     }
    },
-   "bekleyen_geri": [
-    "CONSE",
-    "MOPAS"
-   ]
+   "bekleyen_geri": []
   }
  }
 }
